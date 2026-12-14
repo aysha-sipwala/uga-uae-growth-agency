@@ -123,6 +123,20 @@
   if (first) draw(first);
 })();
 
+// 10b. Picker on narrow screens: the result sits below the ten buttons, so after a
+// choice bring it into view (scrolls only as far as needed). A separate listener:
+// the picker logic above is untouched and runs first.
+(function () {
+  var box = document.getElementById('pbtns'), result = document.querySelector('.pout');
+  if (!box || !result || !window.matchMedia) return;
+  var narrow = window.matchMedia('(max-width: 56.1875rem)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  box.addEventListener('click', function (e) {
+    if (!narrow.matches || !e.target.closest('.pbtn')) return;
+    result.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+})();
+
 // ==========================================
 // ADMIN EMAIL NOTIFICATION CONFIGURATION
 // Client-side delivery via Web3Forms

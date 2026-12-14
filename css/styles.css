@@ -1506,7 +1506,379 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   18. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
+   18. Section 10, pain to service picker. White. The headline sits above the ten
+       buttons in the left column; the answer sits in the right column and stays in
+       view while the buttons are used. Buttons are a single column of outlined
+       6px controls. Selected = navy fill, white text. Bullets are amber squares.
+       #pbtns must hold only .pbtn buttons (main.js iterates its children).
+   -------------------------------------------------------------------------- */
+.picker {
+  align-items: start;
+}
+
+.pbtns {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-7);
+}
+
+.pbtn {
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-ui);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--fg);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+}
+
+.pbtn:hover {
+  border-color: var(--navy);
+}
+
+.pbtn[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.pout {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--navy);
+  scroll-margin-bottom: 5.5rem;   /* clear of the sticky mobile bar added later */
+}
+
+.pout__k {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+#levers {
+  margin: var(--space-4) 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--hairline);
+}
+
+#levers li {
+  position: relative;
+  padding: var(--space-3) 0 var(--space-3) var(--space-5);
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  line-height: 1.15;
+}
+
+#levers li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--space-3) + 0.575em - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+}
+
+.pout .btn {
+  width: 100%;
+}
+
+@media (min-width: 56.25rem) {
+  .picker__main .pbtns {
+    margin-top: var(--space-8);
+  }
+
+  .pout {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-6));
+  }
+
+  .pout .btn {
+    width: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. Section 11, selected work. Paper. One large case (diagram left, text right),
+       then two smaller ones (diagram on top). Cases are the one place a bordered
+       box is allowed: white, 1px hairline, 6px radius, no shadow. Each photo is
+       replaced by an inline SVG diagram drawn in navy hairlines with one amber node;
+       every label in a diagram is a word from that case's copy. Tags are plain
+       small text.
+   -------------------------------------------------------------------------- */
+.work__lead {
+  max-width: 40rem;
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.cases {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-ui);
+}
+
+.case__fig {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--space-6) var(--space-4);   /* tight sides on mobile: the labels need the width */
+  border-bottom: 1px solid var(--hairline);
+}
+
+.dg {
+  display: block;
+  width: 100%;
+  max-width: 23.75rem;
+  height: auto;
+  overflow: visible;
+}
+
+.dg-line,
+.dg-box,
+.dg-key {
+  stroke: var(--navy);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.dg-line {
+  fill: none;
+}
+
+.dg-box {
+  fill: var(--white);
+}
+
+.dg-key {
+  fill: var(--amber);
+}
+
+.dg-head,
+.dg-dot {
+  fill: var(--navy);
+}
+
+.dg-txt {
+  fill: var(--navy);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.dg-txt--key {
+  font-weight: 600;
+}
+
+.case__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-5);
+}
+
+.case__tag {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.case__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.case__dl {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+}
+
+.case__dl dt {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.case__dl dd {
+  margin: 0;
+}
+
+.case__out {
+  margin: var(--space-5) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+
+.case__out-k {
+  font-weight: 600;
+}
+
+.case__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.case__link:hover {
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 48rem) {
+  .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case__fig {
+    padding-inline: var(--space-5);
+  }
+
+  .case--lead {
+    grid-column: 1 / -1;
+  }
+
+  .case__body {
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .case--lead {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .case--lead .case__fig {
+    padding: var(--space-7) var(--space-6);
+    border-right: 1px solid var(--hairline);
+    border-bottom: 0;
+  }
+
+  .case--lead .dg {
+    max-width: 26rem;
+  }
+
+  .case--lead .case__title {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+  }
+
+  .case--lead .case__dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .case--lead .case__body {
+    padding: var(--space-7);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. Section 12, industries. White. A hairline table: industry name in the
+       display serif, offerings as plain comma-separated text. No icons, no pills.
+       It stays a real two-column table on mobile so the row headers keep their
+       meaning for assistive tech.
+   -------------------------------------------------------------------------- */
+.ind__head {
+  align-items: end;
+}
+
+.ind__lead {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+.ind__table {
+  width: 100%;
+  margin-top: var(--space-8);
+  border-collapse: collapse;
+  border-top: 1px solid var(--navy);
+}
+
+.ind__table tr {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ind__table th,
+.ind__table td {
+  padding: var(--space-5) 0;
+  vertical-align: baseline;
+  text-align: left;
+}
+
+.ind__table th {
+  width: 38%;
+  padding-right: var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.6vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.ind__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ind__list li {
+  display: inline;
+}
+
+.ind__list li:not(:last-child)::after {
+  content: ", ";
+}
+
+@media (min-width: 48rem) {
+  .ind__table th {
+    width: 33%;
+  }
+
+  .ind__table th,
+  .ind__table td {
+    padding-block: var(--space-6);
+  }
+
+  .ind__list {
+    font-size: var(--text-lede);
+    line-height: 1.5;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   21. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
       .is-dev to <html>). Visitors never see any of this.
    -------------------------------------------------------------------------- */
 .is-dev [data-placeholder]:not(:focus-visible) {
@@ -1531,7 +1903,7 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   19. Motion preferences
+   22. Motion preferences
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   html {
