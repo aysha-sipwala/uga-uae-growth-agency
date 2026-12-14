@@ -1,13 +1,49 @@
 /* UAE Growth Agency: page behaviour.
-   Tabs, picker, EMAIL_CONFIG, sendAdminEmailNotification and wireForm are carried over
-   from the original page unchanged in behaviour. Only the two small blocks directly
-   below are new. */
+   Tabs and picker are carried over from the original page unchanged. The form handler
+   keeps the original validation, payload and loading state; since Ticket 2 it reports
+   real success or failure (a failed send or success:false shows an error, never a
+   success message). EmailJS was removed. */
 
 // Dev-only placeholder flag. Add ?dev to the URL to outline every [data-placeholder].
 (function () {
   if (new URLSearchParams(window.location.search).has('dev')) {
     document.documentElement.classList.add('is-dev');
   }
+})();
+
+// Mobile menu. Below 70rem the nav links and phone sit in a dropdown opened by the
+// menu button. Focus moves into the menu on open and back to the button on Escape.
+(function () {
+  var toggle = document.querySelector('.nav__toggle');
+  var menu = document.getElementById('site-menu');
+  if (!toggle || !menu) return;
+  var desktop = window.matchMedia('(min-width: 70rem)');
+
+  function isOpen() {
+    return menu.classList.contains('is-open');
+  }
+  function setOpen(open, focusTarget) {
+    menu.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (focusTarget) focusTarget.focus();
+  }
+
+  toggle.addEventListener('click', function () {
+    var open = !isOpen();
+    setOpen(open, open ? menu.querySelector('a') : null);
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) setOpen(false, toggle);
+  });
+  document.addEventListener('click', function (e) {
+    if (isOpen() && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
+  desktop.addEventListener('change', function (e) {
+    if (e.matches) setOpen(false);
+  });
 })();
 
 // Footer year (replaces the old document.write).
@@ -60,63 +96,51 @@
 
 // ==========================================
 // ADMIN EMAIL NOTIFICATION CONFIGURATION
-// Client-side delivery via EmailJS CDN or Web3Forms
+// Client-side delivery via Web3Forms
 // ==========================================
 const EMAIL_CONFIG = {
-  // Option A (Fastest setup): Web3Forms (Get free access key from https://web3forms.com)
+  // Web3Forms (get a free access key from https://web3forms.com)
   // CONFIRM: this key is live. Needed from client: confirm it belongs to their Web3Forms account and is restricted to their domain.
   web3forms_access_key: "bb11275d-c9c4-46dd-a3a3-340f71c1b7e9",
-
-  // Option B: EmailJS (Using CDN script loaded above - https://www.emailjs.com)
-  // PLACEHOLDER: EmailJS is not configured, so the keys below are inert placeholders. Needed from client: EmailJS public key, service id and template id, or confirm Web3Forms alone is enough and remove this option.
-  emailjs: {
-    public_key: "YOUR_EMAILJS_PUBLIC_KEY",
-    service_id: "YOUR_EMAILJS_SERVICE_ID",
-    template_id: "YOUR_EMAILJS_TEMPLATE_ID"
-  },
 
   // Admin recipient email (for alerts)
   // CONFIRM: is this mailbox real and monitored? Needed from client: the address that should receive lead alerts.
   admin_email: "admin@uaegrowthagency.com"
 };
 
-// Initialize EmailJS if public key is configured
-if (window.emailjs && EMAIL_CONFIG.emailjs.public_key && EMAIL_CONFIG.emailjs.public_key !== "YOUR_EMAILJS_PUBLIC_KEY") {
-  emailjs.init(EMAIL_CONFIG.emailjs.public_key);
-}
-
+// Resolves to { success: true } only when Web3Forms confirms the send.
+// Any other outcome resolves to { success: false, message } so the caller never
+// shows a success message for a lead that was not actually delivered.
 async function sendAdminEmailNotification(payload) {
-  // 1. Send via Web3Forms if configured
-  if (EMAIL_CONFIG.web3forms_access_key && EMAIL_CONFIG.web3forms_access_key !== "YOUR_WEB3FORMS_ACCESS_KEY") {
-    const formData = new FormData();
-    formData.append("access_key", EMAIL_CONFIG.web3forms_access_key);
-    formData.append("subject", `New UAE Growth Blueprint Request: ${payload.name} (${payload.business})`);
-    formData.append("from_name", "UAE Growth Agency Website");
-    if (EMAIL_CONFIG.admin_email) {
-      formData.append("to_email", EMAIL_CONFIG.admin_email);
-    }
-    for (const [key, value] of Object.entries(payload)) {
-      formData.append(key, value);
-    }
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData
-    });
-    return await response.json();
+  if (!EMAIL_CONFIG.web3forms_access_key || EMAIL_CONFIG.web3forms_access_key === "YOUR_WEB3FORMS_ACCESS_KEY") {
+    return { success: false, message: 'Web3Forms access key is not configured.' };
   }
 
-  // 2. Send via EmailJS CDN if configured
-  if (window.emailjs && EMAIL_CONFIG.emailjs.service_id && EMAIL_CONFIG.emailjs.service_id !== "YOUR_EMAILJS_SERVICE_ID") {
-    return await emailjs.send(
-      EMAIL_CONFIG.emailjs.service_id,
-      EMAIL_CONFIG.emailjs.template_id,
-      payload
-    );
+  const formData = new FormData();
+  formData.append("access_key", EMAIL_CONFIG.web3forms_access_key);
+  formData.append("subject", `New UAE Growth Blueprint Request: ${payload.name} (${payload.business})`);
+  formData.append("from_name", "UAE Growth Agency Website");
+  if (EMAIL_CONFIG.admin_email) {
+    formData.append("to_email", EMAIL_CONFIG.admin_email);
   }
+  for (const [key, value] of Object.entries(payload)) {
+    formData.append(key, value);
+  }
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    body: formData
+  });
 
-  // Warning if keys have not yet been customized
-  console.warn("Notice: Form submitted! To receive real-time admin emails directly in your inbox, set your Web3Forms access key or EmailJS credentials in EMAIL_CONFIG.");
-  return { success: true, simulated: true };
+  var result = null;
+  try {
+    result = await response.json();
+  } catch (e) {
+    result = null;
+  }
+  if (!response.ok || !result || result.success !== true) {
+    return { success: false, message: (result && result.message) || ('HTTP ' + response.status) };
+  }
+  return result;
 }
 
 // Form submission handlers
@@ -168,15 +192,18 @@ function wireForm(formId, msgId, needsContact) {
     };
 
     try {
-      await sendAdminEmailNotification(payload);
+      var result = await sendAdminEmailNotification(payload);
+      if (!result || result.success !== true) {
+        throw new Error((result && result.message) || 'Send was not confirmed');
+      }
       m.className = 'msg msg--ok';
       m.textContent = 'Thank you, ' + name + '! A senior growth specialist will review ' + biz + ' and deliver your blueprint within one business day.';
       f.reset();
     } catch (err) {
+      // Honest failure: show an error and keep what the visitor typed so nothing is lost.
       console.error('Email notification error:', err);
-      m.className = 'msg msg--ok';
-      m.textContent = 'Thank you, ' + name + '! Your request has been received. Our team will contact you within one business day.';
-      f.reset();
+      m.className = 'msg msg--err';
+      m.textContent = 'Sorry, we could not send your request just now. Your details are still in the form. Please try again in a moment.';
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;

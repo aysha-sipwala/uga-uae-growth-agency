@@ -41,10 +41,14 @@
   --amber-deep: #E3930F;
   --on-navy-muted: rgba(255, 255, 255, 0.72);
 
-  /* Derived additions (awaiting client sign-off, see summary):
-     input borders need 3:1 non-text contrast, which --hairline (1.3:1) cannot give. */
+  /* Derived additions (approved): input borders need 3:1 non-text contrast,
+     which --hairline (1.3:1) cannot give. */
   --hairline-strong: rgba(20, 33, 61, 0.55);
   --hairline-on-navy: rgba(255, 255, 255, 0.18);
+
+  /* The one exception to the palette (approved): a muted red used ONLY for form
+     error messages and error borders. 6.6:1 on white, 6.0:1 on paper. */
+  --error: #B42318;
 
   /* Semantic roles. Navy surfaces re-point these, so components never branch on theme. */
   --fg: var(--navy);
@@ -84,6 +88,9 @@
   --section-pad: clamp(72px, 10vw, 136px);
   --measure: 64ch;
   --nav-h: 72px;
+
+  /* Signature device: the masthead double rule (hero/trust boundary, footer top) */
+  --rule-double: 3px double var(--navy);
 
   /* Shape: 0 for sections and panels, 6px for buttons and inputs, nothing else */
   --radius-ui: 6px;
@@ -290,11 +297,14 @@ small,
   }
 }
 
+.g-3 { --span: 3; }
 .g-4 { --span: 4; }
 .g-5 { --span: 5; }
 .g-6 { --span: 6; }
 .g-7 { --span: 7; }
 .g-8 { --span: 8; }
+.g-9 { --span: 9; }
+.g-from-4 { --start: 4; }
 .g-from-5 { --start: 5; }
 .g-from-6 { --start: 6; }
 .g-from-7 { --start: 7; }
@@ -527,8 +537,9 @@ select:focus-visible {
   color: var(--fg-muted);
 }
 
-/* Messages. The palette has no error color, so state is carried by structure:
-   success = amber bar on paper, error = full navy border on alabaster, bolder. */
+/* Messages. Success = amber bar on paper. Error = the one red (--error): red
+   text and a red border on white, so it reads as an error without color alone
+   (the border and weight also change). */
 .msg {
   max-width: none;
   margin: var(--space-4) 0 0;
@@ -544,13 +555,391 @@ select:focus-visible {
 }
 
 .msg--err {
-  background: var(--alabaster);
-  border: 1px solid var(--navy);
+  background: var(--white);
+  border: 1px solid var(--error);
+  color: var(--error);
   font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
-   8. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
+   8. Nav. White, hairline bottom border, sticky. Desktop (70rem and up): logo,
+      links and phone inline, CTA right. Below that: logo, CTA and a menu button
+      stay in the bar; links and phone drop down as hairline rows.
+      DOM order is logo, menu, CTA, toggle (right tab order on desktop); on mobile
+      main.js moves focus into the menu when it opens.
+   -------------------------------------------------------------------------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.nav__in {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--nav-h);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.logo__word {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5vw, 1.625rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.nav__cta {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.nav__menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color var(--dur-ui) var(--ease);
+}
+
+.nav__menu a:hover {
+  text-decoration-color: var(--amber);
+}
+
+.nav__phone {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Menu button: outlined 6px square, two bars that become an X when open */
+.nav__toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-ui);
+  cursor: pointer;
+  transition: border-color var(--dur-ui) var(--ease);
+}
+
+.nav__toggle:hover {
+  border-color: var(--navy);
+}
+
+.nav__bars {
+  position: relative;
+  width: 18px;
+  height: 14px;
+}
+
+.nav__bars::before,
+.nav__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--navy);
+  transition: top var(--dur-ui) var(--ease), transform var(--dur-ui) var(--ease);
+}
+
+.nav__bars::before {
+  top: 3px;
+}
+
+.nav__bars::after {
+  top: 9px;
+}
+
+.nav__toggle[aria-expanded="true"] .nav__bars::before {
+  top: 6px;
+  transform: rotate(45deg);
+}
+
+.nav__toggle[aria-expanded="true"] .nav__bars::after {
+  top: 6px;
+  transform: rotate(-45deg);
+}
+
+/* Very small phones (320px class): tighten the bar so logo, CTA and menu button fit */
+@media (max-width: 23.9375rem) {
+  .nav__in {
+    gap: var(--space-2);
+  }
+
+  .logo__word {
+    font-size: 1.125rem;
+  }
+
+  .nav__cta {
+    padding-inline: 0.75em;
+    font-size: 0.875rem;
+  }
+}
+
+/* Mobile and tablet: dropdown menu */
+.nav__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: none;
+  flex-direction: column;
+  max-height: calc(100vh - var(--nav-h));
+  max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  padding: var(--space-2) var(--gutter) var(--space-5);
+  background: var(--white);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.nav__menu.is-open {
+  display: flex;
+}
+
+.nav__menu a {
+  min-height: 56px;
+  font-size: 1.0625rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+@media (min-width: 70rem) {
+  .nav__in {
+    gap: var(--space-5);
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__menu {
+    position: static;
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-5);
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border-bottom: 0;
+  }
+
+  .nav__menu a {
+    min-height: 44px;
+    font-size: 0.9375rem;
+    border-bottom: 0;
+  }
+
+  .nav__phone {
+    padding-inline-start: var(--space-5);
+    border-left: 1px solid var(--hairline);
+  }
+
+  .nav__cta {
+    margin-inline-start: 0;
+  }
+}
+
+/* 70rem to 80rem: not enough room for the phone number inline */
+@media (min-width: 70rem) and (max-width: 79.9375rem) {
+  .nav__phone {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Hero. Headline cols 1 to 7, form cols 8 to 12. One orchestrated load
+      sequence (headline, copy, form: 500ms total), disabled for reduced motion.
+   -------------------------------------------------------------------------- */
+.hero {
+  --section-pad: clamp(40px, 5vw, 72px);
+}
+
+.hero__grid {
+  align-items: start;
+}
+
+.hero__rest {
+  max-width: 34rem;
+}
+
+.hero__intro {
+  margin: var(--space-5) 0 var(--space-3);
+  font-size: var(--text-lede);
+  line-height: 1.5;
+}
+
+.hero__supporting {
+  color: var(--fg-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.hero__note {
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--text-small);
+  color: var(--fg-muted);
+}
+
+.hero__note strong {
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero h1,
+  .hero__rest,
+  .hero .formcard {
+    animation: hero-in 300ms var(--ease) both;
+  }
+
+  .hero__rest {
+    animation-delay: 100ms;
+  }
+
+  .hero .formcard {
+    animation-delay: 200ms;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Trust band. Masthead double rule on top, one hairline below. Stats in the
+       display serif with vertical hairlines; partners as a plain muted text row.
+   -------------------------------------------------------------------------- */
+.trust {
+  --section-pad: clamp(32px, 4vw, 56px);
+  border-top: var(--rule-double);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.trust__grid {
+  align-items: center;
+  row-gap: var(--space-5);
+}
+
+.trust__title {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.trust__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trust__stats li {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+}
+
+.stat__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-stat);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.stat__label {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+@media (min-width: 48rem) {
+  .trust__stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .trust__stats li {
+    padding: 0 0 0 var(--space-4);
+    border-top: 0;
+    border-left: 1px solid var(--hairline);
+  }
+}
+
+.trust__partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--text-small);
+  color: var(--fg-muted);
+}
+
+.trust__label {
+  max-width: none;
+  margin: 0;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.trust__partners ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   11. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
       .is-dev to <html>). Visitors never see any of this.
    -------------------------------------------------------------------------- */
 .is-dev [data-placeholder]:not(:focus-visible) {
@@ -575,7 +964,7 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   9. Motion preferences
+   12. Motion preferences
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   html {

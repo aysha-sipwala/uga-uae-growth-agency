@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UAE Growth Agency: Growth Partner for UAE Businesses</title>
   <meta name="description"
-    content="Built for Businesses That Want to Grow in the UAE. Strategy, marketing, design and technology brought together to help UAE businesses attract better customers, convert more opportunities and scale with confidence.">
+    content="Built for businesses that want to grow in the UAE. Strategy, marketing, design and technology brought together to help UAE businesses attract better customers, convert more opportunities and scale with confidence.">
   <!-- PLACEHOLDER: favicon. Blank icon so browsers do not request /favicon.ico. Needed: favicon files from the client. -->
   <link rel="icon" href="data:," data-placeholder="favicon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,23 +24,28 @@
   <!-- NAVIGATION -->
   <header class="nav">
     <div class="wrap nav__in">
-      <!-- PLACEHOLDER: logo. Interim navy text wordmark. Needed: a navy (or other dark) version of the logo from the client. The existing PNG has a near-white tagline that disappears on a white nav. Swap the wordmark for the real file in assets/. -->
+      <!-- PLACEHOLDER: logo. Interim navy text wordmark. Needed: a navy (or other dark) version of the logo from the client. The existing PNG has a near-white tagline that is too faint on a white nav. Swap the wordmark for the real file in assets/. -->
       <a class="logo" href="#top" aria-label="UAE Growth Agency" data-placeholder="logo (navy version needed)">
         <span class="logo__word">UAE Growth Agency</span>
       </a>
-      <nav class="nav__links" aria-label="Main Navigation">
-        <a href="#growth-model">Growth Model</a>
+
+      <nav class="nav__menu" id="site-menu" aria-label="Main navigation">
+        <a href="#growth-model">Growth model</a>
         <a href="#services">Services</a>
         <a href="#differentiation">Why UAE</a>
-        <a href="#cases">Case Studies</a>
+        <a href="#cases">Case studies</a>
         <a href="#industries">Industries</a>
         <a href="#process">Process</a>
-      </nav>
-      <div class="nav__cta">
         <!-- PLACEHOLDER: client phone number. Shown as +971 00 000 0000, links to tel:+97100000000. Needed: the real UAE phone number from the client (update the visible text and the tel: link). -->
         <a class="nav__phone" href="tel:+97100000000" data-placeholder="phone number">+971 00 000 0000</a>
-        <a class="btn btn--primary btn--sm" href="#blueprint">Get Blueprint</a>
-      </div>
+      </nav>
+
+      <a class="btn btn--primary btn--sm nav__cta" href="#blueprint">Get blueprint</a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__bars" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
@@ -49,31 +54,30 @@
     <!-- 01. HERO -->
     <section class="hero section" id="blueprint">
       <div class="wrap">
-        <div class="hero__grid">
-          <div>
-            <div class="eyebrow-badge">GROWTH PARTNER FOR UAE BUSINESSES</div>
-            <h1 class="h1">Built for Businesses That Want to <span class="grad">Grow in the UAE.</span></h1>
-            <p class="hero__intro">Strategy, marketing, design and technology brought together to help UAE businesses
-              attract better customers, convert more opportunities and scale with confidence.</p>
-            <p class="hero__supporting">From Google and AI search to paid acquisition, high-converting websites, CRM
-              automation and custom digital products, we build the systems behind sustainable growth.</p>
+        <div class="hero__grid grid">
+          <div class="hero__copy g-7">
+            <h1>Built for businesses that want to grow in the UAE.</h1>
 
-            <div class="hero__ctas btn-row">
-              <a class="btn btn--primary" href="#blueprint-form">Get Your UAE Growth Blueprint</a>
-              <a class="btn btn--secondary" href="#growth-model">See How We Grow Businesses &darr;</a>
-            </div>
+            <div class="hero__rest">
+              <p class="hero__intro">Strategy, marketing, design and technology brought together to help UAE businesses
+                attract better customers, convert more opportunities and scale with confidence.</p>
+              <p class="hero__supporting">From Google and AI search to paid acquisition, high-converting websites, CRM
+                automation and custom digital products, we build the systems behind sustainable growth.</p>
 
-            <div class="hero__microcopy">
-              <i>&bull;</i>
-              <div>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="#blueprint-form">Get your UAE Growth Blueprint</a>
+                <a class="btn btn--secondary" href="#growth-model">See how we grow businesses</a>
+              </div>
+
+              <p class="hero__note">
                 <strong>Tell us where your business wants to go.</strong><br>
                 We will help identify what is slowing growth down.
-              </div>
+              </p>
             </div>
           </div>
 
-          <div class="formcard" id="blueprint-form">
-            <h2><span class="thin">Get Your Free</span> UAE Growth Blueprint</h2>
+          <div class="formcard g-5 g-from-8" id="blueprint-form">
+            <h2>Get your free UAE Growth Blueprint</h2>
             <p class="pitch">Tell us where your business wants to go</p>
             <form id="hero-form" novalidate>
               <div class="frow">
@@ -82,7 +86,7 @@
                   <input id="h-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
                 </div>
                 <div class="field">
-                  <label for="h-biz">Business / Domain <span aria-hidden="true">*</span></label>
+                  <label for="h-biz">Business / domain <span aria-hidden="true">*</span></label>
                   <input id="h-biz" name="business" type="text" placeholder="Company or domain"
                     autocomplete="organization" required>
                 </div>
@@ -93,10 +97,10 @@
               </div>
               <p class="or">OR</p>
               <div class="field">
-                <label for="h-email">Work Email</label>
+                <label for="h-email">Work email</label>
                 <input id="h-email" name="email" type="email" placeholder="name@company.com" autocomplete="email">
               </div>
-              <button class="btn btn--primary btn--full" type="submit">Get Your UAE Growth Blueprint</button>
+              <button class="btn btn--primary btn--full" type="submit">Get your UAE Growth Blueprint</button>
               <p class="msg" id="hero-msg" role="status" hidden></p>
               <p class="reassure">A senior UAE growth specialist reviews your business personally. No obligation, no
                 sales pitch.</p>
@@ -107,43 +111,29 @@
     </section>
 
     <!-- 02. TRUST -->
-    <section class="trust-band section">
+    <section class="trust section" aria-labelledby="trust-title">
       <div class="wrap">
-        <div class="trust-header">
-          <span class="eyebrow">Proven UAE Track Record</span>
-          <h3>UAE Focus. Global Experience.</h3>
+        <div class="trust__grid grid">
+          <h2 class="trust__title g-3" id="trust-title">UAE focus. Global experience.</h2>
+
+          <ul class="trust__stats g-9 g-from-4">
+            <li><span class="stat__num">9+</span><span class="stat__label">Years of experience</span></li>
+            <li><span class="stat__num">165+</span><span class="stat__label">Projects delivered</span></li>
+            <li><span class="stat__num">150+</span><span class="stat__label">Clients supported</span></li>
+            <li><span class="stat__num">50+</span><span class="stat__label">Markets reached</span></li>
+            <li><span class="stat__num">25+</span><span class="stat__label">Specialists</span></li>
+          </ul>
         </div>
 
-        <div class="stats-grid">
-          <div class="stat-card">
-            <b>9+</b>
-            <span>Years of Experience</span>
-          </div>
-          <div class="stat-card">
-            <b>165+</b>
-            <span>Projects Delivered</span>
-          </div>
-          <div class="stat-card">
-            <b>150+</b>
-            <span>Clients Supported</span>
-          </div>
-          <div class="stat-card">
-            <b>50+</b>
-            <span>Markets Reached</span>
-          </div>
-          <div class="stat-card">
-            <b>25+</b>
-            <span>Specialists</span>
-          </div>
-        </div>
-
-        <div class="trusted-by-row">
-          <span class="trusted-label">Trusted By:</span>
-          <span class="logo-item">Google Partner</span>
-          <span class="logo-item">Meta Certified</span>
-          <span class="logo-item">HubSpot Platinum</span>
-          <span class="logo-item">Clutch 5.0 Rating</span>
-          <span class="logo-item">Trustpilot Verified</span>
+        <div class="trust__partners">
+          <p class="trust__label">Trusted by:</p>
+          <ul>
+            <li>Google Partner</li>
+            <li>Meta Certified</li>
+            <li>HubSpot Platinum</li>
+            <li>Clutch 5.0 rating</li>
+            <li>Trustpilot verified</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -1302,8 +1292,6 @@
     <a class="btn btn--primary btn--sm" href="#blueprint">Get Mine</a>
   </div>
 
-  <!-- Client-side email notification CDN (EmailJS). defer keeps it ahead of main.js without blocking render. -->
-  <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <script defer src="js/main.js"></script>
 </body>
 
