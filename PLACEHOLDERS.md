@@ -5,40 +5,41 @@ Each item is marked four ways: an HTML or JS comment `PLACEHOLDER:` next to it, 
 `data-placeholder` attribute (HTML only), this file, and a dev-only flag.
 
 **See them on the page:** open the site with `?dev` in the URL (for example
-`index.html?dev`). Every `[data-placeholder]` element gets a dashed amber outline and a
+`public/index.html?dev`). Every `[data-placeholder]` element gets a dashed amber outline and a
 "placeholder" label. Without `?dev`, visitors see nothing.
 
 **Rules**
 - A placeholder must never look like real content to a visitor.
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
-- Ticket 7 (QA) lists every unchecked item below and fails if any remain, unless told otherwise.
+- Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-Last updated: Ticket 6 (no placeholders added or resolved; line numbers moved; the final-form phone link lost its arrow and the WhatsApp button was restyled, both still marked). Line numbers refer to the files as they stand after Ticket 6.
+Last updated: Ticket 7. The site now lives in `public/` (that folder is the only thing Render publishes), so every path below starts with `public/`. One placeholder added (share image, live URL and canonical link for the Open Graph tags), none resolved. Line numbers refer to the files as they stand after Ticket 7.
 
-## Open placeholders
+## Open placeholders (9)
 
 | Done | File and line | What it is | Needed from |
 |---|---|---|---|
-| [ ] | `index.html:40` | Nav phone (also appears as the last row of the mobile menu). Shows `+971 00 000 0000`, links to `tel:+97100000000`. | Client: real UAE phone number (update the visible text and the `tel:` link) |
-| [ ] | `index.html:1068` | Final form "Talk to a growth specialist" phone link, `tel:+97100000000`. | Client: same real phone number |
-| [ ] | `index.html:1106` | Floating WhatsApp button (icon only on mobile, above the sticky bar). Link is `https://wa.me/971000000000` (not a real number). Prefilled message is the original. The old number was an Indian +91 number. | Client: real WhatsApp number (UAE format, no plus sign) and confirmation that the +91 number was a mistake or intended |
-| [ ] | `index.html:831` | "Read the case study" link, insurtech. Points at `#blueprint`, no case study page exists. | Client: case study URL or page, or approval to remove the link |
-| [ ] | `index.html:870` | "Read the case study" link, fintech. Same. | Client: same |
-| [ ] | `index.html:905` | "Read the case study" link, hospitality tech. Same. | Client: same |
-| [ ] | `index.html:28` | Nav logo. Interim navy text wordmark in the serif. The existing PNG has a near-white tagline that is too faint on white. | Client: navy (or other dark) logo file, then drop it into `assets/` and swap the wordmark |
-| [ ] | `index.html:11` | Favicon. Blank `data:,` icon so browsers do not request `/favicon.ico`. | Client: favicon files |
+| [ ] | `public/index.html:48` | Nav phone (also the last row of the mobile menu). Shows `+971 00 000 0000`, links to `tel:+97100000000`. | Client: real UAE phone number (update the visible text and the `tel:` link) |
+| [ ] | `public/index.html:1080` | Final form "Talk to a growth specialist" phone link, `tel:+97100000000`. | Client: same real phone number |
+| [ ] | `public/index.html:1118` | Floating WhatsApp button (icon only on mobile, above the sticky bar). Link is `https://wa.me/971000000000` (not a real number). Prefilled message is the original. The old number was an Indian +91 number. | Client: real WhatsApp number (UAE format, no plus sign) and confirmation that the +91 number was a mistake or intended |
+| [ ] | `public/index.html:843` | "Read the case study" link, insurtech. Points at `#blueprint`, no case study page exists. | Client: case study URL or page, or approval to remove the link |
+| [ ] | `public/index.html:882` | "Read the case study" link, fintech. Same. | Client: same |
+| [ ] | `public/index.html:917` | "Read the case study" link, hospitality tech. Same. | Client: same |
+| [ ] | `public/index.html:36` | Nav logo. Interim navy text wordmark in the serif. The existing PNG has a near-white tagline that is too faint on white. | Client: navy (or other dark) logo file, then drop it into `public/assets/` and swap the wordmark |
+| [ ] | `public/index.html:19` | Favicon. Blank `data:,` icon so browsers do not request `/favicon.ico`. | Client: favicon files |
+| [ ] | `public/index.html:17` | Open Graph and canonical: `og:url`, `og:image` and `<link rel="canonical">` are deliberately not in the page yet (comment only, no tag), so no invented URL or image can ship. Other Open Graph tags (type, site name, locale, title, description) are in. | Client: the live domain, and a 1200x630 share image |
 
 ## Needs confirmation (may already be real, not a stand-in)
 
 | Done | File and line | What it is | Needed from |
 |---|---|---|---|
-| [ ] | `js/main.js:165` | Web3Forms access key. Carried over from the original. Currently the only working delivery route for leads. | Client: confirm it is theirs, and restrict it to the live domain in the Web3Forms dashboard |
-| [ ] | `js/main.js:169` | `admin_email` is `admin@uaegrowthagency.com`. Carried over from the original. | Client: confirm this mailbox exists and is monitored |
+| [ ] | `public/js/main.js:165` | Web3Forms access key. Carried over from the original. Currently the only working delivery route for leads. | Client: confirm it is theirs, and restrict it to the live domain in the Web3Forms dashboard |
+| [ ] | `public/js/main.js:169` | `admin_email` is `admin@uaegrowthagency.com`. Carried over from the original. | Client: confirm this mailbox exists and is monitored |
 
 ## Not placeholders, kept for context
 
-- Hero phone input hint `+971 -- --- ----` (`index.html`, `#h-phone`) is a format hint made of dashes, not a number.
-- Footer logo uses the real `assets/uga-logo.png` (extracted from the original). It was designed for a dark background, which suits the navy footer.
+- Hero phone input hint `+971 -- --- ----` (`public/index.html`, `#h-phone`) is a format hint made of dashes, not a number.
+- Footer logo uses the real `public/assets/uga-logo.png` (extracted from the original). It was designed for a dark background, which suits the navy footer.
 
 ## Resolved
 

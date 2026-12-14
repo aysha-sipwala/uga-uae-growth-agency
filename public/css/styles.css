@@ -83,10 +83,10 @@
   --space-9: 6rem;
 
   /* Layout */
-  --max: 1200px;
+  --max: 1320px;
   --gutter: clamp(20px, 5vw, 64px);
   --col-gap: clamp(16px, 2vw, 32px);
-  --section-pad: clamp(72px, 10vw, 136px);
+  --section-pad: clamp(64px, 8vw, 112px);
   --measure: 64ch;
   --nav-h: 72px;
   --bar-h: calc(4.5rem + env(safe-area-inset-bottom, 0px));   /* mobile sticky bar, incl. the home-indicator inset */
@@ -169,7 +169,7 @@ h2 {
 h1 {
   font-size: var(--text-h1);
   line-height: 1.02;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.012em;
 }
 
 h2 {
@@ -630,6 +630,7 @@ select:focus-visible {
   height: 44px;
   padding: 0;
   background: transparent;
+  color: var(--fg);
   border: 1px solid var(--hairline-strong);
   border-radius: var(--radius-ui);
   cursor: pointer;
@@ -769,7 +770,7 @@ select:focus-visible {
       sequence (headline, copy, form: 500ms total), disabled for reduced motion.
    -------------------------------------------------------------------------- */
 .hero {
-  --section-pad: clamp(40px, 5vw, 72px);
+  --section-pad: clamp(28px, 3.2vw, 44px);   /* the stats row below must clear a 1080p fold */
 }
 
 .hero__grid {
@@ -843,7 +844,7 @@ select:focus-visible {
        display serif with vertical hairlines; partners as a plain muted text row.
    -------------------------------------------------------------------------- */
 .trust {
-  --section-pad: clamp(32px, 4vw, 56px);
+  --section-pad: clamp(28px, 3vw, 40px);
   border-top: var(--rule-double);
   border-bottom: 1px solid var(--hairline);
 }
@@ -934,6 +935,44 @@ select:focus-visible {
    forced break never leaves one orphaned word on the last line. */
 .h-line {
   display: block;
+  text-wrap: balance;
+}
+
+/* Section intros. Three patterns, assigned in a fixed order down the page so
+   neighbouring sections never repeat one (05 split, 07 split, 08 stacked, 09 offset,
+   11 split, 12 stacked, 13 split; 03, 04, 06, 10, 14, 15 have their own compositions).
+   split   headline left, short lead right, bottom-aligned (full-width body below)
+   stacked headline, then a lead underneath
+   offset  headline left, lead right starting level with the headline's top */
+.intro-split {
+  align-items: end;
+}
+
+.intro-split__lead {
+  margin: 0;
+  color: var(--fg-muted);
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 44rem;
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  color: var(--fg-muted);
+  text-wrap: balance;
+}
+
+.intro-offset {
+  align-items: start;
+}
+
+.intro-offset__lead {
+  margin: 0;
+  padding-top: var(--space-2);
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  color: var(--fg-muted);
   text-wrap: balance;
 }
 
@@ -1071,17 +1110,14 @@ select:focus-visible {
    13. Section 05, growth model, on navy. A ledger of six real steps: number,
        name, then body and tags. Hairlines at 18% white. Amber is the CTA only.
    -------------------------------------------------------------------------- */
-.growth__head {
-  align-items: end;
-}
 
-.growth__lead {
-  margin: 0;
-  color: var(--fg-muted);
+
+.growth {
+  --section-pad: clamp(56px, 7vw, 96px);
 }
 
 .stages {
-  margin: var(--space-8) 0 0;
+  margin: var(--space-7) 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--rule);
@@ -1089,7 +1125,7 @@ select:focus-visible {
 
 .stage {
   row-gap: var(--space-3);
-  padding-block: var(--space-6);
+  padding-block: var(--space-5);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -1145,7 +1181,7 @@ select:focus-visible {
 }
 
 .growth__cta {
-  margin-top: var(--space-7);
+  margin-top: var(--space-6);
 }
 
 /* --------------------------------------------------------------------------
@@ -1232,14 +1268,7 @@ select:focus-visible {
        name, one-line description, items. No cards. The tab panels are toggled by
        the `hidden` attribute (global [hidden] rule), never by display here.
    -------------------------------------------------------------------------- */
-.services__head {
-  align-items: end;
-}
 
-.services__lead {
-  margin: 0;
-  color: var(--fg-muted);
-}
 
 .tabs-nav {
   display: flex;
@@ -1351,13 +1380,6 @@ select:focus-visible {
   max-width: 16em;
 }
 
-.diff__lead {
-  max-width: 44rem;
-  margin: var(--space-5) 0 0;
-  font-size: var(--text-lede);
-  line-height: 1.5;
-  color: var(--fg-muted);
-}
 
 .diff__list {
   margin: var(--space-8) 0 0;
@@ -1401,13 +1423,6 @@ select:focus-visible {
        hairlines, then a quiet row of the five facts (smaller and lighter than the
        trust band, because they repeat it).
    -------------------------------------------------------------------------- */
-.why__lead {
-  max-width: 40rem;
-  margin: var(--space-5) 0 0;
-  font-size: var(--text-lede);
-  line-height: 1.5;
-  color: var(--fg-muted);
-}
 
 .why__list {
   display: grid;
@@ -1604,13 +1619,6 @@ select:focus-visible {
        every label in a diagram is a word from that case's copy. Tags are plain
        small text.
    -------------------------------------------------------------------------- */
-.work__lead {
-  max-width: 40rem;
-  margin: var(--space-5) 0 0;
-  font-size: var(--text-lede);
-  line-height: 1.5;
-  color: var(--fg-muted);
-}
 
 .cases {
   display: grid;
@@ -1800,14 +1808,7 @@ select:focus-visible {
        It stays a real two-column table on mobile so the row headers keep their
        meaning for assistive tech.
    -------------------------------------------------------------------------- */
-.ind__head {
-  align-items: end;
-}
 
-.ind__lead {
-  margin: 0;
-  color: var(--fg-muted);
-}
 
 .ind__table {
   width: 100%;
@@ -1872,13 +1873,6 @@ select:focus-visible {
        tablets; stacked rows on mobile. Numbers stay: it is a real sequence.
        No cards, no pills, no icons.
    -------------------------------------------------------------------------- */
-.process__lead {
-  max-width: 40rem;
-  margin: var(--space-5) 0 0;
-  font-size: var(--text-lede);
-  line-height: 1.5;
-  color: var(--fg-muted);
-}
 
 .steps {
   display: grid;
