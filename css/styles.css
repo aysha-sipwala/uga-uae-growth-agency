@@ -68,6 +68,7 @@
   --text-lede: 1.25rem;
   --text-small: 0.875rem;
   --text-stat: 2.5rem;
+  --text-statement: clamp(2.25rem, 4.8vw, 4.25rem);
   --text-form-title: clamp(1.75rem, 2.6vw, 2.25rem);
 
   /* Spacing scale */
@@ -297,6 +298,7 @@ small,
   }
 }
 
+.g-1 { --span: 1; }
 .g-3 { --span: 3; }
 .g-4 { --span: 4; }
 .g-5 { --span: 5; }
@@ -304,6 +306,7 @@ small,
 .g-7 { --span: 7; }
 .g-8 { --span: 8; }
 .g-9 { --span: 9; }
+.g-from-2 { --start: 2; }
 .g-from-4 { --start: 4; }
 .g-from-5 { --start: 5; }
 .g-from-6 { --start: 6; }
@@ -938,8 +941,304 @@ select:focus-visible {
   list-style: none;
 }
 
+/* A headline made of two sentences: each sentence is its own balanced block, so a
+   forced break never leaves one orphaned word on the last line. */
+.h-line {
+  display: block;
+  text-wrap: balance;
+}
+
 /* --------------------------------------------------------------------------
-   11. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
+   11. Section 03, UAE pain. Headline left, market text right, then a two-column
+       ledger of six pains separated by hairlines. No cards, no icons.
+   -------------------------------------------------------------------------- */
+.pain__intro {
+  align-items: start;
+}
+
+.pain__text p:first-child {
+  font-size: var(--text-lede);
+  line-height: 1.55;
+}
+
+/* The punchline in the display serif. Instrument Serif has no bold, so the
+   <strong> must not add weight (that would be a faux bold). */
+.pain__challenge {
+  margin-top: var(--space-6);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.pain__challenge strong {
+  font-weight: inherit;
+}
+
+.pain__question {
+  margin-top: var(--space-9);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.pain__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: var(--space-8);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.pain__list li {
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pain__list h4 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+
+.pain__list p {
+  color: var(--fg-muted);
+}
+
+@media (min-width: 48rem) {
+  .pain__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Section 04, key positioning. Paper. Large statement left; five truths as
+       hairline rows right; the eight system terms run as one serif line below.
+   -------------------------------------------------------------------------- */
+.positioning__grid {
+  align-items: start;
+}
+
+.positioning__statement {
+  font-size: var(--text-statement);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.truths {
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.truths li {
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--hairline);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.system {
+  margin-top: var(--space-9);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--hairline);
+}
+
+.system__lead {
+  margin: 0;
+  font-weight: 600;
+}
+
+.system__terms {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.7vw, 2.375rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.system__terms li {
+  display: inline;
+  white-space: nowrap;   /* wrap between terms, never inside one */
+}
+
+/* Trailing separator, so a wrapped line never starts with one */
+.system__terms li:not(:last-child)::after {
+  content: "/";
+  content: "/" / "";
+  margin-inline: 0.4em;
+  color: var(--fg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   13. Section 05, growth model, on navy. A ledger of six real steps: number,
+       name, then body and tags. Hairlines at 18% white. Amber is the CTA only.
+   -------------------------------------------------------------------------- */
+.growth__head {
+  align-items: end;
+}
+
+.growth__lead {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+.stages {
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.stage {
+  row-gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--rule);
+}
+
+.stage__n {
+  font-family: var(--font-display);
+  font-size: var(--text-stat);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.stage__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-small);
+  color: var(--fg-muted);
+}
+
+.stage h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.stage__subtitle {
+  margin: var(--space-2) 0 0;
+  font-weight: 500;
+}
+
+.stage__body>p {
+  color: var(--fg-muted);
+}
+
+.tags {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.7;
+}
+
+.tags li {
+  display: inline;
+  white-space: nowrap;   /* wrap between tags, never inside one */
+}
+
+.tags li:not(:last-child)::after {
+  content: "\00B7";
+  content: "\00B7" / "";
+  margin-inline: 0.55em;
+  color: var(--fg-muted);
+}
+
+.growth__cta {
+  margin-top: var(--space-7);
+}
+
+/* --------------------------------------------------------------------------
+   14. Section 06, core message. Paper. A very large left-aligned statement with
+       air around it, then the six-stage journey as one hairline row (no numbers:
+       it is a journey, not a counted sequence).
+   -------------------------------------------------------------------------- */
+.core__statement {
+  font-size: var(--text-statement);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.core__intro {
+  margin-top: var(--space-6);
+}
+
+.core__lead {
+  margin: 0;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+}
+
+.journey {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  margin: var(--space-9) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey>li {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.journey h3 {
+  margin-bottom: var(--space-3);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.journey ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.journey ul li {
+  padding-block: 0.125rem;
+}
+
+@media (min-width: 40rem) {
+  .journey {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .journey {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .journey>li {
+    padding: var(--space-3) 0 0 var(--space-4);
+    border-top: 0;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .journey>li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
       .is-dev to <html>). Visitors never see any of this.
    -------------------------------------------------------------------------- */
 .is-dev [data-placeholder]:not(:focus-visible) {
@@ -964,7 +1263,7 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   12. Motion preferences
+   16. Motion preferences
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   html {
