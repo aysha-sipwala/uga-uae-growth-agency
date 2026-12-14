@@ -1555,6 +1555,18 @@ select:focus-visible {
   width: var(--icon-l);
 }
 
+.why__list h3 .nobr {
+  white-space: nowrap;
+}
+
+/* Where the three columns are narrowest the unbreakable part is wider than its column,
+   so it is allowed to wrap there (this only affects the third reason). */
+@media (min-width: 48rem) and (max-width: 59rem) {
+  .why__list h3 .nobr {
+    white-space: normal;
+  }
+}
+
 .why__list p {
   color: var(--fg-muted);
 }

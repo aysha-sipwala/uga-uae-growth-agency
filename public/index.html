@@ -764,7 +764,8 @@
             <p>Your biggest growth opportunity may sit outside the service you originally asked for.</p>
           </li>
           <li>
-            <h3><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-intersect-three"/></svg>Marketing + design + development</h3>
+            <!-- Wraps as "Marketing +" over "design + development": non-breaking spaces before each plus and an unbreakable inner span (see .nobr in the stylesheet); the outer span keeps the title one flex item next to the icon. The words are unchanged. -->
+            <h3><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="#i-intersect-three"/></svg><span>Marketing&nbsp;+ <span class="nobr">design&nbsp;+ development</span></span></h3>
             <p>One team can improve both the traffic and what customers experience after they arrive.</p>
           </li>
         </ul>
