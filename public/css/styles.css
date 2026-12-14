@@ -5,24 +5,49 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Font fallbacks, metric-matched so the swap to the web fonts does not
-      shift layout. Values computed from the real font files vs Georgia / Arial.
+   1. Font fallback, metric-matched to Manrope so the swap to the web font does
+      not shift layout. One face per weight we load (400, 500, 600, 700), each sized
+      and spaced from the real Manrope file against Arial (400, 500) or Arial Bold
+      (600, 700). Ascent, descent and line gap come from Manrope's own metrics
+      (2132 / 600 / 0 on a 2000 unit em) divided by the size adjustment.
    -------------------------------------------------------------------------- */
 @font-face {
-  font-family: 'Instrument Serif Fallback';
-  src: local('Georgia');
-  size-adjust: 76.9%;
-  ascent-override: 128.7%;
-  descent-override: 40.3%;
+  font-family: 'Manrope Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 104.3%;
+  ascent-override: 102.2%;
+  descent-override: 28.7%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: 'Hanken Grotesk Fallback';
-  src: local('Arial');
-  size-adjust: 101.7%;
-  ascent-override: 98.3%;
-  descent-override: 29.8%;
+  font-family: 'Manrope Fallback';
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 106.2%;
+  ascent-override: 100.4%;
+  descent-override: 28.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 600;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 99.8%;
+  ascent-override: 106.8%;
+  descent-override: 30.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 101.5%;
+  ascent-override: 105%;
+  descent-override: 29.6%;
   line-gap-override: 0%;
 }
 
@@ -57,19 +82,29 @@
   --ring-inner: var(--navy);
 
   /* Fonts */
-  --font-display: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, 'Times New Roman', serif;
-  --font-body: 'Hanken Grotesk', 'Hanken Grotesk Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Display type on a sans: weight steps and tracking live here so every
+     headline, statement and number is tuned from one place. Tracking tightens as
+     size grows; weight lightens as size grows. */
+  --wt-xl: 500;              /* h1 and the three large statements */
+  --wt-l: 600;               /* h2, section titles, card titles */
+  --wt-m: 500;               /* numbers, list lines, table heads */
+  --track-xl: -0.03em;
+  --track-l: -0.025em;
+  --track-m: -0.02em;
 
   /* Type scale (spec section 4) */
-  --text-h1: clamp(2.75rem, 6vw, 5.25rem);
-  --text-h2: clamp(2rem, 3.6vw, 3.25rem);
+  --text-h1: clamp(2.25rem, 4.2vw, 3.5rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.625rem);
   --text-h3: 1.25rem;
   --text-body: 1.0625rem;
   --text-lede: 1.25rem;
   --text-small: 0.875rem;
-  --text-stat: 2.5rem;
-  --text-statement: clamp(2.25rem, 4.8vw, 4.25rem);
-  --text-form-title: clamp(1.75rem, 2.6vw, 2.25rem);
+  --text-stat: 2.25rem;
+  --text-statement: clamp(2rem, 3.9vw, 3.25rem);
+  --text-form-title: clamp(1.5rem, 2.2vw, 1.875rem);
 
   /* Spacing scale */
   --space-1: 0.25rem;
@@ -87,7 +122,9 @@
   --gutter: clamp(20px, 5vw, 64px);
   --col-gap: clamp(16px, 2vw, 32px);
   --section-pad: clamp(64px, 8vw, 112px);
-  --measure: 64ch;
+  /* 64ch in Manrope (its zero is 0.61em). In em so the line length does not change
+     when the fallback font swaps for Manrope; ch would follow whichever font is active. */
+  --measure: 39em;
   --nav-h: 72px;
   --bar-h: calc(4.5rem + env(safe-area-inset-bottom, 0px));   /* mobile sticky bar, incl. the home-indicator inset */
 
@@ -163,19 +200,20 @@ h4 {
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 400;
 }
 
 h1 {
   font-size: var(--text-h1);
-  line-height: 1.02;
-  letter-spacing: -0.012em;
+  line-height: 1.08;
+  letter-spacing: var(--track-xl);
+  font-weight: var(--wt-xl);
 }
 
 h2 {
   font-size: var(--text-h2);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: var(--track-l);
+  font-weight: var(--wt-l);
 }
 
 h3 {
@@ -411,7 +449,7 @@ small {
 
 .formcard h2 {
   font-size: var(--text-form-title);
-  line-height: 1.1;
+  line-height: 1.12;
 }
 
 .formcard .pitch {
@@ -464,6 +502,14 @@ select {
 input::placeholder {
   color: var(--navy-muted);
   opacity: 1;
+}
+
+/* Manrope joins a double hyphen into one dash. The phone hint is made of hyphens,
+   so keep letters separate inside fields. */
+input,
+select {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
 }
 
 input:hover,
@@ -585,9 +631,10 @@ select:focus-visible {
 
 .logo__word {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 5vw, 1.625rem);
+  font-weight: 700;
+  font-size: clamp(0.8125rem, 4.2vw, 1.375rem);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 
@@ -680,10 +727,6 @@ select:focus-visible {
 @media (max-width: 23.9375rem) {
   .nav__in {
     gap: var(--space-2);
-  }
-
-  .logo__word {
-    font-size: 1.125rem;
   }
 
   .nav__cta {
@@ -841,7 +884,7 @@ select:focus-visible {
 
 /* --------------------------------------------------------------------------
    10. Trust band. Masthead double rule on top, one hairline below. Stats in the
-       display serif with vertical hairlines; partners as a plain muted text row.
+       display face with vertical hairlines; partners as a plain muted text row.
    -------------------------------------------------------------------------- */
 .trust {
   --section-pad: clamp(28px, 3vw, 40px);
@@ -877,9 +920,10 @@ select:focus-visible {
 .stat__num {
   display: block;
   font-family: var(--font-display);
+  font-weight: var(--wt-m);
   font-size: var(--text-stat);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--track-m);
 }
 
 .stat__label {
@@ -989,28 +1033,24 @@ select:focus-visible {
   line-height: 1.55;
 }
 
-/* The punchline in the display serif. Instrument Serif has no bold, so the
-   <strong> must not add weight (that would be a faux bold). */
+/* The punchline in the display face. */
 .pain__challenge {
   margin-top: var(--space-6);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: var(--wt-m);
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  line-height: 1.25;
+  letter-spacing: var(--track-m);
   text-wrap: balance;
-}
-
-.pain__challenge strong {
-  font-weight: inherit;
 }
 
 .pain__question {
   margin-top: var(--space-9);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: var(--wt-m);
+  line-height: 1.2;
+  letter-spacing: var(--track-m);
 }
 
 .pain__list {
@@ -1046,7 +1086,7 @@ select:focus-visible {
 
 /* --------------------------------------------------------------------------
    12. Section 04, key positioning. Paper. Large statement left; five truths as
-       hairline rows right; the eight system terms run as one serif line below.
+       hairline rows right; the eight system terms run as one display line below.
    -------------------------------------------------------------------------- */
 .positioning__grid {
   align-items: start;
@@ -1054,8 +1094,9 @@ select:focus-visible {
 
 .positioning__statement {
   font-size: var(--text-statement);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: var(--track-xl);
+  font-weight: var(--wt-xl);
 }
 
 .truths {
@@ -1088,9 +1129,10 @@ select:focus-visible {
   padding: 0;
   list-style: none;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.7vw, 2.375rem);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  font-weight: var(--wt-m);
+  font-size: clamp(1.375rem, 2.3vw, 2rem);
+  line-height: 1.35;
+  letter-spacing: var(--track-m);
 }
 
 .system__terms li {
@@ -1131,9 +1173,10 @@ select:focus-visible {
 
 .stage__n {
   font-family: var(--font-display);
+  font-weight: var(--wt-m);
   font-size: var(--text-stat);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--track-m);
 }
 
 .stage__label {
@@ -1145,10 +1188,10 @@ select:focus-visible {
 
 .stage h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  font-weight: var(--wt-l);
+  line-height: 1.12;
+  letter-spacing: var(--track-l);
 }
 
 .stage__subtitle {
@@ -1191,8 +1234,9 @@ select:focus-visible {
    -------------------------------------------------------------------------- */
 .core__statement {
   font-size: var(--text-statement);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: var(--track-xl);
+  font-weight: var(--wt-xl);
 }
 
 .core__intro {
@@ -1316,10 +1360,10 @@ select:focus-visible {
 
 .pillar h3 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.75rem, 2.7vw, 2.25rem);
+  font-weight: var(--wt-l);
+  line-height: 1.12;
+  letter-spacing: var(--track-l);
 }
 
 .pillar p {
@@ -1407,9 +1451,9 @@ select:focus-visible {
 .diff__close h3 {
   font-family: var(--font-display);
   font-size: var(--text-h2);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-weight: var(--wt-l);
+  line-height: 1.12;
+  letter-spacing: var(--track-l);
 }
 
 .diff__close p {
@@ -1440,10 +1484,10 @@ select:focus-visible {
 .why__list h3 {
   margin-bottom: var(--space-3);
   font-family: var(--font-display);
-  font-size: clamp(1.625rem, 2.4vw, 2rem);
-  font-weight: 400;
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-weight: var(--wt-l);
   line-height: 1.12;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--track-l);
 }
 
 .why__list p {
@@ -1484,8 +1528,10 @@ select:focus-visible {
 .fact__num {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-weight: var(--wt-m);
+  font-size: 1.5rem;
   line-height: 1;
+  letter-spacing: var(--track-m);
 }
 
 .fact__label {
@@ -1578,8 +1624,10 @@ select:focus-visible {
   padding: var(--space-3) 0 var(--space-3) var(--space-5);
   border-top: 1px solid var(--hairline);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
-  line-height: 1.15;
+  font-weight: var(--wt-m);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: var(--track-m);
 }
 
 #levers li::before {
@@ -1679,7 +1727,7 @@ select:focus-visible {
 .dg-txt {
   fill: var(--navy);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 500;
 }
 
@@ -1703,10 +1751,10 @@ select:focus-visible {
 
 .case__title {
   font-family: var(--font-display);
-  font-size: clamp(1.625rem, 2.2vw, 2rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.375rem, 1.9vw, 1.625rem);
+  font-weight: var(--wt-l);
+  line-height: 1.12;
+  letter-spacing: var(--track-l);
 }
 
 .case__dl {
@@ -1804,7 +1852,7 @@ select:focus-visible {
 
 /* --------------------------------------------------------------------------
    20. Section 12, industries. White. A hairline table: industry name in the
-       display serif, offerings as plain comma-separated text. No icons, no pills.
+       display face, offerings as plain comma-separated text. No icons, no pills.
        It stays a real two-column table on mobile so the row headers keep their
        meaning for assistive tech.
    -------------------------------------------------------------------------- */
@@ -1832,9 +1880,10 @@ select:focus-visible {
   width: 38%;
   padding-right: var(--space-4);
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.6vw, 1.875rem);
-  font-weight: 400;
-  line-height: 1.15;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: var(--wt-l);
+  line-height: 1.25;
+  letter-spacing: var(--track-m);
 }
 
 .ind__list {
@@ -1908,9 +1957,10 @@ select:focus-visible {
 
 .step__num {
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-weight: var(--wt-m);
+  font-size: 1.5rem;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--track-m);
 }
 
 .step h3 {
@@ -2018,8 +2068,9 @@ select:focus-visible {
 
 .finale__title {
   font-size: var(--text-statement);
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: var(--track-xl);
+  font-weight: var(--wt-xl);
 }
 
 .nowrap {
