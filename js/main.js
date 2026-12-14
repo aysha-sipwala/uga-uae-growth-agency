@@ -71,6 +71,35 @@
     });
   })();
 
+// Tabs: keyboard support (arrow keys, Home, End) and a roving tabindex. This only adds
+// to the click logic above: arrow keys simply focus the neighbouring tab and click it,
+// so selection, aria-selected and the hidden panels still go through the original code.
+(function () {
+  var list = document.querySelector('.tabs-nav');
+  if (!list) return;
+  var tabs = [].slice.call(list.querySelectorAll('.tab-btn'));
+  function sync() {
+    tabs.forEach(function (t) {
+      t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+    });
+  }
+  sync();
+  tabs.forEach(function (t) { t.addEventListener('click', sync); });
+  list.addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next;
+    if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    tabs[next].focus();
+    tabs[next].click();
+  });
+})();
+
 // 10. PAIN TO SERVICE MATCHING (Picker)
 (function () {
   var box = document.getElementById('pbtns'), out = document.getElementById('levers');

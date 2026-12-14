@@ -1238,7 +1238,275 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   15. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
+   15. Section 07, services. White. Underline tab bar (active tab: navy text and a
+       2px amber underline), then each pillar as a spec-sheet of hairline rows:
+       name, one-line description, items. No cards. The tab panels are toggled by
+       the `hidden` attribute (global [hidden] rule), never by display here.
+   -------------------------------------------------------------------------- */
+.services__head {
+  align-items: end;
+}
+
+.services__lead {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+.tabs-nav {
+  display: flex;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tab-btn {
+  min-height: 48px;
+  margin-bottom: -1px;            /* the active underline sits on the track */
+  padding: var(--space-3) 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+}
+
+.tab-btn:hover {
+  color: var(--fg);
+}
+
+.tab-btn[aria-selected="true"] {
+  color: var(--fg);
+  border-bottom-color: var(--amber);
+}
+
+.tab-panel {
+  padding-top: var(--space-7);
+}
+
+.pillar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.pillar h3 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.pillar p {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--fg-muted);
+}
+
+.svc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.svc {
+  row-gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.svc h4 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.svc__desc {
+  margin: 0;
+}
+
+.svc__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.svc__items li {
+  padding-block: 0.125rem;
+  break-inside: avoid;
+}
+
+@media (min-width: 30rem) {
+  .svc__items {
+    columns: 2;
+    column-gap: var(--space-5);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. Section 08, UAE differentiation. Headline and lead stacked, then seven
+       hairline rows in two columns (title, text). No numbers: the items are a list
+       of factors, not a sequence. A closing statement ends the section.
+   -------------------------------------------------------------------------- */
+.diff__title {
+  max-width: 16em;
+}
+
+.diff__lead {
+  max-width: 44rem;
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.diff__list {
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.diff__row {
+  row-gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.diff__row p {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+.diff__close {
+  align-items: baseline;
+  margin-top: var(--space-8);
+}
+
+.diff__close h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.diff__close p {
+  margin: 0;
+  font-size: var(--text-lede);
+  color: var(--fg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   17. Section 09, why UAE Growth Agency. Paper. Three columns divided by vertical
+       hairlines, then a quiet row of the five facts (smaller and lighter than the
+       trust band, because they repeat it).
+   -------------------------------------------------------------------------- */
+.why__lead {
+  max-width: 40rem;
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.why__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why__list li {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.why__list h3 {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.why__list p {
+  color: var(--fg-muted);
+}
+
+@media (min-width: 48rem) {
+  .why__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .why__list li {
+    padding: 0 var(--space-5);
+    border-top: 0;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .why__list li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .why__list li:last-child {
+    padding-right: 0;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: var(--space-9) 0 0;
+  padding: var(--space-5) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.fact__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.fact__label {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.fact__note {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+
+@media (min-width: 48rem) {
+  .facts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
       .is-dev to <html>). Visitors never see any of this.
    -------------------------------------------------------------------------- */
 .is-dev [data-placeholder]:not(:focus-visible) {
@@ -1263,7 +1531,7 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   16. Motion preferences
+   19. Motion preferences
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   html {
