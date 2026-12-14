@@ -89,6 +89,7 @@
   --section-pad: clamp(72px, 10vw, 136px);
   --measure: 64ch;
   --nav-h: 72px;
+  --bar-h: calc(4.5rem + env(safe-area-inset-bottom, 0px));   /* mobile sticky bar, incl. the home-indicator inset */
 
   /* Signature device: the masthead double rule (hero/trust boundary, footer top) */
   --rule-double: 3px double var(--navy);
@@ -160,29 +161,24 @@ h4 {
 }
 
 h1,
-h2,
-.h1,
-.h2 {
+h2 {
   font-family: var(--font-display);
   font-weight: 400;
 }
 
-h1,
-.h1 {
+h1 {
   font-size: var(--text-h1);
   line-height: 1.02;
   letter-spacing: -0.02em;
 }
 
-h2,
-.h2 {
+h2 {
   font-size: var(--text-h2);
   line-height: 1.08;
   letter-spacing: -0.01em;
 }
 
-h3,
-.h3 {
+h3 {
   font-family: var(--font-body);
   font-size: var(--text-h3);
   font-weight: 600;
@@ -216,15 +212,9 @@ b {
   font-weight: 600;
 }
 
-small,
-.small {
+small {
   font-size: var(--text-small);
   color: var(--fg-muted);
-}
-
-.lead {
-  font-size: var(--text-lede);
-  line-height: 1.5;
 }
 
 /* Visible only to assistive tech */
@@ -304,7 +294,6 @@ small,
 .g-5 { --span: 5; }
 .g-6 { --span: 6; }
 .g-7 { --span: 7; }
-.g-8 { --span: 8; }
 .g-9 { --span: 9; }
 .g-from-2 { --start: 2; }
 .g-from-4 { --start: 4; }
@@ -1878,7 +1867,361 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   21. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
+   21. Section 13, process. White. The six steps sit on one horizontal hairline
+       with an amber marker at its start (desktop, 75rem and up); three across on
+       tablets; stacked rows on mobile. Numbers stay: it is a real sequence.
+       No cards, no pills, no icons.
+   -------------------------------------------------------------------------- */
+.process__lead {
+  max-width: 40rem;
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.step:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* The marker: a short amber bar laid over the start of the line */
+.step:first-child::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 3rem;
+  height: 3px;
+  background: var(--amber);
+}
+
+.step__num {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.step h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.step p {
+  margin: var(--space-2) 0 0;
+  color: var(--fg-muted);
+}
+
+@media (min-width: 48rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-7);
+  }
+
+  .step {
+    display: block;
+    padding: var(--space-4) var(--space-5) 0 0;
+  }
+
+  .step:last-child {
+    border-bottom: 0;
+  }
+
+  .step__num {
+    display: block;
+    margin-bottom: var(--space-4);
+  }
+}
+
+@media (min-width: 75rem) {
+  .steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .step p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   22. Section 14, final call to action. Paper. The form (same .formcard as the
+       hero) sits on the left from 56.25rem, the headline and a plain two-column
+       list on the right. DOM order stays headline first, so mobile reads
+       headline then form.
+   -------------------------------------------------------------------------- */
+.cta__grid {
+  align-items: start;
+}
+
+.cta__lead {
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.cta__k {
+  margin: var(--space-7) 0 var(--space-3);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.cta__list {
+  columns: 2;
+  column-gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.cta__list li {
+  break-inside: avoid;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* Secondary phone link under the submit button */
+.btn-row {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 56.25rem) {
+  .cta__grid > * {
+    grid-row: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   23. Section 15, final close. White. The only centered section: one large serif
+       line, the supporting line, an amber button, then the agency line.
+   -------------------------------------------------------------------------- */
+.finale {
+  text-align: center;
+}
+
+.finale__title {
+  font-size: var(--text-statement);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.nowrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.finale__desc {
+  max-width: 44rem;
+  margin: var(--space-6) auto var(--space-7);
+  font-size: var(--text-lede);
+  line-height: 1.5;
+}
+
+.finale__meta {
+  max-width: 22rem;
+  margin: var(--space-9) auto 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--text-small);
+  color: var(--fg-muted);
+}
+
+.finale__meta strong {
+  color: var(--fg);
+}
+
+/* --------------------------------------------------------------------------
+   24. Footer. Navy, with the masthead double rule above it. The rule is the
+       footer's own top border and the background stops at the padding box, so the
+       gap between the two lines shows the white page and the rule stays visible.
+   -------------------------------------------------------------------------- */
+.footer {
+  padding-block: var(--space-8);
+  background: var(--section-bg);
+  background-clip: padding-box;
+  border-top: var(--rule-double);
+}
+
+.footer__top {
+  align-items: end;
+}
+
+.logo__img {
+  width: 12.5rem;
+  height: auto;
+}
+
+.footer__where {
+  margin: 0;
+  text-wrap: balance;
+  font-size: 0.9375rem;
+  color: var(--fg-muted);
+}
+
+.footer__legal {
+  max-width: none;
+  margin: var(--space-7) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-small);
+  color: var(--fg-muted);
+}
+
+@media (max-width: 47.9375rem) {
+  /* Room for the fixed mobile bar so it never sits on the last line */
+  .footer {
+    padding-bottom: calc(var(--space-7) + var(--bar-h));
+  }
+
+  /* Keep the copyright text out from under the WhatsApp button (right 1rem + 48px) */
+  .footer__legal {
+    padding-right: 4rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   25. WhatsApp button and the mobile sticky bar. The button is a small navy
+       control with a white icon and label (icon only on mobile, sitting above the
+       bar). A white 1px edge keeps it visible when it floats over the navy footer.
+       The bar is mobile only. Both step aside while a form is on screen (main.js
+       sets .in-form on <html>) so neither covers a field.
+   -------------------------------------------------------------------------- */
+.wa {
+  position: fixed;
+  z-index: 91;
+  right: var(--space-4);
+  bottom: calc(var(--bar-h) + var(--space-4));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  background: var(--navy);
+  color: var(--white);
+  border: 1px solid var(--white);
+  border-radius: var(--radius-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color var(--dur-ui) var(--ease), opacity var(--dur-ui) var(--ease);
+}
+
+.wa:hover {
+  background: var(--navy-muted);
+}
+
+.wa__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.wa__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sticky {
+  position: fixed;
+  z-index: 90;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--bar-h);
+  padding: var(--space-3) var(--gutter);
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom, 0px));
+  background: var(--white);
+  border-top: 1px solid var(--hairline);
+  transition: transform var(--dur-ui) var(--ease), visibility 0s;
+}
+
+.sticky p {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sticky small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+@media (max-width: 47.9375rem) {
+  html {
+    scroll-padding-bottom: calc(var(--bar-h) + var(--space-5));
+  }
+
+  .in-form .sticky {
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform var(--dur-ui) var(--ease), visibility 0s var(--dur-ui);
+  }
+
+  .in-form .wa {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 48rem) {
+  .sticky {
+    display: none;
+  }
+
+  .wa {
+    right: var(--space-5);
+    bottom: var(--space-5);
+    padding: 0 var(--space-4);
+  }
+
+  .wa__text {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   26. Dev-only placeholder flag. Active only when the URL has ?dev (main.js adds
       .is-dev to <html>). Visitors never see any of this.
    -------------------------------------------------------------------------- */
 .is-dev [data-placeholder]:not(:focus-visible) {
@@ -1902,8 +2245,16 @@ select:focus-visible {
   vertical-align: middle;
 }
 
+/* The WhatsApp button is fixed and tiny on mobile: park its dev label above it */
+.is-dev .wa::after {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  margin: 0;
+}
+
 /* --------------------------------------------------------------------------
-   22. Motion preferences
+   27. Motion preferences
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   html {

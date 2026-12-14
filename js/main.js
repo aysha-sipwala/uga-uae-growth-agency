@@ -137,6 +137,24 @@
   });
 })();
 
+// 16. Mobile sticky bar and WhatsApp button: step aside while a form is on screen,
+// so neither can sit on top of a field or the submit button. CSS does the hiding
+// (html.in-form, mobile only); this only reports whether a form card is in view.
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.formcard'));
+  if (!cards.length || !('IntersectionObserver' in window)) return;
+  var inView = [];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var i = inView.indexOf(en.target);
+      if (en.isIntersecting && i < 0) inView.push(en.target);
+      if (!en.isIntersecting && i >= 0) inView.splice(i, 1);
+    });
+    document.documentElement.classList.toggle('in-form', inView.length > 0);
+  });
+  cards.forEach(function (c) { io.observe(c); });
+})();
+
 // ==========================================
 // ADMIN EMAIL NOTIFICATION CONFIGURATION
 // Client-side delivery via Web3Forms
