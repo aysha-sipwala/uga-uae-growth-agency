@@ -125,6 +125,8 @@
   /* 64ch in Manrope (its zero is 0.61em). In em so the line length does not change
      when the fallback font swaps for Manrope; ch would follow whichever font is active. */
   --measure: 39em;
+  --icon-l: 24px;            /* service and reason icons, WhatsApp */
+  --icon-s: 20px;            /* industries and phone links */
   --nav-h: 72px;
   --bar-h: calc(4.5rem + env(safe-area-inset-bottom, 0px));   /* mobile sticky bar, incl. the home-indicator inset */
 
@@ -365,6 +367,33 @@ small {
 /* Hairline between two neighbouring sections of the same tone */
 .section--ruled {
   border-top: 1px solid var(--hairline);
+}
+
+/* --------------------------------------------------------------------------
+   5b. Icons. One family: Phosphor, regular weight, from the inline sprite at the
+       top of <body> (<use href="#i-name">). Outline only, no container, no
+       background shape, no hover change. Colour is always currentColor: navy on
+       light sections, white on navy, never amber. Decorative icons are aria-hidden.
+       24px for services, reasons and WhatsApp; 20px for industries and phone links.
+   -------------------------------------------------------------------------- */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  display: block;
+  flex: none;
+  width: var(--icon-l);
+  height: var(--icon-l);
+  fill: currentColor;
+}
+
+.icon--sm {
+  width: var(--icon-s);
+  height: var(--icon-s);
 }
 
 /* --------------------------------------------------------------------------
@@ -662,6 +691,9 @@ select:focus-visible {
 }
 
 .nav__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -1385,7 +1417,24 @@ select:focus-visible {
   border-bottom: 1px solid var(--hairline);
 }
 
+/* The icon sits left of the title as the first flex item, centred on the title's
+   first line (line-height 1.3). A title that wraps keeps its second line under the
+   text, not under the icon. A service without an icon gets an empty spacer of the
+   same width, so every title starts at the same x. */
+.svc h4>.icon {
+  margin-top: calc((1.3em - var(--icon-l)) / 2);
+}
+
+.svc h4:not(:has(>.icon))::before {
+  content: "";
+  flex: none;
+  width: var(--icon-l);
+}
+
 .svc h4 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
   font-size: 1.125rem;
   line-height: 1.3;
 }
@@ -1488,6 +1537,22 @@ select:focus-visible {
   font-weight: var(--wt-l);
   line-height: 1.12;
   letter-spacing: var(--track-l);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Icon left of the title, centred on its first line (line-height 1.12). A wrapped
+   second line stays under the text. A reason without an icon gets an empty spacer
+   of the same width, so the three titles start at the same x. */
+.why__list h3>.icon {
+  margin-top: calc((1.12em - var(--icon-l)) / 2);
+}
+
+.why__list h3:not(:has(>.icon))::before {
+  content: "";
+  flex: none;
+  width: var(--icon-l);
 }
 
 .why__list p {
@@ -1497,6 +1562,15 @@ select:focus-visible {
 @media (min-width: 48rem) {
   .why__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+  }
+
+  /* Each reason spans the two rows (title, text) and shares them through subgrid, so
+     the three texts start at one height even when one title wraps and the others do not. */
+  .why__list li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
   }
 
   .why__list li {
@@ -1852,7 +1926,7 @@ select:focus-visible {
 
 /* --------------------------------------------------------------------------
    20. Section 12, industries. White. A hairline table: industry name in the
-       display face, offerings as plain comma-separated text. No icons, no pills.
+       display face, offerings as plain comma-separated text. One 20px icon per sector, no pills.
        It stays a real two-column table on mobile so the row headers keep their
        meaning for assistive tech.
    -------------------------------------------------------------------------- */
@@ -1886,6 +1960,21 @@ select:focus-visible {
   letter-spacing: var(--track-m);
 }
 
+/* Mobile: the icon sits above the name (a narrow name column cannot fit an icon
+   beside "Professional"). Wider: icon beside the first line. The slot is reserved
+   by padding, so a row without an icon keeps its name in the same place. */
+.ind__name {
+  position: relative;
+  display: block;
+  padding-top: calc(var(--icon-s) + var(--space-2));
+}
+
+.ind__name .icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
 .ind__list {
   margin: 0;
   padding: 0;
@@ -1908,6 +1997,15 @@ select:focus-visible {
   .ind__table th,
   .ind__table td {
     padding-block: var(--space-6);
+  }
+
+  .ind__name {
+    padding-top: 0;
+    padding-left: calc(var(--icon-s) + var(--space-3));
+  }
+
+  .ind__name .icon {
+    top: calc((1.25em - var(--icon-s)) / 2);   /* centred on the first line of the name (line-height 1.25) */
   }
 
   .ind__list {
@@ -2181,12 +2279,6 @@ select:focus-visible {
   background: var(--navy-muted);
 }
 
-.wa__icon {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
-}
 
 .wa__text {
   position: absolute;
