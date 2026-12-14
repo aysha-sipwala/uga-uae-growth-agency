@@ -1,0 +1,295 @@
+# PROJECT SPEC: UAE Growth Agency website redesign
+
+Read this whole file before writing any code. Follow it exactly. If something here conflicts with what you would normally do, this file wins.
+
+---
+
+## 1. What this is
+
+An existing single-page marketing site for **UAE Growth Agency** (a growth partner for UAE businesses: strategy, marketing, design, technology). The file is `uae-growth-agency-cro.html` (about 3,500 lines, one file, inline CSS and JS).
+
+The client likes the **theme** (premium, confident, gold on dark) but does **not** want a black background. We are redesigning the visual layer only.
+
+**The job:** same content, same conversion logic, completely new visual design on a light base using the client's palette.
+
+**The primary job of the page:** get a visitor to submit the "UAE Growth Blueprint" form (hero form and final form) or tap WhatsApp. Every design decision should make that easier, never harder.
+
+---
+
+## 2. Hard rules (non negotiable)
+
+1. **No black or near-black backgrounds.** Not `#000`, not `#07080A`, not `#0B0D12`. The current site is built on these. All of them go.
+2. **No "AI slop" look.** See section 5 for the exact list of banned patterns. Treat it as a checklist.
+3. **Minimalist and aesthetic.** Lots of whitespace, few elements per screen, one idea per section, restrained color, strong typography. When in doubt, remove something.
+4. **Do not change the copy** unless a rule below says so. Headlines, body text, stats, case study text, form labels, button text all stay as written. You may fix obvious typos and replace the spaced em dashes in visible copy with a comma or colon.
+5. **Do not change the form and JS behavior.** See section 8.
+6. **Palette is fixed.** Only the colors in section 3 and tints derived from them.
+
+---
+
+## 3. Color system (from the client's Coolors palette "Black & Gold Elegance")
+
+| Token | Hex | Role |
+|---|---|---|
+| `--white` | `#FFFFFF` | Main page background, form surfaces |
+| `--alabaster` | `#E5E5E5` | Alternate section background, borders, dividers |
+| `--navy` | `#14213D` | All text, nav, footer, one dark feature band, primary headings |
+| `--amber` | `#FCA311` | The single accent: CTA fill, key markers, underlines, focus ring |
+| `--black` | `#000000` | Not used as a surface. Allowed only if the logo file itself is black. |
+
+Derived tints (the only extras allowed, define them as tokens, do not improvise others):
+
+```css
+:root {
+  --white: #FFFFFF;
+  --paper: #F5F5F5;            /* alabaster mixed 40% with white, subtle section tint */
+  --alabaster: #E5E5E5;
+  --navy: #14213D;
+  --navy-muted: #5A6477;       /* secondary text, navy mixed 70% with white */
+  --hairline: rgba(20, 33, 61, 0.14);   /* 1px dividers and borders */
+  --amber: #FCA311;
+  --amber-deep: #E3930F;       /* hover state for amber fills */
+  --on-navy-muted: rgba(255, 255, 255, 0.72);
+}
+```
+
+### How each color is used
+
+- **Page base is white.** Sections alternate between white and `--paper`. Use `--alabaster` sparingly (form field backgrounds, a divider band, tab track).
+- **Text is navy, never black.** Body copy navy, secondary copy `--navy-muted`.
+- **Amber is the one accent.** If you can see more than two or three amber things on screen at once, remove some.
+- **Navy surfaces:** allowed in at most **two** places: the "How we help UAE businesses grow" section (05) and the footer. Everything else is light. This is a deliberate exception: navy is part of the client's theme and is not black. Keep it a true navy `#14213D`, never darken it toward black, and flag it in the plan so we can confirm with the client.
+
+### Contrast rules (amber is light, so this matters)
+
+- **Never put amber text on white or alabaster.** It fails contrast (about 1.9:1).
+- Amber fills carry **navy text** (about 8:1). Never white text on amber.
+- Amber text is allowed only on navy surfaces.
+- For amber "text emphasis" on light backgrounds, use navy text with a 2px or 3px amber underline instead.
+- Body text must hit 4.5:1 minimum, large text 3:1. Verify `--navy-muted` on both white and `--paper`.
+
+---
+
+## 4. Typography
+
+Two families, clearly distinct. Load from Google Fonts with `display=swap`, and set real fallbacks.
+
+- **Display / headlines:** `Instrument Serif` (regular and italic only, it has no bold, never fake-bold it). Large, light, elegant.
+- **Body / UI:** `Hanken Grotesk` at 400, 500, 600.
+
+```css
+--font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+--font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+```
+
+Type scale (fluid):
+
+| Use | Size | Notes |
+|---|---|---|
+| Hero h1 | `clamp(2.75rem, 6vw, 5.25rem)` | display font, weight 400, line-height 1.02, letter-spacing -0.02em |
+| Section h2 | `clamp(2rem, 3.6vw, 3.25rem)` | display font, line-height 1.08 |
+| h3 | `1.25rem` | body font, 600 |
+| Body | `1.0625rem`, line-height 1.65 | body font, max line length 64ch |
+| Small / meta | `0.875rem` | body font, `--navy-muted` |
+
+Typography rules:
+
+- Sentence case everywhere. **No tracked-out ALL CAPS eyebrow labels.** The current site has one above almost every heading. Delete them. Keep a small label only where it carries real information (for example the industry name on a case study).
+- **Do not highlight a single word or phrase in a headline** with color, gradient or weight. The current `.grad` and `.thin` spans in headlines go away. Headlines are one color, one weight. If a headline has two sentences, a line break is enough.
+- Left-align headlines and body copy. The current site centers nearly everything. Centered text is reserved for the final close section only.
+- No gradient text anywhere.
+
+---
+
+## 5. Banned patterns (the anti-slop checklist)
+
+Before finishing each ticket, scan your output against this list. If any item is present, fix it.
+
+**Banned:**
+
+- Black or near-black backgrounds, or dark sections beyond the two allowed in section 3
+- Gradient text, gradient backgrounds, gradient washes, gradient borders
+- Glow effects: `box-shadow` with colored blur, `text-shadow` glows, pulsing rings (the WhatsApp button currently pulses, remove it)
+- Glassmorphism, backdrop blur panels, frosted cards
+- Pill eyebrow badges with a dot (`.eyebrow-badge`), and all-caps tracked section labels
+- Content chopped into a grid of identical rounded cards with identical shadows
+- Emoji or generic icon sets used as decoration (no rocket, no sparkle, no lightbulb)
+- Numbered markers like 01 / 02 / 03 on content that is not a real sequence. Numbers are fine for the **process** and **growth model** steps only, because those are genuine sequences.
+- "Big number + small label + gradient" stat cards
+- Fade-and-slide-up on every section, and hover lift on every card
+- Stock photo with a colored gradient overlay (the case study images currently do this)
+- Spaced em dashes in labels or headings, arrow glyphs appended to every link ("Read more →")
+- Lorem ipsum or invented content
+- More than one border-radius value applied uniformly to everything
+
+**Wanted:**
+
+- Generous whitespace. Section padding `clamp(72px, 10vw, 136px)`.
+- Structure from **hairline rules** (`1px solid var(--hairline)`) and alignment, not from boxes. Pain points, differentiators, services and industries should be **rows or columns separated by hairlines**, not cards.
+- Asymmetric editorial layout on a 12-column grid: a headline occupying about 7 or 8 columns with supporting text in the other 4 or 5, instead of centered stacks.
+- Big confident type doing most of the visual work.
+- One memorable moment per page (the hero), with everything else quiet.
+- Radius hierarchy: `0` for sections and panels, `6px` for buttons and inputs, nothing else. No pills.
+
+---
+
+## 6. Layout concept
+
+```
+HERO (white)
++--------------------------------------------------------------+
+| Logo      Growth Model  Services  Why UAE ...   Phone [Button]|
+|                                                              |
+|  Built for businesses that     +---------------------------+ |
+|  want to grow in the UAE.      |  Get your free UAE Growth | |
+|  (huge serif, left aligned)    |  Blueprint (form)         | |
+|                                |  white surface, hairline  | |
+|  intro paragraph               |  border, no shadow glow   | |
+|  [Amber CTA]  text link        +---------------------------+ |
++--------------------------------------------------------------+
+TRUST (single quiet row, hairline top and bottom, white)
+  9+ years | 165+ projects | 150+ clients | 50+ markets | 25+ specialists
+  Google Partner, Meta Certified, HubSpot Platinum, Clutch 5.0, Trustpilot  (plain text row)
+```
+
+General rhythm: white, paper, white, paper. One navy band (growth model). Content width max `1200px`, side padding `clamp(20px, 5vw, 64px)`.
+
+### Section by section direction
+
+Keep all 15 sections and their order. Keep every `id` (`#blueprint`, `#growth-model`, `#services`, `#differentiation`, `#why-us`, `#picker`, `#cases`, `#industries`, `#process`, `#blueprint-form`, `#final-form`). You can simplify the markup inside each section freely.
+
+| # | Section | Direction |
+|---|---|---|
+| Nav | Header | White, hairline bottom border, sticky. Logo left, links center or right, phone and "Get Blueprint" button right. Mobile: simple menu, CTA stays visible. |
+| 01 | Hero | See wireframe. Amber filled primary button with navy text. Secondary action is a plain navy text link with underline. Form surface is white with a 1px navy hairline, 6px radius, no shadow. Inputs on `--paper` with hairline border, amber focus ring. |
+| 02 | Trust | One horizontal band. Stats set in the display serif at a moderate size (about 2.5rem), labels small and muted, separated by vertical hairlines. Partner names as a plain muted text row, not boxes. |
+| 03 | UAE pain section | Headline left, six pain points as a two-column list of rows separated by hairlines. No cards, no icons. |
+| 04 | Key positioning | Two-column editorial: large statement left, supporting copy right. |
+| 05 | Signature growth model | **Navy section.** Six steps as a vertical or two-column ordered list with hairlines in `rgba(255,255,255,.18)`. Step numbers allowed here (real sequence). Text white and `--on-navy-muted`. Amber used only for step numbers or a single marker. |
+| 06 | Core message | Paper background. Large serif pull-statement, left aligned, lots of air. |
+| 07 | Services | Keep the three-tab structure (Grow, Design, Build). Tabs as a clean underline tab bar (active tab has a 2px amber underline, navy text). Panel content as hairline-separated rows, not cards. |
+| 08 | UAE differentiation | Two-column rows, hairline separated. |
+| 09 | Why UAE Growth Agency | Paper background. Short list in rows, no card boxes. |
+| 10 | Pain to service picker | Keep the interaction. Buttons become a row of outlined 6px chips (selected state: navy fill, white text). Result list appears beside or below in plain text with amber bullet markers. |
+| 11 | Selected work | Three case studies. Large case first, two smaller. These **are** discrete objects, so light cards are acceptable here: white, 1px hairline, no shadow. **Remove the gradient overlays.** Replace the Unsplash images (see section 9). Tags are plain small text, not colored chips. |
+| 12 | UAE industries | A tight grid of industry names with hairline dividers. No icons. |
+| 13 | Process | Real sequence, numbers allowed. Horizontal on desktop, vertical on mobile, connected by a single hairline. |
+| 14 | CTA section | Paper background. Headline plus the second form (`#final-form`), same form styling as hero. |
+| 15 | Final close | The only centered section. White or alabaster background, large serif line, amber CTA button. |
+| Footer | Footer | Navy surface (second and last allowed navy area). Logo, location line, copyright. Muted white text. |
+| Floating | WhatsApp | Keep. Restyle as a small navy button with a white icon and label, no pulse animation, no green. |
+| Mobile | Sticky CTA bar | Keep. White bar, hairline top border, amber button with navy text. |
+
+---
+
+## 7. Motion
+
+- No scroll-triggered entrance animation on sections.
+- **One** orchestrated moment: a short hero load sequence (headline, then paragraph, then form, 400 to 600ms total, ease-out, opacity and a small translate).
+- Interaction feedback only: button hover (color change, 150ms), tab switch, picker selection, form loading and success states.
+- Respect `prefers-reduced-motion: reduce` (disable the hero sequence entirely).
+- Remove the WhatsApp pulse.
+
+---
+
+## 8. Functionality to preserve (do not break)
+
+The existing JS must keep working. Keep these hooks exactly:
+
+- **Tabs (07):** `.tab-btn` buttons with `aria-controls` and `aria-selected`; `.tab-panel` elements toggled with the `hidden` attribute. Ids: `tab-grow`, `tab-design`, `tab-build`, `panel-grow`, `panel-design`, `panel-build`.
+- **Picker (10):** `#pbtns` containing `.pbtn` buttons with `data-l="a|b|c"`, `aria-pressed` state, and results rendered into `#levers` as `<li>`.
+- **Forms:** `#hero-form` (message in `#hero-msg`), `#final-form` (message in `#final-msg`). Field `name` attributes: `name`, `business`, `phone`, `email`, `contact`, `need`. Message classes `.msg`, `.msg--ok`, `.msg--err`. The submit handler `wireForm(...)` and `sendAdminEmailNotification(...)` and the `EMAIL_CONFIG` object stay as they are. Restyle the classes, do not rewrite the logic.
+- Anchor links, `tel:` link, WhatsApp link with prefilled text, sticky mobile CTA.
+- `lang="en"`, page title, meta description.
+
+### Known issues: flag these in your plan, do not silently fix
+
+1. The nav phone is a placeholder (`+971 00 000 0000`, `tel:+97100000000`). Needs the real number from the client.
+2. The WhatsApp number is `+91 98253 22320` (an Indian number) on a UAE-focused site. Confirm with the client that this is intended.
+3. In the form handler, the `catch` branch shows the same **success** message even when sending actually failed. This can silently lose leads. Recommend fixing, but ask first.
+4. The result of the Web3Forms call is not checked for `success: false`.
+5. `uga-logo.png` is referenced but not included, and a base64 fallback is inlined (that is most of the 326 KB file size). The logo was probably designed for a dark background. Check how it looks on white. If it is gold or white, we need a navy or dark version from the client.
+6. Copyright year uses `document.write`. Replace with a normal DOM write.
+
+---
+
+## 9. Imagery
+
+- Remove all gradient overlays on images.
+- The three Unsplash stock photos (dashboard, fintech, hotel-style image) read as generic. Preferred approach: make each case study **type-led** (large serif title, challenge and outcome text, a tiny abstract data motif drawn in inline SVG using navy and amber, hairline strokes only). If the client later supplies real screenshots, they slot in with no overlay and a 1px hairline frame.
+- If you keep any photo, it must load lazily with explicit `width` and `height` and a meaningful `alt`.
+- No decorative illustrations, blobs, gradient orbs or mesh backgrounds.
+
+---
+
+## 10. Technical requirements
+
+- **Static site, no framework, no Tailwind, no build step.** Plain HTML, CSS, JS (it deploys as a static site on Render).
+- Split the single file for maintainability:
+  ```
+  /index.html
+  /css/styles.css
+  /js/main.js
+  /assets/   (logo, any svg)
+  ```
+  Keep the form and email JS in `js/main.js` unchanged in behavior.
+- CSS: use custom properties for every color, font and spacing value. No hard-coded hex values outside `:root`. Mind specificity: avoid generic selectors like `.section` and `.cta` colliding with each other, especially for padding and margins between sections.
+- Semantic HTML: one `h1`, ordered headings, `header`, `main`, `section`, `footer`, `nav` with `aria-label`.
+- Accessibility: visible keyboard focus (2px amber outline with navy offset ring where needed), tap targets at least 44px, labels on all inputs, contrast per section 3.
+- Responsive: design **mobile first**. Test at 360, 768, 1024, 1440 widths. No horizontal scroll at any width.
+- Performance: no layout shift from fonts or images, lazy-load images, preconnect for fonts. Target Lighthouse 90+ on performance, accessibility, best practices, SEO.
+- Remove the unused CSS from the old design. Do not leave dead dark-theme rules behind.
+
+---
+
+## 11. Working agreement (how to run this)
+
+Work in **tickets**, in order. Do not start the next ticket until I say so.
+
+**Ticket 0: Audit and plan (no code).**
+Read the HTML. List the sections you found, the JS hooks, the known issues from section 8, and your proposed token set. Then write a short design plan with a layout sketch of the hero and one other section. Review your own plan against section 5: if any part looks like what you would produce for any generic agency site, revise it and tell me what you changed. Wait for approval.
+
+**Ticket 1: Foundation.** File split, tokens, fonts, base styles, grid and spacing, buttons, inputs, form styling, focus states.
+
+**Ticket 2: Nav, hero, trust band.**
+
+**Ticket 3: Sections 03 to 06** (pain, positioning, growth model on navy, core message).
+
+**Ticket 4: Sections 07 to 09** (services tabs, differentiation, why us).
+
+**Ticket 5: Sections 10 to 12** (picker, case studies, industries).
+
+**Ticket 6: Sections 13 to 15, footer, WhatsApp button, sticky mobile CTA.**
+
+**Ticket 7: QA pass.** Responsive check at all four widths, contrast check, keyboard walkthrough, both forms submit and show correct messages, tabs and picker work, no black backgrounds anywhere (search the CSS for `#000`, `#0`, `rgb(0`), Lighthouse run, dead CSS removed.
+
+### After every ticket
+
+Give me a **copy-pasteable summary** I can drop straight into my notes, in this format:
+
+```
+TICKET N: <name>
+What was built:
+- ...
+What changed (files and notable decisions):
+- ...
+Open questions / flags:
+- ...
+```
+
+Keep the summary plain text. Do not use em dashes.
+
+### Review checklist you must run before saying a ticket is done
+
+- [ ] No black or near-black background anywhere in this ticket's scope
+- [ ] No item from the banned list in section 5
+- [ ] No amber text on a light background
+- [ ] Copy unchanged
+- [ ] JS hooks and ids intact
+- [ ] Looks right at 360px and 1440px
+
+---
+
+## 12. Definition of done
+
+A visitor lands on a bright, calm, editorial page in white, alabaster, navy and amber. It feels premium and confident, clearly the same brand as the dark version, and nothing about it looks like a template. The hero form is above the fold on desktop, every CTA is obvious, both forms work, and the whole thing is fast and accessible.
