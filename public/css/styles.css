@@ -138,6 +138,9 @@
 
   /* Motion */
   --dur-ui: 150ms;
+  --dur-tab-fade: 200ms;          /* services panel crossfade (opacity only) */
+  --delay-tab-intent: 90ms;       /* hover-intent: wait before a trigger hover switches the panel */
+  --delay-tab-return: 300ms;      /* grace period before the menu falls back to Grow */
   --ease: ease-out;
 }
 
@@ -1341,8 +1344,15 @@ select:focus-visible {
 /* --------------------------------------------------------------------------
    15. Section 07, services. White. Underline tab bar (active tab: navy text and a
        2px amber underline), then each pillar as a spec-sheet of hairline rows:
-       name, one-line description, items. No cards. The tab panels are toggled by
-       the `hidden` attribute (global [hidden] rule), never by display here.
+       name, one-line description, items. No cards.
+
+       Which panel is shown is decided by one thing: aria-hidden on each .tab-panel.
+       Under 48rem, or on a pointer that cannot hover, inactive panels are display:none
+       (normal in-flow switching). From 48rem on a hover-capable pointer the three panels
+       share one grid cell, so the section is always as tall as the tallest panel and
+       nothing below it moves; inactive panels are visibility:hidden (still in the
+       layout, not focusable) and the switch is an opacity crossfade only. Keep the media
+       query below in step with the matchMedia string in main.js.
    -------------------------------------------------------------------------- */
 
 
@@ -1380,6 +1390,53 @@ select:focus-visible {
 
 .tab-panel {
   padding-top: var(--space-7);
+}
+
+.tab-panel[aria-hidden="true"] {
+  display: none;
+}
+
+/* The menu wrapper is only a programmatic focus target (tabindex -1), so a click on
+   plain text inside it must not draw a ring. */
+.tabs-menu:focus,
+.tabs-menu:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+@media (min-width: 48rem) and (hover: hover) {
+  .tab-panels {
+    display: grid;
+  }
+
+  .tab-panel,
+  .tab-panel[aria-hidden="true"] {
+    display: block;
+    grid-area: 1 / 1;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    /* hiding: fade out, then drop visibility once the fade has finished */
+    transition: opacity var(--dur-tab-fade) var(--ease),
+                visibility 0s linear var(--dur-tab-fade);
+  }
+
+  .tab-panel[aria-hidden="false"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    /* showing: visible straight away, then fade in */
+    transition: opacity var(--dur-tab-fade) var(--ease), visibility 0s;
+  }
+}
+
+@media (min-width: 48rem) and (hover: hover) and (prefers-reduced-motion: reduce) {
+  .tab-panel,
+  .tab-panel[aria-hidden="true"],
+  .tab-panel[aria-hidden="false"] {
+    transition: none;
+  }
 }
 
 .pillar {

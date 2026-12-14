@@ -482,6 +482,7 @@
         </div>
 
         <!-- Service tabs -->
+        <div class="tabs-menu" id="svc-menu" tabindex="-1">
         <div class="tabs-nav" role="tablist" aria-label="Services pillars">
           <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-grow" id="tab-grow">Grow</button>
           <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-design"
@@ -490,8 +491,12 @@
             id="tab-build">Build</button>
         </div>
 
+        <!-- The three panels share one grid cell on desktop, so the section is always as tall as
+             the tallest panel. aria-hidden is the single source of truth for which one is shown. -->
+        <div class="tab-panels">
+
         <!-- Pillar 1: Grow -->
-        <div class="tab-panel" id="panel-grow" role="tabpanel" aria-labelledby="tab-grow" tabindex="0">
+        <div class="tab-panel" id="panel-grow" role="tabpanel" aria-labelledby="tab-grow" tabindex="0" aria-hidden="false">
           <div class="pillar">
             <h3>Grow</h3>
             <p>Acquire more of the right customers.</p>
@@ -577,7 +582,7 @@
         </div>
 
         <!-- Pillar 2: Design -->
-        <div class="tab-panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design" tabindex="0" hidden>
+        <div class="tab-panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design" tabindex="0" aria-hidden="true" inert>
           <div class="pillar">
             <h3>Design</h3>
             <p>Look like the business customers should trust.</p>
@@ -631,7 +636,7 @@
         </div>
 
         <!-- Pillar 3: Build -->
-        <div class="tab-panel" id="panel-build" role="tabpanel" aria-labelledby="tab-build" tabindex="0" hidden>
+        <div class="tab-panel" id="panel-build" role="tabpanel" aria-labelledby="tab-build" tabindex="0" aria-hidden="true" inert>
           <div class="pillar">
             <h3>Build</h3>
             <p>Build what your next stage of growth requires.</p>
@@ -695,6 +700,8 @@
                 </ul>
               </li>
           </ul>
+        </div>
+        </div>
         </div>
 
       </div>

@@ -52,39 +52,106 @@
   if (y) y.textContent = new Date().getFullYear();
 })();
 
-  // Tab switching for 07. SERVICES
-  (function () {
-    var tabs = [].slice.call(document.querySelectorAll('.tab-btn'));
-    var panels = [].slice.call(document.querySelectorAll('.tab-panel'));
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        var targetId = tab.getAttribute('aria-controls');
-        tabs.forEach(function (t) {
-          var isTarget = t === tab;
-          t.setAttribute('aria-selected', isTarget);
-        });
-        panels.forEach(function (p) {
-          p.hidden = (p.id !== targetId);
-        });
-      });
-    });
-  })();
-
-// Tabs: keyboard support (arrow keys, Home, End) and a roving tabindex. This only adds
-// to the click logic above: arrow keys simply focus the neighbouring tab and click it,
-// so selection, aria-selected and the hidden panels still go through the original code.
+// 07. SERVICES: tabs (Grow, Design, Build).
+// aria-hidden on each panel is the only state the page reads; the CSS turns it into a
+// crossfade in a shared grid cell (desktop) or plain in-flow switching (phones, touch).
+//
+// Hover is an enhancement for a hover-capable pointer at 48rem and up (same query as the
+// CSS): a short hover-intent delay before a trigger switches the panel, and a grace delay
+// before the whole menu falls back to Grow once the pointer and focus have both left.
+// Clicking, tapping and the keyboard always work and switch immediately. Everywhere else
+// (touch, narrow) there is no hover logic and the selection stays where the user put it.
 (function () {
-  var list = document.querySelector('.tabs-nav');
-  if (!list) return;
+  var menu = document.getElementById('svc-menu');
+  if (!menu) return;
+  var list = menu.querySelector('.tabs-nav');
   var tabs = [].slice.call(list.querySelectorAll('.tab-btn'));
-  function sync() {
+  var panels = [].slice.call(menu.querySelectorAll('.tab-panel'));
+  var DEFAULT = tabs[0]; // Grow
+  var mq = window.matchMedia('(min-width: 48rem) and (hover: hover)');
+  var intentTimer = null, returnTimer = null;
+
+  // Timings live in :root (--delay-tab-intent, --delay-tab-return)
+  function delay(name, fallback) {
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+    return isNaN(v) ? fallback : v;
+  }
+  function clearIntent() { clearTimeout(intentTimer); intentTimer = null; }
+  function clearReturn() { clearTimeout(returnTimer); returnTimer = null; }
+
+  function select(tab) {
+    clearIntent();
+    var targetId = tab.getAttribute('aria-controls');
     tabs.forEach(function (t) {
-      t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1; // roving tabindex: only the selected tab is a tab stop
+    });
+    panels.forEach(function (p) {
+      var active = p.id === targetId;
+      p.setAttribute('aria-hidden', active ? 'false' : 'true');
+      // inert takes effect at once, so a fading-out panel can never take focus or clicks
+      if (active) p.removeAttribute('inert'); else p.setAttribute('inert', '');
     });
   }
-  sync();
-  tabs.forEach(function (t) { t.addEventListener('click', sync); });
+
+  function returnToDefault() {
+    returnTimer = null;
+    if (!mq.matches) return;
+    if (menu.matches(':hover')) return;            // pointer came back in
+    var a = document.activeElement;
+    if (a && menu.contains(a)) {
+      if (a.matches(':focus-visible')) return;     // a keyboard user is working in here
+      a.blur();                                    // focus left over from a mouse click
+    }
+    select(DEFAULT);
+  }
+  function scheduleReturn() {
+    clearReturn();
+    if (!mq.matches) return;
+    returnTimer = setTimeout(returnToDefault, delay('--delay-tab-return', 300));
+  }
+  function isTouch(e) { return e.pointerType === 'touch'; }
+
+  // Click (and tap) switches immediately
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { clearReturn(); select(tab); });
+
+    // Hover intent: switch only if the pointer rests on the trigger for a moment
+    tab.addEventListener('pointerenter', function (e) {
+      if (!mq.matches || isTouch(e)) return;
+      clearIntent();
+      if (tab.getAttribute('aria-selected') === 'true') return;
+      intentTimer = setTimeout(function () { select(tab); }, delay('--delay-tab-intent', 90));
+    });
+    tab.addEventListener('pointerleave', clearIntent);
+  });
+
+  // Pointer in or out of the whole menu (trigger row plus panels)
+  menu.addEventListener('pointerenter', function (e) {
+    if (!mq.matches || isTouch(e)) return;
+    clearReturn();
+  });
+  menu.addEventListener('pointerleave', function (e) {
+    if (!mq.matches || isTouch(e)) return;
+    clearIntent();
+    scheduleReturn();
+  });
+
+  // Keyboard focus selects a tab; focus leaving the whole menu starts the same grace delay
+  menu.addEventListener('focusin', function (e) {
+    clearReturn();
+    var i = tabs.indexOf(e.target);
+    if (i > -1) select(tabs[i]);
+  });
+  menu.addEventListener('focusout', function (e) {
+    if (!mq.matches) return;
+    if (e.relatedTarget && menu.contains(e.relatedTarget)) return;
+    if (!document.hasFocus()) return;              // the window lost focus, not the menu
+    scheduleReturn();
+  });
+
+  // Arrow keys (wrapping), Home and End move focus, which selects
   list.addEventListener('keydown', function (e) {
     var i = tabs.indexOf(document.activeElement);
     if (i < 0) return;
@@ -96,8 +163,15 @@
     else return;
     e.preventDefault();
     tabs[next].focus();
-    tabs[next].click();
+    select(tabs[next]);
   });
+
+  // Crossing the 48rem or hover boundary resets cleanly to Grow
+  function reset() { clearIntent(); clearReturn(); select(DEFAULT); }
+  if (mq.addEventListener) mq.addEventListener('change', reset);
+  else if (mq.addListener) mq.addListener(reset);
+
+  select(DEFAULT);
 })();
 
 // 10. PAIN TO SERVICE MATCHING (Picker)
