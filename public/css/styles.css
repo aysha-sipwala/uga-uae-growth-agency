@@ -5,49 +5,67 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Font fallback, metric-matched to Manrope so the swap to the web font does
-      not shift layout. One face per weight we load (400, 500, 600, 700), each sized
-      and spaced from the real Manrope file against Arial (400, 500) or Arial Bold
-      (600, 700). Ascent, descent and line gap come from Manrope's own metrics
-      (2132 / 600 / 0 on a 2000 unit em) divided by the size adjustment.
+   1. Fonts. Self-hosted, no third-party request. Only the weights the site uses.
+      Headings: Urbanist Bold 700. Body: Open Sans Regular 400, and Medium 500 for buttons, labels and strong. Both are SIL OFL 1.1,
+      cut from the Google Fonts variable files and reduced to Latin; licences sit next
+      to the files in /fonts. font-display: swap shows the fallback straight away.
    -------------------------------------------------------------------------- */
 @font-face {
-  font-family: 'Manrope Fallback';
-  font-weight: 400;
-  src: local('Arial'), local('ArialMT');
-  size-adjust: 104.3%;
-  ascent-override: 102.2%;
-  descent-override: 28.7%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Manrope Fallback';
-  font-weight: 500;
-  src: local('Arial'), local('ArialMT');
-  size-adjust: 106.2%;
-  ascent-override: 100.4%;
-  descent-override: 28.2%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Manrope Fallback';
-  font-weight: 600;
-  src: local('Arial Bold'), local('Arial-BoldMT');
-  size-adjust: 99.8%;
-  ascent-override: 106.8%;
-  descent-override: 30.1%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Manrope Fallback';
+  font-family: 'Urbanist';
   font-weight: 700;
-  src: local('Arial Bold'), local('Arial-BoldMT');
-  size-adjust: 101.5%;
-  ascent-override: 105%;
-  descent-override: 29.6%;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/Urbanist-700-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/OpenSans-400-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/OpenSans-500-latin.woff2') format('woff2');
+}
+
+/* Fallbacks, sized so the swap does not move layout. Each takes the real font's average
+   letter width (measured over this page's own copy) against Arial, and the real font's
+   ascent, descent and line gap divided by that size adjustment. Arial's metric-compatible
+   stand-ins (Liberation Sans, Arimo, Helvetica) are listed after it for Linux and ChromeOS.
+   A family whose local files are all missing is skipped, so the stack walks on. */
+@font-face {
+  font-family: 'Urbanist Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'), local('Helvetica Bold');
+  size-adjust: 95.4%;
+  ascent-override: 99.6%;
+  descent-override: 26.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Open Sans Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo'), local('Helvetica');
+  size-adjust: 103.7%;
+  ascent-override: 103.1%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Open Sans Fallback';
+  font-weight: 500;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold'), local('Helvetica Bold');
+  size-adjust: 98.4%;
+  ascent-override: 108.6%;
+  descent-override: 29.8%;
   line-gap-override: 0%;
 }
 
@@ -81,19 +99,22 @@
   --rule: var(--hairline);
   --ring-inner: var(--navy);
 
-  /* Fonts */
-  --font-display: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Fonts. Two families, nothing hard-coded elsewhere. */
+  --font-heading: 'Urbanist', 'Urbanist Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Open Sans', 'Open Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Display type on a sans: weight steps and tracking live here so every
-     headline, statement and number is tuned from one place. Tracking tightens as
-     size grows; weight lightens as size grows. */
-  --wt-xl: 500;              /* h1 and the three large statements */
-  --wt-l: 600;               /* h2, section titles, card titles */
-  --wt-m: 500;               /* numbers, list lines, table heads */
-  --track-xl: -0.03em;
-  --track-l: -0.025em;
-  --track-m: -0.02em;
+  /* Weights. Urbanist is loaded at 700 only, Open Sans at 400 and 500 only, so every weight in
+     the CSS is one of these (font-synthesis is off: no faux bold). */
+  --wt-heading: 700;
+  --wt-body: 400;
+  --wt-ui: 400;
+  --wt-strong: 500;          /* buttons, labels, case labels, strong and b */
+
+  /* Heading tracking: Urbanist is a little loose at display sizes, so it tightens
+     slightly as size grows. One place to tune it. */
+  --track-xl: -0.02em;
+  --track-l: -0.015em;
+  --track-m: -0.01em;
 
   /* Type scale (spec section 4) */
   --text-h1: clamp(2.25rem, 4.2vw, 3.5rem);
@@ -101,7 +122,7 @@
   --text-h3: 1.25rem;
   --text-body: 1.0625rem;
   --text-lede: 1.25rem;
-  --text-small: 0.875rem;
+  --text-small: 0.9375rem;
   --text-stat: 2.25rem;
   --text-statement: clamp(2rem, 3.9vw, 3.25rem);
   --text-form-title: clamp(1.5rem, 2.2vw, 1.875rem);
@@ -122,9 +143,9 @@
   --gutter: clamp(20px, 5vw, 64px);
   --col-gap: clamp(16px, 2vw, 32px);
   --section-pad: clamp(64px, 8vw, 112px);
-  /* 64ch in Manrope (its zero is 0.61em). In em so the line length does not change
-     when the fallback font swaps for Manrope; ch would follow whichever font is active. */
-  --measure: 39em;
+  /* Line length in em, not ch, so it does not change when the fallback font swaps for
+     Open Sans; ch would follow whichever font is active. */
+  --measure: 33em;
   --icon-l: 24px;            /* service and reason icons, WhatsApp */
   --icon-s: 20px;            /* industries and phone links */
   --nav-h: 72px;
@@ -144,10 +165,10 @@
 
   /* Growth step cards (section 05): padding and type, so nothing in the card is hard-coded */
   --step-pad: clamp(1.5rem, 5.2vw, 3.5rem);                 /* 24px phones, 40px at 768, 56px desktop */
-  --step-num: clamp(2.75rem, 4.4vw, 4rem);                  /* the 01 to 06 numeral, large and light */
+  --step-num: clamp(2.75rem, 4.4vw, 4rem);                  /* the 01 to 06 numeral, Urbanist Bold */
   --step-title: clamp(1.875rem, 3.1vw, 2.75rem);            /* the card's headline */
-  --step-summary: clamp(1.1875rem, 1.5vw, 1.3125rem);       /* one-line summary, 19 to 21px */
-  --step-desc: clamp(1.1875rem, 1.35vw, 1.25rem);           /* description, 19 to 20px */
+  --step-summary: clamp(1.1875rem, 1.5vw, 1.3125rem);    /* one-line summary, 19 to 21px */
+  --step-desc: clamp(1.1875rem, 1.35vw, 1.25rem);        /* description, 19 to 20px */
   --step-label: 0.9375rem;                                  /* Attention, Credibility ... */
   --step-tags: clamp(0.875rem, 1.05vw, 1rem);               /* tag list, 14px phones, about 15px desktop */
 
@@ -185,7 +206,8 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--text-body);
-  font-weight: 400;
+  font-weight: var(--wt-body);
+  font-synthesis: none;
   line-height: 1.65;
   color: var(--fg);
   background: var(--white);
@@ -227,34 +249,34 @@ h4 {
 
 h1,
 h2 {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
 }
 
 h1 {
   font-size: var(--text-h1);
   line-height: 1.08;
   letter-spacing: var(--track-xl);
-  font-weight: var(--wt-xl);
+  font-weight: var(--wt-heading);
 }
 
 h2 {
   font-size: var(--text-h2);
   line-height: 1.1;
   letter-spacing: var(--track-l);
-  font-weight: var(--wt-l);
+  font-weight: var(--wt-heading);
 }
 
 h3 {
-  font-family: var(--font-body);
+  font-family: var(--font-heading);
   font-size: var(--text-h3);
-  font-weight: 600;
+  font-weight: var(--wt-heading);
   line-height: 1.3;
 }
 
 h4 {
-  font-family: var(--font-body);
+  font-family: var(--font-heading);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--wt-heading);
   line-height: 1.4;
 }
 
@@ -275,11 +297,21 @@ a {
 
 strong,
 b {
-  font-weight: 600;
+  font-weight: var(--wt-strong);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Inside a heading the emphasis keeps the heading weight. */
+.pain__challenge strong {
+  font-weight: var(--wt-heading);
 }
 
 small {
   font-size: var(--text-small);
+  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
@@ -304,7 +336,7 @@ small {
   padding: var(--space-3) var(--space-4);
   background: var(--navy);
   color: var(--white);
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   border-radius: var(--radius-ui);
   transform: translateY(-200%);
 }
@@ -436,7 +468,7 @@ small {
   border-radius: var(--radius-ui);
   font-family: var(--font-body);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -459,6 +491,7 @@ small {
   min-height: 44px;
   padding: 0.5em 1.1em;
   font-size: 0.9375rem;
+  font-weight: var(--wt-strong);
 }
 
 .btn--full {
@@ -510,6 +543,7 @@ small {
 .formcard .pitch {
   margin: var(--space-2) 0 var(--space-5);
   font-size: 0.9375rem;
+  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
@@ -533,7 +567,7 @@ small {
 
 .field label {
   font-size: var(--text-small);
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   line-height: 1.3;
 }
 
@@ -559,7 +593,7 @@ input::placeholder {
   opacity: 1;
 }
 
-/* Manrope joins a double hyphen into one dash. The phone hint is made of hyphens,
+/* Some fonts join a double hyphen into one dash. The phone hint is made of hyphens,
    so keep letters separate inside fields. */
 input,
 select {
@@ -608,7 +642,8 @@ select:focus-visible {
   gap: var(--space-3);
   max-width: none;
   margin: 0 0 var(--space-4);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
@@ -627,6 +662,7 @@ select:focus-visible {
 .reassure {
   margin: var(--space-4) 0 0;
   font-size: var(--text-small);
+  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
@@ -638,6 +674,7 @@ select:focus-visible {
   margin: var(--space-4) 0 0;
   padding: 0.75rem 1rem;
   font-size: 0.9375rem;
+  font-weight: var(--wt-ui);
   line-height: 1.5;
   color: var(--navy);
 }
@@ -651,7 +688,7 @@ select:focus-visible {
   background: var(--white);
   border: 1px solid var(--error);
   color: var(--error);
-  font-weight: 600;
+  font-weight: var(--wt-strong);
 }
 
 /* --------------------------------------------------------------------------
@@ -685,11 +722,11 @@ select:focus-visible {
 }
 
 .logo__word {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font-heading);
+  font-weight: var(--wt-heading);
   font-size: clamp(0.8125rem, 4.2vw, 1.375rem);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
@@ -704,7 +741,7 @@ select:focus-visible {
   align-items: center;
   min-height: 44px;
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: var(--wt-ui);
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 2px;
@@ -720,7 +757,7 @@ select:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   font-variant-numeric: tabular-nums;
 }
 
@@ -790,6 +827,24 @@ select:focus-visible {
   .nav__cta {
     padding-inline: 0.75em;
     font-size: 0.875rem;
+    font-weight: var(--wt-strong);
+  }
+}
+
+/* 320 to 340px: wordmark, button and menu toggle together are wider than the content
+   box, so the toggle sat past the page gutter (and 1px past the screen in Edge). A tighter
+   gap, button padding and wordmark bring it back inside the gutter. */
+@media (max-width: 21.25rem) {
+  .nav__in {
+    gap: var(--space-2);
+  }
+
+  .logo__word {
+    font-size: 0.75rem;
+  }
+
+  .nav__cta {
+    padding-inline: 0.6em;
   }
 }
 
@@ -846,6 +901,7 @@ select:focus-visible {
   .nav__menu a {
     min-height: 44px;
     font-size: 0.9375rem;
+    font-weight: var(--wt-ui);
     border-bottom: 0;
   }
 
@@ -905,6 +961,7 @@ select:focus-visible {
   padding-top: var(--space-4);
   border-top: 1px solid var(--hairline);
   font-size: var(--text-small);
+  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
@@ -977,8 +1034,8 @@ select:focus-visible {
 
 .stat__num {
   display: block;
-  font-family: var(--font-display);
-  font-weight: var(--wt-m);
+  font-family: var(--font-heading);
+  font-weight: var(--wt-heading);
   font-size: var(--text-stat);
   line-height: 1;
   letter-spacing: var(--track-m);
@@ -988,6 +1045,7 @@ select:focus-visible {
   display: block;
   margin-top: var(--space-2);
   font-size: var(--text-small);
+  font-weight: var(--wt-ui);
   line-height: 1.35;
   color: var(--fg-muted);
 }
@@ -1014,13 +1072,14 @@ select:focus-visible {
   padding-top: var(--space-5);
   border-top: 1px solid var(--hairline);
   font-size: var(--text-small);
+  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
 .trust__label {
   max-width: none;
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   color: var(--fg);
 }
 
@@ -1094,8 +1153,8 @@ select:focus-visible {
 /* The punchline in the display face. */
 .pain__challenge {
   margin-top: var(--space-6);
-  font-family: var(--font-display);
-  font-weight: var(--wt-m);
+  font-family: var(--font-heading);
+  font-weight: var(--wt-heading);
   font-size: clamp(1.375rem, 2.2vw, 1.875rem);
   line-height: 1.25;
   letter-spacing: var(--track-m);
@@ -1104,9 +1163,9 @@ select:focus-visible {
 
 .pain__question {
   margin-top: var(--space-9);
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-  font-weight: var(--wt-m);
+  font-weight: var(--wt-heading);
   line-height: 1.2;
   letter-spacing: var(--track-m);
 }
@@ -1154,7 +1213,7 @@ select:focus-visible {
   font-size: var(--text-statement);
   line-height: 1.08;
   letter-spacing: var(--track-xl);
-  font-weight: var(--wt-xl);
+  font-weight: var(--wt-heading);
 }
 
 .truths {
@@ -1179,15 +1238,15 @@ select:focus-visible {
 
 .system__lead {
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--wt-strong);
 }
 
 .system__terms {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-display);
-  font-weight: var(--wt-m);
+  font-family: var(--font-heading);
+  font-weight: var(--wt-heading);
   font-size: clamp(1.375rem, 2.3vw, 2rem);
   line-height: 1.35;
   letter-spacing: var(--track-m);
@@ -1309,13 +1368,13 @@ select:focus-visible {
   .stages { --stack-rest: 10rem; }
 }
 
-@media (min-width: 37.5rem) and (max-width: 47.9375rem) and (min-height: 42.5rem) {
-  .stage { position: sticky; min-height: 33rem; }
+@media (min-width: 37.5rem) and (max-width: 47.9375rem) and (min-height: 43rem) {
+  .stage { position: sticky; min-height: 33.5rem; }
   .stages { --stack-rest: 10rem; }
 }
 
-@media (min-width: 31.25rem) and (max-width: 37.4375rem) and (min-height: 44.25rem) {
-  .stage { position: sticky; min-height: 35rem; }
+@media (min-width: 31.25rem) and (max-width: 37.4375rem) and (min-height: 45.75rem) {
+  .stage { position: sticky; min-height: 36.5rem; }
   .stages { --stack-rest: 10rem; }
 }
 
@@ -1329,14 +1388,14 @@ select:focus-visible {
   .stages { --stack-rest: 10rem; }
 }
 
-@media (max-width: 23.6875rem) and (min-height: 58rem) {
-  .stage { position: sticky; min-height: 48.5rem; }
+@media (max-width: 23.6875rem) and (min-height: 59.5rem) {
+  .stage { position: sticky; min-height: 50rem; }
   .stages { --stack-rest: 10rem; }
 }
 
 .stage__n {
-  font-family: var(--font-display);
-  font-weight: 400;              /* lighter than the 600 title */
+  font-family: var(--font-heading);
+  font-weight: var(--wt-heading);
   font-size: var(--step-num);
   line-height: 1;
   letter-spacing: var(--track-m);
@@ -1346,14 +1405,15 @@ select:focus-visible {
   display: block;
   margin-bottom: var(--space-3);
   font-size: var(--step-label);
+  font-weight: var(--wt-ui);
   line-height: 1.4;
   color: var(--fg-muted);
 }
 
 .stage h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: var(--step-title);
-  font-weight: var(--wt-l);
+  font-weight: var(--wt-heading);
   line-height: 1.1;
   letter-spacing: var(--track-l);
 }
@@ -1361,7 +1421,7 @@ select:focus-visible {
 .stage__subtitle {
   margin: var(--space-3) 0 0;
   font-size: var(--step-summary);
-  font-weight: 500;
+  font-weight: var(--wt-ui);
   line-height: 1.5;
 }
 
@@ -1377,6 +1437,7 @@ select:focus-visible {
   padding: 0;
   list-style: none;
   font-size: var(--step-tags);
+  font-weight: var(--wt-ui);
   line-height: 1.95;
 }
 
@@ -1405,7 +1466,7 @@ select:focus-visible {
   font-size: var(--text-statement);
   line-height: 1.08;
   letter-spacing: var(--track-xl);
-  font-weight: var(--wt-xl);
+  font-weight: var(--wt-heading);
 }
 
 .core__intro {
@@ -1443,6 +1504,7 @@ select:focus-visible {
   padding: 0;
   list-style: none;
   font-size: 0.9375rem;
+  font-weight: var(--wt-ui);
   line-height: 1.5;
   color: var(--fg-muted);
 }
@@ -1543,7 +1605,7 @@ select:focus-visible {
   border-bottom: 3px solid transparent;
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   line-height: 1.2;
   color: var(--fg-muted);
   cursor: pointer;
@@ -1669,9 +1731,9 @@ select:focus-visible {
 }
 
 .pillar h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: clamp(1.75rem, 2.7vw, 2.25rem);
-  font-weight: var(--wt-l);
+  font-weight: var(--wt-heading);
   line-height: 1.12;
   letter-spacing: var(--track-l);
 }
@@ -1726,6 +1788,7 @@ select:focus-visible {
   padding: 0;
   list-style: none;
   font-size: var(--text-small);
+  font-weight: var(--wt-ui);
   line-height: 1.5;
   color: var(--fg-muted);
 }
@@ -1776,9 +1839,9 @@ select:focus-visible {
 }
 
 .diff__close h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: var(--text-h2);
-  font-weight: var(--wt-l);
+  font-weight: var(--wt-heading);
   line-height: 1.12;
   letter-spacing: var(--track-l);
 }
@@ -1810,9 +1873,9 @@ select:focus-visible {
 
 .why__list h3 {
   margin-bottom: var(--space-3);
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: clamp(1.375rem, 2vw, 1.625rem);
-  font-weight: var(--wt-l);
+  font-weight: var(--wt-heading);
   line-height: 1.12;
   letter-spacing: var(--track-l);
   display: flex;
@@ -1891,8 +1954,8 @@ select:focus-visible {
 
 .fact__num {
   display: block;
-  font-family: var(--font-display);
-  font-weight: var(--wt-m);
+  font-family: var(--font-heading);
+  font-weight: var(--wt-heading);
   font-size: 1.5rem;
   line-height: 1;
   letter-spacing: var(--track-m);
@@ -1902,13 +1965,14 @@ select:focus-visible {
   display: block;
   margin-top: var(--space-2);
   font-size: var(--text-small);
-  font-weight: 500;
+  font-weight: var(--wt-ui);
   line-height: 1.35;
 }
 
 .fact__note {
   display: block;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  font-weight: var(--wt-ui);
   line-height: 1.4;
   color: var(--fg-muted);
 }
@@ -1944,7 +2008,7 @@ select:focus-visible {
   border-radius: var(--radius-ui);
   font-family: var(--font-body);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: var(--wt-ui);
   line-height: 1.35;
   text-align: left;
   color: var(--fg);
@@ -1972,7 +2036,7 @@ select:focus-visible {
 .pout__k {
   margin: 0;
   font-size: var(--text-small);
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   color: var(--fg-muted);
 }
 
@@ -1987,8 +2051,8 @@ select:focus-visible {
   position: relative;
   padding: var(--space-3) 0 var(--space-3) var(--space-5);
   border-top: 1px solid var(--hairline);
-  font-family: var(--font-display);
-  font-weight: var(--wt-m);
+  font-family: var(--font-heading);
+  font-weight: var(--wt-heading);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   line-height: 1.25;
   letter-spacing: var(--track-m);
@@ -2092,11 +2156,11 @@ select:focus-visible {
   fill: var(--navy);
   font-family: var(--font-body);
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: var(--wt-ui);
 }
 
 .dg-txt--key {
-  font-weight: 600;
+  font-weight: var(--wt-strong);
 }
 
 .case__body {
@@ -2109,14 +2173,14 @@ select:focus-visible {
 .case__tag {
   margin: 0 0 var(--space-2);
   font-size: var(--text-small);
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   color: var(--fg-muted);
 }
 
 .case__title {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: clamp(1.375rem, 1.9vw, 1.625rem);
-  font-weight: var(--wt-l);
+  font-weight: var(--wt-heading);
   line-height: 1.12;
   letter-spacing: var(--track-l);
 }
@@ -2130,7 +2194,7 @@ select:focus-visible {
 .case__dl dt {
   margin-bottom: var(--space-1);
   font-size: var(--text-small);
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   color: var(--fg-muted);
 }
 
@@ -2145,7 +2209,7 @@ select:focus-visible {
 }
 
 .case__out-k {
-  font-weight: 600;
+  font-weight: var(--wt-strong);
 }
 
 .case__link {
@@ -2155,7 +2219,7 @@ select:focus-visible {
   min-height: 44px;
   margin-top: auto;
   padding-top: var(--space-4);
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
@@ -2243,9 +2307,9 @@ select:focus-visible {
 .ind__table th {
   width: 38%;
   padding-right: var(--space-4);
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: clamp(1.125rem, 2vw, 1.5rem);
-  font-weight: var(--wt-l);
+  font-weight: var(--wt-heading);
   line-height: 1.25;
   letter-spacing: var(--track-m);
 }
@@ -2344,8 +2408,8 @@ select:focus-visible {
 }
 
 .step__num {
-  font-family: var(--font-display);
-  font-weight: var(--wt-m);
+  font-family: var(--font-heading);
+  font-weight: var(--wt-heading);
   font-size: 1.5rem;
   line-height: 1;
   letter-spacing: var(--track-m);
@@ -2390,6 +2454,7 @@ select:focus-visible {
 
   .step p {
     font-size: 0.9375rem;
+    font-weight: var(--wt-ui);
     line-height: 1.55;
   }
 }
@@ -2414,7 +2479,7 @@ select:focus-visible {
 .cta__k {
   margin: var(--space-7) 0 var(--space-3);
   font-size: var(--text-small);
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   color: var(--fg-muted);
 }
 
@@ -2458,7 +2523,7 @@ select:focus-visible {
   font-size: var(--text-statement);
   line-height: 1.08;
   letter-spacing: var(--track-xl);
-  font-weight: var(--wt-xl);
+  font-weight: var(--wt-heading);
 }
 
 .nowrap {
@@ -2479,6 +2544,7 @@ select:focus-visible {
   padding-top: var(--space-5);
   border-top: 1px solid var(--hairline);
   font-size: var(--text-small);
+  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
@@ -2511,6 +2577,7 @@ select:focus-visible {
   margin: 0;
   text-wrap: balance;
   font-size: 0.9375rem;
+  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
@@ -2520,6 +2587,7 @@ select:focus-visible {
   padding-top: var(--space-5);
   border-top: 1px solid var(--rule);
   font-size: var(--text-small);
+  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
@@ -2559,7 +2627,7 @@ select:focus-visible {
   border: 1px solid var(--white);
   border-radius: var(--radius-ui);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   line-height: 1;
   text-decoration: none;
   transition: background-color var(--dur-ui) var(--ease), opacity var(--dur-ui) var(--ease);
@@ -2600,14 +2668,14 @@ select:focus-visible {
 .sticky p {
   margin: 0;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: var(--wt-strong);
   line-height: 1.3;
 }
 
 .sticky small {
   display: block;
-  font-size: 0.8125rem;
-  font-weight: 400;
+  font-size: 0.875rem;
+  font-weight: var(--wt-ui);
 }
 
 @media (max-width: 47.9375rem) {
@@ -2665,7 +2733,7 @@ select:focus-visible {
   color: var(--navy);
   font-family: var(--font-body);
   font-size: 0.6875rem;
-  font-weight: 600;
+  font-weight: var(--wt-ui);
   line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;

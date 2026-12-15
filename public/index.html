@@ -17,11 +17,10 @@
   <!-- PLACEHOLDER: og:url, og:image and canonical link. Needed: the live domain and a share image (1200x630) from the client. Add <meta property="og:url">, <meta property="og:image"> and <link rel="canonical"> once both exist. Left out on purpose so no invented URL or image ships. -->
   <!-- PLACEHOLDER: favicon. Blank icon so browsers do not request /favicon.ico. Needed: favicon files from the client. -->
   <link rel="icon" href="data:," data-placeholder="favicon">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+  <!-- Fonts are self-hosted (see css/styles.css section 1). Preloaded: only the weights used above the fold. -->
+  <link rel="preload" href="fonts/Urbanist-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/OpenSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/OpenSans-500-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
