@@ -1357,28 +1357,48 @@ select:focus-visible {
    -------------------------------------------------------------------------- */
 
 
-/* The services menu is a flat, rounded surface so the section has a visible edge.
-   Surface, border and radius live on this one wrapper (not on the panels), so the
-   stacked, constant-height panels inside are untouched. The wrap gutter keeps a side
-   margin, so the corners always show. --paper plus the standard hairline: no new colour. */
+/* The services menu is a flat, rounded card so the section has a visible edge
+   (--paper plus the standard hairline: no new colour). The wrap gutter keeps a side
+   margin, so the corners always show.
+
+   Under 48rem, or with no hover, the card is .tabs-menu itself and simply follows the
+   active panel (inactive panels are display:none).
+
+   From 48rem on a hover-capable pointer .tabs-menu is only the constant-height frame
+   (the three panels share one grid cell, so it is always as tall as the tallest panel
+   and nothing below moves) and the card is the empty .tabs-card element behind the tab
+   row and panels. The card ends at the bottom of the active panel: main.js writes that
+   height to --card-h and the height transition below animates it. Without JS the card
+   is the full frame height. */
 .tabs-menu {
+  --pad-x: clamp(var(--space-5), 3.5vw, var(--space-7));
+  --pad-top: var(--space-5);
+  --pad-bottom: var(--space-6);
+  --tabs-h: 48px;                 /* tab row height; fixed so the panel padding can clear it */
   margin-top: var(--space-8);
-  padding: var(--space-5) clamp(var(--space-5), 3.5vw, var(--space-7)) var(--space-6);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
   background: var(--paper);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-panel);
 }
 
+.tabs-card {
+  display: none;
+}
+
 @media (max-width: 47.9375rem) {
   .tabs-menu {
     --radius-panel: 16px;
-    padding: var(--space-4) var(--space-4) var(--space-5);
+    --pad-x: var(--space-4);
+    --pad-top: var(--space-4);
+    --pad-bottom: var(--space-5);
   }
 }
 
 .tabs-nav {
   display: flex;
   gap: var(--space-6);
+  height: var(--tabs-h);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -1388,7 +1408,7 @@ select:focus-visible {
   padding: var(--space-3) 0;
   background: transparent;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: 3px solid transparent;
   font-family: var(--font-body);
   font-size: 1.0625rem;
   font-weight: 600;
@@ -1424,8 +1444,57 @@ select:focus-visible {
 }
 
 @media (min-width: 48rem) and (hover: hover) {
-  .tab-panels {
+  /* Frame: one grid cell holding the card, the tab row and all three panels. It is
+     transparent and takes no pointer events itself, so only the visible card (and what is
+     on it) counts as "inside the menu". */
+  .tabs-menu {
     display: grid;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    pointer-events: none;
+  }
+
+  .tab-panels {
+    display: contents;
+  }
+
+  .tabs-card,
+  .tabs-nav,
+  .tab-panel,
+  .tab-panel[aria-hidden="true"] {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+
+  .tabs-card {
+    display: block;
+    height: var(--card-h, 100%);
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-panel);
+    pointer-events: auto;
+  }
+
+  .tabs-menu.is-animating .tabs-card {
+    transition: height var(--dur-tab-fade) var(--ease);
+  }
+
+  /* The tab row sits on the card, inside its padding, above the panels */
+  .tabs-nav {
+    z-index: 1;
+    margin: calc(var(--pad-top) + 1px) calc(var(--pad-x) + 1px) 0;
+    pointer-events: auto;
+  }
+
+  /* Each panel starts below the tab row and is as tall as its own content. Its margins
+     are the card padding (tab row above, bottom padding below), so the tallest panel sets
+     the frame height. Transparent: the card is drawn by .tabs-card. The panel box (and
+     its focus ring) stays below the tab row, so the tab order still reads downwards. */
+  .tab-panel,
+  .tab-panel[aria-hidden="true"] {
+    margin: calc(var(--pad-top) + var(--tabs-h) + 1px) calc(var(--pad-x) + 1px) calc(var(--pad-bottom) + 1px);
   }
 
   .tab-panel,
@@ -1453,7 +1522,8 @@ select:focus-visible {
 @media (min-width: 48rem) and (hover: hover) and (prefers-reduced-motion: reduce) {
   .tab-panel,
   .tab-panel[aria-hidden="true"],
-  .tab-panel[aria-hidden="false"] {
+  .tab-panel[aria-hidden="false"],
+  .tabs-menu.is-animating .tabs-card {
     transition: none;
   }
 }
