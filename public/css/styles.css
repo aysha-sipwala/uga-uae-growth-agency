@@ -135,7 +135,12 @@
 
   /* Shape: 0 for sections and panels, 6px for buttons and inputs, nothing else */
   --radius-ui: 6px;
-  --radius-panel: 24px;      /* the services menu surface (section 07), 16px under 48rem */
+  --radius-panel: 24px;      /* rounded cards: the services menu (07) and the growth steps (05), 16px under 48rem */
+
+  /* Stacking step cards (section 05): sticky offset = header + gap + index * step */
+  --stack-header: calc(var(--nav-h) + 1px);   /* the sticky nav and its bottom border */
+  --stack-gap: 16px;                          /* space between the header and the first card */
+  --stack-step: 16px;                         /* strip of each earlier card left visible */
 
   /* Motion */
   --dur-ui: 150ms;
@@ -143,6 +148,14 @@
   --delay-tab-intent: 90ms;       /* hover-intent: wait before a trigger hover switches the panel */
   --delay-tab-return: 300ms;      /* grace period before the menu falls back to Grow */
   --ease: ease-out;
+}
+
+@media (max-width: 47.9375rem) {
+  :root {
+    --radius-panel: 16px;
+    --stack-gap: 8px;
+    --stack-step: 8px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1195,16 +1208,104 @@ select:focus-visible {
 }
 
 .stages {
-  margin: var(--space-7) 0 0;
+  margin: var(--space-7) 0 var(--space-7);   /* the bottom margin keeps the CTA clear of the stack */
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--rule);
 }
 
+/* Each step is a flat rounded card: --paper with a 1px hairline, on the navy section. The
+   card re-points the colour roles to the light surface (navy text, navy-muted for the
+   small text), so nothing inside it needs its own colours.
+   By default the cards simply flow, with a gap between them. The block below the section
+   header comment further down turns them into sticky, overlapping cards where they fit. */
 .stage {
+  --fg: var(--navy);
+  --fg-muted: var(--navy-muted);
+  --rule: var(--hairline);
+  --ring-inner: var(--navy);
+  /* sticky offset, used only when stacking is on */
+  top: calc(var(--stack-header) + var(--stack-gap) + var(--i, 0) * var(--stack-step));
   row-gap: var(--space-3);
-  padding-block: var(--space-5);
-  border-bottom: 1px solid var(--rule);
+  padding: var(--space-5) var(--space-4);
+  color: var(--fg);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+}
+
+.stage+.stage {
+  margin-top: var(--space-4);
+}
+
+/* Resting room after the last card (stacking only, see below). The last card's natural
+   position is the bottom of this list, so without it the finished stack would start leaving
+   the moment it formed. The empty spacer keeps the whole stack, every peek strip, on screen
+   while the page scrolls the remaining distance. It is decoration, not content. */
+.stages::after {
+  content: "";
+  display: block;
+  height: var(--stack-rest, 0);
+}
+
+.stage:nth-child(2) { --i: 1; }
+.stage:nth-child(3) { --i: 2; }
+.stage:nth-child(4) { --i: 3; }
+.stage:nth-child(5) { --i: 4; }
+.stage:nth-child(6) { --i: 5; }
+
+@media (min-width: 48rem) {
+  .stage {
+    padding: var(--space-6);
+  }
+}
+
+/* Stacking. Pure CSS: position: sticky, no JavaScript. Card n sticks at
+   --stack-header + --stack-gap + n * --stack-step, so a strip of every earlier card stays
+   visible above the next one, which slides up and covers it. All cards in a band share one
+   height (min-height), chosen at or above the tallest card's content at the narrowest width
+   of the band, so a card always fully covers the one under it and nothing is cut off.
+   The lowest card sticks at its offset + its height, so stacking is only switched on when
+   that fits the viewport: from 700px tall on desktop, and a height worked out per width band
+   on phones (card height + deepest offset + a little air). Otherwise the cards keep the
+   normal flowing layout above. */
+@media (min-width: 64rem) and (min-height: 43.75rem) {
+  .stage { position: sticky; min-height: 17.5rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (min-width: 57.5rem) and (max-width: 63.9375rem) and (min-height: 43.75rem) {
+  .stage { position: sticky; min-height: 19rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (min-width: 48rem) and (max-width: 57.4375rem) and (min-height: 43.75rem) {
+  .stage { position: sticky; min-height: 26rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (min-width: 37.5rem) and (max-width: 47.9375rem) and (min-height: 35.5rem) {
+  .stage { position: sticky; min-height: 26rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (min-width: 31.25rem) and (max-width: 37.4375rem) and (min-height: 39rem) {
+  .stage { position: sticky; min-height: 29.5rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (min-width: 26.25rem) and (max-width: 31.1875rem) and (min-height: 41rem) {
+  .stage { position: sticky; min-height: 31.5rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (min-width: 23.75rem) and (max-width: 26.1875rem) and (min-height: 44rem) {
+  .stage { position: sticky; min-height: 34.5rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (max-width: 23.6875rem) and (min-height: 50rem) {
+  .stage { position: sticky; min-height: 40rem; }
+  .stages { --stack-rest: 10rem; }
 }
 
 .stage__n {
@@ -1388,7 +1489,6 @@ select:focus-visible {
 
 @media (max-width: 47.9375rem) {
   .tabs-menu {
-    --radius-panel: 16px;
     --pad-x: var(--space-4);
     --pad-top: var(--space-4);
     --pad-bottom: var(--space-5);
