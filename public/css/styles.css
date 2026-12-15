@@ -999,10 +999,14 @@ select:focus-visible {
 
 /* --------------------------------------------------------------------------
    10. Trust band. Masthead double rule on top, one hairline below. Stats in the
-       display face with vertical hairlines; partners as a plain muted text row.
+       display face with vertical hairlines; partners as a slow clipped carousel.
    -------------------------------------------------------------------------- */
 .trust {
   --section-pad: clamp(28px, 3vw, 40px);
+  --trust-logo-h: 2.25rem;
+  /* the gap between items; the full loop is 40s at every width */
+  --trust-gap: var(--space-7);
+  --trust-loop: 40s;
   border-top: var(--rule-double);
   border-bottom: 1px solid var(--hairline);
 }
@@ -1039,6 +1043,28 @@ select:focus-visible {
   font-size: var(--text-stat);
   line-height: 1;
   letter-spacing: var(--track-m);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Count-up (main.js, section 17). While a number counts, the final digits are laid
+   out invisibly (they give the block its width) and the live digits are laid on top,
+   in a box exactly as big as the final value (so the browser sees no element change size or move), right-aligned. So the "+" never moves and the block
+   is always as wide as the final value, even when a passing digit is wider (a 0 is
+   wider than a 9 in Urbanist, which has no tabular figures). */
+.stat__count {
+  position: relative;
+  display: inline-block;
+}
+
+.stat__sizer {
+  visibility: hidden;
+}
+
+.stat__now {
+  position: absolute;
+  inset: 0;
+  text-align: right;
+  white-space: nowrap;
 }
 
 .stat__label {
@@ -1063,11 +1089,19 @@ select:focus-visible {
   }
 }
 
+/* Trusted-by carousel. One track holds four copies of the same five items and
+   slides left by exactly half its own width (two copies), so the loop is seamless.
+   Rules that keep it that way:
+   - the gap is a margin-right on every item, never a flex gap, so each copy is
+     exactly the same width and -50% lands on the start of copy three;
+   - one copy is wider than the strip (the wrap is capped at --max), so there is
+     never an empty stretch; if logos turn out narrower, add copies in pairs;
+   - the strip has a fixed height, and only transform moves, so nothing shifts.
+   Flat on purpose: hard clipped edges, no fade mask. */
 .trust__partners {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-5);
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
   margin-top: var(--space-6);
   padding-top: var(--space-5);
   border-top: 1px solid var(--hairline);
@@ -1077,19 +1111,115 @@ select:focus-visible {
 }
 
 .trust__label {
+  flex: none;
   max-width: none;
   margin: 0;
   font-weight: var(--wt-strong);
   color: var(--fg);
 }
 
-.trust__partners ul {
+.trust__marquee {
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--trust-logo-h);
+  overflow: hidden;
+}
+
+.trust__track {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
+  width: max-content;
+  animation: trust-loop var(--trust-loop) linear infinite;
+}
+
+.trust__set {
+  display: flex;
+  flex: none;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.trust__logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--trust-logo-h);
+  margin-right: var(--trust-gap);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* For when the client's logo files replace the text labels */
+.trust__logo img {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+/* Pause while the pointer is over the strip or the strip has keyboard focus */
+.trust__marquee:hover .trust__track,
+.trust__marquee:focus-within .trust__track {
+  animation-play-state: paused;
+}
+
+@keyframes trust-loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 40rem) {
+  .trust__partners {
+    flex-wrap: wrap;
+  }
+
+  .trust__marquee {
+    flex-basis: 100%;
+  }
+}
+
+/* No movement: a plain wrapped row with a single copy. ?dev uses the same
+   layout so the placeholder tags on each slot stay readable. */
+@media (prefers-reduced-motion: reduce) {
+  .trust__marquee {
+    height: auto;
+    overflow: visible;
+  }
+
+  .trust__track {
+    display: block;
+    width: auto;
+    animation: none;
+  }
+
+  .trust__set {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+
+  .trust__set[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+.is-dev .trust__marquee {
+  height: auto;
+  overflow: visible;
+}
+
+.is-dev .trust__track {
+  display: block;
+  width: auto;
+  animation: none;
+}
+
+.is-dev .trust__set {
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+}
+
+.is-dev .trust__set[aria-hidden="true"] {
+  display: none;
 }
 
 /* A headline made of two sentences: each sentence is its own balanced block, so a

@@ -258,6 +258,95 @@
   cards.forEach(function (c) { io.observe(c); });
 })();
 
+// 16b. Trusted-by strip: it takes a tab stop so keyboard users can pause it (it pauses
+// while focused, like on hover). With reduced motion it does not move, so the tab stop
+// is removed and the strip is a plain row.
+(function () {
+  var strip = document.querySelector('.trust__marquee');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!strip || !calm) return;
+  function sync() {
+    if (calm.matches) strip.removeAttribute('tabindex'); else strip.setAttribute('tabindex', '0');
+  }
+  sync();
+  if (calm.addEventListener) calm.addEventListener('change', sync);
+})();
+
+// 17. Trust band: stats count up from 0 once, the first time the row is 40% on screen.
+// The numbers stay in the HTML as real text ("165+"); this reads them, counts, and puts
+// the original text back at the end. While counting, a hidden copy of the final value is
+// read by screen readers and the moving digits are aria-hidden, so nobody hears
+// intermediate numbers. With no JS, no IntersectionObserver or reduced motion, none of
+// this runs and the final numbers are simply there. The trusted-by strip needs no JS.
+(function () {
+  var row = document.querySelector('.trust__stats');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!row || !('IntersectionObserver' in window) || !window.requestAnimationFrame || (calm && calm.matches)) return;
+
+  var DURATION = 1600;   // ms per number
+  var STAGGER = 100;     // ms between one number starting and the next
+  var items = [];
+
+  [].forEach.call(row.querySelectorAll('.stat__num'), function (el) {
+    var m = /^(\d+)(\D*)$/.exec(el.textContent.trim());
+    if (!m) return;
+    var item = { el: el, text: el.textContent, target: parseInt(m[1], 10), now: null };
+    var spoken = document.createElement('span');
+    spoken.className = 'visually-hidden';
+    spoken.textContent = item.text;
+    var shown = document.createElement('span');
+    shown.setAttribute('aria-hidden', 'true');
+    var count = document.createElement('span');
+    count.className = 'stat__count';
+    var sizer = document.createElement('span');
+    sizer.className = 'stat__sizer';
+    sizer.textContent = m[1];
+    item.now = document.createElement('span');
+    item.now.className = 'stat__now';
+    item.now.textContent = '0';
+    count.appendChild(sizer);
+    count.appendChild(item.now);
+    shown.appendChild(count);
+    shown.appendChild(document.createTextNode(m[2]));
+    el.textContent = '';
+    el.appendChild(spoken);
+    el.appendChild(shown);
+    items.push(item);
+  });
+  if (!items.length) return;
+
+  function finish(item) { item.el.textContent = item.text; }
+
+  function run() {
+    var t0 = performance.now();
+    var left = items.length;
+    function frame(t) {
+      items.forEach(function (item) {
+        if (item.done) return;
+        var p = Math.min(Math.max((t - t0 - item.delay) / DURATION, 0), 1);
+        if (p >= 1) { item.done = true; finish(item); left--; return; }
+        item.now.textContent = String(Math.round(item.target * (1 - Math.pow(1 - p, 3))));
+      });
+      if (left > 0) requestAnimationFrame(frame);
+    }
+    items.forEach(function (item, i) { item.delay = i * STAGGER; });
+    requestAnimationFrame(frame);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    var en = entries[entries.length - 1];
+    if (en.intersectionRatio >= 0.4) {
+      io.disconnect();
+      run();
+    } else if (en.boundingClientRect.top < 0) {
+      // Already scrolled past (a link or reload landed further down): show the totals
+      io.disconnect();
+      items.forEach(finish);
+    }
+  }, { threshold: [0, 0.4] });
+  io.observe(row);
+})();
+
 // ==========================================
 // ADMIN EMAIL NOTIFICATION CONFIGURATION
 // Client-side delivery via Web3Forms

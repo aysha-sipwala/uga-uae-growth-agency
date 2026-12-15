@@ -165,14 +165,51 @@
         </div>
 
         <div class="trust__partners">
-          <p class="trust__label">Trusted by:</p>
-          <ul>
-            <li>Google Partner</li>
-            <li>Meta Certified</li>
-            <li>HubSpot Platinum</li>
-            <li>Clutch 5.0 rating</li>
-            <li>Trustpilot verified</li>
-          </ul>
+          <p class="trust__label" id="trust-label">Trusted by:</p>
+          <!--
+            Trusted-by carousel (CSS only, see styles.css section 10).
+            Four copies of the same five items sit in one track that slides left by
+            exactly half its width, so the loop has no jump. Only the first copy is
+            read by screen readers; the other three are aria-hidden.
+            PLACEHOLDER: each slot below is a text label until the client supplies its
+            logo file. To swap one in, replace the label text with
+            <img src="img/trust/FILE" alt="LABEL" height="36"> in ALL four copies
+            (alt text = the label). File names are listed in PLACEHOLDERS.md. Never
+            draw or recolour a badge: use the official file at its own colours, and
+            only a badge the client is entitled to show.
+          -->
+          <div class="trust__marquee" role="group" aria-labelledby="trust-label" tabindex="0">
+            <div class="trust__track">
+              <ul class="trust__set">
+                <li class="trust__logo" data-placeholder="logo: google-partner.svg">Google Partner</li>
+                <li class="trust__logo" data-placeholder="logo: meta-certified.svg">Meta Certified</li>
+                <li class="trust__logo" data-placeholder="logo: hubspot-platinum.svg">HubSpot Platinum</li>
+                <li class="trust__logo" data-placeholder="logo: clutch-5-rating.svg">Clutch 5.0 rating</li>
+                <li class="trust__logo" data-placeholder="logo: trustpilot-verified.svg">Trustpilot verified</li>
+              </ul>
+              <ul class="trust__set" aria-hidden="true">
+                <li class="trust__logo">Google Partner</li>
+                <li class="trust__logo">Meta Certified</li>
+                <li class="trust__logo">HubSpot Platinum</li>
+                <li class="trust__logo">Clutch 5.0 rating</li>
+                <li class="trust__logo">Trustpilot verified</li>
+              </ul>
+              <ul class="trust__set" aria-hidden="true">
+                <li class="trust__logo">Google Partner</li>
+                <li class="trust__logo">Meta Certified</li>
+                <li class="trust__logo">HubSpot Platinum</li>
+                <li class="trust__logo">Clutch 5.0 rating</li>
+                <li class="trust__logo">Trustpilot verified</li>
+              </ul>
+              <ul class="trust__set" aria-hidden="true">
+                <li class="trust__logo">Google Partner</li>
+                <li class="trust__logo">Meta Certified</li>
+                <li class="trust__logo">HubSpot Platinum</li>
+                <li class="trust__logo">Clutch 5.0 rating</li>
+                <li class="trust__logo">Trustpilot verified</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
