@@ -142,6 +142,15 @@
   --stack-gap: 16px;                          /* space between the header and the first card */
   --stack-step: 16px;                         /* strip of each earlier card left visible */
 
+  /* Growth step cards (section 05): padding and type, so nothing in the card is hard-coded */
+  --step-pad: clamp(1.5rem, 5.2vw, 3.5rem);                 /* 24px phones, 40px at 768, 56px desktop */
+  --step-num: clamp(2.75rem, 4.4vw, 4rem);                  /* the 01 to 06 numeral, large and light */
+  --step-title: clamp(1.875rem, 3.1vw, 2.75rem);            /* the card's headline */
+  --step-summary: clamp(1.1875rem, 1.5vw, 1.3125rem);       /* one-line summary, 19 to 21px */
+  --step-desc: clamp(1.1875rem, 1.35vw, 1.25rem);           /* description, 19 to 20px */
+  --step-label: 0.9375rem;                                  /* Attention, Credibility ... */
+  --step-tags: clamp(0.875rem, 1.05vw, 1rem);               /* tag list, 14px phones, about 15px desktop */
+
   /* Motion */
   --dur-ui: 150ms;
   --dur-tab-fade: 200ms;          /* services panel crossfade (opacity only) */
@@ -1225,8 +1234,9 @@ select:focus-visible {
   --ring-inner: var(--navy);
   /* sticky offset, used only when stacking is on */
   top: calc(var(--stack-header) + var(--stack-gap) + var(--i, 0) * var(--stack-step));
-  row-gap: var(--space-3);
-  padding: var(--space-5) var(--space-4);
+  row-gap: var(--space-5);
+  align-content: start;
+  padding: var(--step-pad);
   color: var(--fg);
   background: var(--paper);
   border: 1px solid var(--hairline);
@@ -1253,99 +1263,121 @@ select:focus-visible {
 .stage:nth-child(5) { --i: 4; }
 .stage:nth-child(6) { --i: 5; }
 
-@media (min-width: 48rem) {
+/* From 900px (where the 12-column grid starts) the card is two columns with a clear gap:
+   the numeral and the title block on the left, the description and tags on the right. Below
+   that it is one column in the same order: number, label, title, summary, description, tags. */
+@media (min-width: 56.25rem) {
   .stage {
-    padding: var(--space-6);
+    row-gap: var(--space-6);
+    grid-template-rows: auto 1fr;   /* the spare height of a tall card goes between numeral and title */
+  }
+
+  .stage>.stage__n {
+    grid-column: 1 / span 5;
+  }
+
+  .stage>.stage__head {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .stage>.stage__body {
+    grid-column: 7 / span 6;
+    grid-row: 1 / span 2;
   }
 }
 
 /* Stacking. Pure CSS: position: sticky, no JavaScript. Card n sticks at
    --stack-header + --stack-gap + n * --stack-step, so a strip of every earlier card stays
-   visible above the next one, which slides up and covers it. All cards in a band share one
-   height (min-height), chosen at or above the tallest card's content at the narrowest width
-   of the band, so a card always fully covers the one under it and nothing is cut off.
+   visible above the next one, which slides up and covers it. All cards in a width band share
+   one height (min-height), set above the tallest card's content anywhere in the band (the
+   content height changes with width, so each band's height was taken from the measured
+   maximum), so a card always fully covers the one under it and nothing is cut off.
    The lowest card sticks at its offset + its height, so stacking is only switched on when
    that fits the viewport: from 700px tall on desktop, and a height worked out per width band
    on phones (card height + deepest offset + a little air). Otherwise the cards keep the
-   normal flowing layout above. */
-@media (min-width: 64rem) and (min-height: 43.75rem) {
-  .stage { position: sticky; min-height: 17.5rem; }
-  .stages { --stack-rest: 10rem; }
-}
-
-@media (min-width: 57.5rem) and (max-width: 63.9375rem) and (min-height: 43.75rem) {
-  .stage { position: sticky; min-height: 19rem; }
-  .stages { --stack-rest: 10rem; }
-}
-
-@media (min-width: 48rem) and (max-width: 57.4375rem) and (min-height: 43.75rem) {
-  .stage { position: sticky; min-height: 26rem; }
-  .stages { --stack-rest: 10rem; }
-}
-
-@media (min-width: 37.5rem) and (max-width: 47.9375rem) and (min-height: 35.5rem) {
-  .stage { position: sticky; min-height: 26rem; }
-  .stages { --stack-rest: 10rem; }
-}
-
-@media (min-width: 31.25rem) and (max-width: 37.4375rem) and (min-height: 39rem) {
-  .stage { position: sticky; min-height: 29.5rem; }
-  .stages { --stack-rest: 10rem; }
-}
-
-@media (min-width: 26.25rem) and (max-width: 31.1875rem) and (min-height: 41rem) {
+   normal flowing layout above. Bands: 900 and up, 768 to 899, 600 to 767, 500 to 599,
+   420 to 499, 380 to 419, under 380. */
+@media (min-width: 56.25rem) and (min-height: 43.75rem) {
   .stage { position: sticky; min-height: 31.5rem; }
   .stages { --stack-rest: 10rem; }
 }
 
-@media (min-width: 23.75rem) and (max-width: 26.1875rem) and (min-height: 44rem) {
-  .stage { position: sticky; min-height: 34.5rem; }
+@media (min-width: 48rem) and (max-width: 56.1875rem) and (min-height: 43.75rem) {
+  .stage { position: sticky; min-height: 32.5rem; }
   .stages { --stack-rest: 10rem; }
 }
 
-@media (max-width: 23.6875rem) and (min-height: 50rem) {
-  .stage { position: sticky; min-height: 40rem; }
+@media (min-width: 37.5rem) and (max-width: 47.9375rem) and (min-height: 42.5rem) {
+  .stage { position: sticky; min-height: 33rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (min-width: 31.25rem) and (max-width: 37.4375rem) and (min-height: 44.25rem) {
+  .stage { position: sticky; min-height: 35rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (min-width: 26.25rem) and (max-width: 31.1875rem) and (min-height: 49rem) {
+  .stage { position: sticky; min-height: 39.5rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (min-width: 23.75rem) and (max-width: 26.1875rem) and (min-height: 52.5rem) {
+  .stage { position: sticky; min-height: 43rem; }
+  .stages { --stack-rest: 10rem; }
+}
+
+@media (max-width: 23.6875rem) and (min-height: 58rem) {
+  .stage { position: sticky; min-height: 48.5rem; }
   .stages { --stack-rest: 10rem; }
 }
 
 .stage__n {
   font-family: var(--font-display);
-  font-weight: var(--wt-m);
-  font-size: var(--text-stat);
+  font-weight: 400;              /* lighter than the 600 title */
+  font-size: var(--step-num);
   line-height: 1;
   letter-spacing: var(--track-m);
 }
 
 .stage__label {
   display: block;
-  margin-bottom: var(--space-2);
-  font-size: var(--text-small);
+  margin-bottom: var(--space-3);
+  font-size: var(--step-label);
+  line-height: 1.4;
   color: var(--fg-muted);
 }
 
 .stage h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  font-size: var(--step-title);
   font-weight: var(--wt-l);
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: var(--track-l);
 }
 
 .stage__subtitle {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-3) 0 0;
+  font-size: var(--step-summary);
   font-weight: 500;
+  line-height: 1.5;
 }
 
 .stage__body>p {
+  margin: 0;
+  font-size: var(--step-desc);
+  line-height: 1.55;
   color: var(--fg-muted);
 }
 
 .tags {
-  margin: var(--space-4) 0 0;
+  margin: var(--space-5) 0 0;
   padding: 0;
   list-style: none;
-  font-size: var(--text-small);
-  line-height: 1.7;
+  font-size: var(--step-tags);
+  line-height: 1.95;
 }
 
 .tags li {
@@ -1356,7 +1388,7 @@ select:focus-visible {
 .tags li:not(:last-child)::after {
   content: "\00B7";
   content: "\00B7" / "";
-  margin-inline: 0.55em;
+  margin-inline: 0.8em;
   color: var(--fg-muted);
 }
 
