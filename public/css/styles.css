@@ -135,6 +135,7 @@
 
   /* Shape: 0 for sections and panels, 6px for buttons and inputs, nothing else */
   --radius-ui: 6px;
+  --radius-panel: 24px;      /* the services menu surface (section 07), 16px under 48rem */
 
   /* Motion */
   --dur-ui: 150ms;
@@ -1356,10 +1357,28 @@ select:focus-visible {
    -------------------------------------------------------------------------- */
 
 
+/* The services menu is a flat, rounded surface so the section has a visible edge.
+   Surface, border and radius live on this one wrapper (not on the panels), so the
+   stacked, constant-height panels inside are untouched. The wrap gutter keeps a side
+   margin, so the corners always show. --paper plus the standard hairline: no new colour. */
+.tabs-menu {
+  margin-top: var(--space-8);
+  padding: var(--space-5) clamp(var(--space-5), 3.5vw, var(--space-7)) var(--space-6);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+}
+
+@media (max-width: 47.9375rem) {
+  .tabs-menu {
+    --radius-panel: 16px;
+    padding: var(--space-4) var(--space-4) var(--space-5);
+  }
+}
+
 .tabs-nav {
   display: flex;
   gap: var(--space-6);
-  margin-top: var(--space-8);
   border-bottom: 1px solid var(--hairline);
 }
 
