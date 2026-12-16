@@ -1480,7 +1480,7 @@ select:focus-visible {
   .hub {
     display: block;
     margin-top: var(--space-8);
-    padding: var(--space-7) var(--space-6);
+    padding: var(--space-7) var(--space-6) var(--space-6);   /* a little less below: the bottom cards sit lower in the stage than the top card sits high */
     background: var(--tint-panel);
     border-radius: var(--radius-panel);
   }
