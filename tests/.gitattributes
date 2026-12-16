@@ -1,0 +1,3 @@
+# Keep these byte-for-byte as written: the shell runners must stay LF (CRLF breaks bash on Windows).
+* text=auto eol=lf
+*.sh text eol=lf
