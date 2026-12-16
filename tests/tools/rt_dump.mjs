@@ -1,0 +1,13 @@
+import { BASE, PORT, CHROME, EDGE, OUT, SITE_DIR, TESTS } from './lib/env.mjs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import puppeteer from 'puppeteer-core';
+const [,, file, w] = process.argv;
+const b=await puppeteer.launch({executablePath:CHROME,headless:'new',args:['--allow-file-access-from-files']});
+const p=await b.newPage(); await p.setViewport({width:+w||1440,height:900});
+p.on('pageerror',e=>console.log('PAGEERROR',e.message));
+await p.goto(pathToFileURL(path.join(TESTS,'dom',file)).href,{waitUntil:'load'});
+await p.waitForSelector('#jsresult',{timeout:30000}).catch(()=>{});
+const t=await p.evaluate(()=>{const r=document.getElementById('jsresult');return r?r.textContent:'NO RESULT'});
+const L=t.split('\n');console.log(L.filter(l=>l.startsWith('FAIL')||l.startsWith('NO')).join('\n'));console.log('PASS',L.filter(l=>l.startsWith('PASS')).length,'FAIL',L.filter(l=>l.startsWith('FAIL')).length);
+await b.close();

@@ -1,0 +1,10 @@
+# generated or downloaded by the harnesses; never commit these
+node_modules/
+.out/
+# pages built from public/index.html by dom/rebuild.py (they embed the whole site, so they go stale)
+dom/jsapp.html
+dom/tabapp.html
+dom/t5app.html
+dom/t6app.html
+dom/ioapp.html
+dom/ov5.html

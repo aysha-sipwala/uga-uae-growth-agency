@@ -1,0 +1,113 @@
+# Browser tests for the UAE Growth Agency site
+
+These are the harnesses used to verify every ticket from Ticket 16 onward (some are older).
+They are **not part of the deployed site** (Render serves only `public/`). They live here so
+they are versioned with the site and survive a fresh clone.
+
+Nothing in this folder depends on where the repo is checked out: paths are worked out from
+the files' own locations, and the browsers are looked up or taken from the environment.
+
+## Install
+
+```
+cd tests
+npm ci          # installs the pinned puppeteer-core 26.1.0 and lighthouse 13.8.0 from package-lock.json
+```
+
+You also need Python 3 (static server and `dom/rebuild.py`), Git Bash or another bash (the
+`.sh` runners), and Chrome or Chromium. Edge is optional: `kb2`, `icontest` and the `dom/`
+suites use it when present (the recorded baselines were taken that way) and fall back to Chrome.
+Developed on Node 26.13.1; older Node versions are untested.
+
+Environment variables (all optional):
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `SITE_DIR` | folder to test as the site root | `<repo>/public` |
+| `PORT` | port of the static server | `5703` |
+| `BASE_URL` | full URL, overrides `PORT` | `http://127.0.0.1:5703/` |
+| `CHROME_PATH` | Chrome/Chromium executable | first one found |
+| `EDGE_PATH` | Edge executable | Edge if found, else Chrome |
+
+## Run
+
+1. Serve the site (a separate terminal), from the repo root:
+   `python -m http.server 5703 --bind 127.0.0.1 --directory public`
+   To test a different checkout, serve its `public/` and pass the same folder as `SITE_DIR`.
+2. Run one suite: `node tests/tools/t16.mjs` (or any `.mjs` below). Each prints `PASS`/`FAIL`
+   lines and ends with a count. Results and screenshots go to `tests/.out/` (git-ignored).
+3. Or everything: `bash tests/run17a.sh` (about 20 minutes; output in `tests/.out/17a/`).
+   `run17b.sh` adds the suites that only exist for the hero-consolidate-form branch.
+
+Two environment switches change what a suite does: `FONTS=block node tools/stacktest.mjs` and
+`FONTS=block node tools/hovertest.mjs` re-run with the web fonts blocked (fallback fonts).
+
+### The in-page ("dump-dom") suites, `tests/dom/`
+
+These run inside copies of the real page. **The `*app.html` pages are generated from
+`public/index.html` by `dom/rebuild.py` and are git-ignored**: run it after every change to
+`public/` and every branch switch, or the suites test a stale page.
+
+```
+python tests/dom/rebuild.py        # builds jsapp, tabapp, t5app, t6app, ioapp, ov5 .html
+bash tests/dom/t15_dump.sh         # runs them all (headless Edge, 15 s virtual time each)
+```
+
+The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783.html`,
+`ov5h.html`) just wrap a generated page in an iframe of a fixed width; they are committed.
+
+## What each one covers
+
+| Suite | Covers | Applies to |
+|---|---|---|
+| `tools/t16.mjs` | Trusted-by marquee, chips, count-up numbers, `?dev` and reduced-motion rows | Ticket 16 and later |
+| `tools/t16_rm.mjs` | The static-row sweep (every 4px, 320 to 1440, reduced motion and `?dev`) | Ticket 16 and later |
+| `tools/t14c_ovf.mjs` | The 2px overflow sweep (every 2px, 320 to 1440), loaded and with fonts blocked | all |
+| `tools/stacktest.mjs` | Section 05 stacking cards (geometry, stacking, reduced motion) | all |
+| `tools/hovertest.mjs` | Section 07 hover-to-switch services menu (about 5 minutes) | all |
+| `tools/t10.mjs` | Section 07 services menu surface and padding | all |
+| `tools/icontest.mjs` | Icon sprite, sizes, alignment, licence, no overflow | all |
+| `tools/kb2.mjs` | Keyboard walkthrough: tab order, focus rings, menu, tabs, picker, every form outcome (network mocked, no email is sent) | master and the pain branches (two forms) |
+| `tools/kb2.one-card.mjs` | Same, for the page with one form | hero-consolidate-form |
+| `tools/pain_test.mjs` | Section 03 pain card | pain-section-balance and later |
+| `tools/blueprint_test.mjs` | Blueprint CTAs: target, focus, smooth or instant scroll | hero-consolidate-form |
+| `tools/bg_test.mjs`, `hero_contrast.mjs`, `cls5.mjs` | Hero background rules, text contrast across the animation, CLS at 5 widths | hero-consolidate-form |
+| `tools/t15_lh.sh <port> <label>` | Lighthouse: 1 desktop and 3 mobile runs, summary with CLS, LCP, TBT | all |
+| `tools/lcpel.mjs <label>` | Which element was the LCP, from those Lighthouse runs | all |
+| `tools/rt_dump.mjs <page.html> <width>` | Runs a built `dom/*app.html` page in real Chrome (real time) | all |
+| `dom/t5test.js` (`t5app`) | Picker, case studies, industries | all |
+| `dom/t6test.js` (`t6app`, `t6h783`, `t6h375`) | Process, CTA form styling, finale, footer, WhatsApp button, mobile sticky bar | all |
+| `dom/tabtest.js` (`tabapp`) | Services tab ARIA and keyboard behaviour | all |
+| `dom/jstest2.js` (`jsharness`) | Menu, services tabs, picker, honest form outcomes | all |
+| `dom/iotest.js` (`ioapp`, `ioh375`) | Mobile sticky bar and WhatsApp hiding while a form card is on screen | all |
+| `dom/ovmeasure.js` (`ov5h`) | Page overflow at 320, 360, 390, 768, 1024, 1440 | all |
+
+`dom/jstest.js` is an older copy of the form-handler checks; no runner uses it.
+
+## One form card or two (read this before editing a test)
+
+The mobile sticky-bar observer watches every `.formcard`. On master, pain-section-balance and
+Ticket 16 the page has **two** (hero form and final form); on hero-consolidate-form it has
+**one**. Several expectations track that: the observer target count and the "both in view"
+case (`iotest.js`), the hero-form runs (`kb2.mjs`), the hero comparison and "hero form hides
+the bar" checks (`t6test.js`), the picker CTA target `#blueprint` or `#blueprint-form`
+(`t5test.js`), and the hero-form drive in `jstest2.js`. Each has a `*.one-card.*` variant.
+`rebuild.py` picks the variant by looking for `id="hero-form"` in `index.html`, and
+`run17a.sh` does the same for kb2. **If the page's form count changes again, update the matching
+variant in the same commit.** Stale expectations here already hid a real problem once.
+
+`dom/iostub.js` replaces `IntersectionObserver` so the test can fire entries by hand. Because
+the count-up (Ticket 16) also creates an observer, the stub records only the one that watches a
+`.formcard`. Before that fix, `ioapp` and `ioh375` reported 0 tests while looking green. A healthy
+run reports a real count (see the notes in each commit message), never `PASS 0 FAIL 0`.
+
+## Known quirks
+
+- A few timing-sensitive checks can fail in the Edge dump-dom runs (picker colours in `t5app`,
+  "active panel is tabbable" in `tabapp`, the crossfade frame test in `hovertest`). Re-run, and
+  confirm in real Chrome with `node tests/tools/rt_dump.mjs t5app.html 1440` before calling it a defect.
+- `t6h375` reports a few IntersectionObserver-only failures (the real observer does not fire in the
+  virtual-time run); `ioh375` covers the same logic with the stub.
+- `kb2` has one standing flag, "every tab stop shows a focus ring ... BODY" (the walk wraps through
+  `<body>`; not a defect).
+- With `?dev`, the nav dev tags overflow at about 149 widths in `t16_rm`; this also happens on master.
