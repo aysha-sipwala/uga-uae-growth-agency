@@ -168,45 +168,49 @@
           <p class="trust__label" id="trust-label">Trusted by:</p>
           <!--
             Trusted-by carousel (CSS only, see styles.css section 10).
-            Four copies of the same five items sit in one track that slides left by
+            Four copies of the same five slots sit in one track that slides left by
             exactly half its width, so the loop has no jump. Only the first copy is
-            read by screen readers; the other three are aria-hidden.
-            PLACEHOLDER: each slot below is a text label until the client supplies its
-            logo file. To swap one in, replace the label text with
-            <img src="img/trust/FILE" alt="LABEL" height="36"> in ALL four copies
-            (alt text = the label). File names are listed in PLACEHOLDERS.md. Never
-            draw or recolour a badge: use the official file at its own colours, and
-            only a badge the client is entitled to show.
+            read by screen readers; the other three are aria-hidden and their images
+            have alt="" so nothing can be read four times.
+            Every slot has a fixed width, so a logo can never change the track width.
+            Each slot is an <img> plus its text label. The label stays hidden unless
+            the file fails to load (onerror adds .is-missing to the slot), so a
+            missing logo shows its name, never a broken-image icon.
+            PLACEHOLDER: public/img/trust/ holds no logo files yet. Until the client
+            supplies the five official files (see PLACEHOLDERS.md and the README in
+            that folder), every slot shows its text label. Never draw, trace or
+            recolour a badge, and only show one the client is entitled to show. When
+            a real file is in place, delete that slot's data-placeholder attribute.
           -->
           <div class="trust__marquee" role="group" aria-labelledby="trust-label" tabindex="0">
             <div class="trust__track">
               <ul class="trust__set">
-                <li class="trust__logo" data-placeholder="logo: google-partner.svg">Google Partner</li>
-                <li class="trust__logo" data-placeholder="logo: meta-certified.svg">Meta Certified</li>
-                <li class="trust__logo" data-placeholder="logo: hubspot-platinum.svg">HubSpot Platinum</li>
-                <li class="trust__logo" data-placeholder="logo: clutch-5-rating.svg">Clutch 5.0 rating</li>
-                <li class="trust__logo" data-placeholder="logo: trustpilot-verified.svg">Trustpilot verified</li>
+                <li class="trust__logo" data-placeholder="logo file missing: google-partner.svg"><img src="img/trust/google-partner.svg" alt="Google Partner" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Google Partner</span></li>
+                <li class="trust__logo" data-placeholder="logo file missing: meta-certified.svg"><img src="img/trust/meta-certified.svg" alt="Meta Certified" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Meta Certified</span></li>
+                <li class="trust__logo" data-placeholder="logo file missing: hubspot-platinum.svg"><img src="img/trust/hubspot-platinum.svg" alt="HubSpot Platinum" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">HubSpot Platinum</span></li>
+                <li class="trust__logo" data-placeholder="logo file missing: clutch-5-rating.svg"><img src="img/trust/clutch-5-rating.svg" alt="Clutch 5.0 rating" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Clutch 5.0 rating</span></li>
+                <li class="trust__logo" data-placeholder="logo file missing: trustpilot-verified.svg"><img src="img/trust/trustpilot-verified.svg" alt="Trustpilot verified" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Trustpilot verified</span></li>
               </ul>
               <ul class="trust__set" aria-hidden="true">
-                <li class="trust__logo">Google Partner</li>
-                <li class="trust__logo">Meta Certified</li>
-                <li class="trust__logo">HubSpot Platinum</li>
-                <li class="trust__logo">Clutch 5.0 rating</li>
-                <li class="trust__logo">Trustpilot verified</li>
+                <li class="trust__logo"><img src="img/trust/google-partner.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Google Partner</span></li>
+                <li class="trust__logo"><img src="img/trust/meta-certified.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Meta Certified</span></li>
+                <li class="trust__logo"><img src="img/trust/hubspot-platinum.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">HubSpot Platinum</span></li>
+                <li class="trust__logo"><img src="img/trust/clutch-5-rating.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Clutch 5.0 rating</span></li>
+                <li class="trust__logo"><img src="img/trust/trustpilot-verified.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Trustpilot verified</span></li>
               </ul>
               <ul class="trust__set" aria-hidden="true">
-                <li class="trust__logo">Google Partner</li>
-                <li class="trust__logo">Meta Certified</li>
-                <li class="trust__logo">HubSpot Platinum</li>
-                <li class="trust__logo">Clutch 5.0 rating</li>
-                <li class="trust__logo">Trustpilot verified</li>
+                <li class="trust__logo"><img src="img/trust/google-partner.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Google Partner</span></li>
+                <li class="trust__logo"><img src="img/trust/meta-certified.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Meta Certified</span></li>
+                <li class="trust__logo"><img src="img/trust/hubspot-platinum.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">HubSpot Platinum</span></li>
+                <li class="trust__logo"><img src="img/trust/clutch-5-rating.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Clutch 5.0 rating</span></li>
+                <li class="trust__logo"><img src="img/trust/trustpilot-verified.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Trustpilot verified</span></li>
               </ul>
               <ul class="trust__set" aria-hidden="true">
-                <li class="trust__logo">Google Partner</li>
-                <li class="trust__logo">Meta Certified</li>
-                <li class="trust__logo">HubSpot Platinum</li>
-                <li class="trust__logo">Clutch 5.0 rating</li>
-                <li class="trust__logo">Trustpilot verified</li>
+                <li class="trust__logo"><img src="img/trust/google-partner.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Google Partner</span></li>
+                <li class="trust__logo"><img src="img/trust/meta-certified.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Meta Certified</span></li>
+                <li class="trust__logo"><img src="img/trust/hubspot-platinum.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">HubSpot Platinum</span></li>
+                <li class="trust__logo"><img src="img/trust/clutch-5-rating.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Clutch 5.0 rating</span></li>
+                <li class="trust__logo"><img src="img/trust/trustpilot-verified.svg" alt="" onerror="this.parentNode.classList.add('is-missing')"><span class="trust__text">Trustpilot verified</span></li>
               </ul>
             </div>
           </div>
