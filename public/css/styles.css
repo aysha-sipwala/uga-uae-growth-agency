@@ -1316,11 +1316,30 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   11. Section 03, UAE pain. Headline left, market text right, then a two-column
-       ledger of six pains separated by hairlines. No cards, no icons.
+   11. Section 03, UAE pain. The headline, market text and punchline are one column
+       inside a paper card (the same recipe as the growth step cards and the
+       services menu: paper, 1px --hairline, --radius-panel, --step-pad). One column
+       because the punchline must stay after the text in reading order, so it cannot
+       sit under the headline in a second column. Then a two-column ledger of six
+       pains separated by hairlines (no cards, no icons).
    -------------------------------------------------------------------------- */
 .pain__intro {
-  align-items: start;
+  padding: var(--step-pad);
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+}
+
+/* From 56rem the card stops at 56rem and sits left, so the text inside fills it and
+   the spare room is outside the card, not inside it */
+@media (min-width: 56rem) {
+  .pain__intro {
+    max-width: 56rem;
+  }
+}
+
+.pain__intro h2 {
+  margin-bottom: var(--space-6);
 }
 
 .pain__text p:first-child {
