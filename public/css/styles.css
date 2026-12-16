@@ -89,6 +89,11 @@
   --hairline-strong: rgba(20, 33, 61, 0.55);
   --hairline-on-navy: rgba(255, 255, 255, 0.18);
 
+  /* Elevation and tint for the hub diagram in section 04 (all navy at low alpha, no new hue) */
+  --tint-panel: rgba(20, 33, 61, 0.06);      /* the soft panel the cards float on: navy at 6% */
+  --shadow-card: 0 1px 2px rgba(20, 33, 61, 0.06), 0 8px 20px rgba(20, 33, 61, 0.08);        /* resting card: navy at 6% and 8% */
+  --shadow-card-lift: 0 2px 4px rgba(20, 33, 61, 0.08), 0 16px 36px rgba(20, 33, 61, 0.18);  /* hovered card: navy at 8% and 18% */
+
   /* The one exception to the palette (approved): a muted red used ONLY for form
      error messages and error borders. 6.6:1 on white, 6.0:1 on paper. */
   --error: #B42318;
@@ -1460,6 +1465,216 @@ select:focus-visible {
   content: "/" / "";
   margin-inline: 0.4em;
   color: var(--fg-muted);
+}
+
+/* Hub diagram, end of section 04. A decorative panel (aria-hidden, no tab stops, no script) shown
+   from 64rem, where the cards have room. Cards float on a soft tinted panel: elevation instead of
+   an outline, a dashed orbit and thin connectors behind them. Everything is at full emphasis at
+   rest; the hover emphasis below is for a fine pointer only. The stage keeps a fixed 9:5 shape,
+   so nothing moves when fonts load. */
+.hub {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .hub {
+    display: block;
+    margin-top: var(--space-8);
+    padding: var(--space-7) var(--space-6);
+    background: var(--tint-panel);
+    border-radius: var(--radius-panel);
+  }
+}
+
+.hub__stage {
+  position: relative;
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  aspect-ratio: 9 / 5;
+}
+
+.hub__links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hub__orbit,
+.hub__line {
+  fill: none;
+  stroke: var(--hairline-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.hub__orbit {
+  stroke-dasharray: 7 6;
+}
+
+.hub__core,
+.hub__card {
+  position: absolute;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.hub__core {
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 9.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: var(--wt-heading);
+  line-height: 1.2;
+  letter-spacing: var(--track-m);
+  text-align: center;
+}
+
+/* The small amber accent under the wordmark */
+.hub__core::after {
+  content: "";
+  width: 1.5rem;
+  height: 3px;
+  margin-top: var(--space-2);
+  border-radius: 2px;
+  background: var(--amber);
+}
+
+.hub__card {
+  top: var(--y);
+  left: var(--x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 14rem;
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-panel);
+  translate: -50% -50%;
+  text-align: center;
+}
+
+.hub__tile {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  background: var(--paper);
+}
+
+.hub__tile svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* Plain shapes: navy outline or fill, one small amber part */
+.hub__g,
+.hub__as {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hub__g {
+  stroke: var(--navy);
+}
+
+.hub__f {
+  fill: var(--navy);
+}
+
+.hub__a {
+  fill: var(--amber);
+}
+
+.hub__as {
+  stroke: var(--amber);
+  stroke-width: 2.5;
+}
+
+.hub__label {
+  color: var(--navy);
+  font-size: var(--text-small);
+  font-weight: var(--wt-strong);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.hub__desc {
+  color: var(--fg-muted);
+  font-size: 0.6875rem;
+  font-weight: var(--wt-strong);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hub__card,
+  .hub__label,
+  .hub__tile,
+  .hub__a,
+  .hub__as,
+  .hub__line {
+    transition: box-shadow var(--dur-ui) var(--ease), transform var(--dur-ui) var(--ease), background-color var(--dur-ui) var(--ease),
+      color var(--dur-ui) var(--ease), fill var(--dur-ui) var(--ease), stroke var(--dur-ui) var(--ease),
+      stroke-width var(--dur-ui) var(--ease);
+  }
+
+  /* The others recede with solid colours, not opacity (opacity would let the orbit and the
+     connectors show through the cards): flat paper fill, no shadow, muted label. Their text
+     stays at 5.4:1 or better. */
+  .hub:has(.hub__card:hover) .hub__card:not(:hover) {
+    background: var(--paper);
+    box-shadow: none;
+  }
+
+  .hub:has(.hub__card:hover) .hub__card:not(:hover) .hub__label {
+    color: var(--fg-muted);
+  }
+
+  .hub:has(.hub__card:hover) .hub__card:not(:hover) .hub__tile {
+    background: var(--white);
+  }
+
+  .hub__card:hover {
+    box-shadow: var(--shadow-card-lift);
+    transform: translateY(-4px);
+  }
+
+  .hub__card:hover .hub__tile {
+    background: var(--amber);
+  }
+
+  .hub__card:hover .hub__a {
+    fill: var(--white);
+  }
+
+  .hub__card:hover .hub__as {
+    stroke: var(--white);
+  }
+
+  .hub:has(.hub__card--1:hover) .hub__line--1,
+  .hub:has(.hub__card--2:hover) .hub__line--2,
+  .hub:has(.hub__card--3:hover) .hub__line--3,
+  .hub:has(.hub__card--4:hover) .hub__line--4,
+  .hub:has(.hub__card--5:hover) .hub__line--5 {
+    stroke: var(--navy);
+    stroke-width: 2;
+  }
 }
 
 /* --------------------------------------------------------------------------
