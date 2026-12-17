@@ -1168,6 +1168,21 @@ select:focus-visible {
   border-top: 1px solid var(--hairline);
 }
 
+/* Below 48rem the stats are two columns, which would leave the fifth alone on the last
+   row. It takes the full row instead, number and label side by side on one baseline. */
+@media (max-width: 47.9375rem) {
+  .trust__stats li:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    column-gap: var(--space-3);
+  }
+
+  .trust__stats li:last-child .stat__label {
+    margin-top: 0;
+  }
+}
+
 .stat__num {
   display: block;
   font-family: var(--font-heading);
