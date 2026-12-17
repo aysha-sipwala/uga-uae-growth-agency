@@ -83,6 +83,7 @@
   --hairline: rgba(20, 33, 61, 0.14);
   --amber: #FCA311;
   --amber-deep: #E3930F;
+  --amber-text: #9F6302;    /* amber hue darkened for text and icons on --paper and --white: 4.52:1 on paper, 4.93:1 on white (approved addition) */
   --on-navy-muted: rgba(255, 255, 255, 0.72);
 
   /* Derived additions (approved): input borders need 3:1 non-text contrast,
@@ -308,11 +309,6 @@ b {
 
 button {
   font-family: inherit;
-}
-
-/* Inside a heading the emphasis keeps the heading weight. */
-.pain__challenge strong {
-  font-weight: var(--wt-heading);
 }
 
 small {
@@ -1301,12 +1297,11 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   11. Section 03, UAE pain. The headline, market text and punchline are one column
-       inside a paper card (the same recipe as the growth step cards and the
-       services menu: paper, 1px --hairline, --radius-panel, --step-pad). One column
-       because the punchline must stay after the text in reading order, so it cannot
-       sit under the headline in a second column. Then a two-column ledger of six
-       pains separated by hairlines (no cards, no icons).
+   11. Section 03, UAE market. One rounded paper card (the same recipe as the growth
+       step cards and the services menu: paper, 1px --hairline, --radius-panel,
+       --step-pad). Inside: eyebrow, headline, intro, four small white cards in a
+       2 x 2 grid (one column below 48rem) and a full-width amber panel. The cards are
+       not links. Then a two-column ledger of six pains separated by hairlines.
    -------------------------------------------------------------------------- */
 .pain__intro {
   padding: var(--step-pad);
@@ -1315,96 +1310,163 @@ select:focus-visible {
   border-radius: var(--radius-panel);
 }
 
-/* From 56rem the card stops at 56rem and sits left, so the text inside fills it and
-   the spare room is outside the card, not inside it */
+/* From 56rem the card stops at 56rem and sits left; from 64.0625rem it fills the container */
 @media (min-width: 56rem) {
   .pain__intro {
     max-width: 56rem;
   }
 }
 
-.pain__intro h2 {
-  margin-bottom: var(--space-6);
+@media (min-width: 64.0625rem) {
+  .pain__intro {
+    max-width: none;
+  }
 }
 
-.pain__text p:first-child {
+/* Eyebrow: sentence case in the HTML, uppercase here. Same small-label recipe as the hub
+   descriptions (0.08em tracking). --amber-text is 4.52:1 on the paper card. */
+.pain__eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--amber-text);
+  font-size: var(--text-small);
+  font-weight: var(--wt-strong);
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.pain__intro h2 {
+  margin-bottom: var(--space-4);
+  text-wrap: balance;
+}
+
+.pain__lede {
+  max-width: 33em;
+  margin: 0;
   font-size: var(--text-lede);
   line-height: 1.55;
 }
 
-/* The punchline in the display face. */
+.pain__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .pain__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+.pain__card {
+  padding: var(--space-5);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-ui);
+  box-shadow: var(--shadow-card);
+}
+
+.pain__icon {
+  margin-bottom: var(--space-4);
+  color: var(--amber-text);
+}
+
+.pain__card h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--wt-heading);
+  line-height: 1.25;
+  letter-spacing: var(--track-m);
+}
+
+.pain__card p {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+/* Hover (cards only, fine pointer only): the card lifts 4px, its shadow goes from
+   --shadow-card to --shadow-card-lift and its border from --hairline to --hairline-strong;
+   the icon makes one small move. transform and box-shadow (plus the border colour) only,
+   at --dur-ui / --ease; the other cards are not touched (no opacity, no dimming). With
+   reduced motion the lift and the icon move are not applied at all, and the global
+   rule at the end of this file cuts the remaining transitions to 0.01ms. */
+@media (hover: hover) and (pointer: fine) {
+  .pain__card {
+    transition: transform var(--dur-ui) var(--ease), box-shadow var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+  }
+
+  .pain__icon {
+    transition: transform var(--dur-ui) var(--ease);
+  }
+
+  .pain__card:hover {
+    border-color: var(--hairline-strong);
+    box-shadow: var(--shadow-card-lift);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pain__card:hover {
+    transform: translateY(-4px);
+  }
+
+  .pain__card:hover .pain__icon--megaphone {
+    transform: rotate(-8deg);
+  }
+
+  .pain__card:hover .pain__icon--trend {
+    transform: translate(2px, -2px);
+  }
+
+  .pain__card:hover .pain__icon--users {
+    transform: scale(1.1);
+  }
+
+  .pain__card:hover .pain__icon--bolt {
+    transform: scale(1.12);
+  }
+}
+
+/* The real challenge: full-width amber panel, navy text, small label above the statement.
+   Navy on --amber is 7.90:1. Nothing animates here. */
 .pain__challenge {
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  background: var(--amber);
+  color: var(--navy);
+  border-radius: var(--radius-ui);
+}
+
+@media (min-width: 48rem) {
+  .pain__challenge {
+    padding: var(--space-6);
+  }
+}
+
+.pain__challenge-label {
+  margin: 0 0 var(--space-2);
+  color: var(--navy);
+  font-size: 0.8125rem;
+  font-weight: var(--wt-strong);
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.pain__challenge-text {
+  margin: 0;
   font-family: var(--font-heading);
   font-weight: var(--wt-heading);
   font-size: clamp(1.375rem, 2.2vw, 1.875rem);
   line-height: 1.25;
   letter-spacing: var(--track-m);
   text-wrap: balance;
-}
-
-/* Above 1024px (min-width 64.0625rem, so 1024 and below are
-   untouched) the card fills the container. The headline spans the card; the text
-   below it is two columns: the market paragraph on the left at its existing line
-   length (33em at the 1.25rem lede size = 41.25rem), the punchline on the right. The punchline column never gets narrower than 16rem, so
-   between 1025px and about 1215px the paragraph column gives way and the lines get shorter;
-   from about 1216px up the paragraph is exactly 41.25rem.
-   .pain__text is display: contents so its two paragraphs become grid items of the card;
-   the HTML order (headline, paragraph, punchline) is not changed. */
-@media (min-width: 64.0625rem) {
-  .pain__intro {
-    max-width: none;
-    display: grid;
-    grid-template-columns: minmax(0, 41.25rem) minmax(16rem, 1fr);
-    column-gap: var(--space-8);
-    align-items: start;
-  }
-
-  .pain__intro h2 {
-    grid-column: 1 / -1;
-  }
-
-  .pain__text {
-    display: contents;
-  }
-
-  .pain__text p:first-child {
-    grid-column: 1;
-    margin-bottom: 0;
-    align-self: end;
-    align-self: last baseline;
-  }
-
-  /* The punchline closes the paragraph: its last line shares a baseline with the
-     paragraph's last line (bottom edge where last baseline is not supported), and
-     the column ends at the card's inner padding. The amber bar above it is the
-     hub centre's accent (1.5rem x 3px, 2px radius, --amber, --space-2 gap). */
-  .pain__challenge {
-    grid-column: 2;
-    margin-top: 0;
-    margin-bottom: 0;
-    align-self: end;
-    align-self: last baseline;
-  }
-
-  .pain__challenge::before {
-    content: "";
-    display: block;
-    width: 1.5rem;
-    height: 3px;
-    margin-bottom: var(--space-2);
-    border-radius: 2px;
-    background: var(--amber);
-  }
-}
-
-/* With the room of 1280px and up the punchline fills its column instead of being
-   balanced into a narrow block, so its lines end near the card's inner padding. Below
-   that, balance stays: it keeps the last line from being one word in the narrow column. */
-@media (min-width: 80rem) {
-  .pain__challenge {
-    text-wrap: pretty;
-  }
 }
 
 .pain__question {
