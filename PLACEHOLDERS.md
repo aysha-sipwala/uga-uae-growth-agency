@@ -13,7 +13,7 @@ Each item is marked four ways: an HTML or JS comment `PLACEHOLDER:` next to it, 
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
 - Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-Last updated: the Trusted by strip was removed on the user's request (branch remove-trust-strip, stacked on hero-photo), so the five trusted-by logo rows are gone: 9 open placeholders plus 2 to confirm. The icon sprite lost its `i-check` symbol (only the strip used it), the strip markup is 53 lines shorter, so every `index.html` number below was re-checked against the file; `main.js` lines moved up by 14. `public/img/trust/` still holds only its README; nothing in the page requests it any more. Older history notes were dropped to keep this line short (they are in git).
+Last updated: the Trusted by strip was removed on the user's request (branch remove-trust-strip, stacked on hero-photo), so the five trusted-by logo rows are gone: 9 open placeholders plus 2 to confirm. The icon sprite lost its `i-check` symbol (only the strip used it), the strip markup is 53 lines shorter, so every `index.html` number below was re-checked against the file; `main.js` lines moved up by 14. `public/img/trust/` (README only) was deleted with the user's approval; nothing in the page requested it any more. Older history notes were dropped to keep this line short (they are in git).
 
 ## Open placeholders (9)
 
