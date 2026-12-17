@@ -78,6 +78,7 @@
   --paper: #F5F5F5;
   --alabaster: #E5E5E5;
   --navy: #14213D;
+  --midnight: #0B1220;    /* Deep Midnight: the brand black (approved addition), used for the hero photo overlay and the hero's dark areas */
   --navy-muted: #5A6477;
   --hairline: rgba(20, 33, 61, 0.14);
   --amber: #FCA311;
@@ -932,7 +933,7 @@ select:focus-visible {
       sequence (headline, copy, form: 500ms total), disabled for reduced motion.
    -------------------------------------------------------------------------- */
 .hero {
-  --section-pad: clamp(28px, 3.2vw, 44px);   /* the stats row below must clear a 1080p fold */
+  --section-pad: clamp(40px, 5vw, 72px);   /* a photo hero needs more air than the plain one (was 28 to 44px) */
 }
 
 .hero__grid {
@@ -972,6 +973,128 @@ select:focus-visible {
 
 .hero__note strong {
   color: var(--fg);
+}
+
+/* --------------------------------------------------------------------------
+   9b. Hero as a full-bleed photo. UI only: the markup, copy and form are unchanged
+       apart from the <picture> in .hero__copy. The photo is decorative (alt="").
+       Above 64rem: the photo fills the whole section (the section is the containing
+       block), copy left, form card right. At 64rem and below: the photo sits behind the
+       copy block only (.hero__copy is the containing block, reaching the viewport edges
+       through the gutter), and the form card sits below it on --midnight.
+       Everything over the photo is white; amber is only the accent bar and the CTA.
+   -------------------------------------------------------------------------- */
+.hero {
+  --section-bg: var(--midnight);
+  --fg: var(--white);
+  --fg-muted: var(--on-navy-muted);
+  --rule: var(--hairline-on-navy);
+  --ring-inner: transparent;
+  position: relative;
+  isolation: isolate;
+  color: var(--fg);
+}
+
+.hero__photo {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  overflow: hidden;
+}
+
+.hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+/* The overlay: --midnight over the photo, darkest where the text sits */
+.hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The short amber bar above the headline (same bar as the section 05 step marker) */
+.hero h1::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: var(--space-5);
+  border-radius: 2px;
+  background: var(--amber);
+}
+
+/* A translucent panel behind the supporting line */
+.hero__supporting {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-ui);
+  background: rgba(11, 18, 32, 0.6);
+  background: color-mix(in srgb, var(--midnight) 60%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--white);
+}
+
+.hero__note {
+  border-top-color: var(--hairline-on-navy);
+}
+
+/* The primary CTA in the hero is a pill; amber fill and navy text stay */
+.hero__actions .btn--primary {
+  border-radius: 999px;
+  padding-inline: 1.75em;
+}
+
+/* The form card is a white panel, so everything inside keeps the light-surface tokens */
+.hero .formcard {
+  --fg: var(--navy);
+  --fg-muted: var(--navy-muted);
+  --rule: var(--hairline);
+  --ring-inner: var(--navy);
+  color: var(--fg);
+  border-radius: var(--radius-panel);
+}
+
+@media (min-width: 64.0625rem) {
+  .hero__photo {
+    inset: 0;
+  }
+
+  .hero__photo::after {
+    background:
+      linear-gradient(90deg, rgba(11, 18, 32, 0.76) 0%, rgba(11, 18, 32, 0.6) 45%, rgba(11, 18, 32, 0.24) 100%);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--midnight) 76%, transparent) 0%, color-mix(in srgb, var(--midnight) 60%, transparent) 45%, color-mix(in srgb, var(--midnight) 24%, transparent) 100%);
+  }
+
+  .hero__grid {
+    align-items: center;
+  }
+}
+
+@media (max-width: 64rem) {
+  .hero__copy {
+    position: relative;
+    padding-bottom: var(--space-6);
+  }
+
+  .hero__photo {
+    top: calc(-1 * var(--section-pad));
+    right: calc(-1 * var(--gutter));
+    bottom: 0;
+    left: calc(-1 * var(--gutter));
+  }
+
+  .hero__photo::after {
+    background:
+      linear-gradient(180deg, rgba(11, 18, 32, 0.52) 0%, rgba(11, 18, 32, 0.64) 55%, #0B1220 100%);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--midnight) 52%, transparent) 0%, color-mix(in srgb, var(--midnight) 64%, transparent) 55%, var(--midnight) 100%);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

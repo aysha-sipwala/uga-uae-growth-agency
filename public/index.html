@@ -21,6 +21,10 @@
   <link rel="preload" href="fonts/Urbanist-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/OpenSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/OpenSans-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Hero photo: it is the LCP element, so it is preloaded (AVIF first; browsers without AVIF skip this and
+       fetch the WebP or JPEG from the <picture> instead) and is never lazy loaded. -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesizes="100vw"
+    imagesrcset="img/hero/dubai-640.avif 640w, img/hero/dubai-960.avif 960w, img/hero/dubai-1280.avif 1280w, img/hero/dubai-1920.avif 1920w, img/hero/dubai-2560.avif 2560w">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -96,6 +100,15 @@
       <div class="wrap">
         <div class="hero__grid grid">
           <div class="hero__copy g-7">
+            <!-- Decorative hero photo (alt is empty on purpose). Sized by CSS; width and height give the aspect ratio. -->
+            <picture class="hero__photo">
+              <source type="image/avif" sizes="100vw"
+                srcset="img/hero/dubai-640.avif 640w, img/hero/dubai-960.avif 960w, img/hero/dubai-1280.avif 1280w, img/hero/dubai-1920.avif 1920w, img/hero/dubai-2560.avif 2560w">
+              <source type="image/webp" sizes="100vw"
+                srcset="img/hero/dubai-640.webp 640w, img/hero/dubai-960.webp 960w, img/hero/dubai-1280.webp 1280w, img/hero/dubai-1920.webp 1920w, img/hero/dubai-2560.webp 2560w">
+              <img src="img/hero/dubai-1920.jpg" sizes="100vw" width="2560" height="1707" alt="" fetchpriority="high" decoding="async"
+                srcset="img/hero/dubai-640.jpg 640w, img/hero/dubai-960.jpg 960w, img/hero/dubai-1280.jpg 1280w, img/hero/dubai-1920.jpg 1920w, img/hero/dubai-2560.jpg 2560w">
+            </picture>
             <h1>Built for businesses that want to grow in the UAE.</h1>
 
             <div class="hero__rest">
