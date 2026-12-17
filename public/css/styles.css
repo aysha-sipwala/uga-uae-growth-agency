@@ -1395,6 +1395,7 @@ select:focus-visible {
 
 .pain__list p {
   color: var(--fg-muted);
+  text-wrap: pretty;   /* no one-word last lines in the six pain paragraphs; the rest of the page is untouched */
 }
 
 @media (min-width: 48rem) {
