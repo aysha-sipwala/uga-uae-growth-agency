@@ -1075,6 +1075,16 @@ select:focus-visible {
 }
 
 @media (max-width: 64rem) {
+  /* One column all the way up to 64rem (the base grid goes two-column from 56.25rem):
+     photo and copy on top, the form card below on --midnight */
+  .hero__grid > * {
+    grid-column: 1 / -1;
+  }
+
+  .hero .formcard {
+    max-width: 44rem;
+  }
+
   .hero__copy {
     position: relative;
     padding-bottom: var(--space-6);
