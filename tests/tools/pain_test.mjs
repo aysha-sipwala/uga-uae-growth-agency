@@ -27,18 +27,27 @@ for (const W of [2560, 1440, 1024, 768, 390, 320]) {
     const rg = document.createRange(); let maxR = 0; const walk = document.createTreeWalker(card, NodeFilter.SHOW_TEXT); let t; while ((t = walk.nextNode())) { rg.selectNodeContents(t); for (const r of rg.getClientRects()) maxR = Math.max(maxR, r.right); }
     return { copy: [n(h2.textContent), n(ps[0].textContent), n(ps[1].textContent)], tag: h2.tagName, order, bg: cs.backgroundColor, bgAll: bgOf(h2), bw: cs.borderTopWidth, bc: cs.borderTopColor, rad: cs.borderTopLeftRadius, pad: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft], sh: cs.boxShadow, bi: cs.backgroundImage, fl: cs.filter,
       card: { l: rc.left, r: rc.right, w: rc.width, h: rc.height }, kidsLeft: [...new Set(kids.map(r => Math.round(r.left)))], stacked: kids.every((r, i) => i === 0 || r.top >= kids[i - 1].bottom - 0.5),
-      inCard: kids.every(r => r.left >= rc.left && r.right <= rc.right + 0.5), blankRight: rc.right - parseFloat(cs.paddingRight) - maxR, colors: [col(h2), col(ps[0]), col(ps[1])], sw: document.documentElement.scrollWidth, secTop: sec.getBoundingClientRect().top + scrollY, nextIsQ: card.nextElementSibling && card.nextElementSibling.className, grid: cs.display };
+      inCard: kids.every(r => r.left >= rc.left && r.right <= rc.right + 0.5), blankRight: rc.right - parseFloat(cs.paddingRight) - maxR, colors: [col(h2), col(ps[0]), col(ps[1])], sw: document.documentElement.scrollWidth, secTop: sec.getBoundingClientRect().top + scrollY, nextIsQ: card.nextElementSibling && card.nextElementSibling.className, grid: cs.display, kr: kids.map(r => ({ l: r.left, t: r.top, b: r.bottom, r: r.right })) };
   });
   ok(d.copy[0] === COPY.h2 && d.copy[1] === COPY.p1 && d.copy[2] === COPY.p2, `@${W} heading, body and pullquote text exactly unchanged`);
   ok(d.tag === 'H2' && JSON.stringify(d.order) === JSON.stringify(['H2:', 'P:', 'P:challenge']), `@${W} still an h2, DOM order heading, body, pullquote`, d.order);
-  ok(d.stacked && d.kidsLeft.length === 1 && d.grid === 'block', `@${W} one column: heading, body and pullquote stack at one left edge in reading order`, d.kidsLeft);
+  if (W > 1024) {
+    // Above 1024px (min-width 64.0625rem): heading on top across the card, then the body paragraph (left) and the pullquote (right) side by side
+    const [kh, kb, kq] = d.kr;
+    ok(d.grid === 'grid' && kb.t >= kh.b - 0.5 && kq.t >= kh.b - 0.5 && Math.abs(kb.t - kq.t) < 1.5 && kq.l >= kb.r + 24 && Math.abs(kb.l - kh.l) < 0.6, `@${W} two columns under a full-width heading: body left, pullquote right, tops level`, d.kr);
+    ok(W < 1216 || Math.abs((kb.r - kb.l) - 660) < 0.6, `@${W} body paragraph keeps its 660px line length (33em at 1.25rem)`, kb.r - kb.l);
+  } else {
+    ok(d.stacked && d.kidsLeft.length === 1 && d.grid === 'block', `@${W} one column: heading, body and pullquote stack at one left edge in reading order`, d.kidsLeft);
+  }
   const exp = W >= 768 ? '24px' : '16px';
   ok(d.bg === 'rgb(245, 245, 245)' && d.bw === '1px' && d.bc === 'rgba(20, 33, 61, 0.14)' && d.rad === exp && d.sh === 'none' && d.bi === 'none' && d.fl === 'none', `@${W} card uses the existing tokens: paper fill, 1px --hairline, ${exp} radius, no shadow or gradient`, [d.bg, d.bw, d.bc, d.rad]);
   const stepPad = Math.min(Math.max(24, W * 0.052), 56);
   ok(d.pad.every(x => Math.abs(parseFloat(x) - stepPad) < 0.6), `@${W} padding = --step-pad (${stepPad.toFixed(1)}px)`, d.pad);
   ok(d.inCard && d.card.l >= 19.9 && d.sw <= W, `@${W} text inside the card, no horizontal overflow (card ${Math.round(d.card.w)}px wide at x ${Math.round(d.card.l)})`, d.sw);
-  const mx = W >= 896 ? 896 : null;
-  ok(mx ? Math.abs(d.card.w - mx) < 0.6 : d.card.w <= W, `@${W} card ${mx ? 'is capped at 56rem (896px)' : 'fills the content width'}`, d.card.w);
+  const fill = Math.min(1320, W - 2 * Math.min(64, Math.max(20, W * 0.05)));
+  const mx = W > 1024 ? null : W >= 896 ? 896 : null;
+  if (W > 1024) ok(Math.abs(d.card.w - fill) < 0.6, `@${W} card fills the container (${Math.round(fill)}px), no 56rem cap`, d.card.w);
+  else ok(mx ? Math.abs(d.card.w - mx) < 0.6 : d.card.w <= W, `@${W} card ${mx ? 'is capped at 56rem (896px)' : 'fills the content width'}`, d.card.w);
   const bgc = parse(d.bgAll);
   const cons = d.colors.map(c => cr(parse(c), bgc)); ok(cons.every(c => c >= 4.5), `@${W} contrast on the paper card: heading ${cons[0].toFixed(2)}, body ${cons[1].toFixed(2)}, pullquote ${cons[2].toFixed(2)} (min 4.5)`);
   ok(true, `INFO @${W} card ${Math.round(d.card.h)}px tall; blank room right of the widest text line inside the card: ${Math.round(d.blankRight)}px`);
