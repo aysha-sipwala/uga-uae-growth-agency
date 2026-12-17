@@ -17,33 +17,36 @@ const URL=BASE;
       notHidden:svgs.filter(s=>s.getAttribute('aria-hidden')!=='true'||s.getAttribute('focusable')!=='false').length,total:svgs.length,
       extHref:[...document.querySelectorAll('use')].filter(u=>!u.getAttribute('href').startsWith('#')).length,
       sizes:svgs.map(s=>{const c=getComputedStyle(s);return parseInt(c.width)+'x'+parseInt(c.height)}),
-      colors:[...new Set(svgs.map(s=>getComputedStyle(s).fill))],
+      colors:[...new Set(svgs.filter(s=>!s.classList.contains('pain__icon')).map(s=>getComputedStyle(s).fill))],
+      painFill:[...new Set(svgs.filter(s=>s.classList.contains('pain__icon')).map(s=>getComputedStyle(s).fill))],
+      painTr:[...new Set(svgs.filter(s=>s.classList.contains('pain__icon')).map(s=>getComputedStyle(s).transitionProperty+'/'+getComputedStyle(s).animationName))],
       strokes:[...new Set(svgs.map(s=>getComputedStyle(s).stroke))],
-      anim:svgs.filter(s=>getComputedStyle(s).transitionDuration!=='0s'||getComputedStyle(s).animationName!=='none').length,
+      anim:svgs.filter(s=>!s.classList.contains('pain__icon')).filter(s=>getComputedStyle(s).transitionDuration!=='0s'||getComputedStyle(s).animationName!=='none').length,
       bg:svgs.filter(s=>getComputedStyle(s).backgroundColor!=='rgba(0, 0, 0, 0)'||getComputedStyle(s).borderStyle!=='none').length};
   });
   ok('sprite: every <use> resolves to a symbol',info.unresolved.length===0,'unresolved: '+info.unresolved.join(','));
   ok('sprite: contains only icons the page uses (no unused symbols)',info.unused.length===0,'unused: '+info.unused.join(','));
-  ok('sprite: 27 symbols, 28 icon placements (28 and 48 while the trusted-by tick existed: 1 symbol, 20 uses)',info.syms.length===27&&info.total===28,info.syms.length+' symbols, '+info.total+' icons');
+  ok('sprite: 30 symbols, 32 icon placements (was 27 and 28; the four section 03 cards add trend-up, users, lightning as symbols and one use of each plus megaphone-simple)',info.syms.length===30&&info.total===32,info.syms.length+' symbols, '+info.total+' icons');
   ok('icons: all use same-document href (no external file, no request)',info.extHref===0);
   ok('icons: every icon is aria-hidden and not focusable',info.notHidden===0,info.notHidden+' not hidden');
   const exp={s24:info.sizes.filter(s=>s==='24x24').length,s20:info.sizes.filter(s=>s==='20x20').length};
-  ok('icons: 19 at 24px (15 services, 3 reasons, WhatsApp) and 9 at 20px (7 industries, 2 phone links)',exp.s24===19&&exp.s20===9,JSON.stringify(exp)+' other: '+info.sizes.filter(s=>s!=='24x24'&&s!=='20x20').join(','));
-  ok('icons: no container, no background, no border, no transition or animation',info.bg===0&&info.anim===0);
+  ok('icons: 23 at 24px (15 services, 3 reasons, WhatsApp, 4 section 03 cards) and 9 at 20px (7 industries, 2 phone links)',exp.s24===23&&exp.s20===9,JSON.stringify(exp)+' other: '+info.sizes.filter(s=>s!=='24x24'&&s!=='20x20').join(','));
+  ok('icons: no container, no background, no border, no transition or animation (the four section 03 card icons are checked on their own below)',info.bg===0&&info.anim===0);
+  ok('icons: the four section 03 card icons transition transform only (hover move, fine pointer), no animation, fill --amber-text',info.painTr.length===1&&/^transform\/none$/.test(info.painTr[0])&&info.painFill.length===1&&info.painFill[0]==='rgb(159, 99, 2)',info.painTr.join(' | ')+' ; '+info.painFill.join(' | '));
   ok('icons: fill is a navy or white (never amber)',info.colors.every(c=>c==='rgb(20, 33, 61)'||c==='rgb(255, 255, 255)'),info.colors.join(' | '));
   ok('icons: no stroke attribute (single outline weight comes from the drawing)',info.strokes.every(s=>s==='none'),info.strokes.join(','));
   // sprite file vs inline copy
   const file=fs.readFileSync(SITE_DIR+'/assets/icons/sprite.svg','utf8');
   const fileSyms=[...file.matchAll(/<symbol id="([^"]+)"[^>]*>(.*?)<\/symbol>/gs)].map(m=>m[1]+'|'+[...m[2].matchAll(/ d="([^"]+)"/g)].map(x=>x[1]).join(';'));
   const inl=await p.evaluate(()=>[...document.querySelectorAll('svg.sprite symbol')].map(s=>s.id+'|'+[...s.querySelectorAll('path')].map(x=>x.getAttribute('d')).join(';')));
-  ok('sprite: inline copy in index.html matches assets/icons/sprite.svg (ids and every path)',JSON.stringify(fileSyms.sort())===JSON.stringify(inl.sort())&&fileSyms.length===27,fileSyms.length+' vs '+inl.length);
+  ok('sprite: inline copy in index.html matches assets/icons/sprite.svg (ids and every path)',JSON.stringify(fileSyms.sort())===JSON.stringify(inl.sort())&&fileSyms.length===30,fileSyms.length+' vs '+inl.length);
   ok('licence: assets/icons/LICENSE present and MIT',/MIT License/.test(fs.readFileSync(SITE_DIR+'/assets/icons/LICENSE','utf8')));
   // contrast: icon colour vs the nearest opaque background
   const con=await p.evaluate(()=>{
     const P=c=>{const m=c.match(/rgba?\(([^)]+)\)/);const a=m[1].split(/[ ,\/]+/).map(Number);return {r:a[0],g:a[1],b:a[2],a:a.length>3?a[3]:1}};
     const L=c=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)};
     const bg=el=>{for(let e=el;e;e=e.parentElement){const c=P(getComputedStyle(e).backgroundColor);if(c.a>0.99)return c}return {r:255,g:255,b:255}};
-    const out={};document.querySelectorAll('svg.icon').forEach(s=>{const f=P(getComputedStyle(s).fill),b=bg(s);const l1=Math.max(L(f),L(b)),l2=Math.min(L(f),L(b));const r=((l1+.05)/(l2+.05)).toFixed(2);const k=(s.closest('.svc')?'service':s.closest('.why__list')?'reason':s.closest('.ind__table')?'industry':s.closest('.nav')?'nav phone':s.closest('.wa')?'WhatsApp':'final-form phone')+' '+getComputedStyle(s).fill+' on '+getComputedStyle({}.x||document.body).backgroundColor.slice(0,0)+'bg '+[b.r,b.g,b.b];out[k]=r});return out});
+    const out={};document.querySelectorAll('svg.icon').forEach(s=>{const f=P(getComputedStyle(s).fill),b=bg(s);const l1=Math.max(L(f),L(b)),l2=Math.min(L(f),L(b));const r=((l1+.05)/(l2+.05)).toFixed(2);const k=(s.closest('.svc')?'service':s.closest('.why__list')?'reason':s.closest('.ind__table')?'industry':s.closest('.nav')?'nav phone':s.closest('.wa')?'WhatsApp':s.closest('.pain__card')?'section 03 card':'final-form phone')+' '+getComputedStyle(s).fill+' on '+getComputedStyle({}.x||document.body).backgroundColor.slice(0,0)+'bg '+[b.r,b.g,b.b];out[k]=r});return out});
   Object.entries(con).forEach(([k,v])=>ok('contrast: '+k+' = '+v+':1 (needs 3:1 for graphics)',parseFloat(v)>=3));
   await p.close();
 }
