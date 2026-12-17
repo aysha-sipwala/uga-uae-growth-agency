@@ -24,7 +24,7 @@ const URL=BASE;
   });
   ok('sprite: every <use> resolves to a symbol',info.unresolved.length===0,'unresolved: '+info.unresolved.join(','));
   ok('sprite: contains only icons the page uses (no unused symbols)',info.unused.length===0,'unused: '+info.unused.join(','));
-  ok('sprite: 28 symbols, 48 icon placements (27 and 28 before the trusted-by tick: 1 symbol, 20 uses)',info.syms.length===28&&info.total===48,info.syms.length+' symbols, '+info.total+' icons');
+  ok('sprite: 27 symbols, 28 icon placements (28 and 48 while the trusted-by tick existed: 1 symbol, 20 uses)',info.syms.length===27&&info.total===28,info.syms.length+' symbols, '+info.total+' icons');
   ok('icons: all use same-document href (no external file, no request)',info.extHref===0);
   ok('icons: every icon is aria-hidden and not focusable',info.notHidden===0,info.notHidden+' not hidden');
   const exp={s24:info.sizes.filter(s=>s==='24x24').length,s20:info.sizes.filter(s=>s==='20x20').length};
@@ -36,7 +36,7 @@ const URL=BASE;
   const file=fs.readFileSync(SITE_DIR+'/assets/icons/sprite.svg','utf8');
   const fileSyms=[...file.matchAll(/<symbol id="([^"]+)"[^>]*>(.*?)<\/symbol>/gs)].map(m=>m[1]+'|'+[...m[2].matchAll(/ d="([^"]+)"/g)].map(x=>x[1]).join(';'));
   const inl=await p.evaluate(()=>[...document.querySelectorAll('svg.sprite symbol')].map(s=>s.id+'|'+[...s.querySelectorAll('path')].map(x=>x.getAttribute('d')).join(';')));
-  ok('sprite: inline copy in index.html matches assets/icons/sprite.svg (ids and every path)',JSON.stringify(fileSyms.sort())===JSON.stringify(inl.sort())&&fileSyms.length===28,fileSyms.length+' vs '+inl.length);
+  ok('sprite: inline copy in index.html matches assets/icons/sprite.svg (ids and every path)',JSON.stringify(fileSyms.sort())===JSON.stringify(inl.sort())&&fileSyms.length===27,fileSyms.length+' vs '+inl.length);
   ok('licence: assets/icons/LICENSE present and MIT',/MIT License/.test(fs.readFileSync(SITE_DIR+'/assets/icons/LICENSE','utf8')));
   // contrast: icon colour vs the nearest opaque background
   const con=await p.evaluate(()=>{

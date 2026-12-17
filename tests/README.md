@@ -60,8 +60,8 @@ The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783
 
 | Suite | Covers | Applies to |
 |---|---|---|
-| `tools/t16.mjs` | Trusted-by marquee, chips, count-up numbers, `?dev` and reduced-motion rows | Ticket 16 and later |
-| `tools/t16_rm.mjs` | The static-row sweep (every 4px, 320 to 1440, reduced motion and `?dev`) | Ticket 16 and later |
+| `tools/t16.mjs` | Count-up numbers in the stats row (the Trusted-by marquee and chip checks went with the strip) | Ticket 16 and later |
+| `tools/t16_rm.mjs` | Horizontal-overflow sweep (every 4px, 320 to 1440, reduced motion and `?dev`; it also checked the static trusted-by row until the strip was removed) | Ticket 16 and later |
 | `tools/t14c_ovf.mjs` | The 2px overflow sweep (every 2px, 320 to 1440), loaded and with fonts blocked | all |
 | `tools/stacktest.mjs` | Section 05 stacking cards (geometry, stacking, reduced motion) | all |
 | `tools/hovertest.mjs` | Section 07 hover-to-switch services menu (about 5 minutes) | all |

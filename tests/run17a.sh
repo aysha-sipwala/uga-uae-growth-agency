@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The full regression pass used for the "17a" reports (everything that applies to a branch
-# that still has the hero form and the trust strip, i.e. pain-section-balance and later).
+# that still has the hero form, i.e. pain-section-balance and later; the Trusted-by strip
+# checks went with the strip on remove-trust-strip).
 # Needs: npm ci done in tests/, and the site served on PORT (default 5703):
 #   python -m http.server 5703 --bind 127.0.0.1 --directory public
 # Results go to tests/.out/17a/ (git-ignored); a DONE file marks the end. About 20 minutes.

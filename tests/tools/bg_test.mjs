@@ -38,7 +38,7 @@ ok('reduced motion: transforms identical 1.5s apart; shapes still drawn static',
 await p.close();
 // dev
 p=await open('/?dev',false); A=await anims(p);
-ok('?dev: no shape animations (frozen like the trust strip)',A.length===0,A);
+ok('?dev: no shape animations (frozen)',A.length===0,A);
 await p.close();
 // narrow: ring hidden
 p=await open('/',false,390); const ring=await p.evaluate(()=>getComputedStyle(document.querySelector('.hero__shape--ring')).display);

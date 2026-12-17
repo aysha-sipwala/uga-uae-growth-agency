@@ -102,7 +102,7 @@ window.addEventListener('load', async function () {
   ok('radius only 0 or 6px', [].slice.call(rad).every(function (r) { return r === '0px' || r === '6px'; }), [].slice.call(rad).join());
   ok('no horizontal overflow', document.documentElement.scrollWidth <= innerWidth, document.documentElement.scrollWidth + '/' + innerWidth);
   ok('no eyebrow / arrow / chips / grad / thin leftovers anywhere in the document', !/eyebrow|&rarr;|→|class="[^"]*\b(chips|grad|thin|center|measure|cta-band|process-card|bento|ind-card)\b/.test(document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g, '')));
-  ok('13 placeholders still marked in the DOM (8 + 5 trust logos)', $$('[data-placeholder]').length === 13, $$('[data-placeholder]').length);
+  ok('8 placeholders still marked in the DOM (13 while the 5 trust logos existed)', $$('[data-placeholder]').length === 8, $$('[data-placeholder]').length);
   ok('no duplicate ids', (function () { var ids = $$('[id]').map(function (e) { return e.id; }); return ids.length === new Set(ids).size; })());
 
   var pre = document.createElement('pre'); pre.id = 'jsresult'; pre.textContent = R.join('\n'); document.body.appendChild(pre);
