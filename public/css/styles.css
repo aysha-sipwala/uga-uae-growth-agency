@@ -1138,7 +1138,7 @@ select:focus-visible {
        stats in the display face with vertical hairlines, across the full width.
    -------------------------------------------------------------------------- */
 .trust {
-  --section-pad: clamp(28px, 3vw, 40px);
+  --section-pad: clamp(var(--space-6), 4vw, var(--space-7));
   border-top: var(--rule-double);
   border-bottom: 1px solid var(--hairline);
 }
@@ -1209,9 +1209,13 @@ select:focus-visible {
 }
 
 @media (min-width: 48rem) {
+  /* Five tracks sized to their content and spread edge to edge: equal gaps, the first
+     divider at the start of the stats area and the last label ending on the container's
+     right edge, the same as the hero above and the sections below. */
   .trust__stats {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 0 var(--space-4);
   }
 
   .trust__stats li {
