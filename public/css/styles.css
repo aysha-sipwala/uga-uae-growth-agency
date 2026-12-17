@@ -1169,13 +1169,19 @@ select:focus-visible {
 }
 
 /* Below 48rem the stats are two columns, which would leave the fifth alone on the last
-   row. It takes the full row instead, number and label side by side on one baseline. */
+   row. It takes the full row instead, number and label side by side on one baseline.
+   The number box has a fixed width (not the width of its text) so the count-up, which
+   swaps the text for a wrapper and back, cannot move the label by a sub-pixel. */
 @media (max-width: 47.9375rem) {
   .trust__stats li:last-child {
     grid-column: 1 / -1;
     display: flex;
     align-items: baseline;
-    column-gap: var(--space-3);
+  }
+
+  .trust__stats li:last-child .stat__num {
+    flex: none;
+    width: 4.5rem;
   }
 
   .trust__stats li:last-child .stat__label {
