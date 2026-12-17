@@ -258,26 +258,12 @@
   cards.forEach(function (c) { io.observe(c); });
 })();
 
-// 16b. Trusted-by strip: it takes a tab stop so keyboard users can pause it (it pauses
-// while focused, like on hover). With reduced motion it does not move, so the tab stop
-// is removed and the strip is a plain row.
-(function () {
-  var strip = document.querySelector('.trust__marquee');
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!strip || !calm) return;
-  function sync() {
-    if (calm.matches) strip.removeAttribute('tabindex'); else strip.setAttribute('tabindex', '0');
-  }
-  sync();
-  if (calm.addEventListener) calm.addEventListener('change', sync);
-})();
-
 // 17. Trust band: stats count up from 0 once, the first time the row is 40% on screen.
 // The numbers stay in the HTML as real text ("165+"); this reads them, counts, and puts
 // the original text back at the end. While counting, a hidden copy of the final value is
 // read by screen readers and the moving digits are aria-hidden, so nobody hears
 // intermediate numbers. With no JS, no IntersectionObserver or reduced motion, none of
-// this runs and the final numbers are simply there. The trusted-by strip needs no JS.
+// this runs and the final numbers are simply there.
 (function () {
   var row = document.querySelector('.trust__stats');
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');

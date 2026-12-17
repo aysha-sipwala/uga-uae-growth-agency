@@ -177,60 +177,6 @@
             <li><span class="stat__num">25+</span><span class="stat__label">Specialists</span></li>
           </ul>
         </div>
-
-        <div class="trust__partners">
-          <p class="trust__label" id="trust-label">Trusted by:</p>
-          <!--
-            Trusted-by carousel (CSS only, see styles.css section 10).
-            Four copies of the same five chips sit in one track that slides left by
-            exactly half its width, so the loop has no jump. Only the first copy is
-            read by screen readers; the other three are aria-hidden and their images
-            have alt="" so nothing can be read four times.
-            Every chip has a fixed width and height, so nothing inside it can change
-            the track width. Each chip is a generic tick icon plus the text label.
-            It also holds an <img> that is hidden until its file loads (onload adds
-            .has-logo to the chip); then the logo replaces the icon and label. While
-            the file is missing the chip simply keeps its icon and label.
-            PLACEHOLDER: public/img/trust/ holds no logo files yet, so every chip shows
-            icon and label. When the client supplies the five official files (see
-            PLACEHOLDERS.md and the README in that folder) they appear by themselves.
-            Never draw, trace or recolour a badge, and only show one the client is
-            entitled to show. When a real file is in place, delete that chip's
-            data-placeholder attribute.
-          -->
-          <div class="trust__marquee" role="group" aria-labelledby="trust-label" tabindex="0">
-            <div class="trust__track">
-              <ul class="trust__set">
-                <li class="trust__logo" data-placeholder="logo file missing: google-partner.svg"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Google Partner</span><img src="img/trust/google-partner.svg" alt="Google Partner" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo" data-placeholder="logo file missing: meta-certified.svg"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Meta Certified</span><img src="img/trust/meta-certified.svg" alt="Meta Certified" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo" data-placeholder="logo file missing: hubspot-platinum.svg"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">HubSpot Platinum</span><img src="img/trust/hubspot-platinum.svg" alt="HubSpot Platinum" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo" data-placeholder="logo file missing: clutch-5-rating.svg"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Clutch 5.0 rating</span><img src="img/trust/clutch-5-rating.svg" alt="Clutch 5.0 rating" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo" data-placeholder="logo file missing: trustpilot-verified.svg"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Trustpilot verified</span><img src="img/trust/trustpilot-verified.svg" alt="Trustpilot verified" onload="this.parentNode.classList.add('has-logo')"></li>
-              </ul>
-              <ul class="trust__set" aria-hidden="true">
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Google Partner</span><img src="img/trust/google-partner.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Meta Certified</span><img src="img/trust/meta-certified.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">HubSpot Platinum</span><img src="img/trust/hubspot-platinum.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Clutch 5.0 rating</span><img src="img/trust/clutch-5-rating.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Trustpilot verified</span><img src="img/trust/trustpilot-verified.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-              </ul>
-              <ul class="trust__set" aria-hidden="true">
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Google Partner</span><img src="img/trust/google-partner.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Meta Certified</span><img src="img/trust/meta-certified.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">HubSpot Platinum</span><img src="img/trust/hubspot-platinum.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Clutch 5.0 rating</span><img src="img/trust/clutch-5-rating.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Trustpilot verified</span><img src="img/trust/trustpilot-verified.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-              </ul>
-              <ul class="trust__set" aria-hidden="true">
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Google Partner</span><img src="img/trust/google-partner.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Meta Certified</span><img src="img/trust/meta-certified.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">HubSpot Platinum</span><img src="img/trust/hubspot-platinum.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Clutch 5.0 rating</span><img src="img/trust/clutch-5-rating.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-                <li class="trust__logo"><svg class="icon trust__tick" width="16" height="16" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="trust__text">Trustpilot verified</span><img src="img/trust/trustpilot-verified.svg" alt="" onload="this.parentNode.classList.add('has-logo')"></li>
-              </ul>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
