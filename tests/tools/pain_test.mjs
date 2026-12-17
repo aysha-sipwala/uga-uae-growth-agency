@@ -27,14 +27,17 @@ for (const W of [2560, 1440, 1024, 768, 390, 320]) {
     const rg = document.createRange(); let maxR = 0; const walk = document.createTreeWalker(card, NodeFilter.SHOW_TEXT); let t; while ((t = walk.nextNode())) { rg.selectNodeContents(t); for (const r of rg.getClientRects()) maxR = Math.max(maxR, r.right); }
     return { copy: [n(h2.textContent), n(ps[0].textContent), n(ps[1].textContent)], tag: h2.tagName, order, bg: cs.backgroundColor, bgAll: bgOf(h2), bw: cs.borderTopWidth, bc: cs.borderTopColor, rad: cs.borderTopLeftRadius, pad: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft], sh: cs.boxShadow, bi: cs.backgroundImage, fl: cs.filter,
       card: { l: rc.left, r: rc.right, w: rc.width, h: rc.height }, kidsLeft: [...new Set(kids.map(r => Math.round(r.left)))], stacked: kids.every((r, i) => i === 0 || r.top >= kids[i - 1].bottom - 0.5),
-      inCard: kids.every(r => r.left >= rc.left && r.right <= rc.right + 0.5), blankRight: rc.right - parseFloat(cs.paddingRight) - maxR, colors: [col(h2), col(ps[0]), col(ps[1])], sw: document.documentElement.scrollWidth, secTop: sec.getBoundingClientRect().top + scrollY, nextIsQ: card.nextElementSibling && card.nextElementSibling.className, grid: cs.display, kr: kids.map(r => ({ l: r.left, t: r.top, b: r.bottom, r: r.right })) };
+      inCard: kids.every(r => r.left >= rc.left && r.right <= rc.right + 0.5), blankRight: rc.right - parseFloat(cs.paddingRight) - maxR, colors: [col(h2), col(ps[0]), col(ps[1])], sw: document.documentElement.scrollWidth, secTop: sec.getBoundingClientRect().top + scrollY, nextIsQ: card.nextElementSibling && card.nextElementSibling.className, grid: cs.display, bar: (() => { const b = getComputedStyle(card.querySelector('.pain__challenge'), '::before'); return [b.content, b.width, b.height, b.backgroundColor, b.borderTopLeftRadius]; })(), kr: kids.map(r => ({ l: r.left, t: r.top, b: r.bottom, r: r.right })) };
   });
   ok(d.copy[0] === COPY.h2 && d.copy[1] === COPY.p1 && d.copy[2] === COPY.p2, `@${W} heading, body and pullquote text exactly unchanged`);
   ok(d.tag === 'H2' && JSON.stringify(d.order) === JSON.stringify(['H2:', 'P:', 'P:challenge']), `@${W} still an h2, DOM order heading, body, pullquote`, d.order);
   if (W > 1024) {
     // Above 1024px (min-width 64.0625rem): heading on top across the card, then the body paragraph (left) and the pullquote (right) side by side
     const [kh, kb, kq] = d.kr;
-    ok(d.grid === 'grid' && kb.t >= kh.b - 0.5 && kq.t >= kh.b - 0.5 && Math.abs(kb.t - kq.t) < 1.5 && kq.l >= kb.r + 24 && Math.abs(kb.l - kh.l) < 0.6, `@${W} two columns under a full-width heading: body left, pullquote right, tops level`, d.kr);
+    ok(d.grid === 'grid' && kb.t >= kh.b - 0.5 && kq.t >= kh.b - 0.5 && kq.t >= kb.t && kq.l >= kb.r + 24 && Math.abs(kb.l - kh.l) < 0.6, `@${W} two columns under a full-width heading: body left, pullquote right`, d.kr);
+    ok(Math.abs(kq.b - kb.b) <= 3 && (kq.b - kq.t) <= (kb.b - kb.t), `@${W} pullquote closes the paragraph: bottoms level within 3px, and it is not taller than the paragraph (${Math.round(kq.b - kq.t)}px vs ${Math.round(kb.b - kb.t)}px)`, [kq.b, kb.b]);
+    ok(Math.abs(kq.r - (d.card.r - 1 - parseFloat(d.pad[1]))) < 0.6, `@${W} pullquote column ends at the card's inner padding (right padding ${d.pad[1]} = left padding ${d.pad[3]})`, [kq.r, d.card.r]);
+    ok(d.bar[1] === '24px' && d.bar[2] === '3px' && d.bar[3] === 'rgb(252, 163, 17)' && d.bar[4] === '2px', `@${W} amber bar above the pullquote uses the hub centre values (24px x 3px, --amber, 2px radius)`, d.bar);
     ok(W < 1216 || Math.abs((kb.r - kb.l) - 660) < 0.6, `@${W} body paragraph keeps its 660px line length (33em at 1.25rem)`, kb.r - kb.l);
   } else {
     ok(d.stacked && d.kidsLeft.length === 1 && d.grid === 'block', `@${W} one column: heading, body and pullquote stack at one left edge in reading order`, d.kidsLeft);

@@ -1391,11 +1391,39 @@ select:focus-visible {
   .pain__text p:first-child {
     grid-column: 1;
     margin-bottom: 0;
+    align-self: end;
+    align-self: last baseline;
   }
 
+  /* The punchline closes the paragraph: its last line shares a baseline with the
+     paragraph's last line (bottom edge where last baseline is not supported), and
+     the column ends at the card's inner padding. The amber bar above it is the
+     hub centre's accent (1.5rem x 3px, 2px radius, --amber, --space-2 gap). */
   .pain__challenge {
     grid-column: 2;
     margin-top: 0;
+    margin-bottom: 0;
+    align-self: end;
+    align-self: last baseline;
+  }
+
+  .pain__challenge::before {
+    content: "";
+    display: block;
+    width: 1.5rem;
+    height: 3px;
+    margin-bottom: var(--space-2);
+    border-radius: 2px;
+    background: var(--amber);
+  }
+}
+
+/* With the room of 1280px and up the punchline fills its column instead of being
+   balanced into a narrow block, so its lines end near the card's inner padding. Below
+   that, balance stays: it keeps the last line from being one word in the narrow column. */
+@media (min-width: 80rem) {
+  .pain__challenge {
+    text-wrap: pretty;
   }
 }
 
