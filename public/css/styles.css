@@ -1209,19 +1209,28 @@ select:focus-visible {
 }
 
 @media (min-width: 48rem) {
-  /* Five tracks sized to their content and spread edge to edge: equal gaps, the first
-     divider at the start of the stats area and the last label ending on the container's
-     right edge, the same as the hero above and the sections below. */
   .trust__stats {
-    grid-template-columns: repeat(5, auto);
-    justify-content: space-between;
-    gap: 0 var(--space-4);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
   }
 
   .trust__stats li {
     padding: 0 0 0 var(--space-4);
     border-top: 0;
     border-left: 1px solid var(--hairline);
+  }
+}
+
+/* From 70rem the five labels fit on one line, so the tracks are sized to their labels
+   and spread edge to edge: equal gaps, the first divider at the start of the stats area
+   and the last label ending on the container's right edge, the same as the hero above
+   and the sections below. Below 70rem the equal columns above stay: there the labels
+   wrap, a track would be sized by the number's width, and the count-up would nudge it. */
+@media (min-width: 70rem) {
+  .trust__stats {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    column-gap: var(--space-4);
   }
 }
 
