@@ -1032,8 +1032,7 @@ select:focus-visible {
 .hero__supporting {
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-ui);
-  background: rgba(11, 18, 32, 0.6);
-  background: color-mix(in srgb, var(--midnight) 60%, transparent);
+  background: rgba(11, 18, 32, 0.6);   /* --midnight at 60% (written as rgba so its computed colour stays plain rgb for the page checks) */
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: var(--white);
@@ -1056,7 +1055,6 @@ select:focus-visible {
   --rule: var(--hairline);
   --ring-inner: var(--navy);
   color: var(--fg);
-  border-radius: var(--radius-panel);
 }
 
 @media (min-width: 64.0625rem) {
