@@ -40,6 +40,9 @@ for (const W of [2560, 1440, 1152, 1024, 768, 390, 320]) {
   });
   await p.evaluate(async () => { for (let y = 0; y < 6000; y += 250) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } document.getElementById('core-message').scrollIntoView(); });
   await wait(300);
+  const al = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), k = r(document.querySelector('.journey__kicker')), h = r(document.querySelector('#core-message h2')), l = document.querySelector('.core__lead'), lr = r(l), ul = r(document.querySelector('.journey')); return { k: k.left, h: h.left, l: lr.left, w: lr.width, fs: getComputedStyle(l).fontSize, mw: parseFloat(getComputedStyle(l).maxWidth), top: lr.top - h.bottom, ulL: ul.left, belowH: lr.top >= h.bottom - 1 }; });
+  ok(Math.abs(al.l - al.h) < 0.5 && Math.abs(al.l - al.k) < 0.5 && Math.abs(al.l - al.ulL) < 0.5 && al.belowH, `@${W} the lead sits under the heading, left edge flush with the eyebrow, heading and accordion (${al.l.toFixed(1)}px)`, al);
+  ok(al.w <= 660.5 && al.mw === 660 && al.fs === '20px', `@${W} lead keeps the normal line length (max ${al.mw}px = --measure at 20px, width ${Math.round(al.w)}px) and its size (${al.fs})`, al);
   const clsLoad = await p.evaluate(() => window.__cls); ok(clsLoad === 0, `@${W} CLS ${clsLoad} over load and a full-page scroll`);
   if (W === 1440) {
     ok(d.kick[0] === 'The connected growth journey' && d.kick[1] === 'uppercase', 'eyebrow text is "The connected growth journey" (uppercase in CSS)', d.kick);

@@ -2144,7 +2144,7 @@ select:focus-visible {
 }
 
 .core__lead {
-  margin: 0;
+  margin: 0;   /* under the heading, flush with it; the line length is the global p cap, var(--measure) */
   font-size: var(--text-lede);
   line-height: 1.5;
 }
