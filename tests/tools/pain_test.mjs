@@ -27,7 +27,7 @@ for (const W of [2560, 1440, 1024, 768, 390, 320]) {
     const rc = card.getBoundingClientRect();
     const sec = document.getElementById('market');
     const q = s => card.querySelector(s), C = e => getComputedStyle(e), R = e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
-    const eyebrow = q('.pain__eyebrow'), lede = q('.pain__lede'), grid = q('.pain__cards'), panel = q('.pain__challenge'), label = q('.pain__challenge-label'), ptext = q('.pain__challenge-text');
+    const eyebrow = q('.pain__kicker'), lede = q('.pain__lede'), grid = q('.pain__cards'), panel = q('.pain__challenge'), label = q('.pain__challenge-label'), ptext = q('.pain__challenge-text');
     const cards = [...card.querySelectorAll('.pain__card')];
     const order = [...card.children].map(e => e.tagName + '.' + e.className);
     const bgOf = e => { while (e) { const c = getComputedStyle(e).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return c; e = e.parentElement; } return 'rgb(255, 255, 255)'; };
@@ -51,7 +51,7 @@ for (const W of [2560, 1440, 1024, 768, 390, 320]) {
   ok(JSON.stringify(d.copy.cards) === JSON.stringify(COPY.cards), `@${W} the four card titles and descriptors match the approved copy`, d.copy.cards);
   ok(d.copy.label === COPY.label && d.copy.text === COPY.text, `@${W} panel label and statement match the approved copy (straight apostrophes like the rest of the site)`);
   ok(d.tag === 'H2' && d.titleTags.every(t => t === 'H3') && d.titleTags.length === 4, `@${W} the card heading is still an h2; the four card titles are h3`, d.titleTags);
-  ok(JSON.stringify(d.order) === JSON.stringify(['P.pain__eyebrow', 'H2.', 'P.pain__lede', 'UL.pain__cards', 'DIV.pain__challenge']), `@${W} DOM order: eyebrow, heading, intro, cards, panel`, d.order);
+  ok(JSON.stringify(d.order) === JSON.stringify(['P.pain__kicker', 'H2.', 'P.pain__lede', 'UL.pain__cards', 'DIV.pain__challenge']), `@${W} DOM order: eyebrow, heading, intro, cards, panel`, d.order);
   ok(d.question === 'Does any of this sound familiar?' && d.ledgerCount === 6 && d.ledgerFirst === "You're spending on Google and Meta, but lead quality is inconsistent." && d.nextIsQ === 'pain__question' && d.ledgerBelow, `@${W} the ledger below the card is unchanged (question, six items, first item)`);
   ok(d.eb.tt === 'uppercase' && d.eb.ls !== 'normal' && d.panel.tt === 'uppercase', `@${W} eyebrow and panel label are uppercase through CSS (tracking ${d.eb.ls})`, [d.eb.tt, d.panel.tt]);
   // layout

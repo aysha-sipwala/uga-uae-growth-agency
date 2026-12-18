@@ -1325,7 +1325,7 @@ select:focus-visible {
 
 /* Eyebrow: sentence case in the HTML, uppercase here. Same small-label recipe as the hub
    descriptions (0.08em tracking). --amber-text is 4.52:1 on the paper card. */
-.pain__eyebrow {
+.pain__kicker {
   margin: 0 0 var(--space-3);
   color: var(--amber-text);
   font-size: var(--text-small);
