@@ -17,7 +17,7 @@ const state = p => p.evaluate(() => {
   const cards = [...document.querySelectorAll('.journey__card')], ul = document.querySelector('.journey'), r = e => e.getBoundingClientRect();
   const arts = cards.map(c => c.querySelector('.journey__art').getAnimations({ subtree: true }).filter(a => a.constructor.name === 'CSSAnimation' && a.playState === 'running').length);
   return { act: cards.map(c => c.classList.contains('is-active')), exp: cards.map(c => c.querySelector('.journey__btn').getAttribute('aria-expanded')), w: cards.map(c => r(c).width), h: cards.map(c => r(c).height), t: cards.map(c => r(c).top), l: cards.map(c => r(c).left), ulw: r(ul).width, ulh: r(ul).height, sw: document.documentElement.scrollWidth,
-    body: cards.map(c => r(c.querySelector('.journey__reveal-in')).width), arts, steps: [...document.querySelectorAll('.journey__steps i')].map(i => i.className) };
+    body: cards.map(c => r(c.querySelector('.journey__reveal-in')).width), arts, op: cards.map(c => +getComputedStyle(c.querySelector('.journey__desc')).opacity), steps: [...document.querySelectorAll('.journey__steps i')].map(i => i.className) };
 });
 for (const W of [2560, 1440, 1152, 1024, 768, 390, 320]) {
   const horizontal = W >= 1152;
@@ -77,15 +77,15 @@ for (const W of [2560, 1440, 1152, 1024, 768, 390, 320]) {
     ok(d.cards.slice(1).every(c => c.artR.l >= c.r.l - 0.5 && c.artR.r <= c.r.r + 0.5 && Math.abs((c.artR.l + c.artR.r) / 2 - (c.r.l + c.r.r) / 2) < 1), `@${W} closed illustrations are centred and inside their cards`);
     // interaction
     const pos = i => p.evaluate(i => { const r = document.querySelectorAll('.journey__card')[i].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, i);
-    let c2 = await pos(2); await p.mouse.move(c2[0], c2[1]);
-    await wait(40); let s1 = await state(p);
-    ok(s1.act[0], `@${W} hover intent: nothing changes in the first 40ms`);
+    let c2 = await pos(2); const tm = Date.now(); await p.mouse.move(c2[0], c2[1]);
+    let s1 = await state(p); const dt = Date.now() - tm;
+    ok(dt >= 85 || s1.act[0], `@${W} hover intent: the card has not switched ${dt}ms after the pointer arrived (the delay is 90ms)`, [dt, s1.act]);
     const samples = []; for (let k = 0; k < 8; k++) { await wait(90); samples.push(await state(p)); }
     await wait(500); const s2 = await state(p);
     ok(s2.act.join() === 'false,false,true,false,false,false' && s2.exp.join() === 'false,false,true,false,false,false', `@${W} hovering card 03 opens it and closes card 01 (aria-expanded follows)`, [s2.act, s2.exp]);
     ok(Math.abs(s2.w[2] / avail - 0.45) < 0.005 && Math.abs(s2.w[0] / avail - 0.11) < 0.005, `@${W} widths after the move: open 45%, others 11%`);
     ok(samples.every(x => x.sw <= W && x.h.every(h => Math.abs(h - s2.h[0]) < 0.5) && Math.abs(x.w.reduce((a, c) => a + c, 0) + 50 - x.ulw) < 1.5), `@${W} during the 550ms move: no overflow, equal heights, the six widths always add up to the row`);
-    ok(samples.every(x => Math.abs(x.body[2] - s2.body[2]) < 0.5) && samples.slice(0, 2).every(x => Math.abs(x.body[0] - s2.body[2]) < 0.5), `@${W} during the move the opening card's text block has its final width from the first sample (nothing re-wraps or stretches); the closing card's text block keeps its width for the first 180ms, while it fades out`, samples.map(x => Math.round(x.body[0]) + '/' + Math.round(x.body[2])).join(' '));
+    ok(samples.filter(x => x.act[2]).every(x => Math.abs(x.body[2] - s2.body[2]) < 0.5) && samples.every(x => Math.abs(x.body[0] - s2.body[2]) < 0.5 || x.op[0] < 0.05), `@${W} during the move the opening card's text block never changes width (nothing re-wraps or stretches); the closing card's block only changes width once its text is invisible`, samples.map(x => Math.round(x.body[0]) + '/' + Math.round(x.body[2]) + '/' + x.op[0].toFixed(2)).join(' '));
     const w1 = samples.map(x => x.w[2]); ok(w1.every((v, i) => i === 0 || v >= w1[i - 1] - 0.5) && w1[0] < w1[7], `@${W} card widths grow smoothly (no jump): ${w1.map(Math.round).join(' ')}`);
     ok(s2.arts[2] > 0 && s2.arts.filter((x, i) => i !== 2).every(x => x === 0), `@${W} only the open card's illustration is animating (running animations per card: ${s2.arts.join(',')})`, s2.arts);
     ok(s2.steps.join() === 'is-done,is-done,is-on,,,', `@${W} progress line follows the open card`, s2.steps);

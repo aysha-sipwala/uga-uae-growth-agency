@@ -2241,6 +2241,7 @@ select:focus-visible {
   font-size: 1.1875rem;
   line-height: 1.15;
   letter-spacing: var(--track-m);
+  overflow-wrap: break-word;
   transition: font-size 450ms var(--jr-ease);
 }
 
@@ -2392,6 +2393,26 @@ select:focus-visible {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+}
+
+/* Narrow phones (320 to 400px): a little less padding and gap, a smaller drawing, so the open
+   card's title (24px) always fits beside it and wraps instead of clipping. */
+@media (max-width: 25rem) {
+  .journey__card {
+    grid-template-columns: 1.75rem auto minmax(0, 1fr) 1.25rem;
+    column-gap: var(--space-3);
+    padding-inline: var(--space-4);
+  }
+
+  .journey__art {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .is-active > .journey__art {
+    width: 4.5rem;
+    height: 4.5rem;
   }
 }
 
