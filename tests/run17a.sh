@@ -18,6 +18,7 @@ node t16_rm.mjs > ../$O/rm.txt 2>&1
 node hovertest.mjs > ../$O/hover.txt 2>&1
 FONTS=block node hovertest.mjs > ../$O/hover_blocked.txt 2>&1
 node pain_test.mjs > ../$O/pain.txt 2>&1
+node gap_test.mjs > ../$O/gap.txt 2>&1
 cd ../dom
 python -I rebuild.py > ../$O/rebuild.txt 2>&1 || python3 -I rebuild.py > ../$O/rebuild.txt 2>&1
 bash t15_dump.sh > ../$O/dump.txt 2>&1

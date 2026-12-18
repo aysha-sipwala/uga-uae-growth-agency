@@ -85,6 +85,7 @@
   --amber-deep: #E3930F;
   --amber-text: #9F6302;    /* amber hue darkened for text and icons on --paper and --white: 4.52:1 on paper, 4.93:1 on white (approved addition) */
   --on-navy-muted: rgba(255, 255, 255, 0.72);
+  --navy-raised: color-mix(in srgb, var(--white) 7%, var(--navy));   /* derived tint, not a new hue: a box a little lighter than the navy it sits on (section 04b nodes). Needs the user's approval. */
 
   /* Derived additions (approved): input borders need 3:1 non-text contrast,
      which --hairline (1.3:1) cannot give. */
@@ -1511,276 +1512,307 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   12. Section 04, key positioning. Paper. Large statement left; five truths as
-       hairline rows right; the eight system terms run as one display line below.
+   12. Section 04, the growth gap. Part 1 (paper): text left, five hairline rows right,
+       each row one link to the growth model. Part 2 (navy band, section 04b): a centre
+       circle and eight nodes joined by dashed lines. Links use the site's existing
+       hover: the nav's underline that turns amber, the case link's amber 2px underline.
+       No lift, scale or new animation.
    -------------------------------------------------------------------------- */
-.positioning__grid {
-  align-items: start;
+.gap__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: center;
 }
 
-.positioning__statement {
-  font-size: var(--text-statement);
-  line-height: 1.08;
-  letter-spacing: var(--track-xl);
-  font-weight: var(--wt-heading);
-}
-
-.truths {
-  margin: 0 0 var(--space-5);
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--hairline);
-}
-
-.truths li {
-  padding-block: var(--space-4);
-  border-bottom: 1px solid var(--hairline);
-  font-size: 1.125rem;
-  line-height: 1.45;
-}
-
-.system {
-  margin-top: var(--space-9);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--hairline);
-}
-
-.system__lead {
-  margin: 0;
-  font-weight: var(--wt-strong);
-}
-
-.system__terms {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-heading);
-  font-weight: var(--wt-heading);
-  font-size: clamp(1.375rem, 2.3vw, 2rem);
-  line-height: 1.35;
-  letter-spacing: var(--track-m);
-}
-
-.system__terms li {
-  display: inline;
-  white-space: nowrap;   /* wrap between terms, never inside one */
-}
-
-/* Trailing separator, so a wrapped line never starts with one */
-.system__terms li:not(:last-child)::after {
-  content: "/";
-  content: "/" / "";
-  margin-inline: 0.4em;
-  color: var(--fg-muted);
-}
-
-/* Hub diagram, end of section 04. A decorative panel (aria-hidden, no tab stops, no script) shown
-   from 64rem, where the cards have room. Cards float on a soft tinted panel: elevation instead of
-   an outline, a dashed orbit and thin connectors behind them. Everything is at full emphasis at
-   rest; the hover emphasis below is for a fine pointer only. The stage keeps a fixed 9:5 shape,
-   so nothing moves when fonts load. */
-.hub {
-  display: none;
-}
-
-@media (min-width: 64rem) {
-  .hub {
-    display: block;
-    margin-top: var(--space-8);
-    padding: var(--space-7) var(--space-6) var(--space-6);   /* a little less below: the bottom cards sit lower in the stage than the top card sits high */
-    background: var(--tint-panel);
-    border-radius: var(--radius-panel);
+@media (min-width: 48rem) {
+  .gap__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--space-8);
   }
 }
 
-.hub__stage {
-  position: relative;
-  width: 100%;
-  max-width: 68rem;
-  margin-inline: auto;
-  aspect-ratio: 9 / 5;
-}
-
-.hub__links {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.hub__orbit,
-.hub__line {
-  fill: none;
-  stroke: var(--hairline-strong);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.hub__orbit {
-  stroke-dasharray: 7 6;
-}
-
-.hub__core,
-.hub__card {
-  position: absolute;
-  background: var(--white);
-  box-shadow: var(--shadow-card);
-}
-
-.hub__core {
-  top: 50%;
-  left: 50%;
+/* Small uppercase label with an amber dot before it. The dot is decorative; the text is
+   --amber-text (4.52:1 on paper). */
+.gap__kicker,
+.engine__kicker {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 9.25rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  translate: -50% -50%;
-  color: var(--navy);
-  font-family: var(--font-heading);
-  font-size: 1.0625rem;
-  font-weight: var(--wt-heading);
-  line-height: 1.2;
-  letter-spacing: var(--track-m);
-  text-align: center;
-}
-
-/* The small amber accent under the wordmark */
-.hub__core::after {
-  content: "";
-  width: 1.5rem;
-  height: 3px;
-  margin-top: var(--space-2);
-  border-radius: 2px;
-  background: var(--amber);
-}
-
-.hub__card {
-  top: var(--y);
-  left: var(--x);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  width: 14rem;
-  padding: var(--space-4) var(--space-3);
-  border-radius: var(--radius-panel);
-  translate: -50% -50%;
-  text-align: center;
-}
-
-.hub__tile {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.625rem;
-  background: var(--paper);
-}
-
-.hub__tile svg {
-  width: 1.375rem;
-  height: 1.375rem;
-}
-
-/* Plain shapes: navy outline or fill, one small amber part */
-.hub__g,
-.hub__as {
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.hub__g {
-  stroke: var(--navy);
-}
-
-.hub__f {
-  fill: var(--navy);
-}
-
-.hub__a {
-  fill: var(--amber);
-}
-
-.hub__as {
-  stroke: var(--amber);
-  stroke-width: 2.5;
-}
-
-.hub__label {
-  color: var(--navy);
+  gap: 0.625rem;
+  margin: 0 0 var(--space-4);
   font-size: var(--text-small);
   font-weight: var(--wt-strong);
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.hub__desc {
-  color: var(--fg-muted);
-  font-size: 0.6875rem;
-  font-weight: var(--wt-strong);
   letter-spacing: 0.08em;
-  line-height: 1.2;
+  line-height: 1.3;
   text-transform: uppercase;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .hub__card,
-  .hub__label,
-  .hub__tile,
-  .hub__a,
-  .hub__as,
-  .hub__line {
-    transition: box-shadow var(--dur-ui) var(--ease), transform var(--dur-ui) var(--ease), background-color var(--dur-ui) var(--ease),
-      color var(--dur-ui) var(--ease), fill var(--dur-ui) var(--ease), stroke var(--dur-ui) var(--ease),
-      stroke-width var(--dur-ui) var(--ease);
+.gap__kicker::before,
+.engine__kicker::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.gap__kicker {
+  color: var(--amber-text);
+}
+
+.engine__kicker {
+  color: var(--amber);
+}
+
+.gap__title {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-statement);
+  line-height: 1.08;
+  letter-spacing: var(--track-xl);
+}
+
+.gap__title-em {
+  color: var(--amber-text);
+}
+
+.gap__lead {
+  max-width: 28em;
+  margin-bottom: var(--space-5);
+  font-size: var(--text-lede);
+  line-height: 1.55;
+}
+
+.gap__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-weight: var(--wt-strong);
+}
+
+.gap__link span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.gap__link:hover span {
+  text-decoration-color: var(--amber);
+  text-decoration-thickness: 2px;
+}
+
+.gap__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.gap__rows li {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.gap__row {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  padding-block: var(--space-5);
+  text-decoration: none;
+}
+
+.gap__n {
+  color: var(--amber-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  font-weight: var(--wt-heading);
+  letter-spacing: var(--track-m);
+}
+
+.gap__label,
+.gap__line {
+  display: block;
+}
+
+.gap__label {
+  margin-bottom: var(--space-1);
+  color: var(--fg-muted);
+  font-size: var(--text-small);
+  line-height: 1.3;
+}
+
+.gap__line {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: var(--wt-heading);
+  line-height: 1.25;
+  letter-spacing: var(--track-m);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--dur-ui) var(--ease);
+}
+
+.gap__row:hover .gap__line {
+  text-decoration-color: var(--amber);
+}
+
+.gap__arrow {
+  color: var(--navy);
+}
+
+/* Section 04b: the navy band. A light strip of page background separates it from the navy
+   section 05 below. */
+.engine {
+  margin-bottom: var(--space-7);
+}
+
+.engine__stage {
+  position: relative;
+  max-width: 62rem;
+  margin: var(--space-6) auto 0;
+}
+
+/* Phones: the circle first, then the nodes as a two-column grid, no lines */
+.engine__links {
+  display: none;
+}
+
+.engine__core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(12.5rem, 62vw);
+  aspect-ratio: 1;
+  margin: 0 auto var(--space-8);
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--navy);
+  text-align: center;
+}
+
+/* The thin ring around the circle */
+.engine__core::before {
+  content: "";
+  position: absolute;
+  inset: -0.625rem;
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+}
+
+.engine__core-text {
+  max-width: 7em;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: var(--wt-heading);
+  line-height: 1.15;
+  letter-spacing: var(--track-m);
+  text-wrap: balance;
+}
+
+/* Small round button at the foot of the circle: links to the next section */
+.engine__go {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--amber);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  transform: translate(-50%, 50%);
+  transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease);
+}
+
+.engine__go:hover {
+  background: var(--amber);
+  color: var(--navy);
+}
+
+.engine__nodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.engine__node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4) var(--space-3) 2.5rem;
+  background: var(--navy-raised);
+  border: 1px solid var(--hairline-on-navy);
+  border-radius: var(--radius-ui);
+  color: var(--white);
+  font-size: var(--text-small);
+  font-weight: var(--wt-strong);
+  line-height: 1.3;
+}
+
+.engine__node::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--space-4);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--amber);
+  transform: translateY(-50%);
+}
+
+/* From 48rem: the nodes sit around the circle, 3 / 2 / 3, on a fixed 2:1 stage so nothing
+   moves when the fonts load. Each node's centre is --x / --y; the dashed lines run from the
+   circle's centre to the same points. */
+@media (min-width: 48rem) {
+  .engine__stage {
+    aspect-ratio: 2 / 1;
   }
 
-  /* The others recede with solid colours, not opacity (opacity would let the orbit and the
-     connectors show through the cards): flat paper fill, no shadow, muted label. Their text
-     stays at 5.4:1 or better. */
-  .hub:has(.hub__card:hover) .hub__card:not(:hover) {
-    background: var(--paper);
-    box-shadow: none;
+  .engine__links {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
-  .hub:has(.hub__card:hover) .hub__card:not(:hover) .hub__label {
-    color: var(--fg-muted);
+  .engine__links line {
+    stroke: var(--on-navy-muted);
+    stroke-width: 1;
+    stroke-dasharray: 5 6;
+    vector-effect: non-scaling-stroke;
   }
 
-  .hub:has(.hub__card:hover) .hub__card:not(:hover) .hub__tile {
-    background: var(--white);
+  .engine__core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22%;
+    margin: 0;
+    transform: translate(-50%, -50%);
   }
 
-  .hub__card:hover {
-    box-shadow: var(--shadow-card-lift);
-    transform: translateY(-4px);
+  .engine__nodes {
+    display: block;
   }
 
-  .hub__card:hover .hub__tile {
-    background: var(--amber);
-  }
-
-  .hub__card:hover .hub__a {
-    fill: var(--white);
-  }
-
-  .hub__card:hover .hub__as {
-    stroke: var(--white);
-  }
-
-  .hub:has(.hub__card--1:hover) .hub__line--1,
-  .hub:has(.hub__card--2:hover) .hub__line--2,
-  .hub:has(.hub__card--3:hover) .hub__line--3,
-  .hub:has(.hub__card--4:hover) .hub__line--4,
-  .hub:has(.hub__card--5:hover) .hub__line--5 {
-    stroke: var(--navy);
-    stroke-width: 2;
+  .engine__node {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 24%;
+    transform: translate(-50%, -50%);
   }
 }
 
