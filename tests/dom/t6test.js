@@ -56,7 +56,8 @@ window.addEventListener('load', async function () {
   var wa = $('#whatsapp-btn'), wr = wa.getBoundingClientRect(), txt = wa.querySelector('.wa__text');
   ok('whatsapp: navy bg, white text, white icon, 6px radius, no shadow', cs(wa, 'backgroundColor') === 'rgb(20, 33, 61)' && cs(wa, 'color') === 'rgb(255, 255, 255)' && cs(wa.querySelector('svg'), 'fill') === 'rgb(255, 255, 255)' && cs(wa, 'borderTopLeftRadius') === '6px' && cs(wa, 'boxShadow') === 'none');
   ok('whatsapp: no pulse element, no animation or transform loop', !wa.querySelector('.whatsapp-float__pulse,[class*=pulse]') && [wa].concat($$('#whatsapp-btn *')).every(function (e) { return cs(e, 'animationName') === 'none'; }));
-  var green = $$('*').filter(function (e) { var m = cs(e, 'backgroundColor').match(/\d+/g) || []; var c = cs(e, 'color').match(/\d+/g) || []; var g = function (a) { return a.length >= 3 && +a[1] > +a[0] + 40 && +a[1] > +a[2] + 40; }; return g(m) || g(c); });
+  var rgbOf = function (v) { var q = v.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)/); return q ? [q[1], q[2], q[3]].map(function (x) { return Math.round(x * 255); }) : (v.match(/\d+/g) || []); };  // color-mix() computes to color(srgb ...)
+  var green = $$('*').filter(function (e) { var m = rgbOf(cs(e, 'backgroundColor')); var c = rgbOf(cs(e, 'color')); var g = function (a) { return a.length >= 3 && +a[1] > +a[0] + 40 && +a[1] > +a[2] + 40; }; return g(m) || g(c); });
   ok('whatsapp: no green anywhere on the page', green.length === 0, green.length);
   ok('whatsapp: link still the marked placeholder', wa.hasAttribute('data-placeholder') && /^https:\/\/wa\.me\/971000000000\?text=/.test(wa.getAttribute('href')) && wa.getAttribute('target') === '_blank' && /noopener/.test(wa.rel));
   ok('whatsapp: touch target >= 44px', wr.width >= 44 && wr.height >= 44, wr.width.toFixed(0) + 'x' + wr.height.toFixed(0));
