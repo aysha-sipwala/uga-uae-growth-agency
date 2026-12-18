@@ -1691,6 +1691,7 @@ select:focus-visible {
   background: var(--amber);
   color: var(--navy);
   text-align: center;
+  transition: none;   /* nothing here animates; stops the reduced-motion 0.01ms rule from animating breakpoint changes */
 }
 
 /* The thin ring around the circle */
@@ -1757,6 +1758,7 @@ select:focus-visible {
   font-size: var(--text-small);
   font-weight: var(--wt-strong);
   line-height: 1.3;
+  transition: none;   /* as for the circle: a breakpoint change must not animate the centring transform */
 }
 
 .engine__node::before {
