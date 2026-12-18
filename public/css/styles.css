@@ -86,6 +86,7 @@
   --amber-text: #9F6302;    /* amber hue darkened for text and icons on --paper and --white: 4.52:1 on paper, 4.93:1 on white (approved addition) */
   --on-navy-muted: rgba(255, 255, 255, 0.72);
   --navy-raised: color-mix(in srgb, var(--white) 7%, var(--navy));   /* derived tint, not a new hue: a box a little lighter than the navy it sits on (section 04b nodes). Needs the user's approval. */
+  --on-navy-soft: #E0E5EE;    /* approved addition (2026-12-18): body text on a navy block that needs a little more than --on-navy-muted; 12.64:1 on navy. Section 03 ledger hover only. */
 
   /* Derived additions (approved): input borders need 3:1 non-text contrast,
      which --hairline (1.3:1) cannot give. */
@@ -1473,41 +1474,156 @@ select:focus-visible {
 .pain__question {
   margin-top: var(--space-9);
   font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
   font-weight: var(--wt-heading);
-  line-height: 1.2;
-  letter-spacing: var(--track-m);
+  line-height: 1.1;
+  letter-spacing: var(--track-xl);
+  text-wrap: balance;
 }
 
+/* The ledger: six challenge blocks, two columns by three rows from 48rem (one column
+   below), all rows the same height. Blocks are transparent at rest with a thin bottom
+   divider (a pseudo-element, so no border changes size or shape). Hovering a block (fine
+   pointer only) fades it to navy with white text, a gold number, and a 24px radius while
+   its divider disappears; padding, size and position never change, so nothing shifts.
+   The blocks are not links: no cursor change, not focusable. All content is always
+   visible; touch devices simply never get the hover. */
 .pain__list {
+  --ledger-dur: 320ms;
+  --ledger-ease: ease-in-out;
   display: grid;
-  grid-template-columns: 1fr;
-  column-gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-4);
   margin: var(--space-6) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--hairline);
-}
-
-.pain__list li {
-  padding-block: var(--space-5);
-  border-bottom: 1px solid var(--hairline);
-}
-
-.pain__list h4 {
-  margin-bottom: var(--space-2);
-  font-size: var(--text-h3);
-  line-height: 1.3;
-}
-
-.pain__list p {
-  color: var(--fg-muted);
-  text-wrap: pretty;   /* no one-word last lines in the six pain paragraphs; the rest of the page is untouched */
+  counter-reset: pain-pt;
 }
 
 @media (min-width: 48rem) {
   .pain__list {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+}
+
+.pain__list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(3rem, auto) auto;
+  column-gap: var(--space-4);
+  row-gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: 1.5rem;
+  background-color: transparent;
+  counter-increment: pain-pt;
+}
+
+/* Thin bottom divider, inset to the block's padding edge */
+.pain__list li::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--hairline);
+}
+
+/* Subtle 01 to 06 numbering, top right. Decorative: the empty alt text after the slash
+   keeps it out of the accessibility tree where supported (first declaration is the fallback). */
+.pain__list li::before {
+  content: counter(pain-pt, decimal-leading-zero);
+  content: counter(pain-pt, decimal-leading-zero) / "";
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  color: var(--fg-muted);
+  font-family: var(--font-heading);
+  font-size: var(--text-small);
+  font-weight: var(--wt-heading);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* Circular icon container: gold with a navy line icon */
+.pain__pt-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  align-self: start;
+  border-radius: 50%;
+  background-color: var(--amber);
+  color: var(--navy);
+}
+
+.pain__list h4 {
+  align-self: center;
+  margin: 0;
+  padding-right: var(--space-5);   /* keeps a two-line heading clear of the 01 to 06 number */
+  font-size: clamp(1.25rem, 1.5vw, 1.375rem);
+  font-weight: var(--wt-heading);
+  line-height: 1.3;
+  color: var(--navy);
+  text-wrap: pretty;   /* fill the block width (the global balance narrowed it) without one-word last lines */
+}
+
+.pain__list p {
+  grid-column: 1 / -1;
+  max-width: none;     /* the global --measure cap is off here: the text uses the full block width */
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--fg-muted);
+  text-wrap: pretty;   /* no one-word last lines in the six pain paragraphs; the rest of the page is untouched */
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pain__list li,
+  .pain__list li::before,
+  .pain__list li::after,
+  .pain__list h4,
+  .pain__list p {
+    transition-duration: var(--ledger-dur);
+    transition-timing-function: var(--ledger-ease);
+  }
+
+  .pain__list li {
+    transition-property: background-color;
+  }
+
+  .pain__list li::before {
+    transition-property: color;
+  }
+
+  .pain__list li::after {
+    transition-property: background-color;
+  }
+
+  .pain__list h4,
+  .pain__list p {
+    transition-property: color;
+  }
+
+  .pain__list li:hover {
+    background-color: var(--navy);
+  }
+
+  .pain__list li:hover::before {
+    color: var(--amber);
+  }
+
+  .pain__list li:hover::after {
+    background-color: transparent;
+  }
+
+  .pain__list li:hover h4 {
+    color: var(--white);
+  }
+
+  .pain__list li:hover p {
+    color: var(--on-navy-soft);
   }
 }
 

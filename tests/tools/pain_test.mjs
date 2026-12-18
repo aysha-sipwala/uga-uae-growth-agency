@@ -127,6 +127,61 @@ for (const W of [2560, 1440, 1024, 768, 390, 320]) {
     await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
     await p.mouse.move(5, 5);
   }
+  // ---- ledger ("Does any of this sound familiar?"): two columns by three rows, icons, numbering, hover
+  const L = await p.evaluate(() => {
+    const q = document.querySelector('.pain__question'), ul = document.querySelector('.pain__list'), lis = [...ul.children], C = (e, ps) => getComputedStyle(e, ps), R = e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
+    const bgOf = e => { while (e) { const c = getComputedStyle(e).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return c; e = e.parentElement; } return 'rgb(255, 255, 255)'; };
+    const rules = []; const walk = (rs, cond) => { for (const r of rs) { if (r.cssRules && r.conditionText !== undefined) walk(r.cssRules, cond + ' | ' + r.conditionText); else if (r.selectorText && /pain__list[^,{]*:hover/.test(r.selectorText)) rules.push(cond); } }; for (const ss of document.styleSheets) { try { walk(ss.cssRules, ''); } catch (e) {} }
+    return { qTag: q.tagName, qSize: C(q).fontSize, cols: C(ul).gridTemplateColumns.split(' ').length, r: lis.map(R), pad: lis.map(l => C(l).padding), rad: lis.map(l => C(l).borderTopLeftRadius), bg: lis.map(l => C(l).backgroundColor), cur: lis.map(l => C(l).cursor), tab: lis.map(l => l.getAttribute('tabindex')), links: lis.map(l => l.querySelectorAll('a, button, [tabindex]').length),
+      num: lis.map(l => C(l, '::before').content), numCol: C(lis[0], '::before').color, numTop: lis.map(l => { const n = l.getBoundingClientRect(); return n.top; }),
+      div: lis.map(l => [C(l, '::after').height, C(l, '::after').backgroundColor]),
+      icons: lis.map(l => { const sp = l.querySelector('.pain__pt-icon'), sv = sp.querySelector('svg'), s = C(sp), rr = sp.getBoundingClientRect(), lr = l.getBoundingClientRect(); return { href: sv.querySelector('use').getAttribute('href').slice(1), aria: sv.getAttribute('aria-hidden'), ok: !!document.getElementById(sv.querySelector('use').getAttribute('href').slice(1)), bg: s.backgroundColor, rad: s.borderTopLeftRadius, w: rr.width, h: rr.height, col: C(sv).color, sw: sv.getBoundingClientRect().width, left: rr.left - lr.left, top: rr.top - lr.top, hl: l.querySelector('h4').getBoundingClientRect().left - rr.left - 0, hov: l.querySelector('h4').getBoundingClientRect().top < rr.bottom && l.querySelector('h4').getBoundingClientRect().bottom > rr.top }; }),
+      h4: lis.map(l => [C(l.querySelector('h4')).fontSize, C(l.querySelector('h4')).fontWeight, C(l.querySelector('h4')).color, bgOf(l.querySelector('h4'))]), p: lis.map(l => [C(l.querySelector('p')).fontSize, C(l.querySelector('p')).lineHeight, C(l.querySelector('p')).color, bgOf(l.querySelector('p'))]),
+      tr: lis.map(l => [C(l).transitionDuration, C(l).transitionTimingFunction, C(l).transitionProperty]), hoverRules: rules, sh: document.documentElement.scrollHeight, top: q.getBoundingClientRect().bottom, ulTop: ul.getBoundingClientRect().top };
+  });
+  ok(L.qTag === 'H3' && (W < 1280 || (parseFloat(L.qSize) >= 51 && parseFloat(L.qSize) <= 56)), `@${W} ledger heading is still an h3, ${L.qSize} (52 to 56px from about 1300px up)`, L.qSize);
+  ok(Math.abs(L.ulTop - L.top - 32) < 0.6, `@${W} space between the ledger heading and the blocks is 32px (was 64px), measured ${Math.round(L.ulTop - L.top)}px`);
+  const lc = W >= 768 ? 2 : 1;
+  ok(L.cols === lc, `@${W} ledger has ${lc} column${lc > 1 ? 's' : ''}${lc === 2 ? ' by 3 rows' : ', 6 rows'}`, L.cols);
+  if (lc === 2) ok([0, 2, 4].every(i => Math.abs(L.r[i].t - L.r[i + 1].t) < 0.6) && L.r[2].t >= L.r[0].b - 0.6 && L.r.every(r => Math.abs(r.h - L.r[0].h) < 0.6) && Math.abs(L.r[0].w - L.r[1].w) < 0.6, `@${W} blocks 1+2, 3+4, 5+6 share a row, all six the same size (${Math.round(L.r[0].w)} x ${Math.round(L.r[0].h)}px)`, L.r.map(r => [Math.round(r.l), Math.round(r.t)]));
+  else ok(L.r.every((r, i) => i === 0 || (r.t >= L.r[i - 1].b - 0.6 && Math.abs(r.l - L.r[0].l) < 0.6)), `@${W} one column: six blocks stacked at one left edge`);
+  ok(L.pad.every(x => x === '24px'), `@${W} block padding 24px (was 32px)`, L.pad[0]);
+  ok(L.rad.every(x => x === '24px'), `@${W} block radius 24px`, L.rad[0]);
+  ok(L.bg.every(x => x === 'rgba(0, 0, 0, 0)'), `@${W} blocks are transparent at rest`, L.bg[0]);
+  ok(L.cur.every(x => x === 'auto') && L.tab.every(x => x === null) && L.links.every(x => x === 0), `@${W} blocks are not links: cursor auto, no tabindex, nothing focusable inside`, L.cur[0]);
+  ok(L.num.every((c, i) => c.replace(/"/g, '').includes('counter(pain-pt, decimal-leading-zero)')), `@${W} subtle 01 to 06 numbering through a CSS counter (not in the accessibility tree)`, L.num[0]);
+  ok(L.div.every(d => d[0] === '1px' && d[1] === 'rgba(20, 33, 61, 0.14)'), `@${W} thin 1px bottom divider (--hairline) on every block`, L.div[0]);
+  const ICO = ['i-target', 'i-chart-line-up', 'i-funnel', 'i-browser', 'i-clock', 'i-share-network'];
+  ok(L.icons.every((i, k) => i.href === ICO[k] && i.aria === 'true' && i.ok && i.bg === 'rgb(252, 163, 17)' && i.rad === '50%' && i.w === 48 && i.h === 48 && i.col === 'rgb(20, 33, 61)' && i.sw === 24 && i.left === 24 && i.top === 24 && Math.abs(i.hl - 64) < 0.6 && i.hov), `@${W} six icons (target, growth chart, funnel, browser, clock, network): 48px gold circle, 24px navy icon, aria-hidden, same size, at 24px from the block's top left, on the heading row with the heading to its right (16px gap)`, L.icons.map(i => i.href));
+  ok(L.h4.every(h => parseFloat(h[0]) >= 20 && parseFloat(h[0]) <= 22 && h[1] === '700') && L.p.every(x => x[0] === '17px' && Math.abs(parseFloat(x[1]) / 17 - 1.65) < 0.01), `@${W} headings ${L.h4[0][0]} / 700, descriptions ${L.p[0][0]} with line height ${L.p[0][1]} (1.65)`);
+  const lcr = [['heading navy on white', L.h4[0][2], L.h4[0][3], 4.5], ['description on white', L.p[0][2], L.p[0][3], 4.5], ['number on white', L.numCol, 'rgb(255, 255, 255)', 4.5], ['navy icon on gold', L.icons[0].col, L.icons[0].bg, 4.5]].map(([n, f, g, m]) => [n, cr(parse(f), parse(g)), m]);
+  ok(lcr.every(([n, v, m]) => v >= m), `@${W} ledger contrast at rest: ` + lcr.map(([n, v]) => `${n} ${v.toFixed(2)}`).join(', '));
+  ok(L.hoverRules.length >= 5 && L.hoverRules.every(c => /hover: hover/.test(c) && /pointer: fine/.test(c)), `@${W} every ledger hover rule sits inside (hover: hover) and (pointer: fine): touch gets none, content always visible`, L.hoverRules.length);
+  ok(L.tr.every(t => t[0] === '0.32s' && t[1] === 'ease-in-out' && t[2] === 'background-color'), `@${W} block transition 320ms ease-in-out on background-color only`, L.tr[0]);
+  if (HOVER_W.includes(W)) {
+    await p.evaluate(() => document.querySelector('.pain__list').scrollIntoView({ block: 'center' }));
+    await new Promise(r => setTimeout(r, 300));
+    const snapL = () => p.evaluate(() => [...document.querySelectorAll('.pain__list li')].map(l => { const s = getComputedStyle(l), b = getComputedStyle(l, '::before'), a = getComputedStyle(l, '::after'), r = l.getBoundingClientRect(); return { bg: s.backgroundColor, rad: s.borderTopLeftRadius, h4: getComputedStyle(l.querySelector('h4')).color, p: getComputedStyle(l.querySelector('p')).color, num: b.color, div: a.backgroundColor, ico: getComputedStyle(l.querySelector('.pain__pt-icon')).backgroundColor, tf: s.transform, op: s.opacity, w: r.width, h: r.height, t: r.top, l: r.left, pad: s.padding, cur: s.cursor }; }));
+    const layL = () => p.evaluate(() => ({ sh: document.documentElement.scrollHeight, sw: document.documentElement.scrollWidth }));
+    const b0 = await snapL(), lb = await layL();
+    const c = await p.evaluate(() => { const r = document.querySelectorAll('.pain__list li')[3].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await p.mouse.move(c[0], c[1]); await new Promise(r => setTimeout(r, 600));
+    const b1 = await snapL(), la = await layL();
+    const h = b1[3];
+    ok(h.bg === 'rgb(20, 33, 61)' && h.h4 === 'rgb(255, 255, 255)' && h.p === 'rgb(224, 229, 238)' && h.num === 'rgb(252, 163, 17)' && h.div === 'rgba(0, 0, 0, 0)' && h.ico === 'rgb(252, 163, 17)' && h.rad === '24px', `@${W} hovered block: navy background, white heading, #E0E5EE description, gold number, transparent divider, gold icon circle kept, 24px radius`, h);
+    ok([0, 1, 2, 4, 5].every(i => JSON.stringify(b1[i]) === JSON.stringify(b0[i])), `@${W} only the hovered block changes: the other five are identical (colours, divider, number)`);
+    ok(b1.every((x, i) => x.w === b0[i].w && x.h === b0[i].h && x.t === b0[i].t && x.l === b0[i].l && x.pad === b0[i].pad && x.tf === 'none' && x.op === '1' && x.cur === 'auto') && la.sh === lb.sh && la.sw === lb.sw, `@${W} hover causes no layout change, no scale or movement, no opacity change, no pointer cursor (same sizes, positions, padding, page height)`, [lb, la]);
+    // contrast on hover
+    const hc = [['heading white on navy', h.h4, h.bg], ['description #E0E5EE on navy', h.p, h.bg], ['number gold on navy', h.num, h.bg]].map(([n, f, g]) => [n, cr(parse(f), parse(g))]);
+    ok(hc.every(([n, v]) => v >= 4.5), `@${W} ledger contrast on hover: ` + hc.map(([n, v]) => `${n} ${v.toFixed(2)}`).join(', '));
+    await p.mouse.move(5, 5); await new Promise(r => setTimeout(r, 600));
+    const b2 = await snapL();
+    ok(b2.every((x, i) => JSON.stringify(x) === JSON.stringify(b0[i])), `@${W} mouse leaves: the block returns to its resting state`);
+    await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    const rd = await p.evaluate(() => getComputedStyle(document.querySelector('.pain__list li')).transitionDuration);
+    ok(parseFloat(rd) <= 0.00001, `@${W} reduced motion: the global rule cuts the ledger transition to ${rd}`, rd);
+    await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
+  }
   await p.evaluate(async () => { for (let y = 0; y < 3000; y += 250) { scrollTo(0, y); await new Promise(r => setTimeout(r, 50)); } scrollTo(0, 0); });
   const cls = await p.evaluate(() => window.__cls); ok(cls === 0, `@${W} CLS ${cls}`);
   await p.close();
