@@ -52,6 +52,68 @@
   if (y) y.textContent = new Date().getFullYear();
 })();
 
+// 06. CORE MESSAGE: the six-stage accordion (Find to Scale).
+// One card is open at a time and the first is open in the markup, so this script only moves the
+// state: .is-active on the card, aria-expanded on its button, and the progress line. Nothing
+// switches by itself. From 72rem with a hover-capable pointer, resting on a card for a moment
+// (90ms, cancelled if the pointer leaves first) opens it; leaving the row keeps the last card
+// open. Click, tap, Enter and Space always open a card at once; Arrow keys, Home and End move
+// between the buttons, and focusing one by keyboard opens it. The illustrations animate only
+// while their card is open, and pause while the row is off screen.
+(function () {
+  var list = document.querySelector('[data-journey]');
+  if (!list) return;
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.journey__card'));
+  var btns = cards.map(function (c) { return c.querySelector('.journey__btn'); });
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.journey__steps i'));
+  var hoverable = window.matchMedia('(min-width: 72rem) and (hover: hover) and (pointer: fine)');
+  var current = 0;
+  var timer = null;
+
+  function activate(i) {
+    if (i === current) return;
+    current = i;
+    cards.forEach(function (c, k) {
+      c.classList.toggle('is-active', k === i);
+      btns[k].setAttribute('aria-expanded', k === i ? 'true' : 'false');
+    });
+    steps.forEach(function (s, k) {
+      s.classList.toggle('is-on', k === i);
+      s.classList.toggle('is-done', k < i);
+    });
+  }
+
+  cards.forEach(function (card, i) {
+    var btn = btns[i];
+    btn.addEventListener('click', function () { activate(i); });
+    btn.addEventListener('focus', function () {
+      if (btn.matches(':focus-visible')) activate(i);
+    });
+    card.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || !hoverable.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { activate(i); }, 90);
+    });
+    card.addEventListener('pointerleave', function () { clearTimeout(timer); });
+    btn.addEventListener('keydown', function (e) {
+      var to = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') to = (i + 1) % cards.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') to = (i + cards.length - 1) % cards.length;
+      else if (e.key === 'Home') to = 0;
+      else if (e.key === 'End') to = cards.length - 1;
+      if (to < 0) return;
+      e.preventDefault();
+      btns[to].focus();
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      list.classList.toggle('is-paused', !entries[0].isIntersecting);
+    }).observe(list);
+  }
+})();
+
 // 07. SERVICES: tabs (Grow, Design, Build).
 // aria-hidden on each panel is the only state the page reads; the CSS turns it into a
 // crossfade in a shared grid cell (desktop) or plain in-flow switching (phones, touch).

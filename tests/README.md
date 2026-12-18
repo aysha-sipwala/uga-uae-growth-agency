@@ -71,6 +71,7 @@ The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783
 | `tools/kb2.one-card.mjs` | Same, for the page with one form | hero-consolidate-form |
 | `tools/pain_test.mjs` | Section 03 pain card | pain-section-balance and later |
 | `tools/gap_test.mjs` | Section 04 (the growth gap) and 04b (navy band): copy, links, layouts, contrast, hover | growth-gap and later |
+| `tools/journey_test.mjs` | Section 06 (six-stage expanding accordion): copy, 45/11 geometry, hover intent, keep-last-open, keyboard, focus ring, one animating card, reduced motion, vertical below 72rem, CLS | journey-accordion and later |
 | `tools/blueprint_test.mjs` | Blueprint CTAs: target, focus, smooth or instant scroll | hero-consolidate-form |
 | `tools/bg_test.mjs`, `hero_contrast.mjs`, `cls5.mjs` | Hero background rules, text contrast across the animation, CLS at 5 widths | hero-consolidate-form |
 | `tools/t15_lh.sh <port> <label>` | Lighthouse: 1 desktop and 3 mobile runs, summary with CLS, LCP, TBT | all |

@@ -495,69 +495,223 @@
     <!-- 06. CORE MESSAGE -->
     <section class="core section section--paper" id="core-message">
       <div class="wrap">
-        <h2 class="core__statement"><span class="h-line">One UAE growth partner.</span> <span class="h-line">From first search to final sale.</span></h2>
-        <div class="core__intro grid">
-          <p class="core__lead g-5 g-from-7">Most agencies operate at one stage of the customer journey. We work across the
-            full journey so nothing is lost between channels.</p>
-        </div>
+      <p class="journey__kicker">The connected growth journey</p>
+      <h2 class="core__statement"><span class="h-line">One UAE growth partner.</span> <span class="h-line">From first search to final sale.</span></h2>
+      <div class="core__intro grid">
+        <p class="core__lead g-5 g-from-7">Most agencies operate at one stage of the customer journey. We work across the
+          full journey so nothing is lost between channels.</p>
+      </div>
 
-        <ul class="journey">
-          <li>
-            <h3>Find</h3>
-            <ul>
-              <li>SEO</li>
-              <li>AI search</li>
-              <li>Local</li>
-              <li>Paid media</li>
-              <li>Content</li>
-            </ul>
-          </li>
-          <li>
-            <h3>Attract</h3>
-            <ul>
-              <li>Positioning</li>
-              <li>Brand</li>
-              <li>Creative</li>
-              <li>Campaigns</li>
-            </ul>
-          </li>
-          <li>
-            <h3>Convert</h3>
-            <ul>
-              <li>Web design</li>
-              <li>Landing pages</li>
-              <li>UX</li>
-              <li>CRO</li>
-            </ul>
-          </li>
-          <li>
-            <h3>Follow up</h3>
-            <ul>
-              <li>CRM</li>
-              <li>WhatsApp</li>
-              <li>Email</li>
-              <li>Automation</li>
-            </ul>
-          </li>
-          <li>
-            <h3>Build</h3>
-            <ul>
-              <li>Web development</li>
-              <li>Ecommerce</li>
-              <li>Applications</li>
-              <li>Custom software</li>
-            </ul>
-          </li>
-          <li>
-            <h3>Scale</h3>
-            <ul>
-              <li>Analytics</li>
-              <li>Automation</li>
-              <li>Technology</li>
-              <li>Continuous optimization</li>
-            </ul>
-          </li>
-        </ul>
+      <!-- Six stages as a horizontal expanding accordion (from 64rem; vertical tap-to-expand below). The first card is open in the markup so nothing moves when the script runs. Every card's description and services stay in the HTML. -->
+      <ol class="journey" data-journey>
+        <li class="journey__card is-active" style="--i:0">
+          <span class="journey__num" aria-hidden="true">01</span>
+          <svg class="icon icon--sm journey__go" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+          <svg class="journey__art art-find" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <path class="f" d="M24 24V216M24 24H216M56 24V216M24 56H216M88 24V216M24 88H216M120 24V216M24 120H216M152 24V216M24 152H216M184 24V216M24 184H216M216 24V216M24 216H216"/>
+          <circle class="l" cx="120" cy="120" r="30"/>
+          <circle class="l" cx="120" cy="120" r="60"/>
+          <circle class="l" cx="120" cy="120" r="90"/>
+          <path class="f" d="M120 30V210M30 120H210M56 56L184 184M184 56L56 184"/>
+          <g class="beam"><path class="wedge" style="--o:.10" d="M120 120L210 120A90 90 0 0 0 170.3 45.4Z"/><path class="wedge" style="--o:.14" d="M120 120L210 120A90 90 0 0 0 194.6 69.7Z"/><path class="wedge" style="--o:.2" d="M120 120L210 120A90 90 0 0 0 207.3 98.2Z"/><path class="a edge" d="M120 120L210 120"/></g>
+          <circle class="a pt" cx="179" cy="139.2" r="3.2" style="--t:0.2"/>
+          <circle class="a pt" cx="111" cy="205.5" r="3.2" style="--t:1.1"/>
+          <circle class="a pt" cx="81.1" cy="135.7" r="3.2" style="--t:1.8"/>
+          <circle class="a pt" cx="55.5" cy="79.7" r="3.2" style="--t:2.4"/>
+          <circle class="a pt" cx="143.7" cy="71.5" r="3.2" style="--t:3.3"/>
+          <circle class="a pt" cx="203.4" cy="86.3" r="3.2" style="--t:3.8"/>
+          <circle class="a" cx="120" cy="120" r="3" style="fill:currentColor;stroke:none"/>
+          </svg>
+          <div class="journey__foot">
+            <h3 class="journey__title" id="journey-title-1">Find</h3>
+            <div class="journey__reveal" id="journey-body-1">
+              <div class="journey__reveal-in">
+                <p class="journey__desc">Be visible wherever your potential customers are searching.</p>
+                <ul class="journey__tags">
+                  <li>SEO</li>
+                  <li>AI search</li>
+                  <li>Local</li>
+                  <li>Paid media</li>
+                  <li>Content</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="journey__btn" aria-labelledby="journey-title-1" aria-controls="journey-body-1" aria-expanded="true"></button>
+        </li>
+        <li class="journey__card" style="--i:1">
+          <span class="journey__num" aria-hidden="true">02</span>
+          <svg class="icon icon--sm journey__go" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+          <svg class="journey__art art-attract" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <path class="f" d="M24 24V216M24 24H216M56 24V216M24 56H216M88 24V216M24 88H216M120 24V216M24 120H216M152 24V216M24 152H216M184 24V216M24 184H216M216 24V216M24 216H216"/>
+          <circle class="l ring" cx="120" cy="120" r="46"/>
+          <circle class="l ring" cx="120" cy="120" r="74"/>
+          <circle class="l ring" cx="120" cy="120" r="102"/>
+          <g class="core"><polygon class="l" points="120,98 139.1,109 139.1,131 120,142 100.9,131 100.9,109"/><polygon class="l a" points="127.8,127.8 112.2,127.8 112.2,112.2 127.8,112.2"/></g>
+          <circle class="a pr" cx="215.9" cy="140.4" r="2.4" style="--dx:-59.4px;--dy:-12.6px;--d:0s"/>
+          <circle class="a pr" cx="189.6" cy="197.3" r="2.4" style="--dx:-43.1px;--dy:-47.9px;--d:0.3s"/>
+          <circle class="a pr" cx="129.6" cy="211.5" r="2.4" style="--dx:-6px;--dy:-56.7px;--d:0.6s"/>
+          <circle class="a pr" cx="54.7" cy="203.5" r="2.4" style="--dx:40.5px;--dy:-51.8px;--d:0.9s"/>
+          <circle class="a pr" cx="25.5" cy="136.7" r="2.4" style="--dx:58.6px;--dy:-10.3px;--d:1.2s"/>
+          <circle class="a pr" cx="27.6" cy="76.9" r="2.4" style="--dx:57.3px;--dy:26.7px;--d:1.4s"/>
+          <circle class="a pr" cx="75" cy="42.1" r="2.4" style="--dx:27.9px;--dy:48.3px;--d:1.7s"/>
+          <circle class="a pr" cx="140.8" cy="22.2" r="2.4" style="--dx:-12.9px;--dy:60.6px;--d:2s"/>
+          <circle class="a pr" cx="189.9" cy="57.1" r="2.4" style="--dx:-43.3px;--dy:39px;--d:2.3s"/>
+          <circle class="a pr" cx="185.8" cy="158" r="2.4" style="--dx:-40.8px;--dy:-23.6px;--d:2.6s"/>
+          <circle class="a pr" cx="59.4" cy="155" r="2.4" style="--dx:37.6px;--dy:-21.7px;--d:2.9s"/>
+          <circle class="a pr" cx="110" cy="48.7" r="2.4" style="--dx:6.2px;--dy:44.2px;--d:3.2s"/>
+          </svg>
+          <div class="journey__foot">
+            <h3 class="journey__title" id="journey-title-2">Attract</h3>
+            <div class="journey__reveal" id="journey-body-2">
+              <div class="journey__reveal-in">
+                <p class="journey__desc">Turn visibility into genuine interest with a compelling brand and message.</p>
+                <ul class="journey__tags">
+                  <li>Positioning</li>
+                  <li>Brand</li>
+                  <li>Creative</li>
+                  <li>Campaigns</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="journey__btn" aria-labelledby="journey-title-2" aria-controls="journey-body-2" aria-expanded="false"></button>
+        </li>
+        <li class="journey__card" style="--i:2">
+          <span class="journey__num" aria-hidden="true">03</span>
+          <svg class="icon icon--sm journey__go" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+          <svg class="journey__art art-convert" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <path class="f" d="M24 24V216M24 24H216M56 24V216M24 56H216M88 24V216M24 88H216M120 24V216M24 120H216M152 24V216M24 152H216M184 24V216M24 184H216M216 24V216M24 216H216"/>
+          <rect class="l" x="34" y="48" width="172" height="144" rx="9"/>
+          <path class="l" d="M34 76H206"/>
+          <circle class="l" cx="50" cy="62" r="2.6"/>
+          <circle class="l" cx="62" cy="62" r="2.6"/>
+          <circle class="l" cx="74" cy="62" r="2.6"/>
+          <path class="l" d="M52 100H128M52 114H104"/>
+          <circle class="l badge" cx="178" cy="106" r="13"/>
+          <circle class="a badge-fill" cx="178" cy="106" r="13"/>
+          <path class="a check" pathLength="1" d="M171 106.5L176 111.5L185.5 100.5"/>
+          <g class="cta"><rect class="a" x="68" y="140" width="104" height="30" rx="15"/><path class="l" d="M98 155H142"/></g>
+          <circle class="a ripple" cx="120" cy="155" r="14"/>
+          <g class="cursor"><path d="M0 0L0 20L5.5 15L9.5 24L13 22.5L9 13.5L16.5 13.5Z" class="cur"/></g>
+          </svg>
+          <div class="journey__foot">
+            <h3 class="journey__title" id="journey-title-3">Convert</h3>
+            <div class="journey__reveal" id="journey-body-3">
+              <div class="journey__reveal-in">
+                <p class="journey__desc">Turn interested visitors into qualified leads and paying customers.</p>
+                <ul class="journey__tags">
+                  <li>Web design</li>
+                  <li>Landing pages</li>
+                  <li>UX</li>
+                  <li>CRO</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="journey__btn" aria-labelledby="journey-title-3" aria-controls="journey-body-3" aria-expanded="false"></button>
+        </li>
+        <li class="journey__card" style="--i:3">
+          <span class="journey__num" aria-hidden="true">04</span>
+          <svg class="icon icon--sm journey__go" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+          <svg class="journey__art art-follow" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <path class="f" d="M24 24V216M24 24H216M56 24V216M24 56H216M88 24V216M24 88H216M120 24V216M24 120H216M152 24V216M24 152H216M184 24V216M24 184H216M216 24V216M24 216H216"/>
+          <path class="l" d="M40 134L96 102"/>
+          <path class="l" d="M96 102L150 138"/>
+          <path class="l" d="M150 138L202 100"/>
+          <path class="l" d="M150 138L116 196"/>
+          <path class="l" d="M40 134L116 196"/>
+          <circle class="l node" cx="40" cy="134" r="7"/><circle class="a" cx="40" cy="134" r="2.2" style="fill:currentColor;stroke:none"/>
+          <circle class="l node" cx="96" cy="102" r="7"/><circle class="a" cx="96" cy="102" r="2.2" style="fill:currentColor;stroke:none"/>
+          <circle class="l node" cx="150" cy="138" r="7"/><circle class="a" cx="150" cy="138" r="2.2" style="fill:currentColor;stroke:none"/>
+          <circle class="l node" cx="202" cy="100" r="7"/><circle class="a" cx="202" cy="100" r="2.2" style="fill:currentColor;stroke:none"/>
+          <circle class="l node" cx="116" cy="196" r="7"/><circle class="a" cx="116" cy="196" r="2.2" style="fill:currentColor;stroke:none"/>
+          <g class="bub b1"><path class="l" d="M52 66L40 127"/><rect class="l" x="22" y="36" width="76" height="30" rx="8" style="fill:var(--card-bg)"/><path class="l" d="M32 47h42"/><path class="l" d="M32 55h26"/><path class="a tick" pathLength="1" d="M80 57l3 3 6 -6"/></g>
+          <g class="bub b2"><path class="l" d="M180 64L150 131"/><rect class="l" x="140" y="34" width="74" height="30" rx="8" style="fill:var(--card-bg)"/><path class="l" d="M150 45h40"/><path class="l" d="M150 53h24"/><path class="a tick" pathLength="1" d="M196 55l3 3 6 -6"/></g>
+          <g class="bub b3"><path class="l" d="M184 150L202 107"/><rect class="l" x="146" y="150" width="72" height="30" rx="8" style="fill:var(--card-bg)"/><path class="l" d="M156 161h38"/><path class="l" d="M156 169h22"/><path class="a tick" pathLength="1" d="M200 171l3 3 6 -6"/></g>
+          <circle class="a sig" cx="0" cy="0" r="3.4" style="offset-path:path('M40 134L96 102L150 138L202 100');--d:0s"/>
+          <circle class="a sig" cx="0" cy="0" r="3.4" style="offset-path:path('M150 138L116 196L40 134');--d:1.2s"/>
+          <circle class="a sig" cx="0" cy="0" r="3.4" style="offset-path:path('M96 102L150 138L116 196');--d:2.4s"/>
+          </svg>
+          <div class="journey__foot">
+            <h3 class="journey__title" id="journey-title-4">Follow up</h3>
+            <div class="journey__reveal" id="journey-body-4">
+              <div class="journey__reveal-in">
+                <p class="journey__desc">Connect every enquiry with timely, consistent communication.</p>
+                <ul class="journey__tags">
+                  <li>CRM</li>
+                  <li>WhatsApp</li>
+                  <li>Email</li>
+                  <li>Automation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="journey__btn" aria-labelledby="journey-title-4" aria-controls="journey-body-4" aria-expanded="false"></button>
+        </li>
+        <li class="journey__card" style="--i:4">
+          <span class="journey__num" aria-hidden="true">05</span>
+          <svg class="icon icon--sm journey__go" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+          <svg class="journey__art art-build" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <path class="f" d="M24 24V216M24 24H216M56 24V216M24 56H216M88 24V216M24 88H216M120 24V216M24 120H216M152 24V216M24 152H216M184 24V216M24 184H216M216 24V216M24 216H216"/>
+          <path class="l link" d="M50 150V118M190 150V118M120 185V153"/>
+          <path class="l link" d="M50 118V86M190 118V86M120 153V121"/>
+          <g class="ly ly1"><path class="l" d="M50 150L120 115L190 150L120 185Z"/><path class="l" d="M50 150v9l70 35l70 -35v-9M120 185v9"/><path class="l" d="M85 150L120 132.5L155 150L120 167.5Z"/></g>
+          <g class="ly ly2"><path class="l" d="M50 118L120 83L190 118L120 153Z"/><path class="l" d="M50 118v9l70 35l70 -35v-9M120 153v9"/><path class="l" d="M85 118L120 100.5L155 118L120 135.5Z"/><path class="f" d="M120 83V153M50 118L190 118"/></g>
+          <g class="ly ly3"><path class="l" d="M50 86L120 51L190 86L120 121Z"/><path class="l" d="M50 86v9l70 35l70 -35v-9M120 121v9"/><path class="l a" d="M88.5 86L120 70.2L151.5 86L120 101.8Z"/></g>
+          </svg>
+          <div class="journey__foot">
+            <h3 class="journey__title" id="journey-title-5">Build</h3>
+            <div class="journey__reveal" id="journey-body-5">
+              <div class="journey__reveal-in">
+                <p class="journey__desc">Create the digital infrastructure your business needs to grow.</p>
+                <ul class="journey__tags">
+                  <li>Web development</li>
+                  <li>Ecommerce</li>
+                  <li>Applications</li>
+                  <li>Custom software</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="journey__btn" aria-labelledby="journey-title-5" aria-controls="journey-body-5" aria-expanded="false"></button>
+        </li>
+        <li class="journey__card" style="--i:5">
+          <span class="journey__num" aria-hidden="true">06</span>
+          <svg class="icon icon--sm journey__go" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg>
+          <svg class="journey__art art-scale" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+          <path class="f" d="M32 40V200M32 40H208M76 40V200M32 80H208M120 40V200M32 120H208M164 40V200M32 160H208M208 40V200M32 200H208"/>
+          <path class="l" d="M32 200H208M32 40V200"/>
+          <rect class="l bar" x="44" y="172" width="20" height="28" style="--i:0"/>
+          <rect class="l bar" x="76" y="148" width="20" height="52" style="--i:1"/>
+          <rect class="l bar" x="108" y="124" width="20" height="76" style="--i:2"/>
+          <rect class="l bar" x="140" y="96" width="20" height="104" style="--i:3"/>
+          <rect class="l bar" x="172" y="66" width="20" height="134" style="--i:4"/>
+          <path class="a line" pathLength="1" d="M54 158L86 134L118 110L150 82L182 52"/>
+          <circle class="a end" cx="182" cy="52" r="4"/>
+          </svg>
+          <div class="journey__foot">
+            <h3 class="journey__title" id="journey-title-6">Scale</h3>
+            <div class="journey__reveal" id="journey-body-6">
+              <div class="journey__reveal-in">
+                <p class="journey__desc">Measure performance, optimize continuously and scale what works.</p>
+                <ul class="journey__tags">
+                  <li>Analytics</li>
+                  <li>Automation</li>
+                  <li>Technology</li>
+                  <li>Continuous optimization</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="journey__btn" aria-labelledby="journey-title-6" aria-controls="journey-body-6" aria-expanded="false"></button>
+        </li>
+      </ol>
+
+      <div class="journey__progress">
+        <p class="journey__statement">Six capabilities. One growth partner.</p>
+        <div class="journey__steps" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
       </div>
     </section>
 
