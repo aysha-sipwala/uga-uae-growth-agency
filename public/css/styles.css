@@ -1559,9 +1559,11 @@ select:focus-visible {
   font-weight: var(--wt-heading);
   line-height: 1.3;
   color: var(--navy);
+  text-wrap: pretty;   /* fill the block width (the global balance narrowed it) without one-word last lines */
 }
 
 .pain__list p {
+  max-width: none;     /* the global --measure cap is off here: the text uses the full block width */
   font-size: var(--text-body);
   line-height: 1.65;
   color: var(--fg-muted);
