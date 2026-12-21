@@ -21,7 +21,7 @@ const R=[];const ok=(c,m,d)=>R.push((c?'PASS ':'FAIL ')+m+(d!==undefined?'  ['+(
 }
 
 // [width, window height, must fit under the nav]
-const sizes=[[1920,950,1],[1920,1080,1],[1920,870,1],[1440,865,1],[1280,865,1],[1440,881,1],[1280,881,1],[1536,745,1],[1536,864,1],[1440,780,1],[1440,900,1],[1366,650,0],[1366,768,1],[1280,800,1],[1280,720,0],[1024,768,0],[768,1024,0],[390,844,0],[320,700,0]];
+const sizes=[[1920,950,1],[1920,1080,1],[1920,870,1],[1440,865,1],[1280,865,1],[1440,881,1],[1280,881,1],[1536,737,1],[1366,721,1],[1280,721,1],[1536,745,1],[1536,864,1],[1440,780,1],[1440,900,1],[1366,650,0],[1366,768,1],[1280,800,1],[1280,720,0],[1024,768,0],[768,1024,0],[390,844,0],[320,700,0]];
 for(const [W,H,fit] of sizes){
   const p=await b.newPage();await p.setViewport({width:W,height:H});await p.goto(BASE,{waitUntil:'networkidle0'});
   await p.addStyleTag({content:'html{scroll-behavior:auto !important} #services *{transition:none !important}'});
@@ -49,6 +49,7 @@ for(const [W,H,fit] of sizes){
   const d=seen[0];
   // the button must be fully in view; in the two tightest windows a few px of the padding under it may fall below
   if(fit) ok(seen.every(x=>x.cta<=x.avail&&x.sec<=x.avail+6),`@${W}x${H} fits under the nav down to the button (button ends at ${d.cta}px, section ${d.sec}px, window ${d.avail}px)`,seen.map(x=>[x.cta,x.sec]));
+  if(W>=1280&&H>=721&&H<=760) ok(seen.every(x=>x.avail-x.cta>=8),`@${W}x${H} at least 8px of window under the button`,seen.map(x=>x.avail-x.cta));
   else console.log(`INFO @${W}x${H} natural scrolling: section ${seen.map(x=>x.sec).join(' / ')}px, window under the nav ${d.avail}px`);
   if(W>=768) ok(new Set(seen.map(x=>x.sec)).size===1&&new Set(seen.map(x=>x.cta)).size===1,`@${W}x${H} one section height and one button position in all three categories`,seen.map(x=>[x.sec,x.cta]));
   ok(d.btnW.length===1&&d.btnTop===1&&d.btnH.length===1,`@${W}x${H} three selectors in one row, equal width and height`,[d.btnW,d.btnH]);
@@ -68,8 +69,9 @@ for(const [W,H,fit] of sizes){
   {
     const h=await p.evaluate(()=>{const R=s=>document.querySelector(s).getBoundingClientRect(),a=R('#services h2'),t=R('.services__intro p'),n=R('#services .tabs-nav'),cs=getComputedStyle(document.querySelector('.services__intro p'));
       return {g1:Math.round(t.top-a.bottom),g2:Math.round(n.top-t.bottom),font:cs.fontSize,color:cs.color,lines:Math.round(t.height/parseFloat(cs.lineHeight)),left:[a.left,t.left,n.left].map(Math.round)}});
-    const short=W>=1024&&H<=779;
-    ok(new Set(h.left).size===1&&h.g1>=8&&h.g1<=12&&h.g2===(short?20:24)&&h.font==='16px'&&h.color!=='rgb(20, 33, 61)'&&(W<1024||h.lines===1),`@${W}x${H} description under the heading, flush left, ${h.g1}px below it, ${h.g2}px above the selectors, 16px grey, ${h.lines} line(s)`,h);
+    // gap above the selectors: 24, 20 under 780px high, 14 or 12 (under 1366 wide) from 721 to 760
+    const gap=W<1024||H>779?24:H>=721&&H<=760?(W<1366?12:14):20;
+    ok(new Set(h.left).size===1&&h.g1>=8&&h.g1<=12&&h.g2===gap&&h.font==='16px'&&h.color!=='rgb(20, 33, 61)'&&(W<1024||h.lines===1),`@${W}x${H} description under the heading, flush left, ${h.g1}px below it, ${h.g2}px above the selectors, 16px grey, ${h.lines} line(s)`,h);
   }
   if(W===1440&&H===900){
     await p.evaluate(()=>document.getElementById('tab-grow').click());

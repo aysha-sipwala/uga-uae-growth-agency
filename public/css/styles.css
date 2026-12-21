@@ -3191,6 +3191,48 @@ select:focus-visible {
   }
 }
 
+/* Windows just over 720px high (721 to 760): the button was partly below the edge, so the
+   spacing closes up once more. Spacing only; type, icons and the button keep their sizes. */
+@media (min-width: 64rem) and (min-height: 45.0625rem) and (max-height: 47.5rem) {
+  .tabs-menu {
+    margin-top: 14px;
+  }
+  .tab-btn {
+    padding-block: 4px;
+  }
+  .tab-panels {
+    margin-top: 10px;
+  }
+  .svc-list {
+    row-gap: 10px;
+  }
+  .svc {
+    padding-block: 11px;
+  }
+  .svc h4 {
+    margin-top: 6px;
+  }
+  .svc__items {
+    margin-top: 6px;
+  }
+}
+
+/* ... and narrower desktops, where the selectors and cards run taller, need a little more */
+@media (min-width: 64rem) and (max-width: 85.3125rem) and (min-height: 45.0625rem) and (max-height: 47.5rem) {
+  .tabs-menu {
+    margin-top: 12px;
+  }
+  .svc {
+    padding-block: 10px;
+  }
+  .svc__desc {
+    margin-top: 2px;
+  }
+  .services__cta {
+    margin-top: 6px;
+  }
+}
+
 @media (max-width: 47.9375rem) {
   .services {
     --svc-icon-box: 44px;
