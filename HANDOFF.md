@@ -2,9 +2,9 @@
 
 Written 2026-12-21 for a coding agent that has not seen this project. "The owner" means the person who gives you tasks.
 
-**Current work, 2026-12-21 [owner, git].** Local `growth-diagnostic` branched from clean local master `620ebd2`, which already includes the approved Section 09 ecosystem. Only Section 10 is reopened. The owner authorised a local implementation commit and will review, merge and push manually. Check current refs before starting another task.
+**Current state, 2026-12-21 [owner, git].** Master includes the Section 09 ecosystem (`620ebd2`) and Section 10 growth diagnostic (`eb756c7`). The owner visually approved both sections. The design freeze applies to both. The remaining technical findings, client inputs and production checks in sections 7 and 10 stay open.
 
-**Current direction, 2026-12-21 [owner].** The current visual design is approved and frozen. Use master as the baseline and create a separate feature branch for each future implementation task. Sections 3, 7 and 8 supersede older branch, approval and audit notes. The freeze leaves technical findings, client inputs and launch verification open.
+**Workflow [owner].** Start every redesign or implementation on its own feature branch from the latest local `master`. Local commits are authorised. The owner handles all merges, pushes and branch deletions manually. Recheck the branch and working tree before each task.
 
 ## How to read the verification tags
 
@@ -135,8 +135,8 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 06 | Journey | `core-message` | Expanding accordion | `9f4574f` |
 | 07 | Services | `services` | Service explorer | `8913890` |
 | 08 | UAE differentiation | `differentiation` | Two columns, six factors, skyline, navy panel | `9097fde` |
-| 09 | Why UAE Growth Agency | `why-us` | Three inputs, circular hub, three outcomes and closing statement. Section 02 alone carries the five statistics. | `why-uga-ecosystem` |
-| 10 | Growth diagnostic | `picker` | Ten numbered challenges and a live recommendation panel | `growth-diagnostic` |
+| 09 | Why UAE Growth Agency | `why-us` | Three inputs, circular hub, three outcomes and closing statement. Section 02 alone carries the five statistics. | `620ebd2` |
+| 10 | Growth diagnostic | `picker` | Ten numbered challenges and a live recommendation panel | `eb756c7` |
 | 11 | Selected work | `cases` | One large and two small cases | `eff47f8` (heading) |
 | 12 | Industries | `industries` | Hairline table | Ticket 5 and 8 |
 | 13 | Process | `process` | Six steps on a hairline | `eff47f8` (heading) |
@@ -157,7 +157,11 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 
 ## 3. Repository baseline
 
-[git] Master at the start of the Section 10 task was `620ebd2`, also the locally recorded origin/master. The following snapshot predates the ecosystem work.
+[owner] The owner merged `growth-diagnostic` into `master`, pushed master to GitHub and deleted the local feature branch.
+
+[git] Before this handoff edit, the working tree was clean and master was the only local branch. HEAD, origin/master and the GitHub master ref returned by `git ls-remote --heads origin master` all matched `eb756c7f0ab794ab956fcd58ebda8d28859be669`. Commit `620ebd2` is an ancestor. This snapshot records the published implementation. Use the current local master tip for new work, including later documentation commits. Live deployment remains unverified.
+
+### Earlier consolidation before Sections 09 and 10
 
 [owner] On 2026-12-21 the owner merged all three development branches into `master`, pushed master to GitHub and deleted the three branches locally and remotely.
 
@@ -184,7 +188,7 @@ These are the owner's rules, written as instructions to you. [owner]
 **Ask before acting**
 
 - **Never delete anything without asking the owner first.** No `rm`, `rm -f`, `rm -rf`, `Remove-Item`, `del` or `git clean`, including on temporary and scratch folders you created yourself. Removing markup or code inside a file is fine. Deleting files or folders is not. Note: `tests/run17a.sh` and `run17b.sh` delete their own `DONE` marker file with `rm -f`; say so and ask before running them, or run the suites one by one.
-- Never push, merge or delete a branch unless told to. Never recreate `color-theme-test`.
+- Leave all merges, pushes and branch deletions to the owner. Never recreate `color-theme-test`.
 - Do not rewrite history or amend commits unless told to.
 - If a request conflicts with `project_spec.md`, **stop and ask**.
 - If a brief says to stop and report before building, do that.
@@ -195,9 +199,9 @@ These are the owner's rules, written as instructions to you. [owner]
 **Scope and git**
 
 - Do one task, report, then **stop and wait**. Do not start the next piece of work.
-- Run `git branch -vv` and check status first. Use current `master` as the baseline. Create a separate feature branch from master for each implementation task, using the owner's branch name when supplied. Report the base hash. Keep implementation work off master. Commit and push only with explicit approval.
-- Small commits that can be reverted one at a time. Commit when the brief says to.
-- Existing commits end with a `Co-Authored-By` line naming the agent. Ask the owner whether they want one for you.
+- Run `git branch -vv` and check status first. Use current `master` as the baseline. Create a separate feature branch from master for each redesign or implementation task, using the owner's branch name when supplied. Report the base hash. Keep redesign and implementation work off master.
+- Local commits are authorised unless the task is read-only or the owner says otherwise. Keep commits small and independently reversible.
+- Include the Codex co-author line as requested by the owner.
 - When you report git state, give real hashes taken from `git branch -vv` at the end of the work.
 
 **Copy and content**
@@ -344,7 +348,7 @@ No critical application defect was confirmed. No fixes were applied. Local check
 **Medium**
 
 - Confirmed: both forms accepted a single-letter contact in mocked tests. Review email and international phone validation, accessible field errors and retry behaviour. No explicit request timeout exists, so a stalled submission could keep the button disabled. The payload includes the full URL. Review which query parameters and fragments may be forwarded.
-- M6 resolved on growth-diagnostic: activation now moves focus to the visible category below 900px. Before this change the picker scrolled its focused button out of view. Measured button tops after keyboard selection were about -562px, -373px and -30px at widths 320, 390 and 768. Review keyboard focus when revealing results.
+- M6 resolved on master in `eb756c7`: activation now moves focus to the visible category below 900px. Before this change the picker scrolled its focused button out of view. Measured button tops after keyboard selection were about -562px, -373px and -30px at widths 320, 390 and 768. Review keyboard focus when revealing results.
 - Lighthouse flagged six decorative section 08 numbers at 1.25:1 contrast and three service tab name mismatches. Titles and descriptions are exposed separately. Verify screen reader and voice-control behaviour. Keep approved visuals unchanged.
 - Confirmed: section 07 fit varies sharply with height at 1024px wide. Button clearance measured -164px at 650, -46px at 768, +16px at 852 and -139px at 900. At 1280px wide it measured -1px at 780 and 0px at 781. See earlier measurements below.
 - Confirmed: WhatsApp can cover section 08 description text at 390 x 844 and 1024 x 650, and number 06 at 1366 x 768 and 1536 x 864. Overlap depends on scroll position. Check clearance throughout scrolling.
@@ -374,7 +378,7 @@ The brief asked to include the numbering clash if it is not fixed. There is no c
 - The floating WhatsApp button covers number 06 in section 08 at 1366 x 768 and 1536 x 864, and part of the last line at 1024 x 650 [notes].
 - Section 06 hover: about 0.12 layout shift at 1440. Accepted.
 - With `?dev`, the nav labels overflow at many widths [test].
-- Resolved on the ecosystem branch: the five repeated stats were removed from section 09 with owner approval.
+- Resolved on master in `620ebd2`: the five repeated stats were removed from section 09 with owner approval.
 
 ### Out-of-date statements in `project_spec.md`
 
@@ -574,7 +578,7 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 10. Placeholders
 
-[code: line numbers updated for `growth-diagnostic`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
+[code: line numbers verified for master at `eb756c7`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
