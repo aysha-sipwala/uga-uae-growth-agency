@@ -143,8 +143,11 @@
 
   // "+5 capabilities": the capabilities are all in the HTML; this only shows or hides the rest
   function setOpen(card, open) {
+    var more = card.querySelector('.svc__more');
+    if (!more.getAttribute('data-more')) more.setAttribute('data-more', more.textContent);
+    more.textContent = open ? 'Show fewer' : more.getAttribute('data-more');
     card.classList.toggle('is-open', open);
-    card.querySelector('.svc__more').setAttribute('aria-expanded', open ? 'true' : 'false');
+    more.setAttribute('aria-expanded', open ? 'true' : 'false');
     var row = card.parentNode;
     row.classList.toggle('has-open', !!row.querySelector('.svc.is-open'));
   }

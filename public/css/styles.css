@@ -1260,38 +1260,21 @@ select:focus-visible {
   text-wrap: balance;
 }
 
-/* Section intros. Three patterns, assigned in a fixed order down the page so
-   neighbouring sections never repeat one (05 split, 07 split, 08 stacked, 09 offset,
-   11 split, 12 stacked, 13 split; 03, 04, 06, 10, 14, 15 have their own compositions).
-   split   headline left, short lead right, bottom-aligned (full-width body below)
-   stacked headline, then a lead underneath
-   offset  headline left, lead right starting level with the headline's top */
-.intro-split {
-  align-items: end;
-}
-
-.intro-split__lead {
-  margin: 0;
+/* Section intros: the lead directly under its heading, both flush left (sections 05, 07, 09, 11
+   and 13; 03, 04, 06, 08, 10, 14 and 15 have their own compositions) */
+.intro-stack p,
+.services__intro p {
+  max-width: none;                /* one line where the window is wide enough */
+  margin: 10px 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--fg-muted);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .lead {
   max-width: 44rem;
   margin: var(--space-5) 0 0;
-  font-size: var(--text-lede);
-  line-height: 1.5;
-  color: var(--fg-muted);
-  text-wrap: balance;
-}
-
-.intro-offset {
-  align-items: start;
-}
-
-.intro-offset__lead {
-  margin: 0;
-  padding-top: var(--space-2);
   font-size: var(--text-lede);
   line-height: 1.5;
   color: var(--fg-muted);
@@ -2881,15 +2864,6 @@ select:focus-visible {
   --svc-gap: clamp(12px, 1.8vh, 16px);
 }
 
-/* Heading with its description directly under it, both flush left */
-.services__intro p {
-  max-width: none;                /* one line where the window is wide enough */
-  margin: 10px 0 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--fg-muted);
-}
-
 .tabs-menu {
   margin-top: 24px;
 }
@@ -3101,7 +3075,7 @@ select:focus-visible {
 }
 
 .svc__more[aria-expanded="true"]::before {
-  content: "\2212";
+  content: none;                  /* the open button reads "Show fewer" */
 }
 
 @media (pointer: coarse) {
@@ -3194,35 +3168,6 @@ select:focus-visible {
   .services__cta .btn {
     min-height: 44px;
     padding-block: 0.5em;
-  }
-}
-
-/* ... and in windows 720px high or less, the icon sits beside the title */
-@media (min-width: 64rem) and (max-height: 45rem) {
-  .services {
-    --svc-card-icon: 40px;
-    --svc-card-glyph: 28px;
-  }
-  .svc {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-content: start;
-    column-gap: var(--space-3);
-    padding-block: 10px;
-  }
-  .tab-btn {
-    padding-block: 4px;
-  }
-  .svc h4 {
-    align-self: center;
-    margin-top: 0;
-  }
-  .svc__desc,
-  .svc__items {
-    grid-column: 1 / -1;
-  }
-  .svc__desc {
-    margin-top: 6px;
   }
 }
 
