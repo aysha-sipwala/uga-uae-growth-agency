@@ -3334,12 +3334,16 @@ select:focus-visible {
 /* --------------------------------------------------------------------------
    16. Section 08, UAE differentiation. From 64rem two columns, about 40 and 60:
        kicker, heading, lead, skyline and a navy panel on the left; six factors
-       on the right, hairline separated. The numbers are decoration only (the
-       list is unordered). Stacked below 64rem.
+       on the right, hairline separated, as tall as the left column. The numbers
+       are decoration only (the list is unordered). Stacked below 64rem. On a
+       taller window the section grows, up to 760px, and shares the space out.
    -------------------------------------------------------------------------- */
 .diff {
   --section-pad: clamp(40px, 6.5vh, 64px);
   --diff-radius: 10px;
+  --diff-gap: 16px;               /* least space between the pieces of the left column */
+  --diff-art: 130px;              /* height of the drawing */
+  --diff-row: 14px;
 }
 
 .diff__grid {
@@ -3351,6 +3355,7 @@ select:focus-visible {
 .diff__intro {
   display: flex;
   flex-direction: column;
+  gap: var(--diff-gap);
   min-width: 0;
 }
 
@@ -3365,30 +3370,29 @@ select:focus-visible {
 }
 
 .diff__kicker {
-  margin-bottom: var(--space-3);
+  margin-bottom: 4px;
   color: var(--amber-text);
 }
 
 .diff__lead {
-  margin: var(--space-3) 0 0;
+  margin: 0;
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--fg-muted);
 }
 
-/* The drawing takes whatever height the column has left over */
-.diff__art {
-  position: relative;
-  flex: 1 0 auto;
-  min-height: 130px;
-  margin-block: var(--space-4);
+/* Whatever height is left over goes equally above the lead, the drawing and the panel */
+.diff__lead,
+.diff__art,
+.diff__panel {
+  margin-top: auto;
 }
 
 .diff__art svg {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
+  max-width: calc(var(--diff-art) * 400 / 146);   /* the viewBox shape, so it starts at the text's left edge */
+  height: auto;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -3399,7 +3403,7 @@ select:focus-visible {
 }
 
 .diff__tower {
-  fill: var(--white);             /* hides the sun behind the towers */
+  fill: var(--white);             /* hides what is behind the towers */
   stroke: var(--navy);
   stroke-width: 1.5;
 }
@@ -3416,7 +3420,8 @@ select:focus-visible {
 }
 
 .diff__sun {
-  fill: var(--amber);
+  stroke: var(--amber);
+  stroke-width: 3;
 }
 
 .diff__rise {
@@ -3449,12 +3454,16 @@ select:focus-visible {
   list-style: none;
 }
 
+/* Inner rows take twice the spare height of the first and last, so the space either side
+   of every hairline is the same and the first and last rows sit on the column's edges */
 .diff__row {
-  display: flex;
-  flex: 1;
+  display: grid;
+  flex: 2 0 auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
   align-items: center;
-  gap: var(--space-4);
-  padding-block: 14px;
+  column-gap: var(--space-4);
+  padding-block: var(--diff-row);
 }
 
 .diff__row + .diff__row {
@@ -3463,7 +3472,6 @@ select:focus-visible {
 
 .diff__icon {
   display: grid;
-  flex: none;
   place-items: center;
   width: 52px;
   height: 52px;
@@ -3472,7 +3480,6 @@ select:focus-visible {
 }
 
 .diff__text {
-  flex: 1;
   min-width: 0;
 }
 
@@ -3489,7 +3496,6 @@ select:focus-visible {
 }
 
 .diff__num {
-  flex: none;
   font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: var(--wt-heading);
@@ -3499,7 +3505,7 @@ select:focus-visible {
 
 @media (max-width: 29.9375rem) {
   .diff__row {
-    gap: var(--space-3);
+    column-gap: var(--space-3);
   }
   .diff__icon {
     width: 44px;
@@ -3512,19 +3518,38 @@ select:focus-visible {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     column-gap: clamp(48px, 4vw, 64px);
   }
+  .diff__row:first-child {
+    flex-grow: 1;
+    align-content: start;
+    padding-top: 0;
+  }
+  .diff__row:last-child {
+    flex-grow: 1;
+    align-content: end;
+    padding-bottom: 0;
+  }
 }
 
-/* Short windows (a 1366 x 768 screen leaves about 640px): tighter, so the whole section stays in view */
+/* Short windows (a 1366 x 768 screen leaves about 640px): tight, so the whole section stays in view */
 @media (min-width: 64rem) and (max-height: 44rem) {
   .diff {
     --section-pad: 24px;
+    --diff-gap: 12px;
+    --diff-art: 96px;
+    --diff-row: 10px;
   }
-  .diff__art {
-    min-height: 96px;
-    margin-block: var(--space-3);
+}
+
+/* Taller windows: padding, gaps and drawing grow, and the columns fill the window up to a 760px section */
+@media (min-width: 64rem) and (min-height: 44.0625rem) {
+  .diff {
+    --section-pad: clamp(40px, calc(40px + (100vh - 737px) * 0.2), 64px);
+    --diff-gap: clamp(16px, calc(16px + (100vh - 737px) * 0.08), 26px);
+    --diff-art: clamp(130px, calc(130px + (100vh - 737px) * 0.45), 182px);
   }
-  .diff__row {
-    padding-block: 10px;
+  .diff__grid {
+    /* 14px of air under the section; 1px is its top hairline */
+    min-height: calc(min(760px, 100vh - var(--stack-header) - 14px) - 2 * var(--section-pad) - 1px);
   }
 }
 

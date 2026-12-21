@@ -28,8 +28,8 @@ const COPY={kicker:'The UAE advantage',h2:'Growth in the UAE requires more than 
   ok((sec.match(/<span class="diff__num" aria-hidden="true">0[1-6]<\/span>/g)||[]).length===6,'six numbers, 01 to 06, hidden from assistive technology');
 }
 
-// [width, window height, two columns, must fit under the nav, must be 600 to 680]
-const sizes=[[1920,953,1,1,1],[1920,852,1,1,1],[1536,737,1,1,1],[1440,780,1,1,1],[1366,641,1,1,0],[1280,720,1,1,1],[1024,650,1,0,0],[1023,700,0,0,0],[768,1024,0,0,0],[390,844,0,0,0],[320,700,0,0,0]];
+// [width, window height, two columns, must fit under the nav, expected height on a taller window]
+const sizes=[[1920,953,1,1,760],[1920,852,1,1,760],[1536,737,1,1,650],[1440,780,1,1,693],[1366,641,1,1,0],[1280,720,1,1,0],[1024,650,1,0,0],[1023,700,0,0,0],[768,1024,0,0,0],[390,844,0,0,0],[320,700,0,0,0]];
 for(const [W,H,two,fit,range] of sizes){
   const p=await b.newPage();await p.setViewport({width:W,height:H});await p.goto(BASE,{waitUntil:'networkidle0'});await p.evaluate('document.fonts.ready');
   const d=await p.evaluate(()=>{
@@ -49,12 +49,16 @@ for(const [W,H,two,fit,range] of sizes){
       icons:Q('svg.svc-icon').map(i=>[i.querySelector('use').getAttribute('href'),i.getAttribute('aria-hidden'),C(i).stroke,C(i).strokeWidth,C(i).fill]),
       box:Q('.diff__icon').map(e=>Math.round(r(e).width)+'/'+C(e).backgroundColor+'/'+C(e).borderTopLeftRadius),
       upper:['.diff__kicker','.diff__panel-kicker'].map(x=>C(q(x)).textTransform+' '+(parseFloat(C(q(x)).letterSpacing)/parseFloat(C(q(x)).fontSize)).toFixed(2)),
-      art:[q('.diff__art svg').getAttribute('aria-hidden'),Math.round(r(q('.diff__art')).height),C(q('.diff__sun')).fill,C(q('.diff__rise')).stroke],
+      art:[q('.diff__art svg').getAttribute('aria-hidden'),Math.round(r(q('.diff__art')).height),C(q('.diff__sun')).fill+' '+C(q('.diff__sun')).stroke,C(q('.diff__rise')).stroke],
       ink:[['kicker',C(q('.diff__kicker')).color,'rgb(255, 255, 255)',4.5],['heading',C(q('h2')).color,'rgb(255, 255, 255)',3],['lead (grey)',C(q('.diff__lead')).color,'rgb(255, 255, 255)',4.5],
         ['factor name',C(q('.diff__row h3')).color,'rgb(255, 255, 255)',4.5],['factor line (grey)',C(q('.diff__row p')).color,'rgb(255, 255, 255)',4.5],
         ['panel first line (amber)',C(q('.diff__panel-kicker')).color,C(q('.diff__panel')).backgroundColor,4.5],['panel text',C(q('.diff__panel-text')).color,C(q('.diff__panel')).backgroundColor,4.5],
         ['icon outline',C(q('svg.svc-icon')).stroke,C(q('.diff__icon')).backgroundColor,3]],
-      num:C(q('.diff__num')).color};
+      num:C(q('.diff__num')).color,
+      align:(()=>{const k=['.diff__kicker','h2','.diff__lead','.diff__art svg','.diff__panel'].map(x=>r(q(x))),rows=Q('.diff__row');
+        // a row reaches as far as its icon box or its text, whichever is taller
+        const ends=li=>['.diff__icon','.diff__text'].map(x=>r(li.querySelector(x))),top=Math.min(...ends(rows[0]).map(x=>x.top)),bot=Math.max(...ends(rows[5]).map(x=>x.bottom));
+        return {top:Math.round(top-k[0].top),bottom:Math.round(k[4].bottom-bot),gaps:k.slice(1).map((x,i)=>Math.round(x.top-k[i].bottom)),art:Math.round((k[3].left-k[2].left)*10)/10}})()};
   });
   const tag=`@${W}x${H}`;
   ok(JSON.stringify(d.copy)===JSON.stringify(COPY)&&JSON.stringify(d.rows)===JSON.stringify(ROWS),`${tag} kicker, heading, lead, six factors and panel exactly as supplied`,d.rows.length);
@@ -66,12 +70,17 @@ for(const [W,H,two,fit,range] of sizes){
   ok(d.clipped.length===0&&d.scroller===0&&d.over<=0&&d.side>=19.9,`${tag} nothing clipped, no inner scrollbar, no overflow, side margin ${Math.round(d.side)}px`,[d.clipped,d.scroller,d.over]);
   if(fit) ok(d.sec<=d.avail,`${tag} the whole section fits under the nav (${d.sec}px in ${d.avail}px)`);
   else console.log(`INFO ${tag} section ${d.sec}px, window under the nav ${d.avail}px`);
-  if(range) ok(d.sec>=600&&d.sec<=680,`${tag} section height ${d.sec}px is within 600 to 680`);
+  if(range) ok(Math.abs(d.sec-range)<=2,`${tag} section uses the window: ${d.sec}px (expected ${range}, never over 760)`);
+  if(two){
+    ok(Math.abs(d.align.top)<=1&&Math.abs(d.align.bottom)<=1,`${tag} rows start level with the kicker and end level with the panel`,d.align);
+    const g=d.align.gaps;ok(Math.max(...g.slice(1))-Math.min(...g.slice(1))<=1&&g[0]>=16&&g[1]>=12,`${tag} heading, lead, drawing and panel evenly spaced (${g.slice(1).join(' / ')}px), ${g[0]}px under the kicker`,g);
+  }
+  ok(Math.abs(d.align.art)<1,`${tag} drawing starts at the text's left edge`,d.align.art);
   if(W===1440){
     ok(d.icons.length===6&&new Set(d.icons.map(i=>i[0])).size===6&&d.icons.every(i=>i[0].startsWith('#u-')&&i[1]==='true'&&i[2]==='rgb(20, 33, 61)'&&i[3]==='1.8px'&&i[4]==='none'),'six different two-colour icons, hidden, navy 1.8 stroke, no fill');
     ok(new Set(d.box).size===1&&d.box[0]==='52/rgb(245, 245, 245)/10px','icon boxes 52px, light grey, 10px corners',d.box[0]);
     ok(d.upper.join()==='uppercase 0.08,uppercase 0.08','both small lines are uppercase through CSS, tracked 0.08em',d.upper);
-    ok(d.art[0]==='true'&&d.art[1]>=96&&d.art[2]==='rgb(252, 163, 17)'&&d.art[3]==='rgb(252, 163, 17)','skyline is decorative, with an amber sun and arrow',d.art);
+    ok(d.art[0]==='true'&&d.art[1]>=96&&d.art[2]==='none rgb(252, 163, 17)'&&d.art[3]==='rgb(252, 163, 17)','skyline is decorative, with an amber outline circle and arrow',d.art);
     for(const [n,f,bg,need] of d.ink){const v=cr(parse(f),parse(bg));ok(v>=need,`contrast ${n} ${f} on ${bg} = ${v.toFixed(2)}:1 (needs ${need})`);}
     console.log(`INFO number ${d.num} on white = ${cr(parse(d.num),[255,255,255]).toFixed(2)}:1 (decoration, aria-hidden)`);
   }
