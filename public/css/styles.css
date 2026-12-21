@@ -3332,50 +3332,200 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   16. Section 08, UAE differentiation. Headline and lead stacked, then seven
-       hairline rows in two columns (title, text). No numbers: the items are a list
-       of factors, not a sequence. A closing statement ends the section.
+   16. Section 08, UAE differentiation. From 64rem two columns, about 40 and 60:
+       kicker, heading, lead, skyline and a navy panel on the left; six factors
+       on the right, hairline separated. The numbers are decoration only (the
+       list is unordered). Stacked below 64rem.
    -------------------------------------------------------------------------- */
-.diff__title {
-  max-width: 16em;
+.diff {
+  --section-pad: clamp(40px, 6.5vh, 64px);
+  --diff-radius: 10px;
 }
 
+.diff__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.diff__intro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.diff__kicker,
+.diff__panel-kicker {
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: var(--wt-strong);
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.diff__kicker {
+  margin-bottom: var(--space-3);
+  color: var(--amber-text);
+}
+
+.diff__lead {
+  margin: var(--space-3) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+
+/* The drawing takes whatever height the column has left over */
+.diff__art {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: 130px;
+  margin-block: var(--space-4);
+}
+
+.diff__art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diff__art svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.diff__tower {
+  fill: var(--white);             /* hides the sun behind the towers */
+  stroke: var(--navy);
+  stroke-width: 1.5;
+}
+
+.diff__window {
+  stroke: var(--navy);
+  stroke-width: 1;
+  opacity: 0.45;
+}
+
+.diff__ground {
+  stroke: var(--navy);
+  stroke-width: 1.5;
+}
+
+.diff__sun {
+  fill: var(--amber);
+}
+
+.diff__rise {
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+
+.diff__panel {
+  padding: var(--space-4) var(--space-5);
+  background: var(--navy);
+  border-radius: var(--diff-radius);
+}
+
+.diff__panel-kicker {
+  color: var(--amber);
+}
+
+.diff__panel-text {
+  margin: var(--space-2) 0 0;
+  line-height: 1.5;
+  color: var(--white);
+}
 
 .diff__list {
-  margin: var(--space-8) 0 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--hairline);
 }
 
 .diff__row {
-  row-gap: var(--space-2);
-  padding-block: var(--space-5);
-  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: 14px;
+}
+
+.diff__row + .diff__row {
+  border-top: 1px solid var(--hairline);
+}
+
+.diff__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: var(--paper);
+  border-radius: var(--diff-radius);
+}
+
+.diff__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.diff__row h3 {
+  font-size: 1.125rem;
+  line-height: 1.35;
 }
 
 .diff__row p {
-  margin: 0;
+  margin: 2px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: var(--fg-muted);
 }
 
-.diff__close {
-  align-items: baseline;
-  margin-top: var(--space-8);
-}
-
-.diff__close h3 {
+.diff__num {
+  flex: none;
   font-family: var(--font-heading);
-  font-size: var(--text-h2);
+  font-size: 1.5rem;
   font-weight: var(--wt-heading);
-  line-height: 1.12;
-  letter-spacing: var(--track-l);
+  line-height: 1;
+  color: var(--alabaster);
 }
 
-.diff__close p {
-  margin: 0;
-  font-size: var(--text-lede);
-  color: var(--fg-muted);
+@media (max-width: 29.9375rem) {
+  .diff__row {
+    gap: var(--space-3);
+  }
+  .diff__icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .diff__grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: clamp(48px, 4vw, 64px);
+  }
+}
+
+/* Short windows (a 1366 x 768 screen leaves about 640px): tighter, so the whole section stays in view */
+@media (min-width: 64rem) and (max-height: 44rem) {
+  .diff {
+    --section-pad: 24px;
+  }
+  .diff__art {
+    min-height: 96px;
+    margin-block: var(--space-3);
+  }
+  .diff__row {
+    padding-block: 10px;
+  }
 }
 
 /* --------------------------------------------------------------------------

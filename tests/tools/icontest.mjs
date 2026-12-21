@@ -31,11 +31,11 @@ const URL=BASE;
   });
   ok('sprite: every <use> resolves to a symbol',info.unresolved.length===0,'unresolved: '+info.unresolved.join(','));
   ok('sprite: contains only icons the page uses (no unused symbols)',info.unused.length===0,'unused: '+info.unused.join(','));
-  ok('sprite: 43 symbols, 36 outline icon placements (section 07 moved its 15 service icons to two-colour symbols: 12 outline symbols dropped, 18 two-colour ones added)',info.syms.length===43&&info.total===36,info.syms.length+' symbols, '+info.total+' icons');
+  ok('sprite: 49 symbols, 36 outline icon placements (section 07 moved its 15 service icons to two-colour symbols: 12 outline symbols dropped, 18 two-colour ones added; section 08 adds 6 two-colour)',info.syms.length===49&&info.total===36,info.syms.length+' symbols, '+info.total+' icons');
   ok('icons: all use same-document href (no external file, no request)',info.extHref===0);
   ok('icons: every icon is aria-hidden and not focusable',info.notHidden===0,info.notHidden+' not hidden');
   const exp={s24:info.sizes.filter(s=>s==='24x24').length,s20:info.sizes.filter(s=>s==='20x20').length};
-  ok('services icons: 18 two-colour icons, all different, hidden from assistive tech, one navy 1.8 stroke, no fill',info.svcN===18&&info.svcDistinct===18&&info.svcHidden&&info.svcStroke.length===1&&info.svcStroke[0]==='rgb(20, 33, 61) 1.8px none',JSON.stringify([info.svcN,info.svcDistinct,info.svcStroke]));
+  ok('two-colour icons: 24 (18 in section 07, 6 in section 08), all different, hidden from assistive tech, one navy 1.8 stroke, no fill',info.svcN===24&&info.svcDistinct===24&&info.svcHidden&&info.svcStroke.length===1&&info.svcStroke[0]==='rgb(20, 33, 61) 1.8px none',JSON.stringify([info.svcN,info.svcDistinct,info.svcStroke]));
   ok('icons: 19 at 24px (3 reasons, WhatsApp, 4 section 03 cards, 6 ledger, 5 section 04 row arrows) and 17 at 20px (7 industries, 2 phone links, section 04 link arrow and down arrow, 6 section 06 card arrows)',exp.s24===19&&exp.s20===17,JSON.stringify(exp)+' other: '+info.sizes.filter(s=>s!=='24x24'&&s!=='20x20').join(','));
   ok('icons: no container, no background, no border, no transition or animation (the four section 03 card icons are checked on their own below)',info.bg===0&&info.anim===0);
   ok('icons: the four section 03 card icons transition transform only (hover move, fine pointer), no animation, fill --amber-text',info.painTr.length===1&&/^transform\/none$/.test(info.painTr[0])&&info.painFill.length===1&&info.painFill[0]==='rgb(159, 99, 2)',info.painTr.join(' | ')+' ; '+info.painFill.join(' | '));
@@ -45,7 +45,7 @@ const URL=BASE;
   const file=fs.readFileSync(SITE_DIR+'/assets/icons/sprite.svg','utf8');
   const fileSyms=[...file.matchAll(/<symbol id="([^"]+)"[^>]*>(.*?)<\/symbol>/gs)].map(m=>m[1]+'|'+[...m[2].matchAll(/ d="([^"]+)"/g)].map(x=>x[1]).join(';'));
   const inl=await p.evaluate(()=>[...document.querySelectorAll('svg.sprite symbol')].map(s=>s.id+'|'+[...s.querySelectorAll('path')].map(x=>x.getAttribute('d')).join(';')));
-  ok('sprite: inline copy in index.html matches assets/icons/sprite.svg (ids and every path)',JSON.stringify(fileSyms.sort())===JSON.stringify(inl.sort())&&fileSyms.length===43,fileSyms.length+' vs '+inl.length);
+  ok('sprite: inline copy in index.html matches assets/icons/sprite.svg (ids and every path)',JSON.stringify(fileSyms.sort())===JSON.stringify(inl.sort())&&fileSyms.length===49,fileSyms.length+' vs '+inl.length);
   ok('licence: assets/icons/LICENSE present and MIT',/MIT License/.test(fs.readFileSync(SITE_DIR+'/assets/icons/LICENSE','utf8')));
   // contrast: icon colour vs the nearest opaque background
   const con=await p.evaluate(()=>{
