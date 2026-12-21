@@ -40,6 +40,8 @@ for(const [W,H,fit] of sizes){
         cols:new Set(cards.map(c=>Math.round(R(c).left))).size,wrap:Math.round(R(q('#services .wrap')).width-parseFloat(getComputedStyle(q('#services .wrap')).paddingLeft)*2),
         cardH:[...new Set(cards.map(c=>Math.round(R(c).height)))],
         caps:cards.map(c=>{const li=[...c.querySelectorAll('.svc__items li:not(.svc__toggle)')],shown=li.filter(l=>l.offsetParent).length,b=c.querySelector('.svc__more');return shown===3&&b.textContent===(li.length-3)+' '+(li.length-3===1?'capability':'capabilities')&&b.offsetParent!==null}).every(Boolean),
+        margin:(()=>{const els=[...q('#services').querySelectorAll('h2,.services__intro p,.tabs-nav,.services__cta .btn'),...cards].filter(e=>e.offsetParent).map(R),r1=v=>Math.round(v*10)/10;
+          return [r1(Math.min(...els.map(r=>r.left))),r1(Math.min(...els.map(r=>document.documentElement.clientWidth-r.right)))]})(),
         clipped,spill,scroller:[...q('#services').querySelectorAll('*')].filter(e=>/(auto|scroll)/.test(getComputedStyle(e).overflowY+getComputedStyle(e).overflowX)).length,
         over:document.documentElement.scrollWidth-document.documentElement.clientWidth};
     },tab));
@@ -55,6 +57,12 @@ for(const [W,H,fit] of sizes){
   ok(seen.every(x=>x.caps),`@${W}x${H} every card shows three capabilities and a button naming the rest`);
   if(W>=768) ok(new Set(seen.flatMap(x=>x.cardH)).size===1,`@${W}x${H} one card height in all three categories (${d.cardH}px)`,seen.map(x=>x.cardH));
   ok(seen.every(x=>x.clipped.length===0&&x.spill===0&&x.scroller===0&&x.over<=0),`@${W}x${H} nothing clipped or spilling, no inner scrollbar, no horizontal overflow`,seen.map(x=>[x.clipped,x.spill,x.scroller,x.over]));
+  ok(seen.every(x=>x.margin[0]>=19.9&&x.margin[1]>=19.9),`@${W}x${H} side margins ${d.margin[0]}px and ${d.margin[1]}px (20px or more) in all three categories`,seen.map(x=>x.margin));
+  // the grey description, at one window of each of the four widths
+  if((W===390&&H===844)||(W===768&&H===1024)||(W===1024&&H===768)||(W===1440&&H===900)){
+    const g=await p.evaluate(()=>{const e=document.querySelector('.services__intro p');let n=e,bg='rgb(255, 255, 255)';while(n){const c=getComputedStyle(n).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'){bg=c;break}n=n.parentElement}return [getComputedStyle(e).color,bg]});
+    const v=cr(parse(g[0]),parse(g[1]));ok(v>=4.5&&!g[0].startsWith('rgba'),`@${W} contrast grey description ${g[0]} on ${g[1]} = ${v.toFixed(2)}:1 (AA 4.5)`);
+  }
   ok(d.wrap<=1320,`@${W}x${H} container ${d.wrap}px (max 1320)`);
   {
     const h=await p.evaluate(()=>{const R=s=>document.querySelector(s).getBoundingClientRect(),a=R('#services h2'),t=R('.services__intro p'),n=R('#services .tabs-nav'),cs=getComputedStyle(document.querySelector('.services__intro p'));

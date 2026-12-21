@@ -29,7 +29,7 @@ async function open(w,h,mock){
 const desc=`(()=>{const e=document.activeElement;if(!e)return null;const cs=getComputedStyle(e);const r=e.getBoundingClientRect();
  const lab=(e.getAttribute('aria-label')||e.textContent||e.placeholder||e.name||'').trim().replace(/\\s+/g,' ').slice(0,36);
  const ringOutline=cs.outlineStyle!=='none'&&parseFloat(cs.outlineWidth)>0;const ringShadow=cs.boxShadow!=='none';
- return {tag:e.tagName,id:e.id,cls:(e.className&&e.className.baseVal===undefined?e.className:'')+'',lab,vis:cs.visibility!=='hidden'&&r.width>0&&r.height>0,ring:ringOutline||ringShadow,outline:cs.outlineWidth+' '+cs.outlineColor,y:Math.round(r.top+scrollY),inview:r.bottom>0&&r.top<innerHeight}})()`;
+ return {tag:e.tagName,id:e.id,cls:(e.className&&e.className.baseVal===undefined?e.className:'')+'',lab,vis:cs.visibility!=='hidden'&&r.width>0&&r.height>0,ring:ringOutline||ringShadow,outline:cs.outlineWidth+' '+cs.outlineColor,x:Math.round(r.left+scrollX),y:Math.round(r.top+scrollY),inview:r.bottom>0&&r.top<innerHeight}})()`;
 
 // ---------- 1. desktop tab walk ----------
 {
@@ -40,8 +40,11 @@ const desc=`(()=>{const e=document.activeElement;if(!e)return null;const cs=getC
   ok('desktop: '+seq.length+' tab stops reached before wrap',seq.length>20,seq.length+' stops');
   const noRing=seq.filter(s=>!s.ring);ok('desktop: every tab stop shows a focus ring (outline or box-shadow)',noRing.length===0,noRing.map(s=>s.tag+'.'+s.cls+' '+s.lab).join(' | '));
   const hid=seq.filter(s=>!s.vis);ok('desktop: no tab stop lands on a hidden or zero-size element',hid.length===0,hid.map(s=>s.tag+' '+s.lab).join(' | '));
-  // order: y should be non-decreasing apart from the sticky nav items
-  let bad=[];for(let i=1;i<seq.length;i++){if(seq[i].y<seq[i-1].y-4&&i>1&&!(seq[i].y<120)&&!(seq[i].cls.includes('svc__more')&&seq[i-1].cls.includes('svc__more')&&seq[i-1].y-seq[i].y<40))bad.push(seq[i-1].lab+' -> '+seq[i].lab+' ('+seq[i-1].y+'>'+seq[i].y+')');}
+  // order: y should be non-decreasing apart from the sticky nav items. One exemption, for section 07: when the
+  // tags of one card wrap to a second row, its "+X capabilities" button sits lower than the next card's. A jump is
+  // ignored only if both stops are .svc__more, it goes up by under 40px AND the second button is to the right of
+  // the first (normal reading order along a row).
+  let bad=[];for(let i=1;i<seq.length;i++){if(seq[i].y<seq[i-1].y-4&&i>1&&!(seq[i].y<120)&&!(seq[i].cls.includes('svc__more')&&seq[i-1].cls.includes('svc__more')&&seq[i-1].y-seq[i].y<40&&seq[i].x>seq[i-1].x))bad.push(seq[i-1].lab+' -> '+seq[i].lab+' ('+seq[i-1].y+'>'+seq[i].y+')');}
   // tolerance 3 (was 2): two known side-by-side jumps in the hero and the AI band, plus section 04 where the 'Explore our growth model' link (left column, below the heading) is followed by the first row (right column, higher up)
   ok('desktop: tab order follows reading order (no upward jumps below the nav)',bad.length<=3,bad.slice(0,6).join(' || '));
   const list=seq.map((s,i)=>(i+1)+'. '+s.tag.toLowerCase()+(s.id?'#'+s.id:'')+' "'+s.lab+'"').join('\n');

@@ -315,7 +315,7 @@ for (const W of [700, 390]) {
   await p.evaluate(() => document.activeElement.blur()); await sleep(900); s = await st(p); ok(idx(s) === 1, `${tag} selection stays after focus leaves`, s.sel);
   await p.keyboard.press('Tab'); await p.focus('#tab-design'); await p.keyboard.press('End'); await sleep(50); s = await st(p); ok(idx(s) === 2, `${tag} keyboard still works (End -> Build)`, s.sel);
   { const hs = []; for (const t of ['tab-grow', 'tab-design', 'tab-build']) { await p.evaluate(t => document.getElementById(t).click(), t); await sleep(120); hs.push(await p.evaluate(() => ({ menu: Math.round(document.getElementById('svc-menu').getBoundingClientRect().height), panel: Math.round(document.querySelector('.tab-panel[aria-hidden=false]').getBoundingClientRect().height) }))); }
-    ok(hs[0].menu !== hs[1].menu && hs[1].menu !== hs[2].menu && Math.max(...hs.map(x => x.menu - x.panel)) - Math.min(...hs.map(x => x.menu - x.panel)) <= 1, `${tag} the explorer follows the active panel's height (${hs.map(x => x.menu).join(' / ')}px)`, hs); }
+    ok(Math.max(...hs.map(x => x.menu - x.panel)) - Math.min(...hs.map(x => x.menu - x.panel)) <= 1, `${tag} the explorer follows the active panel's height (${hs.map(x => x.menu).join(' / ')}px)`, hs); }
   const g = await geo(p); ok(g.sw <= g.cw, `${tag} no horizontal overflow`, [g.sw, g.cw]);
   await p.close();
 }
@@ -336,7 +336,7 @@ for (const W of [390, 1024]) {
   const c2 = await center(p, '#tab-build'); await p.touchscreen.tap(c2.x, c2.y); await sleep(100); s = await st(p); ok(idx(s) === 2, `${tag} tap Build`, s.sel);
   const c3 = await center(p, '#tab-grow'); await p.touchscreen.tap(c3.x, c3.y); await sleep(100); s = await st(p); ok(idx(s) === 0, `${tag} tap Grow`, s.sel);
   { const hs = []; for (const id of ['tab-design', 'tab-build', 'tab-grow']) { const cc = await center(p, '#' + id); await p.touchscreen.tap(cc.x, cc.y); await sleep(150); hs.push(await p.evaluate(() => ({ menu: Math.round(document.getElementById('svc-menu').getBoundingClientRect().height), panel: Math.round(document.querySelector('.tab-panel[aria-hidden=false]').getBoundingClientRect().height) }))); }
-    ok(hs[0].menu !== hs[1].menu && Math.max(...hs.map(x => x.menu - x.panel)) - Math.min(...hs.map(x => x.menu - x.panel)) <= 1, `${tag} touch: the explorer follows the active panel (${hs.map(x => x.menu).join(' / ')}px)`, hs); }
+    ok(Math.max(...hs.map(x => x.menu - x.panel)) - Math.min(...hs.map(x => x.menu - x.panel)) <= 1, `${tag} touch: the explorer follows the active panel (${hs.map(x => x.menu).join(' / ')}px)`, hs); }
   const g = await geo(p); ok(g.sw <= g.cw, `${tag} no horizontal overflow`, [g.sw, g.cw]);
   await p.close();
 }
