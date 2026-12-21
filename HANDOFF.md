@@ -2,6 +2,10 @@
 
 Written 2026-12-21 for a coding agent that has not seen this project. "The owner" means the person who gives you tasks.
 
+**Branch update, 2026-12-21 [owner, code].** Local `why-uga-ecosystem` started at verified master `2ecb0dd`. The owner approved the section 09 exception to the freeze, including removal of its descriptions and repeated stats. Other sections remain frozen. The earlier uncommitted master handoff edit was retained. No merge or push.
+
+**Current direction, 2026-12-21 [owner].** The current visual design is approved and frozen. Use master as the baseline and create a separate feature branch for each future implementation task. Sections 3, 7 and 8 supersede older branch, approval and audit notes. The freeze leaves technical findings, client inputs and launch verification open.
+
 ## How to read the verification tags
 
 | Tag | Meaning |
@@ -131,7 +135,7 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 06 | Journey | `core-message` | Expanding accordion | `9f4574f` |
 | 07 | Services | `services` | Service explorer | `8913890` |
 | 08 | UAE differentiation | `differentiation` | Two columns, six factors, skyline, navy panel | `9097fde` |
-| 09 | Why UAE Growth Agency | `why-us` | Three reasons, then a second list of the five stats | `eff47f8` (heading) |
+| 09 | Why UAE Growth Agency | `why-us` | Three inputs, circular hub, three outcomes and closing statement. Section 02 alone carries the five statistics. | `why-uga-ecosystem` |
 | 10 | Picker | `picker` | Ten buttons beside a result list | Ticket 5 and 7 |
 | 11 | Selected work | `cases` | One large and two small cases | `eff47f8` (heading) |
 | 12 | Industries | `industries` | Hairline table | Ticket 5 and 8 |
@@ -151,22 +155,19 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 - Notes about a "Trusted by" marquee, a sliding tab indicator, dropdown services and a hub diagram: all removed or replaced [code].
 - The note that keeps the intro layouts of 08 and 09 unchanged until a polish pass: superseded by the heading stack.
 
-## 3. Current state of the branches
+## 3. Repository baseline
 
-[git, `git branch -a -vv`; server hashes checked with `git ls-remote --heads origin`]
+[owner] On 2026-12-21 the owner merged all three development branches into `master`, pushed master to GitHub and deleted the three branches locally and remotely.
 
-| Branch | Head | On origin | Contains |
-|---|---|---|---|
-| `master` | `573da76` | yes, same hash | Everything up to 2026-12-18 |
-| `services-explorer` | `ebed2a0` | yes, same hash | `master` plus 3 commits: section 07 |
-| `market-intel` | `9097fde` | yes, same hash | `services-explorer` plus 2 commits: section 08 |
-| `heading-stack` (checked out) | `8913890` plus the commit that adds this file | yes, pushed 2026-12-21 on the owner's instruction (check with `git branch -vv`) | `market-intel` plus `eff47f8`, `8913890` and this handoff |
+[git] Verified before this documentation edit with `git branch -avv`, `git status -sb`, `git rev-parse`, `git merge-base --is-ancestor`, `git diff` and `git ls-remote --heads origin`. The tree was clean. The only local and GitHub branch was `master`. HEAD, origin/master and the GitHub master ref all matched `2ecb0dd0e1e5d15e6094541b65d0253f2e5d45bc`. This is a dated snapshot. Recheck before starting work.
 
-How they relate:
+| Former branch | Last tip | Verified outcome |
+|---|---|---|
+| `services-explorer` | `ebed2a0` | Section 07 included in master. Deleted locally and remotely. |
+| `market-intel` | `9097fde` | Section 08 included in master. Deleted locally and remotely. |
+| `heading-stack` | `2ecb0dd` | Heading updates, section 07 fit fix and original handoff included in master. Deleted locally and remotely. |
 
-- One straight line: `master` then `services-explorer` then `market-intel` then `heading-stack`. Each contains everything before it.
-- **Nothing after `573da76` is merged into `master`.** Merging `heading-stack` into `master` would be a fast-forward, because `master` is its merge base. Do not merge without being told.
-- `services-explorer` and `market-intel` appeared on origin without the previous agent pushing them. Who pushed them: [unverified].
+History is linear from the previous master tip `573da76`. Only HANDOFF.md differs between the audited implementation `8913890` and `2ecb0dd`. The GitHub update does not verify a Render deployment.
 
 Branches that no longer exist:
 
@@ -192,7 +193,7 @@ These are the owner's rules, written as instructions to you. [owner]
 **Scope and git**
 
 - Do one task, report, then **stop and wait**. Do not start the next piece of work.
-- Work on the branch the owner names, created from the base they name. Run `git branch -vv` first and say which base you used.
+- Run `git branch -vv` and check status first. Use current `master` as the baseline. Create a separate feature branch from master for each implementation task, using the owner's branch name when supplied. Report the base hash. Keep implementation work off master. Commit and push only with explicit approval.
 - Small commits that can be reverted one at a time. Commit when the brief says to.
 - Existing commits end with a `Co-Authored-By` line naming the agent. Ask the owner whether they want one for you.
 - When you report git state, give real hashes taken from `git branch -vv` at the end of the work.
@@ -322,12 +323,38 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 
 ## 7. Open items
 
-### Waiting for the owner
+### Design approval and freeze [owner, 2026-12-21]
 
-1. **Section 08 numbers.** The light grey 01 to 06 (`--alabaster`, 1.25:1 on white) lower Lighthouse accessibility from 100 to 97 [test]. Options offered: keep; move the numbers to CSS counters so they are not text in the page (recommended by the previous agent); or darken them. Not answered.
-2. **Section 08 picks not yet approved** [spec]: `--amber-text` kicker, 10px corners, `--alabaster` numbers, icon drawings and skyline layout, stacking below 64rem, the 704px compact rule, how fast spacing grows and the 14px left under the section.
-3. **Lead size in 05, 09, 11, 13** is now 16px, smaller than before. The owner was offered the old size; not answered.
-4. **Section 07 gap above the selectors** is 14px (12px under 1366 wide) in windows 721 to 760px high, against about 24px in the third brief. Reported, not explicitly approved.
+Preserve the current visuals, including the section 08 numbers, colours, radii, icons, skyline, breakpoints and spacing, the 16px leads in 05, 09, 11 and 13, and the compact 14px/12px selector gap in 07. Earlier pending visual choices in the spec and history are superseded. Obtain explicit direction before changing the design. Technical recommendations below are findings only. Client confirmations remain separate.
+
+### Technical audit and launch checklist [test, code, 2026-12-21]
+
+No critical application defect was confirmed. No fixes were applied. Local checks used the two-form implementation at `8913890`, identical to the site on master at `2ecb0dd`. Priorities describe the audit, not authorisation to change frozen visuals.
+
+**High**
+
+- Confirmed: both telephone links and WhatsApp use stand-ins. Obtain and test the real destinations before launch. See section 10.
+- Confirmed: without JavaScript, both forms default to GET on the current page. Intercepted dummy requests included contact and business fields. Prevent personal data entering URLs, history and logs with a safe fallback.
+- Confirmed: keyboard focus leaves the mobile menu while it remains open. The next hero button was fully covered at 320 x 568 and partly covered at 768 and 1024px. Review focus exit and Escape handling and add regression coverage.
+- Unverified: check Web3Forms ownership, key validity, domain restrictions, mailbox monitoring, routing and spam filtering. Obtain permission for a controlled real delivery test. Existing form tests mock the network.
+- Unverified: check the live Render service, branch, deployed revision, domain, headers and public-only publishing. Confirm production compression and caching. Git synchronisation alone cannot establish live status.
+
+**Medium**
+
+- Confirmed: both forms accepted a single-letter contact in mocked tests. Review email and international phone validation, accessible field errors and retry behaviour. No explicit request timeout exists, so a stalled submission could keep the button disabled. The payload includes the full URL. Review which query parameters and fragments may be forwarded.
+- Confirmed: the picker scrolls its focused button out of view on narrow screens. Measured button tops after keyboard selection were about -562px, -373px and -30px at widths 320, 390 and 768. Review keyboard focus when revealing results.
+- Lighthouse flagged six decorative section 08 numbers at 1.25:1 contrast and three service tab name mismatches. Titles and descriptions are exposed separately. Verify screen reader and voice-control behaviour. Keep approved visuals unchanged.
+- Confirmed: section 07 fit varies sharply with height at 1024px wide. Button clearance measured -164px at 650, -46px at 768, +16px at 852 and -139px at 900. At 1280px wide it measured -1px at 780 and 0px at 781. See earlier measurements below.
+- Confirmed: WhatsApp can cover section 08 description text at 390 x 844 and 1024 x 650, and number 06 at 1366 x 768 and 1536 x 864. Overlap depends on scroll position. Check clearance throughout scrolling.
+- Confirmed and accepted: journey interaction shifts measured 0.1285 at 1152px, 0.1242 at 1440px and 0.0397 at 2560px. See section 8 for separate load measurements.
+- Three case links return to the hero. Obtain destinations or approval for another treatment. Complete canonical and social metadata once assets are supplied.
+- Unverified: test real iOS and Android devices, orientation changes, moving browser toolbars, sticky cards, Safari, Firefox and assistive technology.
+
+**Low**
+
+- Retain the accepted ledger fit limitation. Track the official logo, favicon, hero source URL and Arabic-language requirements below.
+- Developer labels overflow at 149 sampled widths. Review test timing, zero-assertion reports and exit codes that can hide failures. See sections 8 and 9.
+- Reconcile stale spec and CSS comments in a separate documentation task. Check production caching and compression before considering CSS or JavaScript minification. Lighthouse estimated 56 KiB of initially unused CSS and 360ms of mobile render blocking locally. Later sections and interaction states may need those rules.
 
 ### The section 07 button at 1536 x 737
 
@@ -337,7 +364,7 @@ The brief for this handoff asked for "the section 07 button cut by 7px at 1536x7
 
 The brief asked to include the numbering clash if it is not fixed. There is no clash: `#differentiation` is 08 and `#why-us` is 09 in the spec table, the HTML comments, the CSS headings and the reference file [code]. Nothing was renumbered. The mix-up came from a report that called `#why-us` section 08.
 
-### Known issues
+### Earlier measurements and accepted limitations (see current audit above)
 
 - Section 07 button, 1024px wide: cut off in windows 721 to 835px and 881 to 1054px high [test]. Only 1024 x 768 was accepted by the owner.
 - Section 07 button, 1280px wide: cut by 1px at 780 and 781px high; 2px of room at 761 to 766px [test].
@@ -345,7 +372,7 @@ The brief asked to include the numbering clash if it is not fixed. There is no c
 - The floating WhatsApp button covers number 06 in section 08 at 1366 x 768 and 1536 x 864, and part of the last line at 1024 x 650 [notes].
 - Section 06 hover: about 0.12 layout shift at 1440. Accepted.
 - With `?dev`, the nav labels overflow at many widths [test].
-- Section 09 repeats the five stats from section 02. The owner will ask the client.
+- Resolved on the ecosystem branch: the five repeated stats were removed from section 09 with owner approval.
 
 ### Out-of-date statements in `project_spec.md`
 
@@ -359,18 +386,17 @@ Checked against the code [code]. The code is right.
 
 ### Not verified
 
-- Real phones, touch hardware, Safari, Firefox and screen readers. Testing used headless Chrome and Edge on Windows with emulated sizes.
+- Real phones, touch hardware, Safari, Firefox and screen readers. Testing used headless Chrome and Edge on Windows with emulated sizes and Chrome touch emulation.
 - A real form submission: tests mock the network. Whether the Web3Forms key is valid and whether the admin mailbox exists.
 - The Render deployment and what is live.
 - Linux and macOS.
 - Section 08 against its mockup, which was never received.
 - Section 05 stacking in mobile browsers whose window height changes as the toolbar moves.
 
-### Waiting for the client
+### Waiting for the client (launch inputs, visual design frozen)
 
 - Everything in section 10.
 - Confirm navy on section 05 and the footer.
-- Remove or keep the second stats list in section 09.
 - Will there be an Arabic version? It needs a different font pairing.
 - The Unsplash page URL of the hero photo (licence: Unsplash; the spec still says "to be added").
 - Confirm the Web3Forms account and restrict the key to the live domain.
@@ -398,6 +424,7 @@ bash tests/run17a.sh
 
 # Not in the runner: run these too
 node tests/tools/diff_test.mjs       # section 08
+node tests/tools/ecosystem_test.mjs  # section 09 geometry, motion and controls
 node tests/tools/heading_test.mjs    # lead under heading, sections 05, 07, 09, 11, 13
 
 # Layout shift at five widths (about 10 minutes)
@@ -415,7 +442,7 @@ The `dom/` suites run in pages generated from `index.html`. **Run `rebuild.py` a
 To compare with a base branch, serve a copy of it on another port from a new, empty folder outside the repo:
 
 ```bash
-git archive market-intel public | tar -x -C /path/to/new/empty/folder
+git archive master public | tar -x -C /path/to/new/empty/folder
 # then serve that folder's public/ on 5704, and set BASE_URL=http://127.0.0.1:5704/ and SITE_DIR to match
 ```
 
@@ -432,25 +459,41 @@ git archive market-intel public | tar -x -C /path/to/new/empty/folder
 
 Environment variables: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`.
 
-### Current results
+### Section 09 ecosystem branch
 
-**The full run on the final code (`8913890`) was still in progress when this file was committed.** The owner asked for the commit and push before it finished. Do not treat `heading-stack` as fully verified until the missing items below have been run.
+The original SVG icons still use the synchronised sprite. Decorative paths are generated locally from node and hub bounds using ResizeObserver. CSS handles orbital motion and path travel. IntersectionObserver, document visibility and the manual control gate continuous motion. Reduced motion keeps a static diagram. The 64rem breakpoint, timings and exact spacing are implementation choices.
 
-Finished on `8913890` [test, 2026-12-21]:
+Changed test expectation: icontest previously required three descriptions aligned in columns. It now requires exactly three vertically ordered reasons without descriptions because the approved design removes them. Existing icon spacing and fallback assertions remain.
+
+Branch verification on 2026-12-21 [test]. The site outside section 09 matches master by source comparison. All 49 sprite definitions match. No new dependencies. Test reports and desktop/mobile previews are local in tests/.out/eco09/.
+
+- New ecosystem suite passed 11 widths from 320 to 2560px, connector positions, control clearance, hover, keyboard pause and resume, offscreen suspension, reduced motion and statistics. Touch emulation confirmed pause/resume at six widths. With JS disabled the HTML labels and result remain available without animated SVG paths.
+- All regression counts matched the master audit below, including the known kb2 BODY flag and three virtual-time observer failures. Real-time Chrome at 375px passed 48/48. No overflow groups at 561 widths per font mode. Reduced motion had zero overflows. The same 149 developer-mode widths overflowed.
+- Master and branch each measured 0.0000 CLS in 15 full-scroll runs. Lighthouse desktop performance/accessibility/best practices/SEO was 100/97/100/100 on both. Desktop LCP was 0.74s master and 0.72s branch. Initial mobile medians were 98 vs 96 performance, 1.97s vs 1.98s LCP and 33 vs 68ms blocking time. Three additional alternating mobile comparisons gave 97 vs 98 performance, 1.96s vs 1.97s LCP and 119 vs 0ms blocking time. Mobile performance varied. Accessibility, best practices and SEO stayed 97/100/100. Existing contrast and label flags remain in 08 and 07.
+- No physical device or assistive technology sign-off. All other launch and audit items remain open. Floating site controls can cross the diagram during scrolling. Preview captures hide fixed controls for inspection only.
+
+### Historical audit of the master baseline
+
+**Completed local audit, 2026-12-21 [test].** The earlier incomplete run is superseded. Two-form suites ran from isolated copies against public/. No real email was sent.
 
 | Suite | Pass / fail |
 |---|---|
-| stacktest, and with fonts blocked | 104 / 0, 104 / 0 |
-| icontest | 40 / 0 |
-| t10 | 313 / 0 |
-| kb2 | 100 / 1 (known) |
-| t16 | 61 / 0 |
-| Overflow every 2px, loaded and blocked | 0 offending groups |
-| t16_rm | 149 known `?dev` problems |
-| hovertest | 251 / 0 |
-| heading_test | 120 / 0 |
+| stacktest, loaded and blocked | 104 / 0 each |
+| icontest, t10, kb2, t16 | 40 / 0, 313 / 0, 100 / 1 (known BODY flag), 61 / 0 |
+| hovertest, loaded and blocked | 251 / 0 each |
+| pain, gap, journey | 264 / 0, 188 / 0, 176 / 0 |
+| diff_test, heading_test | 117 / 0, 120 / 0 |
+| jsharness, tabapp, t5app | 32 / 0, 36 / 0, 37 / 0 |
+| t6 at 1440, 783, 375 | 39 / 0, 39 / 0, 45 / 3 in virtual time |
+| ioh375, ioapp | 9 / 0, 7 / 0 |
 
-**Not finished at commit time:** hovertest with fonts blocked, pain, gap, journey, the `dom/` suites, diff_test, CLS and Lighthouse. None of these has a result for `8913890` or `eff47f8`.
+The 375px real-time Chrome check passed 48 / 0. An intermittent tab failure cleared on Edge repeat and Chrome real-time verification (36 / 0). The six ov5h geometry rows showed zero offenders. Its generic assertion count is zero, so inspect the geometry rows directly.
+
+- Final overflow sweep: zero groups at 561 widths per font mode from 320 to 1440px. A first-run 320px journey warning cleared after settling and on repeat. Reduced motion had zero overflow at 281 widths. Only ?dev had overflow (149 widths).
+- Touch emulation passed menu, journey, services, expansion and picker checks at 320, 390, 768 and 1024px.
+- CLS over load and full scroll was 0.0000 in all 15 runs, three each at widths 390, 768, 1024, 1440 and 2560.
+- Isolated Lighthouse scores (performance, accessibility, best practices, SEO) were 99/97/100/100 desktop and 98/97/100/100 mobile median. Desktop FCP/LCP were 0.55s/0.83s and mobile 1.82s/1.97s. TBT and CLS were zero in all four isolated runs. Hero AVIF was the LCP element. The earlier concurrent batch reached 309ms mobile TBT, so run benchmarks separately.
+- Local ignored outputs include tests/.out/review2ecb/ and tests/.out/lh_isolated2ecb_*.json. These will not travel with a clone.
 
 Changed test expectations on `heading-stack`, old -> new [code]:
 
@@ -460,7 +503,7 @@ Changed test expectations on `heading-stack`, old -> new [code]:
 - `t10`: new checks: icon above the title; "Show fewer" on an open card and the label restored on close; at least 8px under the button from 721 to 760px high (1280 wide and up).
 - `heading_test.mjs` is new.
 
-### Baseline: `market-intel` (`9097fde`)
+### Historical comparison only: former `market-intel` (`9097fde`)
 
 [test, run on 2026-12-21 before `heading-stack` was created]
 
@@ -512,20 +555,20 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 10. Placeholders
 
-[code: line numbers checked against the files at `8913890`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
+[code: line numbers updated for `why-uga-ecosystem`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
 | `public/index.html:105` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
-| `public/index.html:1430` | "Talk to a growth specialist" phone link, same number | Same number | Open |
-| `public/index.html:1468` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
-| `public/index.html:1193` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
-| `public/index.html:1232` | Same, fintech | Same | Open |
-| `public/index.html:1267` | Same, hospitality tech | Same | Open |
+| `public/index.html:1414` | "Talk to a growth specialist" phone link, same number | Same number | Open |
+| `public/index.html:1452` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
+| `public/index.html:1177` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
+| `public/index.html:1216` | Same, fintech | Same | Open |
+| `public/index.html:1251` | Same, hospitality tech | Same | Open |
 | `public/index.html:93` | Nav logo: text wordmark | A navy or dark logo file | Open |
 | `public/index.html:19` | Favicon: blank `data:,` | Favicon files | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
-| `public/js/main.js:393` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
-| `public/js/main.js:397` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
+| `public/js/main.js:482` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
+| `public/js/main.js:486` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
 
 9 open, 2 to confirm.

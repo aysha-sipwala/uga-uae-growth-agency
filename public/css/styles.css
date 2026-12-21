@@ -3541,42 +3541,91 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   17. Section 09, why UAE Growth Agency. Paper. Three columns divided by vertical
-       hairlines, then a quiet row of the five facts (smaller and lighter than the
-       trust band, because they repeat it).
+   17. Section 09. Connected expertise
    -------------------------------------------------------------------------- */
+.ecosystem {
+  position: relative;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding: clamp(20px, 3vw, 44px) clamp(12px, 3vw, 44px) 76px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+}
 
-.why__list {
+.ecosystem__flow {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr;
-  margin: var(--space-8) 0 0;
-  padding: 0;
-  list-style: none;
+  align-items: center;
+  gap: 40px;
+  max-width: 32rem;
+  margin-inline: auto;
 }
 
-.why__list li {
-  padding-block: var(--space-5);
-  border-top: 1px solid var(--hairline);
+.ecosystem__links {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
+
+.ecosystem__links path {
+  fill: none;
+  stroke: var(--hairline-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.ecosystem__links .active path {
+  stroke: var(--navy);
+  stroke-width: 2.5;
+}
+
+.ecosystem__links circle { fill: var(--amber); }
+.ecosystem__links .port { fill: var(--navy); }
+
+.ecosystem__inputs { padding-left: 24px; }
+.ecosystem__outputs { padding-right: 24px; }
+
+.ecosystem__label {
+  margin: 0 0 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--navy-muted);
+}
+
+.ecosystem ul {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ecosystem li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 12px clamp(12px, 1.5vw, 24px);
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: 40px;
+}
+
+.ecosystem li:hover { border-color: var(--navy); }
 
 .why__list h3 {
-  margin-bottom: var(--space-3);
-  font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 2vw, 1.625rem);
-  font-weight: var(--wt-heading);
-  line-height: 1.12;
-  letter-spacing: var(--track-l);
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
+  margin: 0;
+  font: 700 clamp(1rem, 1.45vw, 1.25rem)/1.25 var(--font-heading);
+  text-wrap: balance;
 }
 
-/* Icon left of the title, centred on its first line (line-height 1.12). A wrapped
-   second line stays under the text. A reason without an icon gets an empty spacer
-   of the same width, so the three titles start at the same x. */
-.why__list h3>.icon {
-  margin-top: calc((1.12em - var(--icon-l)) / 2);
-}
+.why__list h3 > .icon { margin-top: calc((1.25em - var(--icon-l)) / 2); }
 
 .why__list h3:not(:has(>.icon))::before {
   content: "";
@@ -3584,91 +3633,143 @@ select:focus-visible {
   width: var(--icon-l);
 }
 
-.why__list h3 .nobr {
-  white-space: nowrap;
+.ecosystem__outputs li {
+  justify-content: center;
+  border-color: var(--hairline-strong);
+  font: 700 clamp(1.25rem, 2vw, 1.75rem)/1.2 var(--font-heading);
 }
 
-/* Where the three columns are narrowest the unbreakable part is wider than its column,
-   so it is allowed to wrap there (this only affects the third reason). */
-@media (min-width: 48rem) and (max-width: 59rem) {
-  .why__list h3 .nobr {
-    white-space: normal;
-  }
-}
-
-.why__list p {
-  color: var(--fg-muted);
-}
-
-@media (min-width: 48rem) {
-  .why__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto 1fr;
-  }
-
-  /* Each reason spans the two rows (title, text) and shares them through subgrid, so
-     the three texts start at one height even when one title wraps and the others do not. */
-  .why__list li {
-    display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-  }
-
-  .why__list li {
-    padding: 0 var(--space-5);
-    border-top: 0;
-    border-left: 1px solid var(--hairline);
-  }
-
-  .why__list li:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .why__list li:last-child {
-    padding-right: 0;
-  }
-}
-
-.facts {
+.ecosystem__hub {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5) var(--space-4);
-  margin: var(--space-9) 0 0;
-  padding: var(--space-5) 0 0;
-  list-style: none;
-  border-top: 1px solid var(--hairline);
+  place-items: center;
+  width: min(100%, 13rem);
+  aspect-ratio: 1;
+  justify-self: center;
+  border-radius: 50%;
+  background: var(--paper);
 }
 
-.fact__num {
-  display: block;
-  font-family: var(--font-heading);
-  font-weight: var(--wt-heading);
-  font-size: 1.5rem;
-  line-height: 1;
-  letter-spacing: var(--track-m);
+.ecosystem__hub strong {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  font: 700 clamp(1.25rem, 2vw, 1.75rem)/1.12 var(--font-heading);
+  outline: 1px solid var(--hairline-on-navy);
+  outline-offset: -9px;
 }
 
-.fact__label {
-  display: block;
-  margin-top: var(--space-2);
-  font-size: var(--text-small);
-  font-weight: var(--wt-ui);
-  line-height: 1.35;
+.ecosystem__orbit {
+  position: absolute;
+  inset: 6%;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: 50%;
 }
 
-.fact__note {
-  display: block;
+.ecosystem__orbit::before,
+.ecosystem__orbit::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--amber);
+  top: calc(50% - 5px);
+  left: -5px;
+}
+
+.ecosystem__orbit::after { left: calc(100% - 5px); }
+
+.ecosystem__result {
+  width: fit-content;
+  margin: 36px auto 0;
+  padding: 16px clamp(16px, 3vw, 44px);
+  border-radius: 48px;
+  background: var(--navy);
+  color: var(--white);
+  font: 700 clamp(1.125rem, 1.65vw, 1.5rem)/1.35 var(--font-heading);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ecosystem__motion {
+  position: absolute;
+  bottom: 12px;
+  right: 20px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--navy);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
   font-size: 0.875rem;
-  font-weight: var(--wt-ui);
-  line-height: 1.4;
-  color: var(--fg-muted);
 }
 
-@media (min-width: 48rem) {
-  .facts {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+.ecosystem__motion::before {
+  content: "";
+  display: inline-block;
+  margin-right: 8px;
+  width: 10px;
+  height: 12px;
+  border-inline: 3px solid;
+  vertical-align: -1px;
+}
+
+.is-paused .ecosystem__motion::before {
+  border: 6px solid transparent;
+  border-left: 10px solid;
+  border-right: 0;
+}
+
+@media (min-width: 64rem) {
+  .ecosystem { padding-bottom: 36px; }
+  .ecosystem__flow {
+    max-width: none;
+    grid-template-columns: 32% 25% 20%;
+    justify-content: space-between;
+    gap: 0;
+    padding-top: 40px;
   }
+  .ecosystem__inputs, .ecosystem__outputs { position: relative; padding: 0; }
+  .ecosystem__label { position: absolute; bottom: 100%; }
+  .ecosystem__outputs .ecosystem__label { width: 100%; text-align: center; }
+  .ecosystem ul { grid-template-rows: repeat(3, 1fr); gap: clamp(24px, 3vw, 44px); }
+  .ecosystem li { min-height: clamp(72px, 6vw, 84px); }
+  .ecosystem__hub { width: 100%; }
+  .ecosystem__motion { bottom: 40px; }
+}
+
+@media (min-width: 64rem) and (max-width: 70rem) {
+  .ecosystem { padding-bottom: 76px; }
+  .ecosystem__motion { bottom: 12px; }
+}
+
+.ecosystem__links .particle { display: none; }
+@keyframes ecosystem-travel { to { offset-distance: 100%; } }
+@keyframes ecosystem-turn { to { transform: rotate(1turn); } }
+@keyframes ecosystem-enter { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ecosystem.is-seen .particle {
+    display: block;
+    animation: ecosystem-travel 4.5s linear infinite paused;
+  }
+  .ecosystem.is-running .particle { animation-play-state: running; }
+  .ecosystem.is-seen .ecosystem__orbit { animation: ecosystem-turn 26s linear infinite; }
+  .ecosystem.is-seen :is(li, .ecosystem__hub, .ecosystem__links, .ecosystem__result) {
+    animation: ecosystem-enter 600ms both;
+  }
+  .ecosystem.is-seen li:nth-child(2) { animation-delay: 80ms; }
+  .ecosystem.is-seen li:nth-child(3) { animation-delay: 160ms; }
+  .ecosystem.is-seen .ecosystem__hub { animation-delay: 120ms; }
+  .ecosystem.is-seen .ecosystem__result { animation-delay: 240ms; }
+  .ecosystem.is-seen:not(.is-running) .ecosystem__orbit { animation-play-state: paused; }
 }
 
 /* --------------------------------------------------------------------------

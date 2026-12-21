@@ -253,6 +253,95 @@
   select(DEFAULT);
 })();
 
+// 09. Map each node to a port on the hub. All labels remain ordinary HTML.
+(function () {
+  var root = document.querySelector('.ecosystem');
+  if (!root || !window.ResizeObserver || !window.IntersectionObserver) return;
+  var flow = root.querySelector('.ecosystem__flow');
+  var hub = root.querySelector('.ecosystem__hub');
+  var svg = flow.querySelector('svg');
+  var button = root.querySelector('button');
+  var wide = matchMedia('(min-width: 64rem)');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var visible = false, paused = false;
+
+  function shape(parent, name, attrs) {
+    var el = document.createElementNS(svg.namespaceURI, name);
+    Object.keys(attrs).forEach(function (key) { el.setAttribute(key, attrs[key]); });
+    parent.appendChild(el);
+    return el;
+  }
+
+  var links = Array.from(flow.querySelectorAll('li'), function (node, index) {
+    var group = shape(svg, 'g', {});
+    var path = shape(group, 'path', {});
+    var port = shape(group, 'circle', { r: 4, class: 'port' });
+    var dot = shape(group, 'circle', { r: 3.5, class: 'particle' });
+    dot.style.animationDelay = (-index * 1.3) + 's';
+    node.addEventListener('pointerenter', function () { group.classList.add('active'); });
+    node.addEventListener('pointerleave', function () { group.classList.remove('active'); });
+    return { node: node, path: path, port: port, dot: dot };
+  });
+
+  function draw() {
+    var box = svg.getBoundingClientRect(), h = hub.getBoundingClientRect();
+    var r = h.width / 2, x = h.left - box.left + r, y = h.top - box.top + r;
+    links.forEach(function (link, i) {
+      var n = link.node.getBoundingClientRect();
+      var side = i < 3 ? -1 : 1;
+      var row = i % 3;
+      var start, end, d;
+      if (wide.matches) {
+        var a = (i < 3 ? n.right : n.left) - box.left;
+        var b = n.top - box.top + n.height / 2;
+        var angle = (row - 1) * 0.62;
+        end = [x + side * r * Math.cos(angle), y + r * Math.sin(angle)];
+        var mid = (a + end[0]) / 2;
+        start = [a, b];
+        d = 'M' + start + ' C' + [mid, b] + ' ' + [mid, end[1]] + ' ' + end;
+      } else {
+        // Nested curves use the outer gutters so they never cross a label.
+        var lane = i < 3 ? row : 2 - row;
+        var edge = i < 3 ? 0 : box.width;
+        var rail = edge - side * (3 + lane * 7);
+        var top = n.top - box.top + n.height / 2;
+        start = [(i < 3 ? n.left : n.right) - box.left, top];
+        end = [x + side * r * Math.cos(0.22 + lane * 0.35),
+               y + side * r * Math.sin(0.22 + lane * 0.35)];
+        var bend = end[1] + side * (36 - lane * 6);
+        d = 'M' + start + ' Q' + [rail, top] + ' ' + [rail, top - side * 18] +
+            ' V' + bend + ' Q' + [rail, end[1]] + ' ' + end;
+      }
+      link.path.setAttribute('d', d);
+      link.port.setAttribute('cx', end[0]);
+      link.port.setAttribute('cy', end[1]);
+      link.dot.style.offsetPath = 'path("' + d + '")';
+      link.dot.style.animationDirection = i < 3 ? 'normal' : 'reverse';
+    });
+  }
+
+  function sync() {
+    button.hidden = calm.matches;
+    root.classList.toggle('is-running', visible && !document.hidden && !paused && !calm.matches);
+    root.classList.toggle('is-paused', paused);
+    button.textContent = paused ? 'Resume animation' : 'Pause animation';
+  }
+
+  button.addEventListener('click', function () { paused = !paused; sync(); });
+  calm.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  var resize = new ResizeObserver(draw);
+  resize.observe(flow);
+  resize.observe(hub);
+  links.forEach(function (link) { resize.observe(link.node); });
+  new IntersectionObserver(function (entries) {
+    visible = entries[0].isIntersecting;
+    if (visible) root.classList.add('is-seen');
+    sync();
+  }).observe(root);
+  sync();
+})();
+
 // 10. PAIN TO SERVICE MATCHING (Picker)
 (function () {
   var box = document.getElementById('pbtns'), out = document.getElementById('levers');
