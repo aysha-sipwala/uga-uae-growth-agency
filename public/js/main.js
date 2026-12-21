@@ -425,6 +425,174 @@
   if (window.ResizeObserver) new ResizeObserver(observeOverlap).observe(wa);
 })();
 
+// 12. Industry showcase. Static articles remain readable without enhancement.
+(function () {
+  var show = document.querySelector('.ind__show');
+  if (!show || !window.IntersectionObserver) return;
+  var stage = show.querySelector('.ind__stage');
+  var photos = show.querySelector('.ind__photos');
+  var slides = Array.from(show.querySelectorAll('.ind__slide'));
+  var strip = show.querySelector('.ind__index');
+  var arrows = show.querySelectorAll('.ind__controls button');
+  var status = show.querySelector('[role="status"]');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var current = 0, request = 0, loaded = false;
+  var mobile = matchMedia('(max-width: 47.99rem)');
+  // Focal points for the wide canvas and the shorter phone photograph.
+  var positions = {
+    'real-estate': ['50% 66%', '50% 55%'],
+    'hospitality': ['50% 36%', '50% 43%'],
+    'healthcare': ['50% 76%', '28% 76%'],
+    'technology': ['50% 42%', '50% 44%'],
+    'local-services': ['50% 3%', '24% 15%']
+  };
+
+  function number(n) { return String(n).padStart(2, '0'); }
+
+  var buttons = slides.map(function (slide, i) {
+    var button = document.createElement('button');
+    var name = document.createElement('span'), index = document.createElement('span');
+    name.className = 'ind__name';
+    name.textContent = slide.querySelector('h3').textContent;
+    index.textContent = number(i + 1);
+    index.setAttribute('aria-hidden', 'true');
+    button.type = 'button';
+    button.setAttribute('aria-controls', 'industry-copy');
+    button.append(index, slide.querySelector('svg'), name);
+    button.addEventListener('click', function () { select(i); });
+    strip.appendChild(button);
+    return button;
+  });
+
+  // Keep the previous decoded frame behind the incoming photo until fully opaque.
+  // A later selection supersedes an outstanding decode, including its error path.
+  async function picture() {
+    var id = ++request;
+    var key = slides[current].dataset.photo;
+    var url = 'images/industries/' + key;
+    var img = new Image();
+    img.alt = '';
+    img.decoding = 'async';
+    if (positions[key]) {
+      img.style.setProperty('--desktop', positions[key][0]);
+      img.style.setProperty('--phone', positions[key][1]);
+    } else {
+      img.dataset.detail = key === 'ecommerce' ? 'shop' : 'office';
+    }
+    img.src = url + (mobile.matches ? '-800' : '') + '.webp';
+    try {
+      await img.decode();
+    } catch (err) {
+      if (id === request) photos.replaceChildren();
+      return;
+    }
+    if (id !== request) return;
+    if (calm.matches || !img.animate) {
+      photos.replaceChildren(img);
+      return;
+    }
+    photos.appendChild(img);
+    var fade = img.animate([{ opacity: 0, transform: 'scale(1.04)' },
+                            { opacity: 1, transform: 'scale(1)' }],
+                           { duration: 700, easing: 'ease-out' });
+    fade.onfinish = function () {
+      while (img.previousElementSibling) img.previousElementSibling.remove();
+    };
+  }
+
+  mobile.addEventListener('change', function () { if (loaded) picture(); });
+  calm.addEventListener('change', function () {
+    if (calm.matches) show.getAnimations({ subtree: true }).forEach(function (a) { a.finish(); });
+  });
+
+  function render() {
+    slides.forEach(function (slide, i) {
+      var active = current === i;
+      slide.classList.toggle('is-current', active);
+      slide.setAttribute('aria-hidden', !active);
+      buttons[i].setAttribute('aria-pressed', active);
+      buttons[i].tabIndex = active ? 0 : -1;
+    });
+    show.style.setProperty('--industry-index', current);
+    show.querySelector('.ind__count').textContent = number(current + 1) + ' / ' + number(slides.length);
+  }
+
+  function select(i) {
+    var next = (i + slides.length) % slides.length;
+    if (next === current) return;
+    current = next;
+    render();
+    var active = buttons[current];
+    strip.scrollTo({ left: active.offsetLeft - buttons[0].offsetLeft -
+      (strip.clientWidth - active.offsetWidth) / 2, behavior: calm.matches ? 'instant' : 'smooth' });
+    status.textContent = slides[current].querySelector('h3').textContent + '. ' +
+      slides[current].querySelector('p').textContent;
+    if (loaded) picture();
+  }
+
+  arrows[0].addEventListener('click', function () { select(current - 1); });
+  arrows[1].addEventListener('click', function () { select(current + 1); });
+  strip.addEventListener('keydown', function (e) {
+    var destinations = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 };
+    if (!Object.hasOwn(destinations, e.key)) return;
+    e.preventDefault();
+    select(destinations[e.key]);
+    buttons[current].focus({ preventScroll: true });
+  });
+
+  var start = null;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' || !e.isPrimary || e.target.closest('button')) {
+      start = null;
+      return;
+    }
+    start = { x: e.clientX, y: e.clientY };
+  });
+  stage.addEventListener('pointercancel', function () { start = null; });
+  stage.addEventListener('pointerup', function (e) {
+    if (!start) return;
+    var dx = e.clientX - start.x, dy = e.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.5) select(current + (dx < 0 ? 1 : -1));
+  });
+
+  render();
+  show.classList.add('is-ready');
+  show.querySelectorAll('[hidden]').forEach(function (el) { el.hidden = false; });
+  var near = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    near.disconnect();
+    loaded = true;
+    picture();
+  }, { rootMargin: '400px 0px' });
+  near.observe(stage);
+
+  var entrance = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    entrance.disconnect();
+    if (!calm.matches && show.animate) {
+      show.animate([{ opacity: 0.75 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+    }
+  });
+  entrance.observe(show);
+
+  var wa = document.getElementById('whatsapp-btn');
+  if (!wa) return;
+  var overlap;
+  function observeOverlap() {
+    if (overlap) overlap.disconnect();
+    var r = wa.getBoundingClientRect();
+    var margins = [-r.top, r.right - innerWidth, r.bottom - innerHeight, -r.left];
+    overlap = new IntersectionObserver(function (entries) {
+      wa.classList.toggle('over-industries', entries[0].isIntersecting);
+    }, { rootMargin: margins.map(function (n) { return Math.ceil(n) + 'px'; }).join(' ') });
+    overlap.observe(show);
+  }
+  observeOverlap();
+  window.addEventListener('resize', observeOverlap);
+  if (window.ResizeObserver) new ResizeObserver(observeOverlap).observe(wa);
+})();
+
 // 16. Mobile sticky bar and WhatsApp button: step aside while a form is on screen,
 // so neither can sit on top of a field or the submit button. CSS does the hiding
 // (html.in-form, mobile only); this only reports whether a form card is in view.

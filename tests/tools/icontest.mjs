@@ -52,7 +52,8 @@ const URL=BASE;
     const P=c=>{const m=c.match(/rgba?\(([^)]+)\)/);const a=m[1].split(/[ ,\/]+/).map(Number);return {r:a[0],g:a[1],b:a[2],a:a.length>3?a[3]:1}};
     const L=c=>{const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)};return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)};
     const bg=el=>{for(let e=el;e;e=e.parentElement){const c=P(getComputedStyle(e).backgroundColor);if(c.a>0.99)return c}return {r:255,g:255,b:255}};
-    const out={};document.querySelectorAll('svg.icon').forEach(s=>{const f=P(getComputedStyle(s).fill),b=bg(s);const l1=Math.max(L(f),L(b)),l2=Math.min(L(f),L(b));const r=((l1+.05)/(l2+.05)).toFixed(2);const k=(s.closest('.svc')?'service':s.closest('.why__list')?'reason':s.closest('.ind__table')?'industry':s.closest('.nav')?'nav phone':s.closest('.wa')?'WhatsApp':s.closest('.pain__card')?'section 03 card':s.closest('.pain__list')?'section 03 ledger':'final-form phone')+' '+getComputedStyle(s).fill+' on '+getComputedStyle({}.x||document.body).backgroundColor.slice(0,0)+'bg '+[b.r,b.g,b.b];out[k]=r});return out});
+    const out={};document.querySelectorAll('svg.icon').forEach(s=>{const f=P(getComputedStyle(s).fill),b=bg(s);const l1=Math.max(L(f),L(b)),l2=Math.min(L(f),L(b));const r=((l1+.05)/(l2+.05)).toFixed(2);const k=(s.closest('.svc')?'service':s.closest('.why__list')?'reason':s.closest('#industries')?'industry':s.closest('.nav')?'nav phone':s.closest('.wa')?'WhatsApp':s.closest('.pain__card')?'section 03 card':s.closest('.pain__list')?'section 03 ledger':'final-form phone')+' '+getComputedStyle(s).fill+' on '+getComputedStyle({}.x||document.body).backgroundColor.slice(0,0)+'bg '+[b.r,b.g,b.b];out[k]=r});return out});
+  ok('industry icon contrast included', Object.keys(con).some(k=>k.startsWith('industry ')));
   Object.entries(con).forEach(([k,v])=>ok('contrast: '+k+' = '+v+':1 (needs 3:1 for graphics)',parseFloat(v)>=3));
   await p.close();
 }
@@ -68,21 +69,25 @@ const URL=BASE;
   const w=await p.evaluate(()=>[...document.querySelectorAll('.why__list li')].map(li=>{const h=li.querySelector('h3'),i=h.querySelector('.icon').getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents((h.querySelector(':scope > span')||[...h.childNodes].find(n=>n.nodeType===3)));const f=rg.getClientRects()[0],lr=li.getBoundingClientRect();return {h:h.getBoundingClientRect().top,description:!!li.querySelector('p'),dy:(i.top+i.height/2)-(f.top+f.height/2),gap:Math.round((f.left-i.right)*10)/10,ix:Math.round(i.left-h.getBoundingClientRect().left),tx:Math.round(f.left-lr.left)}}));
   ok('reasons: icon left of each title, centred on its first line, 12px gap, icon at the title edge, so the text starts 36px after the title edge',w.every(x=>Math.abs(x.dy)<1.5&&x.gap===12&&x.ix===0),JSON.stringify(w.map(x=>[x.dy.toFixed(2),x.gap,x.ix,x.tx])));
   ok('reasons: three vertically ordered inputs without descriptions',w.length===3&&w.every((x,i)=>!x.description&&(!i||x.h>w[i-1].h)));
-  const ind=await p.evaluate(()=>[...document.querySelectorAll('.ind__table tr')].map(tr=>{const i=tr.querySelector('.icon').getBoundingClientRect(),n=tr.querySelector('.ind__name'),nr=document.createRange();nr.selectNodeContents(n.lastChild);const t=nr.getBoundingClientRect();return {dy:Math.round((i.top+i.height/2)-(t.top+t.height/2)),tx:Math.round(t.left),ix:Math.round(i.left)}}));
-  ok('industries: icon is vertically centred on the name (within 2px) and names start at one x',ind.every(x=>Math.abs(x.dy)<=2)&&new Set(ind.map(x=>x.tx)).size===1,JSON.stringify(ind[0])+' ...');
+  const ind=await p.evaluate(()=>[...document.querySelectorAll('.ind__index button')].map(button=>{
+    const icon=button.querySelector('.icon').getBoundingClientRect(), number=button.firstElementChild.getBoundingClientRect();
+    return {dy:icon.top-number.top, name:button.querySelector('.ind__name').getBoundingClientRect().top};
+  }));
+  ok('industries: all seven icons align with their numbers and sector labels share a baseline',ind.length===7&&ind.every(x=>Math.abs(x.dy)<2&&Math.abs(x.name-ind[0].name)<1));
   // no-icon case: remove one icon from each pattern and check nothing moves
   const before=await p.evaluate(()=>({why:[...document.querySelectorAll('.why__list h3')].map(h=>{const rg=document.createRange();rg.selectNodeContents((h.querySelector(':scope > span')||[...h.childNodes].find(n=>n.nodeType===3)));const f=rg.getClientRects()[0];return Math.round(f.top+scrollY)+'@'+Math.round(f.left)}),ind:[...document.querySelectorAll('.ind__name')].map(n=>Math.round(n.getBoundingClientRect().left))}));
-  await p.evaluate(()=>{document.querySelector('.why__list li:nth-child(2) h3 > .icon').remove();document.querySelectorAll('.ind__name .icon')[2].remove();});
+  await p.evaluate(()=>{document.querySelector('.why__list li:nth-child(2) h3 > .icon').remove();document.querySelectorAll('.ind__index .icon')[2].remove();});
   const after=await p.evaluate(()=>({why:[...document.querySelectorAll('.why__list h3')].map(h=>{const rg=document.createRange();rg.selectNodeContents((h.querySelector(':scope > span')||[...h.childNodes].find(n=>n.nodeType===3)));const f=rg.getClientRects()[0];return Math.round(f.top+scrollY)+'@'+Math.round(f.left)}),ind:[...document.querySelectorAll('.ind__name')].map(n=>Math.round(n.getBoundingClientRect().left))}));
   ok('no-icon case: removing a reason icon moves no title text (same y and same x)',JSON.stringify(before.why)===JSON.stringify(after.why));
-  ok('no-icon case: removing an industry icon keeps every name in the same column',JSON.stringify(before.ind)===JSON.stringify(after.ind));
+  ok('no-icon case: removing an industry icon preserves each label position',JSON.stringify(before.ind)===JSON.stringify(after.ind));
   await p.close();
 }
 // ---- overflow
 for(const w of [320,360,390,768,1024,1120,1280,1440,1920]){
   const p=await b.newPage();await p.setViewport({width:w,height:900});await p.goto(URL,{waitUntil:'networkidle0'});await p.evaluate("document.fonts.ready");
   for(const tab of ['design','build','grow']) await p.evaluate(t=>document.getElementById('tab-'+t).click(),tab);
-  const r=await p.evaluate(()=>{const W=document.documentElement.clientWidth;return {sw:document.documentElement.scrollWidth,W,off:[...document.body.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>W+0.5||r.left<-0.5)&&!e.closest('.visually-hidden')&&getComputedStyle(e).position!=='fixed'&&!e.closest('svg.sprite')&&!(e.closest('.trust__marquee')&&getComputedStyle(document.querySelector('.trust__marquee')).overflowX==='hidden')&&!(e.closest('.hero__bg')&&getComputedStyle(document.querySelector('.hero__bg')).overflowX!=='visible')}).map(e=>e.tagName+'.'+(e.className.baseVal??e.className)).slice(0,4)}});
+  const r=await p.evaluate(()=>{const W=document.documentElement.clientWidth;return {sw:document.documentElement.scrollWidth,W,off:[...document.body.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>W+0.5||r.left<-0.5)&&!e.closest('.visually-hidden')&&
+        !(e.closest('.ind__index button')&&getComputedStyle(e.closest('.ind__index')).overflowX==='auto')&&getComputedStyle(e).position!=='fixed'&&!e.closest('svg.sprite')&&!(e.closest('.trust__marquee')&&getComputedStyle(document.querySelector('.trust__marquee')).overflowX==='hidden')&&!(e.closest('.hero__bg')&&getComputedStyle(document.querySelector('.hero__bg')).overflowX!=='visible')}).map(e=>e.tagName+'.'+(e.className.baseVal??e.className)).slice(0,4)}});
   ok(`overflow @${w}: scroll width ${r.sw}/${r.W}, offenders ${r.off.length}`,r.sw<=r.W&&r.off.length===0,r.off.join(','));
   await p.close();
 }

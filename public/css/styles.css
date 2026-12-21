@@ -4139,93 +4139,273 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   20. Section 12, industries. White. A hairline table: industry name in the
-       display face, offerings as plain comma-separated text. One 20px icon per sector, no pills.
-       It stays a real two-column table on mobile so the row headers keep their
-       meaning for assistive tech.
+   20. Section 12. The unenhanced page exposes all seven descriptions.
    -------------------------------------------------------------------------- */
-
-
-.ind__table {
-  width: 100%;
-  margin-top: var(--space-8);
-  border-collapse: collapse;
-  border-top: 1px solid var(--navy);
+.ind__show {
+  margin-top: clamp(32px, 4vw, 56px);
+  --inset: clamp(18px, 4vw, 60px);
+  --photo-height: clamp(180px, 57vw, 260px);
 }
 
-.ind__table tr {
+.ind__show:not(.is-ready) .ind__slide {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+
+.ind__slide h3 { display: flex; align-items: center; gap: var(--space-3); }
+.ind__slide p { margin: var(--space-2) 0 0; }
+
+.is-ready .ind__stage {
+  display: grid;
+  align-content: end;
+  gap: var(--space-5);
+  position: relative;
+  isolation: isolate;
+  padding: var(--photo-height) var(--inset) var(--space-5);
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius-ui) var(--radius-ui) 0 0;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+
+.ind__filters { position: absolute; }
+.ind__photos {
+  overflow: hidden; /* Contain scaled images and filtered details above the mobile text. */
+  container-type: size;
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--photo-height);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ind__photos img,
+.ind__photos::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--phone);
+}
+
+/* Keep the filter coordinates on the original 3:2 photo before cropping. */
+.ind__photos img[data-detail] {
+  width: max(100%, 150cqh);
+  max-width: none;
+  height: auto;
+  inset: var(--crop) auto auto 50%;
+  translate: -50% calc(0% - var(--crop));
+}
+
+.ind__photos [data-detail="office"] { --crop: 70%; filter: url(#office-details); }
+.ind__photos [data-detail="shop"] { --crop: 44%; filter: url(#shop-details); }
+
+.ind__photos::after {
+  content: "";
+  background: linear-gradient(to top, var(--navy), transparent 42%);
+}
+
+.ind__copy { display: grid; }
+.ind__kicker:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  font: 500 0.75rem/1.4 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.ind__kicker::before {
+  content: "";
+  width: 2.25rem;
+  height: 2px;
+  background: var(--amber);
+}
+
+/* Shared grid cell reserves the tallest translated or wrapped copy. */
+.is-ready .ind__slide {
+  grid-area: 2 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 110ms ease-out, visibility 0s 110ms;
+}
+
+.is-ready .ind__slide.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 110ms;
+}
+
+.is-ready .ind__slide h3 {
+  margin: 0;
+  color: inherit;
+  font: 700 clamp(2rem, 6vw, 3rem)/1.07 var(--font-heading);
+  letter-spacing: var(--track-xl);
+  text-wrap: balance;
+}
+
+.is-ready .ind__slide p {
+  max-width: 33em;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.ind__controls:not([hidden]), .ind__position {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ind__position {
+  flex: 1;
+  gap: var(--space-3);
+  margin-right: var(--space-3);
+  font: 500 var(--text-small)/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ind__track {
+  flex: 1;
+  max-width: 16rem;
+  height: 2px;
+  background: var(--hairline-on-navy);
+}
+
+.ind__track::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: calc(100% / 7);
+  background: var(--amber);
+  transform: translateX(calc(var(--industry-index) * 100%));
+  transition: transform 400ms var(--ease);
+}
+
+.ind__controls button {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  background: var(--navy);
+  color: var(--white);
+  border: 1px solid var(--on-navy-muted);
+  border-radius: var(--radius-ui);
+  cursor: pointer;
+  transition: color var(--dur-ui), border-color var(--dur-ui);
+}
+
+.ind__controls button::before,
+.ind__controls button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 19px;
+  border-top: 2px solid;
+  transform: translate(-50%, -50%);
+}
+
+.ind__controls button::after {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid;
+  transform: translate(33%, -50%) rotate(45deg);
+}
+
+.ind__controls button:first-of-type { transform: rotate(180deg); }
+.ind__index:not([hidden]) {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
   border-bottom: 1px solid var(--hairline);
 }
 
-.ind__table th,
-.ind__table td {
-  padding: var(--space-5) 0;
-  vertical-align: baseline;
-  text-align: left;
-}
-
-.ind__table th {
-  width: 38%;
-  padding-right: var(--space-4);
-  font-family: var(--font-heading);
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
-  font-weight: var(--wt-heading);
-  line-height: 1.25;
-  letter-spacing: var(--track-m);
-}
-
-/* Mobile: the icon sits above the name (a narrow name column cannot fit an icon
-   beside "Professional"). Wider: icon beside the first line. The slot is reserved
-   by padding, so a row without an icon keeps its name in the same place. */
-.ind__name {
+.ind__index button {
   position: relative;
-  display: block;
-  padding-top: calc(var(--icon-s) + var(--space-2));
+  flex: 1 0 9.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: none;
+  border-right: 1px solid var(--hairline);
+  background: var(--white);
+  color: var(--navy-muted);
+  text-align: left;
+  font: 500 var(--text-small)/1.35 var(--font-body);
+  cursor: pointer;
+  transition: color var(--dur-ui), background-color var(--dur-ui);
 }
 
-.ind__name .icon {
+.ind__index button:last-child { border-right: 0; }
+.ind__index .icon { color: var(--navy); }
+.ind__index button > span:first-child { min-height: var(--icon-s); }
+.ind__index .ind__name { grid-column: 1 / -1; text-wrap: balance; }
+.ind__index button[aria-pressed="true"] { color: var(--navy); background: var(--paper); }
+.ind__index button::before {
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease);
 }
 
-.ind__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+.ind__index button[aria-pressed="true"]::before { transform: scaleX(1); }
+.ind__index button:focus-visible { outline: 2px solid var(--navy); outline-offset: -5px; }
+.ind__controls button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.wa.over-industries:not(:focus) { visibility: hidden; }
 
-.ind__list li {
-  display: inline;
-}
-
-.ind__list li:not(:last-child)::after {
-  content: ", ";
+@media (hover: hover) {
+  .ind__index button:hover { color: var(--navy); background: var(--paper); }
+  .ind__controls button:hover { border-color: var(--amber); color: var(--amber); }
 }
 
 @media (min-width: 48rem) {
-  .ind__table th {
-    width: 33%;
+  .is-ready .ind__stage {
+    min-height: clamp(460px, 38vw, 520px);
+    padding: var(--inset);
+    gap: var(--space-6);
   }
+  .ind__photos { height: 100%; }
+  .ind__photos [data-detail="office"] { --crop: 65%; }
+  .ind__photos [data-detail="shop"] { --crop: 46%; }
+  .ind__photos img { object-position: var(--desktop); }
+  .ind__photos::after {
+    background: linear-gradient(90deg, var(--navy), color-mix(in srgb, var(--navy) 74%, transparent) 55%, transparent 95%),
+                linear-gradient(0deg, color-mix(in srgb, var(--navy) 62%, transparent), transparent 48%);
+  }
+  .ind__copy { max-width: 60%; }
+  .is-ready .ind__slide h3 { font-size: clamp(2.75rem, 4.6vw, 4rem); }
+  .is-ready .ind__slide p { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+  .ind__position { gap: var(--space-5); }
+}
 
-  .ind__table th,
-  .ind__table td {
-    padding-block: var(--space-6);
-  }
+@media (min-width: 64rem) {
+  .ind__index button { flex-basis: 0; min-width: 0; padding-inline: clamp(12px, 1.1vw, 16px); }
+}
 
-  .ind__name {
-    padding-top: 0;
-    padding-left: calc(var(--icon-s) + var(--space-3));
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .is-ready .is-current h3 { animation: industry-reveal 340ms 110ms var(--ease) backwards; }
+  .is-ready .is-current p { animation: industry-reveal 340ms 160ms var(--ease) backwards; }
+}
 
-  .ind__name .icon {
-    top: calc((1.25em - var(--icon-s)) / 2);   /* centred on the first line of the name (line-height 1.25) */
-  }
+@media (prefers-reduced-motion: reduce) {
+  .ind__show *, .ind__show *::before { transition: none !important; }
+}
 
-  .ind__list {
-    font-size: var(--text-lede);
-    line-height: 1.5;
-  }
+@keyframes industry-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* --------------------------------------------------------------------------

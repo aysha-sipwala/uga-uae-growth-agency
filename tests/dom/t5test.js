@@ -52,12 +52,17 @@ window.addEventListener('load', async function () {
   ok('cases: diagram label size > 11px rendered (>11 at 360 and up)', $$('#cases .dg-txt').every(function (t) { var s = t.ownerSVGElement; return parseFloat(cs(t, 'fontSize')) * (s.getBoundingClientRect().width / s.viewBox.baseVal.width) > 11; }), $$('#cases .dg-txt').map(function (t) { var s = t.ownerSVGElement; return (parseFloat(cs(t, 'fontSize')) * (s.getBoundingClientRect().width / s.viewBox.baseVal.width)).toFixed(1); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join('/'));
 
   // ---- industries ----
-  var rows = $$('#industries .ind__table tr');
-  ok('industries: real table, 7 rows, row headers', rows.length === 7 && rows.every(function (r) { return r.children[0].tagName === 'TH' && r.children[0].getAttribute('scope') === 'row'; }));
-  ok('industries: offering counts 6,5,5,4,5,5,6', rows.map(function (r) { return r.querySelectorAll('li').length; }).join() === '6,5,5,4,5,5,6', rows.map(function (r) { return r.querySelectorAll('li').length; }).join());
-  ok('industries: table labelled by the h2', $('.ind__table').getAttribute('aria-labelledby') === 'industries-title' && !!$('#industries-title'));
-  ok('industries (Ticket 8): exactly one plain 20px icon per row, no img, no pill backgrounds', $$('#industries img').length === 0 && $$('#industries svg').length === 7 && $$('#industries svg').every(function (s) { return cs(s, 'width') === '20px' && cs(s, 'backgroundColor') === 'rgba(0, 0, 0, 0)'; }) && $$('#industries li').every(function (l) { return cs(l, 'backgroundColor') === 'rgba(0, 0, 0, 0)' && cs(l, 'borderTopWidth') === '0px'; }));
-  ok('industries: table fits its container (no overflow)', $('.ind__table').getBoundingClientRect().right <= innerWidth + 0.5 && document.documentElement.scrollWidth <= innerWidth);
+  var slides = $$('#industries .ind__slide'), index = $$('.ind__index button');
+  ok('industries: seven articles and matching selectors', slides.length === 7 && index.length === 7 &&
+    slides.every(function (slide, i) { return slide.querySelector('h3').textContent === index[i].querySelector('.ind__name').textContent; }));
+  ok('industries: offering counts 6,5,5,4,5,5,6', slides.map(function (slide) { return slide.querySelector('p').textContent.split(', ').length; }).join() === '6,5,5,4,5,5,6');
+  ok('industries: region labelled by the h2', $('.ind__show').getAttribute('aria-labelledby') === 'industries-title' && !!$('#industries-title'));
+  ok('industries: one 20px icon per selector, decorative photos', index.every(function (button) {
+    return button.querySelectorAll('svg.icon').length === 1 && cs(button.querySelector('svg.icon'), 'width') === '20px';
+  }) && $('.ind__photos').getAttribute('aria-hidden') === 'true');
+  ok('industries: canvas and index fit the page', ['.ind__stage', '.ind__index'].every(function (sel) {
+    return $(sel).getBoundingClientRect().right <= innerWidth + 0.5;
+  }) && document.documentElement.scrollWidth <= innerWidth);
 
   // ---- section-wide compliance ----
   var els = $$('#picker *, #cases *, #industries *').filter(function (e) { return !(e instanceof SVGElement); });

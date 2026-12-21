@@ -1274,38 +1274,68 @@
         <h2 id="industries-title">Growth experience across the industries powering the UAE.</h2>
         <p class="lead">Tailored growth systems built around the specific commercial patterns of each sector.</p>
 
-        <table class="ind__table" aria-labelledby="industries-title">
-          <tbody>
-            <tr>
-              <th scope="row"><span class="ind__name"><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-buildings"/></svg>Real estate</span></th>
-              <td><ul class="ind__list"><li>Property lead generation</li><li>project websites</li><li>real estate SEO</li><li>Google Ads</li><li>CRM</li><li>portals</li></ul></td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="ind__name"><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg>Hospitality &amp; tourism</span></th>
-              <td><ul class="ind__list"><li>Direct bookings</li><li>guest acquisition</li><li>websites</li><li>mobile experiences</li><li>performance campaigns</li></ul></td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="ind__name"><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>Professional services</span></th>
-              <td><ul class="ind__list"><li>Qualified B2B leads</li><li>authority</li><li>SEO</li><li>websites</li><li>lead nurturing</li></ul></td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="ind__name"><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-stethoscope"/></svg>Healthcare</span></th>
-              <td><ul class="ind__list"><li>Search visibility</li><li>trust</li><li>patient acquisition</li><li>digital experiences</li></ul></td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="ind__name"><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-storefront"/></svg>Ecommerce &amp; retail</span></th>
-              <td><ul class="ind__list"><li>Acquisition</li><li>conversion</li><li>ecommerce development</li><li>retention</li><li>automation</li></ul></td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="ind__name"><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg>Technology &amp; SaaS</span></th>
-              <td><ul class="ind__list"><li>Product strategy</li><li>UX/UI</li><li>development</li><li>acquisition</li><li>automation</li></ul></td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="ind__name"><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Home &amp; local services</span></th>
-              <td><ul class="ind__list"><li>Local SEO</li><li>Google Ads</li><li>lead generation</li><li>Google Maps</li><li>websites</li><li>call and WhatsApp conversion</li></ul></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="ind__show" role="region" aria-labelledby="industries-title">
+          <!-- Localised softening for incidental signage. Regions use full-photo coordinates. -->
+          <svg class="ind__filters" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="office-details" x="0" y="0" width="100%" height="100%">
+                <feGaussianBlur in="SourceGraphic" x="31%" y="49%" width="6%" height="11%" stdDeviation="9" result="mark"/>
+                <feGaussianBlur in="SourceGraphic" x="73%" y="62%" width="8%" height="11%" stdDeviation="7" result="sign"/>
+                <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="mark"/><feMergeNode in="sign"/></feMerge>
+              </filter>
+              <filter id="shop-details" x="0" y="0" width="100%" height="100%">
+                <feGaussianBlur in="SourceGraphic" x="41%" y="10%" width="25%" height="11%" stdDeviation="6" result="sign"/>
+                <feGaussianBlur in="SourceGraphic" x="63%" y="74%" width="15%" height="7%" stdDeviation="5" result="bag"/>
+                <feGaussianBlur in="SourceGraphic" x="96%" y="27%" width="4%" height="29%" stdDeviation="5" result="edge"/>
+                <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sign"/><feMergeNode in="bag"/><feMergeNode in="edge"/></feMerge>
+              </filter>
+            </defs>
+          </svg>
+          <div class="ind__stage">
+            <div class="ind__photos" aria-hidden="true"></div>
+            <div class="ind__copy" id="industry-copy">
+              <p class="ind__kicker" hidden>Industry expertise</p>
+              <article class="ind__slide" data-photo="real-estate">
+                <h3><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-buildings"/></svg>Real estate</h3>
+                <p>Property lead generation, project websites, real estate SEO, Google Ads, CRM, portals</p>
+              </article>
+              <article class="ind__slide" data-photo="hospitality">
+                <h3><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg>Hospitality &amp; tourism</h3>
+                <p>Direct bookings, guest acquisition, websites, mobile experiences, performance campaigns</p>
+              </article>
+              <article class="ind__slide" data-photo="professional-services">
+                <h3><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>Professional services</h3>
+                <p>Qualified B2B leads, authority, SEO, websites, lead nurturing</p>
+              </article>
+              <article class="ind__slide" data-photo="healthcare">
+                <h3><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-stethoscope"/></svg>Healthcare</h3>
+                <p>Search visibility, trust, patient acquisition, digital experiences</p>
+              </article>
+              <article class="ind__slide" data-photo="ecommerce">
+                <h3><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-storefront"/></svg>Ecommerce &amp; retail</h3>
+                <p>Acquisition, conversion, ecommerce development, retention, automation</p>
+              </article>
+              <article class="ind__slide" data-photo="technology">
+                <h3><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg>Technology &amp; SaaS</h3>
+                <p>Product strategy, UX/UI, development, acquisition, automation</p>
+              </article>
+              <article class="ind__slide" data-photo="local-services">
+                <h3><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>Home &amp; local services</h3>
+                <p>Local SEO, Google Ads, lead generation, Google Maps, websites, call and WhatsApp conversion</p>
+              </article>
+            </div>
+            <div class="ind__controls" hidden>
+              <div class="ind__position" aria-hidden="true">
+                <span class="ind__count"></span>
+                <span class="ind__track"></span>
+              </div>
+              <button type="button" aria-label="Previous industry" aria-controls="industry-copy"></button>
+              <button type="button" aria-label="Next industry" aria-controls="industry-copy"></button>
+            </div>
+          </div>
+          <div class="ind__index" role="group" aria-label="Choose an industry" hidden></div>
+          <span class="visually-hidden" role="status" aria-atomic="true"></span>
+        </div>
       </div>
     </section>
 

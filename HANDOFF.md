@@ -2,6 +2,8 @@
 
 Written 2026-12-21 for a coding agent that has not seen this project. "The owner" means the person who gives you tasks.
 
+**Current feature, 2026-12-21 [owner, git].** `industries-showcase` started from local master `0127c4e`. Section 12 only is open for visual review. The owner approved the direction and provided the photos. Final visual approval and freeze are pending. Keep the original seven untracked JPGs locally. Stage only the 14 production WebPs in the industry image folder.
+
 **Current state, 2026-12-21 [owner, git].** Master includes the Section 09 ecosystem (`620ebd2`) and Section 10 growth diagnostic (`eb756c7`). The owner visually approved both sections. The design freeze applies to both. The remaining technical findings, client inputs and production checks in sections 7 and 10 stay open.
 
 **Workflow [owner].** Start every redesign or implementation on its own feature branch from the latest local `master`. Local commits are authorised. The owner handles all merges, pushes and branch deletions manually. Recheck the branch and working tree before each task.
@@ -47,6 +49,7 @@ A tag on a heading or table introduction covers everything under it unless a lin
 | `public/assets/icons/sprite.svg` and `LICENSE` | Icon sprite source and Phosphor MIT licence |
 | `public/assets/uga-logo.png` | Logo used in the footer |
 | `public/fonts/` | Three woff2 files, two OFL licences, `README.txt` |
+| `public/images/industries/` | Seven industry WebPs, each with an additional -800 phone version. JPGs stay untracked. |
 | `public/img/hero/` | Hero photo, AVIF, WebP and JPEG at 480 to 2560px |
 | `project_spec.md` | Specification and record of approved exceptions |
 | `PLACEHOLDERS.md` | Stand-ins with file and line |
@@ -138,7 +141,7 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 09 | Why UAE Growth Agency | `why-us` | Three inputs, circular hub, three outcomes and closing statement. Section 02 alone carries the five statistics. | `620ebd2` |
 | 10 | Growth diagnostic | `picker` | Ten numbered challenges and a live recommendation panel | `eb756c7` |
 | 11 | Selected work | `cases` | One large and two small cases | `eff47f8` (heading) |
-| 12 | Industries | `industries` | Hairline table | Ticket 5 and 8 |
+| 12 | Industries | `industries` | User-controlled photographic showcase with seven-item index, visual review pending | `industries-showcase` |
 | 13 | Process | `process` | Six steps on a hairline | `eff47f8` (heading) |
 | 14 | CTA with final form | see `index.html` | `#final-form` inside `#blueprint-form` | Ticket 6 |
 | 15 | Final close | see `index.html` | The only centred section | Ticket 6 |
@@ -430,6 +433,7 @@ bash tests/run17a.sh
 
 # Not in the runner: run these too
 node tests/tools/diff_test.mjs       # section 08
+node tests/tools/industries_test.mjs # Section 12 navigation, gestures, responsive photos and fallback
 node tests/tools/diagnostic_test.mjs # section 10 mappings, focus, CTA, touch and reduced motion
 node tests/tools/ecosystem_test.mjs  # section 09 geometry, motion and controls
 node tests/tools/heading_test.mjs    # lead under heading, sections 05, 07, 09, 11, 13
@@ -465,6 +469,18 @@ git archive master public | tar -x -C /path/to/new/empty/folder
 | Toolbar height of 127px | Measured here | Measure your own |
 
 Environment variables: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`.
+
+### Section 12 industry showcase, awaiting visual review
+
+Seven static articles hold the headings and comma-separated service copy extracted from master. JS enhances the region with the existing icons, roving index buttons, previous/next, live status and horizontal pointer gestures. The #industries anchor stays unchanged. First photo requested within 400px of the stage. Decode before a 700ms fade and 1.04 to 1 scale. Latest request wins. On failure navy and the full text remain. No automatic changes. Position settings are in main.js and in CSS for the two locally filtered images. The controls and index remain stable because all slides share a grid cell.
+
+Owner-supplied originals total 23,066,185 bytes. Desktop WebP total 1,155,004 bytes, phone versions 437,536 bytes. Combined 1,592,540 bytes (93.10% smaller). Three portrait originals retain their aspect ratio with responsive cropping. The original real-estate file is named real-eastate.jpg. The two detailed wide-screen Dubai files exceed the approximate 200 KB target to preserve quality. No missing images or invented licences. See project_spec.md for source notes.
+
+Changed expectations in the active two-form suites: table rows, scope headers and comma lists -> seven labelled articles, matching selectors and the same offering counts. Row icons and no images -> seven index icons and a decorative photo layer. Table fit -> stage and index fit. Icon/row alignment -> icon/number alignment and level index names. Page overflow probes now allow horizontal scrolling of descendants of the industry index only when contained by overflow-x auto. The index and document widths are still checked. The retired one-form variants were left alone.
+
+Local Chrome validation on 2026-12-21. tests/tools/industries_test.mjs passed 35 slide/width combinations including contrast (minimum 5.74:1), navigation, swipe, lazy loading, image failure, reduced motion and JS off. No page overflow in either 561-width sweep with fonts loaded or blocked. Full-scroll CLS was 0.0000 in 15 runs per version at five widths. All 49 sprite definitions match. Known BODY wrap and virtual-time observer failures remain. The real-time observer, picker and blocked-font hover repeats passed. Local previews and showcase.webm are under tests/.out/industry (ignored).
+
+Lighthouse master vs feature. Desktop performance 100 on both. Initial three-run mobile medians 98 vs 96 (LCP 1.97 vs 2.26 seconds). Alternating three-run repeat 92 vs 95 (LCP 2.23 vs 2.05 seconds). No industry image requests during the repeat. No consistent performance change established. Accessibility 97, best practices and SEO 100 throughout. Recheck mobile on deployment and keep the Section 07 and 08 accessibility findings open. Physical device and screen reader review still pending.
 
 ### Section 10 growth diagnostic
 
@@ -578,20 +594,20 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 10. Placeholders
 
-[code: line numbers verified for master at `eb756c7`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
+[code: line numbers updated for `industries-showcase`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
 | `public/index.html:105` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
-| `public/index.html:1427` | "Talk to a growth specialist" phone link, same number | Same number | Open |
-| `public/index.html:1465` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
+| `public/index.html:1457` | "Talk to a growth specialist" phone link, same number | Same number | Open |
+| `public/index.html:1495` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
 | `public/index.html:1190` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
 | `public/index.html:1229` | Same, fintech | Same | Open |
 | `public/index.html:1264` | Same, hospitality tech | Same | Open |
 | `public/index.html:93` | Nav logo: text wordmark | A navy or dark logo file | Open |
 | `public/index.html:19` | Favicon: blank `data:,` | Favicon files | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
-| `public/js/main.js:528` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
-| `public/js/main.js:532` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
+| `public/js/main.js:696` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
+| `public/js/main.js:700` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
 
 9 open, 2 to confirm.
