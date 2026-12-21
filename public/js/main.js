@@ -141,6 +141,18 @@
   function clearIntent() { clearTimeout(intentTimer); intentTimer = null; }
   function clearReturn() { clearTimeout(returnTimer); returnTimer = null; }
 
+  // "+5 capabilities": the capabilities are all in the HTML; this only shows or hides the rest
+  function setOpen(card, open) {
+    card.classList.toggle('is-open', open);
+    card.querySelector('.svc__more').setAttribute('aria-expanded', open ? 'true' : 'false');
+    var row = card.parentNode;
+    row.classList.toggle('has-open', !!row.querySelector('.svc.is-open'));
+  }
+  menu.addEventListener('click', function (e) {
+    var more = e.target.closest('.svc__more');
+    if (more) setOpen(more.closest('.svc'), more.getAttribute('aria-expanded') !== 'true');
+  });
+
   function select(tab) {
     clearIntent();
     var targetId = tab.getAttribute('aria-controls');
@@ -154,6 +166,8 @@
       p.setAttribute('aria-hidden', active ? 'false' : 'true');
       // inert takes effect at once, so a fading-out panel can never take focus or clicks
       if (active) p.removeAttribute('inert'); else p.setAttribute('inert', '');
+      // a category that is left closes its opened cards
+      if (!active) [].forEach.call(p.querySelectorAll('.svc.is-open'), function (c) { setOpen(c, false); });
     });
   }
 

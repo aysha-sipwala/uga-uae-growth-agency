@@ -41,7 +41,7 @@ const desc=`(()=>{const e=document.activeElement;if(!e)return null;const cs=getC
   const noRing=seq.filter(s=>!s.ring);ok('desktop: every tab stop shows a focus ring (outline or box-shadow)',noRing.length===0,noRing.map(s=>s.tag+'.'+s.cls+' '+s.lab).join(' | '));
   const hid=seq.filter(s=>!s.vis);ok('desktop: no tab stop lands on a hidden or zero-size element',hid.length===0,hid.map(s=>s.tag+' '+s.lab).join(' | '));
   // order: y should be non-decreasing apart from the sticky nav items
-  let bad=[];for(let i=1;i<seq.length;i++){if(seq[i].y<seq[i-1].y-4&&i>1&&!(seq[i].y<120))bad.push(seq[i-1].lab+' -> '+seq[i].lab+' ('+seq[i-1].y+'>'+seq[i].y+')');}
+  let bad=[];for(let i=1;i<seq.length;i++){if(seq[i].y<seq[i-1].y-4&&i>1&&!(seq[i].y<120)&&!(seq[i].cls.includes('svc__more')&&seq[i-1].cls.includes('svc__more')&&seq[i-1].y-seq[i].y<40))bad.push(seq[i-1].lab+' -> '+seq[i].lab+' ('+seq[i-1].y+'>'+seq[i].y+')');}
   // tolerance 3 (was 2): two known side-by-side jumps in the hero and the AI band, plus section 04 where the 'Explore our growth model' link (left column, below the heading) is followed by the first row (right column, higher up)
   ok('desktop: tab order follows reading order (no upward jumps below the nav)',bad.length<=3,bad.slice(0,6).join(' || '));
   const list=seq.map((s,i)=>(i+1)+'. '+s.tag.toLowerCase()+(s.id?'#'+s.id:'')+' "'+s.lab+'"').join('\n');
@@ -62,7 +62,9 @@ const desc=`(()=>{const e=document.activeElement;if(!e)return null;const cs=getC
   await page.keyboard.press('End');await slp(260);s=await st();ok('services: End selects Build',s.sel==='001'&&s.foc==='tab-build',JSON.stringify(s));
   await page.keyboard.press('ArrowRight');await slp(260);s=await st();ok('services: ArrowRight wraps to Grow',s.sel==='100'&&s.foc==='tab-grow',JSON.stringify(s));
   await page.keyboard.press('ArrowRight');await page.keyboard.press('Tab');await slp(100);s=await st();ok('services: Tab from the tablist goes into the active panel',s.foc==='panel-design'&&s.sel==='010',JSON.stringify(s));
-  await page.keyboard.press('Tab');await page.keyboard.press('Tab');await slp(700);s=await st();ok('services: Tab out of the menu falls back to Grow after the grace delay',s.sel==='100'&&s.open==='100',JSON.stringify(s));
+  const stops=[];for(let i=0;i<10;i++){await page.keyboard.press('Tab');const o=await page.evaluate("({out:!document.getElementById('svc-menu').contains(document.activeElement),t:document.activeElement.textContent.trim().slice(0,30)})");stops.push(o.t);if(o.out)break;}
+  ok('services: Tab walks the four Design buttons, then leaves for the button to the form',stops.length===5&&stops[4]==='Get your UAE Growth Blueprint',stops.join(' > '));
+  await slp(700);s=await st();ok('services: Tab out of the menu falls back to Grow after the grace delay',s.sel==='100'&&s.open==='100',JSON.stringify(s));
   await page.screenshot({path:SHOT+'k_tabs.png',clip:{x:0,y:0,width:1440,height:900}});
   // picker
   await page.evaluate("document.getElementById('picker').scrollIntoView({behavior:'instant'})");

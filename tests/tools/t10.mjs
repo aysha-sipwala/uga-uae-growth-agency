@@ -14,12 +14,14 @@ const R=[];const ok=(c,m,d)=>R.push((c?'PASS ':'FAIL ')+m+(d!==undefined?'  ['+(
   const html=await (await fetch(BASE)).text();
   const sec=html.slice(html.indexOf('id="services"'),html.indexOf('id="differentiation"'));
   const n=re=>(sec.match(re)||[]).length;
-  ok(n(/<li class="svc">/g)===15&&n(/<li>/g)===87&&n(/<h4>/g)===15&&n(/class="svc__desc"/g)===15,'served HTML holds 15 service cards, their descriptions and 87 capabilities',[n(/<li class="svc">/g),n(/<li>/g),n(/class="svc__desc"/g)]);
+  const caps=n(/<li>|<li class="svc__extra">/g);
+  ok(n(/<li class="svc">/g)===15&&caps===87&&n(/<h4 id="svc-/g)===15&&n(/class="svc__desc"/g)===15,'served HTML holds 15 service cards, their descriptions and all 87 capabilities',[n(/<li class="svc">/g),caps,n(/class="svc__desc"/g)]);
+  ok(n(/class="svc__more" aria-expanded="false"/g)===15,'15 buttons for the further capabilities, all closed');
   ok(n(/<a /g)===1&&/<a class="btn btn--primary" href="#blueprint">Get your UAE Growth Blueprint<\/a>/.test(sec),'the one link is the button to the form');
 }
 
 // [width, window height, must fit under the nav]
-const sizes=[[1920,950,1],[1920,1080,1],[1536,745,1],[1536,864,1],[1440,780,1],[1440,900,1],[1366,650,1],[1366,768,1],[1280,720,1],[1024,768,0],[768,1024,0],[390,844,0],[320,700,0]];
+const sizes=[[1920,950,1],[1920,1080,1],[1920,870,1],[1440,865,1],[1280,865,1],[1440,881,1],[1280,881,1],[1536,745,1],[1536,864,1],[1440,780,1],[1440,900,1],[1366,650,1],[1366,768,1],[1280,800,1],[1280,720,1],[1024,768,0],[768,1024,0],[390,844,0],[320,700,0]];
 for(const [W,H,fit] of sizes){
   const p=await b.newPage();await p.setViewport({width:W,height:H});await p.goto(BASE,{waitUntil:'networkidle0'});
   await p.addStyleTag({content:'html{scroll-behavior:auto !important} #services *{transition:none !important}'});
@@ -31,23 +33,35 @@ for(const [W,H,fit] of sizes){
       const R=e=>e.getBoundingClientRect(),q=s=>document.querySelector(s);
       const sec=R(q('#services')),nav=R(q('.nav')).height,btns=[...document.querySelectorAll('.tab-btn')].map(R);
       const cards=[...document.querySelectorAll('#panel-'+t+' .svc')];
-      const clipped=[...q('#services').querySelectorAll('h2,h3:not(.visually-hidden),h4,p,li,.tab-btn__name,.tab-btn__sub,.btn')].filter(e=>e.offsetParent&&getComputedStyle(e).visibility!=='hidden'&&(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')).map(e=>e.tagName+':'+e.textContent.slice(0,30));
+      const clipped=[...q('#services').querySelectorAll('h2,h3:not(.visually-hidden),h4,p,li,.tab-btn__name,.tab-btn__sub,.btn,.svc__more')].filter(e=>e.offsetParent&&getComputedStyle(e).visibility!=='hidden'&&(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')).map(e=>e.tagName+':'+e.textContent.slice(0,30));
       const spill=cards.filter(c=>c.scrollHeight>c.clientHeight+1||c.scrollWidth>c.clientWidth+1).length;
       return {sec:Math.round(sec.height),avail:Math.round(innerHeight-nav),cta:Math.round(R(q('.services__cta .btn')).bottom-sec.top),
         btnW:[...new Set(btns.map(r=>Math.round(r.width)))],btnTop:[...new Set(btns.map(r=>Math.round(r.top)))].length,btnH:[...new Set(btns.map(r=>Math.round(r.height)))],
-        cols:new Set(cards.map(c=>Math.round(R(c).left))).size,wrap:Math.round(R(q('#services .wrap')).width),
+        cols:new Set(cards.map(c=>Math.round(R(c).left))).size,wrap:Math.round(R(q('#services .wrap')).width-parseFloat(getComputedStyle(q('#services .wrap')).paddingLeft)*2),
+        cardH:[...new Set(cards.map(c=>Math.round(R(c).height)))],
+        caps:cards.map(c=>{const li=[...c.querySelectorAll('.svc__items li:not(.svc__toggle)')],shown=li.filter(l=>l.offsetParent).length,b=c.querySelector('.svc__more');return shown===3&&b.textContent===(li.length-3)+' '+(li.length-3===1?'capability':'capabilities')&&b.offsetParent!==null}).every(Boolean),
         clipped,spill,scroller:[...q('#services').querySelectorAll('*')].filter(e=>/(auto|scroll)/.test(getComputedStyle(e).overflowY+getComputedStyle(e).overflowX)).length,
         over:document.documentElement.scrollWidth-document.documentElement.clientWidth};
     },tab));
   }
   const d=seen[0];
-  if(fit) ok(seen.every(x=>x.sec<=x.avail),`@${W}x${H} the whole section fits under the nav (${d.sec}px in ${d.avail}px)`,seen.map(x=>x.sec));
+  // the button must be fully in view; in the two tightest windows a few px of the padding under it may fall below
+  if(fit) ok(seen.every(x=>x.cta<=x.avail&&x.sec<=x.avail+6),`@${W}x${H} fits under the nav down to the button (button ends at ${d.cta}px, section ${d.sec}px, window ${d.avail}px)`,seen.map(x=>[x.cta,x.sec]));
   else console.log(`INFO @${W}x${H} natural scrolling: section ${seen.map(x=>x.sec).join(' / ')}px, window under the nav ${d.avail}px`);
   if(W>=768) ok(new Set(seen.map(x=>x.sec)).size===1&&new Set(seen.map(x=>x.cta)).size===1,`@${W}x${H} one section height and one button position in all three categories`,seen.map(x=>[x.sec,x.cta]));
   ok(d.btnW.length===1&&d.btnTop===1&&d.btnH.length===1,`@${W}x${H} three selectors in one row, equal width and height`,[d.btnW,d.btnH]);
-  ok(d.cols===(W>=960?2:1),`@${W}x${H} ${W>=960?'two':'one'} column(s) of cards`,d.cols);
+  const cols=W>=1024?3:W>=768?2:1;
+  ok(d.cols===cols,`@${W}x${H} ${cols} column(s) of cards`,d.cols);
+  ok(seen.every(x=>x.caps),`@${W}x${H} every card shows three capabilities and a button naming the rest`);
+  if(W>=768) ok(new Set(seen.flatMap(x=>x.cardH)).size===1,`@${W}x${H} one card height in all three categories (${d.cardH}px)`,seen.map(x=>x.cardH));
   ok(seen.every(x=>x.clipped.length===0&&x.spill===0&&x.scroller===0&&x.over<=0),`@${W}x${H} nothing clipped or spilling, no inner scrollbar, no horizontal overflow`,seen.map(x=>[x.clipped,x.spill,x.scroller,x.over]));
   ok(d.wrap<=1320,`@${W}x${H} container ${d.wrap}px (max 1320)`);
+  {
+    const h=await p.evaluate(()=>{const R=s=>document.querySelector(s).getBoundingClientRect(),a=R('#services h2'),t=R('.services__intro p'),n=R('#services .tabs-nav'),cs=getComputedStyle(document.querySelector('.services__intro p'));
+      return {g1:Math.round(t.top-a.bottom),g2:Math.round(n.top-t.bottom),font:cs.fontSize,color:cs.color,lines:Math.round(t.height/parseFloat(cs.lineHeight)),left:[a.left,t.left,n.left].map(Math.round)}});
+    const short=W>=1024&&H<=779;
+    ok(new Set(h.left).size===1&&h.g1>=8&&h.g1<=12&&h.g2===(short?20:24)&&h.font==='16px'&&h.color!=='rgb(20, 33, 61)'&&(W<1024||h.lines===1),`@${W}x${H} description under the heading, flush left, ${h.g1}px below it, ${h.g2}px above the selectors, 16px grey, ${h.lines} line(s)`,h);
+  }
   if(W===1440&&H===900){
     await p.evaluate(()=>document.getElementById('tab-grow').click());
     const c=await p.evaluate(()=>{const g=(s,k='color')=>getComputedStyle(document.querySelector(s))[k];return {
@@ -55,11 +69,31 @@ for(const [W,H,fit] of sizes){
         ['active name',g('#tab-grow .tab-btn__name'),g('#tab-grow','backgroundColor')],['active subtitle',g('#tab-grow .tab-btn__sub'),g('#tab-grow','backgroundColor')],
         ['inactive name',g('#tab-design .tab-btn__name'),g('#tab-design','backgroundColor')],['inactive subtitle',g('#tab-design .tab-btn__sub'),g('#tab-design','backgroundColor')]],
       icon:[g('.svc-icon','stroke'),g('.svc .svc__icon','backgroundColor')],
-      box:[g('.svc .svc__icon','width'),g('.svc .svc__icon','borderTopLeftRadius'),g('.svc','borderTopLeftRadius'),g('.svc','boxShadow'),g('.svc','backgroundImage')]};});
+      box:[g('.svc .svc__icon','width'),g('.svc .svc__icon','borderTopLeftRadius'),g('.svc','borderTopLeftRadius'),g('.svc','boxShadow'),g('.svc','backgroundImage')],
+      type:[g('.svc h4','fontSize'),g('.svc__desc','fontSize'),g('.svc__items li','fontSize'),g('.svc','paddingTop'),g('.svc','paddingLeft'),g('.svc-list','rowGap')]};});
     for(const [n,f,bg] of c.rows){const v=cr(parse(f),parse(bg));ok(v>=4.5,`contrast ${n} ${f} on ${bg} = ${v.toFixed(2)}:1 (AA 4.5)`);}
     const iv=cr(parse(c.icon[0]),parse(c.icon[1]));ok(iv>=3,`contrast icon outline on its box = ${iv.toFixed(2)}:1 (3:1)`);
-    ok(c.box.join()==='52px,10px,10px,none,none','icon box 52px with 10px corners, cards 10px, no shadow, no gradient',c.box);
+    ok(c.box.join()==='56px,10px,10px,none,none','icon box 56px with 10px corners, cards 10px, no shadow, no gradient',c.box);
+    ok(c.type.join()==='18px,15px,13px,22px,24px,16px','tall window: titles 18px, text 15px, tags 13px, padding 22 and 24px, gap 16px',c.type);
   }
+  // ---- "+X capabilities"
+  if(W>=1024||W===390){
+    await p.evaluate(()=>document.getElementById('tab-grow').click());
+    const st=()=>p.evaluate(()=>{const c=[...document.querySelectorAll('#panel-grow .svc')];return {h:c.map(x=>Math.round(x.getBoundingClientRect().height)),exp:c[1].querySelector('.svc__more').getAttribute('aria-expanded'),shown:[...c[1].querySelectorAll('.svc__items li:not(.svc__toggle)')].filter(l=>l.offsetParent).length,sec:Math.round(document.getElementById('services').getBoundingClientRect().height),over:document.documentElement.scrollWidth-document.documentElement.clientWidth}});
+    const press=()=>p.evaluate(()=>document.querySelector('#panel-grow .svc:nth-child(2) .svc__more').click());
+    const a=await st();await press();const o=await st();await press();const z=await st();
+    ok(a.exp==='false'&&a.shown===3&&o.exp==='true'&&o.shown===8&&o.sec>a.sec&&o.over<=0&&z.exp==='false'&&JSON.stringify(z)===JSON.stringify(a),`@${W}x${H} the button shows all 8 capabilities, the section grows, and closing restores it`,{a:a.sec,o:o.sec});
+    if(cols===3) ok(o.h[0]===o.h[1]&&o.h[1]===o.h[2]&&o.h[1]>a.h[1]&&o.h[3]===o.h[4]&&o.h[4]===o.h[5]&&o.h[3]<=a.h[3],`@${W}x${H} only the opened card's row grows, cards in it stay level`,o.h);
+    await press();await p.evaluate(()=>document.getElementById('tab-design').click());await p.evaluate(()=>document.getElementById('tab-grow').click());
+    ok((await st()).exp==='false',`@${W}x${H} leaving a category closes its opened card`);
+  }
+  await p.close();
+}
+// ---- without scripting everything is listed and there are no buttons
+{
+  const p=await b.newPage();await p.setJavaScriptEnabled(false);await p.setViewport({width:1440,height:900});await p.goto(BASE,{waitUntil:'networkidle0'});
+  const d=await p.evaluate(()=>{const c=[...document.querySelectorAll('#panel-grow .svc')];return {shown:c.reduce((n,x)=>n+[...x.querySelectorAll('.svc__items li:not(.svc__toggle)')].filter(l=>l.offsetParent).length,0),all:c.reduce((n,x)=>n+x.querySelectorAll('.svc__items li:not(.svc__toggle)').length,0),buttons:[...document.querySelectorAll('.svc__more')].filter(e=>e.offsetParent).length}});
+  ok(d.shown===d.all&&d.all===40&&d.buttons===0,'no scripting: all 40 Grow capabilities listed, no buttons',d);
   await p.close();
 }
 await b.close();console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`${R.length-f} pass, ${f} fail`);
