@@ -131,7 +131,7 @@
   var panels = [].slice.call(menu.querySelectorAll('.tab-panel'));
   var DEFAULT = tabs[0]; // Grow
   var mq = window.matchMedia('(min-width: 48rem) and (hover: hover)');
-  var intentTimer = null, returnTimer = null, animTimer = null;
+  var intentTimer = null, returnTimer = null;
 
   // Timings live in :root (--delay-tab-intent, --delay-tab-return)
   function delay(name, fallback) {
@@ -141,28 +141,7 @@
   function clearIntent() { clearTimeout(intentTimer); intentTimer = null; }
   function clearReturn() { clearTimeout(returnTimer); returnTimer = null; }
 
-  // Desktop only: the card behind the tabs ends at the bottom of the active panel. The CSS
-  // keeps the three panels in one grid cell (so the frame, and everything below it, never
-  // changes height); this only sets how tall the visible card is, as --card-h. With
-  // animate true the height transition runs for this change; resizes and the first
-  // measurement set it instantly.
-  function updateCard(animate) {
-    if (!mq.matches) { menu.style.removeProperty('--card-h'); menu.classList.remove('is-animating'); return; }
-    var active = menu.querySelector('.tab-panel[aria-hidden="false"]');
-    if (!active) return;
-    // card = from the top of the frame to the bottom of the panel plus its bottom margin
-    var h = active.getBoundingClientRect().bottom - menu.getBoundingClientRect().top +
-      parseFloat(getComputedStyle(active).marginBottom);
-    if (animate) {
-      menu.classList.add('is-animating');
-      clearTimeout(animTimer);
-      animTimer = setTimeout(function () { menu.classList.remove('is-animating'); }, delay('--dur-tab-fade', 200) + 80);
-    }
-    menu.style.setProperty('--card-h', h + 'px');
-  }
-
   function select(tab) {
-    var changed = tab.getAttribute('aria-selected') !== 'true';
     clearIntent();
     var targetId = tab.getAttribute('aria-controls');
     tabs.forEach(function (t) {
@@ -176,7 +155,6 @@
       // inert takes effect at once, so a fading-out panel can never take focus or clicks
       if (active) p.removeAttribute('inert'); else p.setAttribute('inert', '');
     });
-    updateCard(changed);
   }
 
   function returnToDefault() {
@@ -251,18 +229,11 @@
   });
 
   // Crossing the 48rem or hover boundary resets cleanly to Grow
-  function reset() { clearIntent(); clearReturn(); clearTimeout(animTimer); select(DEFAULT); menu.classList.remove('is-animating'); updateCard(false); }
+  function reset() { clearIntent(); clearReturn(); select(DEFAULT); }
   if (mq.addEventListener) mq.addEventListener('change', reset);
   else if (mq.addListener) mq.addListener(reset);
 
   select(DEFAULT);
-
-  // Keep the card in step when the panel's height changes by itself (window width, web
-  // font arriving): re-measure without animating.
-  if (window.ResizeObserver) {
-    var ro = new ResizeObserver(function () { updateCard(false); });
-    panels.forEach(function (p) { ro.observe(p); });
-  }
 })();
 
 // 10. PAIN TO SERVICE MATCHING (Picker)

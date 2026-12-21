@@ -165,7 +165,7 @@
 
   /* Shape: 0 for sections and panels, 6px for buttons and inputs, nothing else */
   --radius-ui: 6px;
-  --radius-panel: 24px;      /* rounded cards: the services menu (07) and the growth steps (05), 16px under 48rem */
+  --radius-panel: 24px;      /* rounded cards: the section 03 card and the growth steps (05), 16px under 48rem */
 
   /* Stacking step cards (section 05): sticky offset = header + gap + index * step */
   --stack-header: calc(var(--nav-h) + 1px);   /* the sticky nav and its bottom border */
@@ -2856,95 +2856,31 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   15. Section 07, services. White. Underline tab bar (active tab: navy text and a
-       2px amber underline), then each pillar as a spec-sheet of hairline rows:
-       name, one-line description, items. No cards.
+   15. Section 07, services. White. A service explorer: three category selectors
+       (the tabs), then the chosen category as a grid of service cards, then the
+       button to the form. Built to fit one desktop window under the sticky nav.
 
-       Which panel is shown is decided by one thing: aria-hidden on each .tab-panel.
-       Under 48rem, or on a pointer that cannot hover, inactive panels are display:none
-       (normal in-flow switching). From 48rem on a hover-capable pointer the three panels
-       share one grid cell, so the section is always as tall as the tallest panel and
-       nothing below it moves; inactive panels are visibility:hidden (still in the
-       layout, not focusable) and the switch is an opacity crossfade only. Keep the media
-       query below in step with the matchMedia string in main.js.
+       Which category is shown is decided by one thing: aria-hidden on each
+       .tab-panel. Under 48rem, or on a pointer that cannot hover, inactive panels
+       are display:none (normal in-flow switching). From 48rem on a hover-capable
+       pointer the three panels share one grid cell, so the section keeps one height,
+       cards are one size in all three categories and nothing below moves; inactive
+       panels are visibility:hidden and the switch is an opacity crossfade only. Keep
+       the media query below in step with the matchMedia string in main.js.
+
+       Exceptions to the design spec, approved for this section only (2026-12-21):
+       cards, a navy selected state, two-colour icons with amber accents in a grey
+       box, and an amber hover border.
    -------------------------------------------------------------------------- */
+.services {
+  --section-pad: clamp(16px, 3.2vh, 32px);
+  --svc-radius: 10px;
+  --svc-icon-box: 52px;
+  --svc-gap: clamp(8px, 1.3vh, 12px);
+}
 
-
-/* The services menu is a flat, rounded card so the section has a visible edge
-   (--paper plus the standard hairline: no new colour). The wrap gutter keeps a side
-   margin, so the corners always show.
-
-   Under 48rem, or with no hover, the card is .tabs-menu itself and simply follows the
-   active panel (inactive panels are display:none).
-
-   From 48rem on a hover-capable pointer .tabs-menu is only the constant-height frame
-   (the three panels share one grid cell, so it is always as tall as the tallest panel
-   and nothing below moves) and the card is the empty .tabs-card element behind the tab
-   row and panels. The card ends at the bottom of the active panel: main.js writes that
-   height to --card-h and the height transition below animates it. Without JS the card
-   is the full frame height. */
 .tabs-menu {
-  --pad-x: clamp(var(--space-5), 3.5vw, var(--space-7));
-  --pad-top: var(--space-5);
-  --pad-bottom: var(--space-6);
-  --tabs-h: 48px;                 /* tab row height; fixed so the panel padding can clear it */
-  margin-top: var(--space-8);
-  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
-  background: var(--paper);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-panel);
-}
-
-.tabs-card {
-  display: none;
-}
-
-@media (max-width: 47.9375rem) {
-  .tabs-menu {
-    --pad-x: var(--space-4);
-    --pad-top: var(--space-4);
-    --pad-bottom: var(--space-5);
-  }
-}
-
-.tabs-nav {
-  display: flex;
-  gap: var(--space-6);
-  height: var(--tabs-h);
-  border-bottom: 1px solid var(--hairline);
-}
-
-.tab-btn {
-  min-height: 48px;
-  margin-bottom: -1px;            /* the active underline sits on the track */
-  padding: var(--space-3) 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  font-weight: var(--wt-strong);
-  line-height: 1.2;
-  color: var(--fg-muted);
-  cursor: pointer;
-  transition: color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
-}
-
-.tab-btn:hover {
-  color: var(--fg);
-}
-
-.tab-btn[aria-selected="true"] {
-  color: var(--fg);
-  border-bottom-color: var(--amber);
-}
-
-.tab-panel {
-  padding-top: var(--space-7);
-}
-
-.tab-panel[aria-hidden="true"] {
-  display: none;
+  margin-top: clamp(16px, 2.6vh, 32px);
 }
 
 /* The menu wrapper is only a programmatic focus target (tabindex -1), so a click on
@@ -2955,63 +2891,279 @@ select:focus-visible {
   box-shadow: none;
 }
 
-@media (min-width: 48rem) and (hover: hover) {
-  /* Frame: one grid cell holding the card, the tab row and all three panels. It is
-     transparent and takes no pointer events itself, so only the visible card (and what is
-     on it) counts as "inside the menu". */
+.tabs-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--svc-gap);
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: clamp(8px, 1.2vh, 12px) 14px;
+  position: relative;
+  overflow: hidden;               /* keeps the accent strip inside the rounded corners */
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--svc-radius);
+  font-family: var(--font-body);
+  text-align: left;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease),
+              border-color var(--dur-ui) var(--ease);
+}
+
+.tab-btn:hover {
+  border-color: var(--navy-muted);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* The amber bottom accent of the selected category */
+.tab-btn::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 4px;
+  background: transparent;
+}
+
+.tab-btn[aria-selected="true"]::after {
+  background: var(--amber);
+}
+
+.tab-btn__text {
+  display: block;
+  min-width: 0;
+}
+
+.tab-btn__name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: var(--wt-heading);
+  line-height: 1.2;
+}
+
+.tab-btn__sub {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+
+.tab-btn[aria-selected="true"] .tab-btn__sub {
+  color: var(--on-navy-soft);
+}
+
+/* Grey box around a two-colour icon: navy outline, amber accents (set in the symbols) */
+.svc__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--svc-icon-box);
+  height: var(--svc-icon-box);
+  background: var(--paper);
+  border-radius: var(--svc-radius);
+  transition: background-color var(--dur-ui) var(--ease);
+}
+
+.svc-icon {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab-panels {
+  margin-top: var(--svc-gap);
+}
+
+.tab-panel[aria-hidden="true"] {
+  display: none;
+}
+
+.svc-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--svc-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc {
+  display: grid;
+  grid-template-columns: var(--svc-icon-box) minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+  padding: clamp(10px, 1.4vh, 16px) 14px;
+  background: var(--white);
+  border: 1px solid var(--hairline);
+  border-radius: var(--svc-radius);
+  transition: border-color var(--dur-ui) var(--ease);
+}
+
+.svc h4 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.svc__desc {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--fg-muted);
+}
+
+.svc__items {
+  grid-column: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  font-weight: var(--wt-ui);
+  line-height: 1.45;
+}
+
+.svc__items li {
+  break-inside: avoid;
+}
+
+@media (min-width: 30rem) {
+  .svc__items {
+    columns: 2;
+    column-gap: var(--space-4);
+  }
+}
+
+/* One column of wide cards: capabilities move to the right of the text */
+@media (min-width: 48rem) and (max-width: 59.9375rem) {
+  .svc {
+    grid-template-columns: var(--svc-icon-box) minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .svc__items {
+    grid-column: 3;
+  }
+}
+
+/* Two columns of cards. Under 75rem the capabilities sit under the text. */
+@media (min-width: 60rem) {
+  .svc-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 75rem) {
+  .svc {
+    grid-template-columns: var(--svc-icon-box) minmax(0, 1.1fr) minmax(0, 1.25fr);
+  }
+  .svc__items {
+    grid-column: 3;
+  }
+}
+
+/* The lead takes one more column than elsewhere, so it sets in two lines */
+@media (min-width: 56.25rem) {
+  .services .intro-split__lead {
+    grid-column: 8 / -1;
+  }
+}
+
+/* Short desktop windows (a 1366 x 768 or 1280 x 800 screen with browser bars) */
+@media (min-width: 75rem) and (max-height: 46rem) {
+  .services {
+    --section-pad: 16px;
+    --svc-icon-box: 44px;
+    --svc-gap: 8px;
+  }
   .tabs-menu {
-    display: grid;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 0;
-    pointer-events: none;
+    margin-top: 12px;
   }
+  .tab-btn {
+    padding-block: 6px;
+  }
+  .svc {
+    padding-block: 8px;
+  }
+  .svc__desc,
+  .svc__items {
+    line-height: 1.35;
+  }
+  .services__cta {
+    margin-top: 12px;
+  }
+  .services__cta .btn {
+    min-height: 44px;
+    padding-block: 0.5em;
+  }
+}
 
+@media (hover: hover) {
+  .svc:hover {
+    border-color: var(--amber);
+  }
+  .svc:hover .svc__icon {
+    background: color-mix(in srgb, var(--amber) 18%, var(--white));
+  }
+}
+
+@media (max-width: 47.9375rem) {
+  .services {
+    --svc-icon-box: 44px;
+  }
+}
+
+/* Phones and small tablets: three equal selectors with the icon above the words */
+@media (max-width: 61.9375rem) {
+  .tab-btn {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .tab-btn__name {
+    font-size: 1.0625rem;
+  }
+  .tab-btn__sub {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 61.9375rem) {
+  .tab-btn__sub {
+    font-size: 0.875rem;
+  }
+}
+
+.services__cta {
+  margin-top: clamp(12px, 2.2vh, 24px);
+}
+
+@media (min-width: 48rem) and (hover: hover) {
   .tab-panels {
-    display: contents;
-  }
-
-  .tabs-card,
-  .tabs-nav,
-  .tab-panel,
-  .tab-panel[aria-hidden="true"] {
-    grid-area: 1 / 1;
-    align-self: start;
-  }
-
-  .tabs-card {
-    display: block;
-    height: var(--card-h, 100%);
-    background: var(--paper);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-panel);
-    pointer-events: auto;
-  }
-
-  .tabs-menu.is-animating .tabs-card {
-    transition: height var(--dur-tab-fade) var(--ease);
-  }
-
-  /* The tab row sits on the card, inside its padding, above the panels */
-  .tabs-nav {
-    z-index: 1;
-    margin: calc(var(--pad-top) + 1px) calc(var(--pad-x) + 1px) 0;
-    pointer-events: auto;
-  }
-
-  /* Each panel starts below the tab row and is as tall as its own content. Its margins
-     are the card padding (tab row above, bottom padding below), so the tallest panel sets
-     the frame height. Transparent: the card is drawn by .tabs-card. The panel box (and
-     its focus ring) stays below the tab row, so the tab order still reads downwards. */
-  .tab-panel,
-  .tab-panel[aria-hidden="true"] {
-    margin: calc(var(--pad-top) + var(--tabs-h) + 1px) calc(var(--pad-x) + 1px) calc(var(--pad-bottom) + 1px);
+    display: grid;
   }
 
   .tab-panel,
   .tab-panel[aria-hidden="true"] {
-    display: block;
+    display: flex;
+    flex-direction: column;
     grid-area: 1 / 1;
     min-width: 0;
     opacity: 0;
@@ -3029,97 +3181,26 @@ select:focus-visible {
     /* showing: visible straight away, then fade in */
     transition: opacity var(--dur-tab-fade) var(--ease), visibility 0s;
   }
+
+  /* Every panel is as tall as the tallest, and has the same number of equal rows, so a
+     card is one size in every category. Six rows in one column, three in two. */
+  .svc-list {
+    flex: 1;
+    grid-template-rows: repeat(6, 1fr);
+  }
+}
+
+@media (min-width: 60rem) and (hover: hover) {
+  .svc-list {
+    grid-template-rows: repeat(3, 1fr);
+  }
 }
 
 @media (min-width: 48rem) and (hover: hover) and (prefers-reduced-motion: reduce) {
   .tab-panel,
   .tab-panel[aria-hidden="true"],
-  .tab-panel[aria-hidden="false"],
-  .tabs-menu.is-animating .tabs-card {
+  .tab-panel[aria-hidden="false"] {
     transition: none;
-  }
-}
-
-.pillar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-5);
-  margin-bottom: var(--space-6);
-}
-
-.pillar h3 {
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 2.7vw, 2.25rem);
-  font-weight: var(--wt-heading);
-  line-height: 1.12;
-  letter-spacing: var(--track-l);
-}
-
-.pillar p {
-  margin: 0;
-  font-size: 1.125rem;
-  color: var(--fg-muted);
-}
-
-.svc-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--hairline);
-}
-
-.svc {
-  row-gap: var(--space-2);
-  padding-block: var(--space-5);
-  border-bottom: 1px solid var(--hairline);
-}
-
-/* The icon sits left of the title as the first flex item, centred on the title's
-   first line (line-height 1.3). A title that wraps keeps its second line under the
-   text, not under the icon. A service without an icon gets an empty spacer of the
-   same width, so every title starts at the same x. */
-.svc h4>.icon {
-  margin-top: calc((1.3em - var(--icon-l)) / 2);
-}
-
-.svc h4:not(:has(>.icon))::before {
-  content: "";
-  flex: none;
-  width: var(--icon-l);
-}
-
-.svc h4 {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  font-size: 1.125rem;
-  line-height: 1.3;
-}
-
-.svc__desc {
-  margin: 0;
-}
-
-.svc__items {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-small);
-  font-weight: var(--wt-ui);
-  line-height: 1.5;
-  color: var(--fg-muted);
-}
-
-.svc__items li {
-  padding-block: 0.125rem;
-  break-inside: avoid;
-}
-
-@media (min-width: 30rem) {
-  .svc__items {
-    columns: 2;
-    column-gap: var(--space-5);
   }
 }
 

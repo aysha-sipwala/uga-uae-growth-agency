@@ -53,7 +53,7 @@ const geo = p => p.evaluate(() => window.__geo());
 const log = p => p.evaluate(() => window.__log.map(e => ({ ...e, t: Math.round(e.t) })));
 const clr = p => p.evaluate(() => { window.__log.length = 0; });
 async function center(p, sel) { return p.evaluate(sel => { const r = document.querySelector(sel).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, l: r.left, t: r.top, r: r.right, b: r.bottom }; }, sel); }
-async function toMenu(p) { await p.evaluate(() => { document.getElementById('services').scrollIntoView({ block: 'start', behavior: 'instant' }); window.scrollBy(0, 200); }); await sleep(80); }
+async function toMenu(p) { await p.evaluate(() => { document.getElementById('services').scrollIntoView({ block: 'start', behavior: 'instant' }); }); await sleep(80); }
 async function hover(p, id, steps = 4) { const c = await center(p, '#' + id); await p.mouse.move(c.x, c.y, { steps }); }
 async function away(p) { await p.mouse.move(8, 8, { steps: 2 }); }
 const idx = s => s.sel.indexOf('1');
@@ -91,7 +91,7 @@ for (const W of [1440, 1024, 768]) {
     const nat = [...document.querySelectorAll('.tab-panel')].map(x => { const k = x.firstElementChild.getBoundingClientRect().height + x.querySelector('.svc-list').getBoundingClientRect().height; return Math.round(k); });
     return { ps, grid, nat, area: [...document.querySelectorAll('.tab-panel')].map(x => getComputedStyle(x).gridArea) };
   });
-  ok(stack.grid === 'contents' && stack.ps.every(r => r[0] === stack.ps[0][0] && r[1] === stack.ps[0][1] && r[2] === stack.ps[0][2]) && stack.area.every(x => x === '1 / 1') && stack.ps[0][3] === Math.max(...stack.ps.map(r => r[3])), `${tag} all three panels stacked in one grid cell (same top, left, width), Grow is the tallest`, stack);
+  ok(stack.grid === 'grid' && stack.ps.every(r => r.join() === stack.ps[0].join()) && stack.area.every(x => x === '1 / 1'), `${tag} all three panels stacked in one grid cell (same top, left, width and height)`, stack);
   const g0 = await geo(p);
 
   // crossfade spec
@@ -109,8 +109,8 @@ for (const W of [1440, 1024, 768]) {
     const g = await geo(p);
     ok(g.below === g0.below && g.sec === g0.sec && g.doc === g0.doc && g.pan === g0.pan, `${tag} ${NAMES[i]} shown: section height, panel height and everything below unchanged`, { g0, g });
     // active trigger style
-    const sty = await p.evaluate(id => { const t = document.getElementById(id), o = [...document.querySelectorAll('.tab-btn')].filter(x => x !== t)[0], c = getComputedStyle(t), d = getComputedStyle(o); return { c: c.color, bb: c.borderBottomColor, bw: c.borderBottomWidth, oc: d.color, obb: d.borderBottomColor, tr: c.transitionDuration }; }, id);
-    ok(sty.c === 'rgb(20, 33, 61)' && sty.bb === 'rgb(252, 163, 17)' && sty.bw === '3px' && sty.oc !== sty.c && sty.obb === 'rgba(0, 0, 0, 0)', `${tag} active trigger navy text and 3px amber underline, inactive muted`, sty);
+    const sty = await p.evaluate(id => { const t = document.getElementById(id), o = [...document.querySelectorAll('.tab-btn')].filter(x => x !== t)[0], c = getComputedStyle(t), d = getComputedStyle(o), a = getComputedStyle(t, '::after'); return { c: c.color, bg: c.backgroundColor, ac: a.backgroundColor, ah: a.height, oc: d.color, obg: d.backgroundColor, oac: getComputedStyle(o, '::after').backgroundColor, tr: c.transitionDuration }; }, id);
+    ok(sty.c === 'rgb(255, 255, 255)' && sty.bg === 'rgb(20, 33, 61)' && sty.ac === 'rgb(252, 163, 17)' && sty.ah === '4px' && sty.oc === 'rgb(20, 33, 61)' && sty.obg === 'rgb(255, 255, 255)' && sty.oac === 'rgba(0, 0, 0, 0)', `${tag} active trigger: navy fill, white text, amber bottom strip; inactive: white with navy text`, sty);
     ok(sty.tr.startsWith('0.15s'), `${tag} trigger colour change 150ms`, sty.tr);
   }
 
@@ -198,41 +198,21 @@ for (const W of [1440, 1024, 768]) {
   console.log(`INFO ${tag} rapid hovering: most panels partly visible at once mid-fade = ${await p.evaluate(() => window.__maxShown)}`);
   await p.evaluate(() => { window.__rec = () => {}; });
 
-  // ---- Ticket 11: the card follows the active panel; the frame and everything below keep Grow's height
+  // ---- cards are one size in all three categories; nothing below moves
   await away(p); await sleep(700); await toMenu(p);
-  const cardState = () => p.evaluate(() => { const c = document.querySelector('.tabs-card').getBoundingClientRect(), ap = document.querySelector('.tab-panel[aria-hidden=false]'), a = ap.getBoundingClientRect(), m = document.getElementById('svc-menu').getBoundingClientRect(), mb = parseFloat(getComputedStyle(ap).marginBottom), n = document.getElementById('differentiation').getBoundingClientRect().top + scrollY, cs = getComputedStyle(document.querySelector('.tabs-card')); return { cardH: c.height, panelH: a.bottom - m.top + mb, cardBottom: c.bottom, panelBottom: a.bottom + mb, frameH: m.height, below: Math.round(n), cls: document.getElementById('svc-menu').className, tr: cs.transitionProperty + ' ' + cs.transitionDuration + ' ' + cs.transitionTimingFunction, bg: cs.backgroundColor, rad: cs.borderTopLeftRadius, top: c.top - m.top }; });
-  const base = await cardState(); const frameH = base.frameH, belowY = base.below;
-  ok(Math.abs(base.cardH - base.panelH) < 1.5 && Math.abs(base.cardH - frameH) < 1.5, `${tag} Grow: card is as tall as the frame (${Math.round(base.cardH)}px)`, base);
-  for (const [id, i] of [['tab-design', 1], ['tab-build', 2], ['tab-grow', 0]]) {
-    const c = await center(p, '#' + id); await p.mouse.click(c.x, c.y); await sleep(400);
-    const q = await cardState();
-    ok(Math.abs(q.cardH - q.panelH) < 1.5 && Math.abs(q.cardBottom - q.panelBottom) < 1.5, `${tag} ${NAMES[i]}: card ends at the bottom of the active panel (card ${Math.round(q.cardH)}px, panel ${Math.round(q.panelH)}px)`, { cardBottom: Math.round(q.cardBottom), panelBottom: Math.round(q.panelBottom) });
-    ok(i === 0 ? Math.abs(q.cardH - frameH) < 1.5 : q.cardH < frameH - 100, `${tag} ${NAMES[i]}: card is ${i === 0 ? 'full height' : 'shorter than Grow, no empty grey inside it'}`, [Math.round(q.cardH), Math.round(frameH)]);
-    ok(Math.abs(q.frameH - frameH) < 0.6 && q.below === belowY, `${tag} ${NAMES[i]}: frame height ${Math.round(q.frameH)}px and content below (${q.below}) unchanged, 0px movement`, { frame: [frameH, q.frameH], below: [belowY, q.below] });
-    ok(!/is-animating/.test(q.cls), `${tag} ${NAMES[i]}: the animation class is not left on after the switch`, q.cls);
+  const cards = [];
+  for (const t of ['grow', 'design', 'build']) {
+    await p.evaluate(t => document.getElementById('tab-' + t).click(), t); await sleep(320);
+    cards.push(await p.evaluate(t => ({ sizes: [...new Set([...document.querySelectorAll('#panel-' + t + ' .svc')].map(c => { const r = c.getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height); }))], n: document.querySelectorAll('#panel-' + t + ' .svc').length, below: Math.round(document.getElementById('differentiation').getBoundingClientRect().top + scrollY) }), t));
   }
-  // text inside the card, not under the empty background: last service row of Design ends inside the card
-  { const c = await center(p, '#tab-design'); await p.mouse.click(c.x, c.y); await sleep(400);
-    const fit = await p.evaluate(() => { const c = document.querySelector('.tabs-card').getBoundingClientRect(), l = document.querySelector('#panel-design .svc-list').getBoundingClientRect(); return { gap: c.bottom - l.bottom, top: l.top - c.top }; });
-    ok(fit.gap > 20 && fit.gap < 60, `${tag} Design: the card keeps normal bottom padding under the list (${Math.round(fit.gap)}px, no big empty block)`, fit); }
-  // card height animates 200ms ease-out
-  { await away(p); await sleep(700); const sp = await cardState(); ok(/height 0.2s ease-out/.test(sp.tr) || sp.cls.indexOf('is-animating') < 0, `${tag} card transition spec (while animating): ${sp.tr}`);
-    await p.evaluate(() => { window.__h = []; window.__go = new Promise(res => { const t0 = performance.now(); (function f() { const c = document.querySelector('.tabs-card').getBoundingClientRect().height, fr = document.querySelector('.tabs-menu').getBoundingClientRect().height, nx = document.getElementById('differentiation').getBoundingClientRect().top + scrollY; window.__h.push({ t: Math.round(performance.now() - t0), c: Math.round(c * 10) / 10, f: Math.round(fr), nx: Math.round(nx) }); if (performance.now() - t0 < 450) requestAnimationFrame(f); else res(); })(); }); });
-    await p.evaluate(() => document.getElementById('tab-design').click()); await p.evaluate(() => window.__go); const hs = await p.evaluate(() => window.__h);
-    const start = hs[0].c, end = hs[hs.length - 1].c; const mids = hs.filter(x => x.c > end + 2 && x.c < start - 2);
-    const tEnd = hs.find(x => Math.abs(x.c - end) < 1); const mono = hs.every((x, i) => i === 0 || x.c <= hs[i - 1].c + 0.1);
-    ok(mids.length >= 3 && mono && tEnd && tEnd.t >= 120 && tEnd.t <= 300, `${tag} card height animates ${Math.round(start)} to ${Math.round(end)}px over ~${tEnd ? tEnd.t : '?'}ms, smoothly and in one direction (${mids.length} in-between frames)`);
-    ok(hs.every(x => x.f === hs[0].f && x.nx === hs[0].nx), `${tag} during the animation the frame height and content below never move`, { f: [...new Set(hs.map(x => x.f))], nx: [...new Set(hs.map(x => x.nx))] }); }
-  // empty background below the short card is outside the menu: leaving the card returns to Grow
-  { await away(p); await sleep(700); const c = await center(p, '#tab-design'); await p.mouse.click(c.x, c.y); await sleep(400);
-    await p.evaluate(() => { const c = document.querySelector('.tabs-card').getBoundingClientRect(); if (c.bottom > 850) window.scrollBy(0, c.bottom - 750); }); await sleep(80);
-    const g = await p.evaluate(() => { const c = document.querySelector('.tabs-card').getBoundingClientRect(), m = document.getElementById('svc-menu').getBoundingClientRect(); return { cardB: c.bottom, frameB: m.bottom, x: c.left + c.width / 2 }; });
-    const yIn = g.cardB - 10, yOut = Math.min(g.cardB + 60, g.frameB - 10, 990);
-    await p.mouse.move(g.x, yIn, { steps: 3 }); await sleep(450); s = await st(p); ok(settled(s, 1), `${tag} pointer inside the short Design card keeps Design`, s);
-    await p.mouse.move(g.x, yOut, { steps: 3 }); await sleep(150); s = await st(p); ok(idx(s) === 1, `${tag} 150ms after moving onto the page background below the card: still Design (grace)`);
-    const hv = await p.evaluate(() => document.getElementById('svc-menu').matches(':hover')); ok(!hv, `${tag} the page background below a short card is not hovering the menu`);
-    await sleep(500); s = await st(p); ok(settled(s, 0), `${tag} pointer on the plain page background below a short card counts as outside: returns to Grow`, s);
-  }
+  ok(cards.every(c => c.sizes.length === 1) && new Set(cards.map(c => c.sizes[0])).size === 1, `${tag} every service card is the same size in all three categories (${cards[0].sizes[0]})`, cards);
+  ok(cards.map(c => c.n).join() === '6,4,5' && new Set(cards.map(c => c.below)).size === 1, `${tag} 6, 4 and 5 cards; content below does not move between categories`, cards);
+  // the button under the explorer is outside it: resting there brings Grow back
+  { await away(p); await sleep(700); const c = await center(p, '#tab-design'); await p.mouse.click(c.x, c.y); await sleep(300);
+    await p.evaluate(() => document.querySelector('.services__cta').scrollIntoView({ block: 'center', behavior: 'instant' })); await sleep(80);
+    const q = await center(p, '.services__cta .btn'); await p.mouse.move(q.x, q.y, { steps: 3 }); await sleep(600); s = await st(p);
+    ok(settled(s, 0), `${tag} moving off the explorer onto the button returns to Grow`, s);
+    await away(p); await sleep(700); await toMenu(p); }
   // reflow: panel focus ring follows the card shape
   { await p.focus('#tab-design'); await p.keyboard.press('Tab'); await sleep(60); const f = await p.evaluate(() => { const a = document.activeElement; return { id: a.id, rad: getComputedStyle(a).borderTopLeftRadius, out: getComputedStyle(a).outlineStyle }; }); const fr = await p.evaluate(() => { const a = document.getElementById('panel-design').getBoundingClientRect(), t = document.getElementById('tab-design').getBoundingClientRect(); return { panelTop: a.top, tabBottom: t.bottom }; }); ok(f.id === 'panel-design' && f.out !== 'none' && fr.panelTop >= fr.tabBottom - 1, `${tag} the focused panel (and its ring) sits below the tab row, so the tab order reads downwards`, { f, fr });
     await p.evaluate(() => document.activeElement.blur()); await sleep(700); }
@@ -300,8 +280,6 @@ for (const W of [1440, 1024, 768]) {
   const sp = await p.evaluate(() => { const c = getComputedStyle(document.getElementById('panel-grow')); return c.transitionProperty + '|' + c.transitionDuration; });
   ok(sp === 'none|0.01ms' || sp.startsWith('none'), 'reduced motion: no panel transition', sp);
   await hover(p, 'tab-build'); await sleep(190); s = await st(p); ok(settled(s, 2), 'reduced motion: hover switch has no fade after intent delay', s);
-  { await sleep(100); const r = await p.evaluate(() => { const c = document.querySelector('.tabs-card'); return { tr: getComputedStyle(c).transitionProperty, h: c.getBoundingClientRect().height, ph: document.getElementById('panel-build').getBoundingClientRect().bottom - document.getElementById('svc-menu').getBoundingClientRect().top + parseFloat(getComputedStyle(document.getElementById('panel-build')).marginBottom), cls: document.getElementById('svc-menu').className }; });
-    ok(Math.abs(r.h - r.ph) < 1.5 && (r.tr === 'none' || r.tr === 'all'), 'reduced motion: the card height change is instant (no height transition)', r); }
   await p.close();
 }
 
@@ -336,8 +314,8 @@ for (const W of [700, 390]) {
   await away(p); await sleep(900); s = await st(p); ok(idx(s) === 1, `${tag} selection stays after the pointer leaves (no return to Grow)`, s.sel);
   await p.evaluate(() => document.activeElement.blur()); await sleep(900); s = await st(p); ok(idx(s) === 1, `${tag} selection stays after focus leaves`, s.sel);
   await p.keyboard.press('Tab'); await p.focus('#tab-design'); await p.keyboard.press('End'); await sleep(50); s = await st(p); ok(idx(s) === 2, `${tag} keyboard still works (End -> Build)`, s.sel);
-  { const hs = []; for (const t of ['tab-grow', 'tab-design', 'tab-build']) { await p.evaluate(t => document.getElementById(t).click(), t); await sleep(120); hs.push(await p.evaluate(() => { const m = document.getElementById('svc-menu'), a = document.querySelector('.tab-panel[aria-hidden=false]'); const cs = getComputedStyle(m); return { menu: Math.round(m.getBoundingClientRect().height), panel: Math.round(a.getBoundingClientRect().height), card: getComputedStyle(document.querySelector('.tabs-card')).display, bg: cs.backgroundColor, rad: cs.borderTopLeftRadius, below: Math.round(document.getElementById('differentiation').getBoundingClientRect().top + scrollY) }; })); }
-    ok(hs.every(x => x.card === 'none' && x.bg === 'rgb(245, 245, 245)') && hs[0].menu !== hs[1].menu && hs[1].menu !== hs[2].menu && hs.every(x => x.menu - x.panel > 30 && x.menu - x.panel < 130), `${tag} the menu itself is the card and follows the active panel's height (${hs.map(x => x.menu).join(' / ')}px)`, hs); }
+  { const hs = []; for (const t of ['tab-grow', 'tab-design', 'tab-build']) { await p.evaluate(t => document.getElementById(t).click(), t); await sleep(120); hs.push(await p.evaluate(() => ({ menu: Math.round(document.getElementById('svc-menu').getBoundingClientRect().height), panel: Math.round(document.querySelector('.tab-panel[aria-hidden=false]').getBoundingClientRect().height) }))); }
+    ok(hs[0].menu !== hs[1].menu && hs[1].menu !== hs[2].menu && Math.max(...hs.map(x => x.menu - x.panel)) - Math.min(...hs.map(x => x.menu - x.panel)) <= 1, `${tag} the explorer follows the active panel's height (${hs.map(x => x.menu).join(' / ')}px)`, hs); }
   const g = await geo(p); ok(g.sw <= g.cw, `${tag} no horizontal overflow`, [g.sw, g.cw]);
   await p.close();
 }
@@ -357,8 +335,8 @@ for (const W of [390, 1024]) {
   await p.touchscreen.tap(8, 400); await sleep(900); s = await st(p); ok(idx(s) === 1, `${tag} tapping elsewhere does not return to Grow`, s.sel);
   const c2 = await center(p, '#tab-build'); await p.touchscreen.tap(c2.x, c2.y); await sleep(100); s = await st(p); ok(idx(s) === 2, `${tag} tap Build`, s.sel);
   const c3 = await center(p, '#tab-grow'); await p.touchscreen.tap(c3.x, c3.y); await sleep(100); s = await st(p); ok(idx(s) === 0, `${tag} tap Grow`, s.sel);
-  { const hs = []; for (const id of ['tab-design', 'tab-build', 'tab-grow']) { const cc = await center(p, '#' + id); await p.touchscreen.tap(cc.x, cc.y); await sleep(150); hs.push(await p.evaluate(() => { const m = document.getElementById('svc-menu'), a = document.querySelector('.tab-panel[aria-hidden=false]'); return { menu: Math.round(m.getBoundingClientRect().height), panel: Math.round(a.getBoundingClientRect().height), card: getComputedStyle(document.querySelector('.tabs-card')).display, hasVar: m.style.getPropertyValue('--card-h') }; })); }
-    ok(hs.every(x => x.card === 'none' && x.hasVar === '' && x.menu - x.panel > 30 && x.menu - x.panel < 130) && hs[0].menu !== hs[1].menu, `${tag} touch: card follows the active panel (${hs.map(x => x.menu).join(' / ')}px), no desktop card variable`, hs); }
+  { const hs = []; for (const id of ['tab-design', 'tab-build', 'tab-grow']) { const cc = await center(p, '#' + id); await p.touchscreen.tap(cc.x, cc.y); await sleep(150); hs.push(await p.evaluate(() => ({ menu: Math.round(document.getElementById('svc-menu').getBoundingClientRect().height), panel: Math.round(document.querySelector('.tab-panel[aria-hidden=false]').getBoundingClientRect().height) }))); }
+    ok(hs[0].menu !== hs[1].menu && Math.max(...hs.map(x => x.menu - x.panel)) - Math.min(...hs.map(x => x.menu - x.panel)) <= 1, `${tag} touch: the explorer follows the active panel (${hs.map(x => x.menu).join(' / ')}px)`, hs); }
   const g = await geo(p); ok(g.sw <= g.cw, `${tag} no horizontal overflow`, [g.sw, g.cw]);
   await p.close();
 }
@@ -370,20 +348,18 @@ for (const W of [390, 1024]) {
   await p.click('#tab-design'); await sleep(300); let s = await st(p); ok(idx(s) === 1, 'resize: Design selected at 1440');
   await p.setViewport({ width: 700, height: 1000 }); await sleep(200); s = await st(p);
   const disp = await p.evaluate(() => [...document.querySelectorAll('.tab-panel')].map(x => getComputedStyle(x).display).join());
-  const lv = await p.evaluate(() => document.getElementById('svc-menu').style.getPropertyValue('--card-h') + '|' + document.getElementById('svc-menu').className);
-  ok(idx(s) === 0 && s.nSel === 1 && s.nOpen === 1 && disp === 'block,none,none' && s.ti === '0,-1,-1' && lv === '|tabs-menu', 'resize 1440 to 700: reset to Grow, in-flow switching, no desktop card height left behind', { s: s.sel, disp, ti: s.ti, lv });
+  ok(idx(s) === 0 && s.nSel === 1 && s.nOpen === 1 && disp === 'block,none,none' && s.ti === '0,-1,-1', 'resize 1440 to 700: reset to Grow, in-flow switching', { s: s.sel, disp, ti: s.ti });
   await p.click('#tab-build'); await sleep(100); s = await st(p); ok(idx(s) === 2, 'resize: Build selected at 700');
   await p.setViewport({ width: 1440, height: 1000 }); await sleep(300); s = await st(p);
   ok(settled(s, 0), 'resize 700 to 1440: reset to Grow, stacked again, nothing leftover', s);
-  { const r = await p.evaluate(() => ({ c: document.querySelector('.tabs-card').getBoundingClientRect().height, p: document.getElementById('panel-grow').getBoundingClientRect().bottom - document.getElementById('svc-menu').getBoundingClientRect().top + parseFloat(getComputedStyle(document.getElementById('panel-grow')).marginBottom), cls: document.getElementById('svc-menu').className })); ok(Math.abs(r.c - r.p) < 1.5 && r.cls === 'tabs-menu', 'resize 700 to 1440: card re-measured to the Grow panel, instantly (no animation class)', r); }
   const stack = await p.evaluate(() => [...document.querySelectorAll('.tab-panel')].map(x => { const r = x.getBoundingClientRect(); return Math.round(r.top) + ':' + Math.round(r.height); }));
-  ok(new Set(stack.map(x => x.split(':')[0])).size === 1 && Math.max(...stack.map(x => +x.split(':')[1])) === +stack[0].split(':')[1], 'resize: panels share one top again, Grow tallest', stack);
+  ok(new Set(stack).size === 1, 'resize: panels share one top and one height again', stack);
   // exactly at 768 and 767
   await p.setViewport({ width: 767, height: 1000 }); await sleep(200); let m = await p.evaluate(() => matchMedia('(min-width: 48rem) and (hover: hover)').matches);
   const d767 = await p.evaluate(() => getComputedStyle(document.getElementById('panel-design')).display);
   await p.setViewport({ width: 768, height: 1000 }); await sleep(200); let m2 = await p.evaluate(() => matchMedia('(min-width: 48rem) and (hover: hover)').matches);
   const d768 = await p.evaluate(() => getComputedStyle(document.getElementById('panel-design')).display + '|' + getComputedStyle(document.getElementById('panel-design')).visibility);
-  ok(!m && d767 === 'none' && m2 && d768 === 'block|hidden', 'boundary: 767 is in-flow switching, 768 is stacked hover mode', { m, d767, m2, d768 });
+  ok(!m && d767 === 'none' && m2 && d768 === 'flex|hidden', 'boundary: 767 is in-flow switching, 768 is stacked hover mode', { m, d767, m2, d768 });
   // mid-hover resize leaves no stuck timer
   await setTimeout;
   await p.setViewport({ width: 1440, height: 1000 }); await sleep(200); await toMenu(p);

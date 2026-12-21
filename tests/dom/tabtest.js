@@ -26,7 +26,7 @@ window.addEventListener('load', async function () {
   ok('Grow selected and open on load', only(0), sel() + ' ' + open());
   ok('roving tabindex: only Grow is a tab stop', tabs.map(function (t) { return t.tabIndex; }).join() === '0,-1,-1');
   ok('inactive panels are not displayed or are visibility hidden', panels.slice(1).every(function (p) { var c = getComputedStyle(p); return c.display === 'none' || c.visibility === 'hidden'; }));
-  ok('active tab: navy text, 3px amber underline', getComputedStyle(tabs[0]).borderBottomColor === 'rgb(252, 163, 17)' && getComputedStyle(tabs[0]).borderBottomWidth === '3px' && getComputedStyle(tabs[0]).color === 'rgb(20, 33, 61)');
+  ok('active tab: navy fill, white text, amber bottom strip', getComputedStyle(tabs[0], '::after').backgroundColor === 'rgb(252, 163, 17)' && getComputedStyle(tabs[0]).backgroundColor === 'rgb(20, 33, 61)' && getComputedStyle(tabs[0]).color === 'rgb(255, 255, 255)');
 
   // click
   tabs[2].click();
