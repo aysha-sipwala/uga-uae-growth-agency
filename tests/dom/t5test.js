@@ -29,7 +29,7 @@ window.addEventListener('load', async function () {
   ok('picker: selected = navy fill, white text', cs(btns[2], 'backgroundColor') === 'rgb(20, 33, 61)' && cs(btns[2], 'color') === 'rgb(255, 255, 255)');
   ok('picker: unselected = white, navy text, 6px radius, 1px border', cs(btns[0], 'backgroundColor') === 'rgb(255, 255, 255)' && cs(btns[0], 'borderTopLeftRadius') === '6px' && cs(btns[0], 'borderTopWidth') === '1px');
   var li = out.children[0];
-  ok('picker: result bullet is an amber square', cs(li, 'backgroundColor', '::before') === 'rgb(252, 163, 17)' && cs(li, 'borderTopLeftRadius', '::before') === '0px', cs(li, 'backgroundColor', '::before'));
+  ok('picker: amber checkmark', cs(li, 'borderRightColor', '::before') === 'rgb(252, 163, 17)' && cs(li, 'borderBottomWidth', '::before') === '2px' && cs(li, 'transform', '::before') !== 'none');
   ok('picker: buttons single column (all share one left edge)', new Set(btns.map(function (b) { return Math.round(b.getBoundingClientRect().left); })).size === 1);
   ok('picker: touch targets >= 44px', btns.every(function (b) { return b.getBoundingClientRect().height >= 44; }));
   var pr = $('.pout').getBoundingClientRect(), br = box.getBoundingClientRect();

@@ -2,7 +2,7 @@
 
 Written 2026-12-21 for a coding agent that has not seen this project. "The owner" means the person who gives you tasks.
 
-**Branch update, 2026-12-21 [owner, code].** Local `why-uga-ecosystem` started at verified master `2ecb0dd`. The owner approved the section 09 exception to the freeze, including removal of its descriptions and repeated stats. Other sections remain frozen. The earlier uncommitted master handoff edit was retained. No merge or push.
+**Current work, 2026-12-21 [owner, git].** Local `growth-diagnostic` branched from clean local master `620ebd2`, which already includes the approved Section 09 ecosystem. Only Section 10 is reopened. The owner authorised a local implementation commit and will review, merge and push manually. Check current refs before starting another task.
 
 **Current direction, 2026-12-21 [owner].** The current visual design is approved and frozen. Use master as the baseline and create a separate feature branch for each future implementation task. Sections 3, 7 and 8 supersede older branch, approval and audit notes. The freeze leaves technical findings, client inputs and launch verification open.
 
@@ -136,7 +136,7 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 07 | Services | `services` | Service explorer | `8913890` |
 | 08 | UAE differentiation | `differentiation` | Two columns, six factors, skyline, navy panel | `9097fde` |
 | 09 | Why UAE Growth Agency | `why-us` | Three inputs, circular hub, three outcomes and closing statement. Section 02 alone carries the five statistics. | `why-uga-ecosystem` |
-| 10 | Picker | `picker` | Ten buttons beside a result list | Ticket 5 and 7 |
+| 10 | Growth diagnostic | `picker` | Ten numbered challenges and a live recommendation panel | `growth-diagnostic` |
 | 11 | Selected work | `cases` | One large and two small cases | `eff47f8` (heading) |
 | 12 | Industries | `industries` | Hairline table | Ticket 5 and 8 |
 | 13 | Process | `process` | Six steps on a hairline | `eff47f8` (heading) |
@@ -156,6 +156,8 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 - The note that keeps the intro layouts of 08 and 09 unchanged until a polish pass: superseded by the heading stack.
 
 ## 3. Repository baseline
+
+[git] Master at the start of the Section 10 task was `620ebd2`, also the locally recorded origin/master. The following snapshot predates the ecosystem work.
 
 [owner] On 2026-12-21 the owner merged all three development branches into `master`, pushed master to GitHub and deleted the three branches locally and remotely.
 
@@ -311,7 +313,7 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 - Nav logo is a navy text wordmark until a navy logo file arrives; the gold PNG stays in the footer.
 - Case study links keep their text, have no arrow and stay marked placeholders.
 - No `og:url`, `og:image` or canonical tag until there is a domain and an image. The long meta description stays.
-- Picker: single column of outlined 6px buttons beside the result.
+- Diagnostic: ten original challenges and service mappings, one pressed button, the same Blueprint CTA and reassurance. The owner approved the navy recommendation panel, numbering, scan icon, checks and limited motion in Section 10.
 - `tabindex="0"` stays on the services tab panels.
 - "Trusted by" strip stays removed. Hero form stays.
 - Section 03: the card copy is final; the photo versions are scrapped; the ledger may be 54px too tall at 1280 x 852.
@@ -342,7 +344,7 @@ No critical application defect was confirmed. No fixes were applied. Local check
 **Medium**
 
 - Confirmed: both forms accepted a single-letter contact in mocked tests. Review email and international phone validation, accessible field errors and retry behaviour. No explicit request timeout exists, so a stalled submission could keep the button disabled. The payload includes the full URL. Review which query parameters and fragments may be forwarded.
-- Confirmed: the picker scrolls its focused button out of view on narrow screens. Measured button tops after keyboard selection were about -562px, -373px and -30px at widths 320, 390 and 768. Review keyboard focus when revealing results.
+- M6 resolved on growth-diagnostic: activation now moves focus to the visible category below 900px. Before this change the picker scrolled its focused button out of view. Measured button tops after keyboard selection were about -562px, -373px and -30px at widths 320, 390 and 768. Review keyboard focus when revealing results.
 - Lighthouse flagged six decorative section 08 numbers at 1.25:1 contrast and three service tab name mismatches. Titles and descriptions are exposed separately. Verify screen reader and voice-control behaviour. Keep approved visuals unchanged.
 - Confirmed: section 07 fit varies sharply with height at 1024px wide. Button clearance measured -164px at 650, -46px at 768, +16px at 852 and -139px at 900. At 1280px wide it measured -1px at 780 and 0px at 781. See earlier measurements below.
 - Confirmed: WhatsApp can cover section 08 description text at 390 x 844 and 1024 x 650, and number 06 at 1366 x 768 and 1536 x 864. Overlap depends on scroll position. Check clearance throughout scrolling.
@@ -424,6 +426,7 @@ bash tests/run17a.sh
 
 # Not in the runner: run these too
 node tests/tools/diff_test.mjs       # section 08
+node tests/tools/diagnostic_test.mjs # section 10 mappings, focus, CTA, touch and reduced motion
 node tests/tools/ecosystem_test.mjs  # section 09 geometry, motion and controls
 node tests/tools/heading_test.mjs    # lead under heading, sections 05, 07, 09, 11, 13
 
@@ -458,6 +461,22 @@ git archive master public | tar -x -C /path/to/new/empty/folder
 | Toolbar height of 127px | Measured here | Measure your own |
 
 Environment variables: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`.
+
+### Section 10 growth diagnostic
+
+The master picker passed challenges to the recommendation list only. Keep `#pbtns`, ten `.pbtn` elements, their exact `data-l` strings and `aria-pressed`, plain list items in `#levers`, the `#blueprint` link and both form handlers. No selected challenge was historically sent in the form payload. The new panel echoes the original statement plus a category from `data-category`. Category labels are editorial choices based on the original ten challenges. No backend or dependencies were added.
+
+The existing 900px split remains. Sticky positioning starts at 736px tall in the two-column layout. Narrow activation focuses the category, scrolls instantly for keyboard or reduced motion and allows Escape to return. The floating WhatsApp link yields when its rectangle intersects the diagnostic, except when focused. Scan artwork is a local decorative SVG. Checks and chevrons are CSS. Both icon sprites stay unchanged.
+
+Test expectation change: t5test amber square -> amber checkmark, required by the redesign. The new suite uses the original master statements and recommendation order as fixtures. Existing unrelated audit findings and launch gates still apply.
+
+Verification [test, 2026-12-21] against a served archive of local master 620ebd2:
+
+- All ten selections at 320, 360, 390, 768, 899, 900, 1024, 1280, 1440 and 1920px reproduced the original text and ordered levers. CTA offset spread was 0px per width. Keyboard activation, result focus, Escape return on narrow screens, the Blueprint hash, retained selection and unchanged form values passed. No real lead was submitted.
+- Touch emulation with reduced motion at 360, 768 and 1024px passed. A fixed 150ms overlap probe initially flagged WhatsApp under load. Rechecking after rendering frames and in five previews found no settled overlap. The observer is asynchronous. Physical touch and screen readers remain unverified.
+- Section heights in pixels (master -> feature) were 979 -> 847 at 1440, 924 -> 826 at 1024, 1209 -> 1377 at 768, 1307 -> 1523 at 390 and 1387 -> 1725 at 320. The stacked layout uses more height for readable rows and the additional panel content. Local screenshots in tests/.out/diagnostic/ are named by width. Sticky navigation, mobile bar and WhatsApp were hidden for isolated captures after clearance measurements.
+- No page overflow or clipped heading/button groups at 561 widths each with fonts loaded and blocked. Reduced motion had zero overflow. Developer mode still had 149. Section 09 and all 49 sprite symbols verified. Existing keyboard BODY flag and virtual-time mobile observer failures remain. The 375px real-time check passed 48/48. The updated t5app passed 37/37. Section 07 hover initially had three 768px transition timing failures under concurrent load (248/251). Its isolated repeat and blocked-font run both passed 251/251.
+- Full scroll CLS measured 0.0000 in all 15 runs per version. Lighthouse desktop scores (performance, accessibility, best practices, SEO) were 100/97/100/100 on master and 99/97/100/100 on the branch. LCP was 0.71s vs 0.74s. Three mobile runs per version gave median 96/97/100/100 for both. LCP was 2.18s vs 2.19s, blocking time 124ms vs 87ms. The same Section 08 contrast and Section 07 tab name findings remain.
 
 ### Section 09 ecosystem branch
 
@@ -555,20 +574,20 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 10. Placeholders
 
-[code: line numbers updated for `why-uga-ecosystem`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
+[code: line numbers updated for `growth-diagnostic`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
 | `public/index.html:105` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
-| `public/index.html:1414` | "Talk to a growth specialist" phone link, same number | Same number | Open |
-| `public/index.html:1452` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
-| `public/index.html:1177` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
-| `public/index.html:1216` | Same, fintech | Same | Open |
-| `public/index.html:1251` | Same, hospitality tech | Same | Open |
+| `public/index.html:1427` | "Talk to a growth specialist" phone link, same number | Same number | Open |
+| `public/index.html:1465` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
+| `public/index.html:1190` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
+| `public/index.html:1229` | Same, fintech | Same | Open |
+| `public/index.html:1264` | Same, hospitality tech | Same | Open |
 | `public/index.html:93` | Nav logo: text wordmark | A navy or dark logo file | Open |
 | `public/index.html:19` | Favicon: blank `data:,` | Favicon files | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
-| `public/js/main.js:482` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
-| `public/js/main.js:486` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
+| `public/js/main.js:528` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
+| `public/js/main.js:532` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
 
 9 open, 2 to confirm.

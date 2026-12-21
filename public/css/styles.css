@@ -3773,41 +3773,74 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   18. Section 10, pain to service picker. White. The headline sits above the ten
-       buttons in the left column; the answer sits in the right column and stays in
-       view while the buttons are used. Buttons are a single column of outlined
-       6px controls. Selected = navy fill, white text. Bullets are amber squares.
-       #pbtns must hold only .pbtn buttons (main.js iterates its children).
+   18. Section 10, growth diagnostic
    -------------------------------------------------------------------------- */
+.pick.section { padding-block: clamp(40px, 5vw, 72px); }
+.pick h2 { max-width: 34em; text-wrap: balance; }
+
 .picker {
+  display: grid;
+  gap: var(--space-5);
   align-items: start;
+  margin-top: var(--space-6);
 }
+
+.pick__label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 500 var(--text-small)/1.4 var(--font-body);
+  letter-spacing: normal;
+}
+
+.pick__label span { color: var(--amber-text); white-space: nowrap; }
+.picker__main .pick__label { margin-bottom: var(--space-4); }
 
 .pbtns {
   display: grid;
   gap: var(--space-2);
-  margin-top: var(--space-7);
+  counter-reset: challenge;
 }
 
 .pbtn {
+  display: grid;
+  grid-template-columns: 2ch 1fr 10px;
+  align-items: center;
+  gap: var(--space-3);
   min-height: 48px;
-  padding: var(--space-3) var(--space-4);
+  padding: 10px var(--space-4);
   background: var(--white);
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-ui);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: var(--wt-ui);
-  line-height: 1.35;
+  font: 400 1rem/1.35 var(--font-body);
   text-align: left;
-  color: var(--fg);
+  color: var(--navy);
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+  counter-increment: challenge;
+  scroll-margin-block: var(--space-4);
+  transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease),
+              border-color var(--dur-ui) var(--ease);
 }
 
-.pbtn:hover {
-  border-color: var(--navy);
+.pbtn::before {
+  content: counter(challenge, decimal-leading-zero);
+  font: 700 var(--text-small)/1 var(--font-heading);
+  color: var(--navy-muted);
+}
+
+.pbtn::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: rotate(45deg);
+  color: var(--navy-muted);
+}
+
+@media (hover: hover) {
+  .pbtn:hover { background: var(--paper); border-color: var(--hairline-strong); }
 }
 
 .pbtn[aria-pressed="true"] {
@@ -3816,64 +3849,102 @@ select:focus-visible {
   color: var(--white);
 }
 
+.pbtn[aria-pressed="true"]::before,
+.pbtn[aria-pressed="true"]::after,
+.pout .pick__label span,
+.pout svg { color: var(--amber); }
+
 .pout {
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--navy);
-  scroll-margin-bottom: 5.5rem;   /* clear of the sticky mobile bar added later */
+  padding: clamp(20px, 2.25vw, 32px) clamp(20px, 3vw, 40px);
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius-ui);
+  scroll-margin-top: var(--space-4);
+}
+
+.pout .pick__label {
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--hairline-on-navy);
+  color: var(--white);
+}
+
+.pout svg { margin-left: auto; flex: none; }
+.pout__summary { margin-block: 18px; min-height: 5.5rem; }
+.pout__summary h4 {
+  margin: 0;
+  color: var(--white);
+  font: 700 clamp(1.625rem, 2.6vw, 2.25rem)/1.15 var(--font-heading);
+  letter-spacing: var(--track-l);
+  overflow-wrap: anywhere;
+}
+
+.pout__summary h4:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+.pout__summary p {
+  margin: var(--space-2) 0 0;
+  color: var(--on-navy-muted);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .pout__k {
   margin: 0;
-  font-size: var(--text-small);
-  font-weight: var(--wt-strong);
-  color: var(--fg-muted);
+  color: var(--white);
+  font: 700 var(--text-h3)/1.3 var(--font-heading);
 }
 
 #levers {
-  margin: var(--space-4) 0 var(--space-6);
+  display: grid;
+  grid-auto-rows: 1fr;
+  min-height: 12.5rem;
+  margin: var(--space-3) 0 var(--space-5);
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline-on-navy);
 }
 
 #levers li {
-  position: relative;
-  padding: var(--space-3) 0 var(--space-3) var(--space-5);
-  border-top: 1px solid var(--hairline);
-  font-family: var(--font-heading);
-  font-weight: var(--wt-heading);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  line-height: 1.25;
-  letter-spacing: var(--track-m);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-top: 1px solid var(--hairline-on-navy);
+  font: 400 1rem/1.4 var(--font-body);
+  color: var(--white);
 }
 
 #levers li::before {
   content: "";
-  position: absolute;
-  left: 0;
-  top: calc(var(--space-3) + 0.575em - 4px);
-  width: 8px;
-  height: 8px;
-  background: var(--amber);
+  width: 7px;
+  height: 13px;
+  flex: none;
+  margin: 0 4px 4px;
+  border: solid var(--amber);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
 
-.pout .btn {
-  width: 100%;
+.pout .btn { width: 100%; scroll-margin-block: var(--space-5); }
+.pout .reassure { color: var(--on-navy-muted); margin-top: var(--space-3); line-height: 1.45; }
+.wa.over-diagnostic:not(:focus) { visibility: hidden; }
+
+@media (max-width: 23rem) {
+  .pbtn { padding-inline: var(--space-3); gap: var(--space-2); }
+  .pout__summary { min-height: 8.75rem; }
+  #levers { grid-auto-rows: auto; }
 }
 
 @media (min-width: 56.25rem) {
-  .picker__main .pbtns {
-    margin-top: var(--space-8);
-  }
+  .picker { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); }
+  .pbtn { padding-inline: var(--space-5); gap: var(--space-4); }
+  .pout__summary { min-height: 6.125rem; }
+  .pout__summary h4 { font-size: clamp(1.625rem, 2.5vw, 2.25rem); }
+}
 
-  .pout {
-    position: sticky;
-    top: calc(var(--nav-h) + var(--space-6));
-  }
-
-  .pout .btn {
-    width: auto;
-  }
+@media (min-width: 56.25rem) and (min-height: 46rem) {
+  .pout { position: sticky; top: calc(var(--stack-header) + var(--space-4)); }
 }
 
 /* --------------------------------------------------------------------------

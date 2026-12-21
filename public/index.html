@@ -1101,30 +1101,43 @@
       </div>
     </section>
 
-    <!-- 10. PAIN TO SERVICE MATCHING -->
-    <section class="pick section" id="picker">
+    <!-- 10. GROWTH DIAGNOSTIC -->
+    <section class="pick section" id="picker" aria-labelledby="picker-title">
       <div class="wrap">
-        <div class="picker grid">
-          <div class="picker__main g-5">
-            <h2><span class="h-line">Tell us the problem.</span> <span class="h-line">We will help find the right growth lever.</span></h2>
-
-            <div class="pbtns" id="pbtns">
-          <button class="pbtn" aria-pressed="true" data-l="Growth strategy|SEO|Paid media|Lead generation">“We need more customers.”</button>
-          <button class="pbtn" aria-pressed="false" data-l="Targeting|Positioning|Offer|Campaign strategy|Qualification">“Our leads are poor quality.”</button>
-          <button class="pbtn" aria-pressed="false" data-l="UX|Website design|CRO|Messaging|Development">“Our website is not generating enough enquiries.”</button>
-          <button class="pbtn" aria-pressed="false" data-l="Brand|Positioning|Content|Website|Authority">“Our competitors look stronger than us.”</button>
-          <button class="pbtn" aria-pressed="false" data-l="Campaign strategy|Landing pages|CRO|Offer testing|Tracking">“Google Ads is getting expensive.”</button>
-          <button class="pbtn" aria-pressed="false" data-l="Local SEO|Google search|Google Maps|Content|Paid media|Digital authority">“We are not visible enough in Dubai or the UAE.”</button>
-          <button class="pbtn" aria-pressed="false" data-l="CRM|Lead routing|WhatsApp|Email|Automation">“Our sales team is losing leads.”</button>
-          <button class="pbtn" aria-pressed="false" data-l="Strategy|UX/UI|Website design|Development|Integrations">“Our business has outgrown our website.”</button>
-          <button class="pbtn" aria-pressed="false" data-l="Product strategy|UX/UI|Web development|Application development|Integrations">“We need a custom platform.”</button>
-          <button class="pbtn" aria-pressed="false" data-l="AI strategy|Search visibility|Automation|AI assistants|Internal workflows">“We want to use AI properly.”</button>
+        <div class="intro-stack">
+          <h2 id="picker-title">Tell us the problem. We will help find the right growth lever.</h2>
+          <p>Select the challenge that best describes your business.</p>
+        </div>
+        <div class="picker">
+          <div class="picker__main">
+            <h3 class="pick__label" id="challenges"><span>01 /</span> Your business challenge</h3>
+            <div class="pbtns" id="pbtns" role="group" aria-labelledby="challenges">
+              <button type="button" class="pbtn" aria-controls="direction" data-category="Customer acquisition" aria-pressed="true" data-l="Growth strategy|SEO|Paid media|Lead generation">“We need more customers.”</button>
+              <button type="button" class="pbtn" aria-controls="direction" data-category="Lead quality" aria-pressed="false" data-l="Targeting|Positioning|Offer|Campaign strategy|Qualification">“Our leads are poor quality.”</button>
+              <button type="button" class="pbtn" aria-controls="direction" data-category="Website conversion" aria-pressed="false" data-l="UX|Website design|CRO|Messaging|Development">“Our website is not generating enough enquiries.”</button>
+              <button type="button" class="pbtn" aria-controls="direction" data-category="Competitive positioning" aria-pressed="false" data-l="Brand|Positioning|Content|Website|Authority">“Our competitors look stronger than us.”</button>
+              <button type="button" class="pbtn" aria-controls="direction" data-category="Paid search efficiency" aria-pressed="false" data-l="Campaign strategy|Landing pages|CRO|Offer testing|Tracking">“Google Ads is getting expensive.”</button>
+              <button type="button" class="pbtn" aria-controls="direction" data-category="Local visibility" aria-pressed="false" data-l="Local SEO|Google search|Google Maps|Content|Paid media|Digital authority">“We are not visible enough in Dubai or the UAE.”</button>
+              <button type="button" class="pbtn" aria-controls="direction" data-category="Lead follow-up" aria-pressed="false" data-l="CRM|Lead routing|WhatsApp|Email|Automation">“Our sales team is losing leads.”</button>
+              <button type="button" class="pbtn" aria-controls="direction" data-category="Website scalability" aria-pressed="false" data-l="Strategy|UX/UI|Website design|Development|Integrations">“Our business has outgrown our website.”</button>
+              <button type="button" class="pbtn" aria-controls="direction" data-category="Custom platforms" aria-pressed="false" data-l="Product strategy|UX/UI|Web development|Application development|Integrations">“We need a custom platform.”</button>
+              <button type="button" class="pbtn" aria-controls="direction" data-category="AI adoption" aria-pressed="false" data-l="AI strategy|Search visibility|Automation|AI assistants|Internal workflows">“We want to use AI properly.”</button>
             </div>
           </div>
 
-          <div class="pout g-6 g-from-7" aria-live="polite">
-            <p class="pout__k">Recommended growth levers</p>
-            <ul id="levers"></ul>
+          <div class="pout" id="direction" aria-live="polite" aria-atomic="true">
+            <h3 class="pick__label"><span>02 /</span> Your growth direction
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3 10V4h6m14 0h6v6M3 22v6h6m14 0h6v-6"/>
+                <path d="M3 16h7l3-5 5 10 3-5h8"/>
+              </svg>
+            </h3>
+            <div class="pout__summary">
+              <h4 tabindex="-1"></h4>
+              <p></p>
+            </div>
+            <p class="pout__k" id="lever-title">Recommended growth levers</p>
+            <ul id="levers" aria-labelledby="lever-title"></ul>
             <a class="btn btn--primary" href="#blueprint">Get your UAE Growth Blueprint</a>
             <p class="reassure">We examine this exact constraint before we propose any solution.</p>
           </div>

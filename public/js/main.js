@@ -1,5 +1,5 @@
 /* UAE Growth Agency: page behaviour.
-   Tabs and picker are carried over from the original page unchanged. The form handler
+   Tabs and the diagnostic use the original service data. The form handler
    keeps the original validation, payload and loading state; since Ticket 2 it reports
    real success or failure (a failed send or success:false shows an error, never a
    success message). EmailJS was removed. */
@@ -342,41 +342,87 @@
   sync();
 })();
 
-// 10. PAIN TO SERVICE MATCHING (Picker)
+// 10. Growth diagnostic. The selected challenge stays local to this section.
 (function () {
   var box = document.getElementById('pbtns'), out = document.getElementById('levers');
   if (!box || !out) return;
-  function draw(b) {
-    [].forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b); });
-    out.innerHTML = '';
-    var raw = b.getAttribute('data-l') || '';
-    raw.split('|').forEach(function (v) {
-      if (!v) return;
-      var li = document.createElement('li');
-      li.textContent = v;
-      out.appendChild(li);
-    });
-  }
-  box.addEventListener('click', function (e) {
-    var b = e.target.closest('.pbtn');
-    if (b) draw(b);
-  });
-  var first = box.querySelector('.pbtn');
-  if (first) draw(first);
-})();
+  var result = document.getElementById('direction');
+  var summary = result.querySelector('.pout__summary');
+  var category = summary.querySelector('h4');
+  var narrow = matchMedia('(max-width: 56.1875rem)');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-// 10b. Picker on narrow screens: the result sits below the ten buttons, so after a
-// choice bring it into view (scrolls only as far as needed). A separate listener:
-// the picker logic above is untouched and runs first.
-(function () {
-  var box = document.getElementById('pbtns'), result = document.querySelector('.pout');
-  if (!box || !result || !window.matchMedia) return;
-  var narrow = window.matchMedia('(max-width: 56.1875rem)');
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function draw(button) {
+    Array.from(box.children).forEach(function (item) {
+      item.setAttribute('aria-pressed', item === button);
+    });
+    category.textContent = button.dataset.category;
+    summary.querySelector('p').textContent = button.textContent;
+    var rows = button.dataset.l.split('|').map(function (name) {
+      var li = document.createElement('li');
+      li.textContent = name;
+      return li;
+    });
+    out.replaceChildren(...rows);
+  }
+
+  draw(box.firstElementChild);
   box.addEventListener('click', function (e) {
-    if (!narrow.matches || !e.target.closest('.pbtn')) return;
-    result.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+    var button = e.target.closest('.pbtn');
+    if (!button) return;
+    if (button.getAttribute('aria-pressed') !== 'true') {
+      draw(button);
+      if (!calm.matches && summary.animate) {
+        [summary, out].forEach(function (el) {
+          el.animate([{ opacity: 0.5, transform: 'translateY(4px)' },
+                      { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' });
+        });
+      }
+    }
+    if (narrow.matches) {
+      category.focus({ preventScroll: true });
+      result.scrollIntoView({ block: 'start', behavior: calm.matches || !e.detail ? 'instant' : 'smooth' });
+    }
   });
+
+  result.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var selected = box.querySelector('[aria-pressed="true"]');
+      selected.focus({ preventScroll: true });
+      selected.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  });
+
+  if (!window.IntersectionObserver) return;
+  var entrance = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    entrance.disconnect();
+    if (calm.matches || !box.animate) return;
+    Array.from(box.children).forEach(function (item, i) {
+      var reveal = item.animate([{ opacity: 0.55, transform: 'translateY(4px)' },
+                                 { opacity: 1, transform: 'none' }],
+                                { duration: 240, delay: i * 30, fill: 'backwards', easing: 'ease-out' });
+      item.addEventListener('focus', function () { reveal.cancel(); }, { once: true });
+    });
+  });
+  entrance.observe(box);
+
+  // Keep the floating link clear of the diagnostic only while their bounds overlap.
+  var wa = document.getElementById('whatsapp-btn');
+  if (!wa) return;
+  var overlap;
+  function observeOverlap() {
+    if (overlap) overlap.disconnect();
+    var r = wa.getBoundingClientRect();
+    var margins = [-r.top, r.right - innerWidth, r.bottom - innerHeight, -r.left];
+    overlap = new IntersectionObserver(function (entries) {
+      wa.classList.toggle('over-diagnostic', entries[0].isIntersecting);
+    }, { rootMargin: margins.map(function (n) { return Math.ceil(n) + 'px'; }).join(' ') });
+    overlap.observe(document.querySelector('#picker .wrap'));
+  }
+  observeOverlap();
+  window.addEventListener('resize', observeOverlap);
+  if (window.ResizeObserver) new ResizeObserver(observeOverlap).observe(wa);
 })();
 
 // 16. Mobile sticky bar and WhatsApp button: step aside while a form is on screen,
