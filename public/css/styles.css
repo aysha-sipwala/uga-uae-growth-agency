@@ -725,13 +725,15 @@ select:focus-visible {
   text-decoration: none;
 }
 
-.logo__word {
-  font-family: var(--font-heading);
-  font-weight: var(--wt-heading);
-  font-size: clamp(0.8125rem, 4.2vw, 1.375rem);
-  line-height: 1;
-  letter-spacing: 0;
-  white-space: nowrap;
+.nav .logo {
+  flex-shrink: 1;
+  min-width: 0;
+  width: 180px;
+}
+
+.logo__img {
+  width: 100%;
+  height: auto;
 }
 
 .nav__cta {
@@ -835,16 +837,10 @@ select:focus-visible {
   }
 }
 
-/* 320 to 340px: wordmark, button and menu toggle together are wider than the content
-   box, so the toggle sat past the page gutter (and 1px past the screen in Edge). A tighter
-   gap, button padding and wordmark bring it back inside the gutter. */
+/* Leave the logo the remaining space beside the CTA and toggle. */
 @media (max-width: 21.25rem) {
   .nav__in {
     gap: var(--space-2);
-  }
-
-  .logo__word {
-    font-size: 0.75rem;
   }
 
   .nav__cta {
@@ -4736,7 +4732,7 @@ select:focus-visible {
   align-items: end;
 }
 
-.logo__img {
+.footer .logo__img {
   width: 12.5rem;
   height: auto;
 }

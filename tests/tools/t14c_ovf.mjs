@@ -10,7 +10,7 @@ for(const mode of ['loaded','blocked']){
     const r=await p.evaluate(()=>{const cw=document.documentElement.clientWidth,sw=document.documentElement.scrollWidth;const off=new Map();
       for(const e of document.querySelectorAll('body *')){const q=e.getBoundingClientRect();if(q.width>0&&q.right>cw+1&&getComputedStyle(e).position!=='fixed'){const k=e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/)[0]:'');off.set(k,Math.max(off.get(k)||0,Math.round(q.right-cw)));}}
       // text clipped inside its own box (single element wider than its scrollWidth box)
-      const clip=[];for(const e of document.querySelectorAll('h1,h2,h3,h4,.btn,.tab-btn,.stat__num,.logo__word')){if(e.closest('.visually-hidden'))continue;if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')clip.push(e.tagName.toLowerCase()+(e.className?'.'+String(e.className).split(' ')[0]:'')+':'+(e.scrollWidth-e.clientWidth));}
+      const clip=[];for(const e of document.querySelectorAll('h1,h2,h3,h4,.btn,.tab-btn,.stat__num,.logo__img')){if(e.closest('.visually-hidden'))continue;if(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')clip.push(e.tagName.toLowerCase()+(e.className?'.'+String(e.className).split(' ')[0]:'')+':'+(e.scrollWidth-e.clientWidth));}
       return {cw,sw,off:[...off].slice(0,6),clip:clip.slice(0,6)}});
     rows.push({W,...r});}
   console.log('== '+mode);

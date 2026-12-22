@@ -55,7 +55,7 @@ window.addEventListener('load', async function () {
   ok('footer: navy background, white text, muted copyright', cs(ft, 'backgroundColor') === 'rgb(20, 33, 61)' && cs(ft.querySelector('.footer__where'), 'color') === 'rgb(255, 255, 255)' && cs(ft.querySelector('.footer__legal'), 'color') === 'rgba(255, 255, 255, 0.72)');
   ok('footer: no rule above it (border-top 0, style none), plain navy background', cs(ft, 'borderTopWidth') === '0px' && cs(ft, 'borderTopStyle') === 'none' && cs(ft, 'backgroundColor') === 'rgb(20, 33, 61)')
   ok('finale: each check mark sits in a thin amber ring (1px, 50% radius, 22px)', $$('.finale__list li').length === 3 && $$('.finale__list li').every(function (l) { return cs(l, 'borderTopLeftRadius', '::before') === '50%' && cs(l, 'borderTopWidth', '::before') === '1px' && cs(l, 'borderTopColor', '::before') === 'rgb(252, 163, 17)' && cs(l, 'width', '::before') === '22px' && cs(l, 'height', '::before') === '22px'; }));
-  ok('footer: PNG logo with explicit width/height and no distortion', img.getAttribute('width') === '240' && img.getAttribute('height') === '121' && Math.abs(img.getBoundingClientRect().width / img.getBoundingClientRect().height - 240 / 121) < 0.02, img.getBoundingClientRect().width.toFixed(0) + 'x' + img.getBoundingClientRect().height.toFixed(0));
+  ok('footer: PNG logo with explicit width/height and no distortion', img.src.endsWith('/assets/brand/logo-light-600.png') && img.getAttribute('width') === '600' && img.getAttribute('height') === '200' && Math.abs(img.getBoundingClientRect().width / img.getBoundingClientRect().height - 3) < 0.02, img.getBoundingClientRect().width.toFixed(0) + 'x' + img.getBoundingClientRect().height.toFixed(0));
   ok('footer: year span is the current year', $('#year').textContent === String(new Date().getFullYear()));
   ok('footer: location line and copyright present', /Strategy.{1,4}Marketing.{1,4}Design.{1,4}Technology/.test(ft.querySelector('.footer__where').textContent) && /Dubai & Abu Dhabi, UAE$/.test(ft.querySelector('.footer__where').textContent.trim()) && /All rights reserved/.test(ft.querySelector('.footer__legal').textContent));
   ok('footer: legal rule spans the full width', Math.abs(ft.querySelector('.footer__legal').getBoundingClientRect().width - ft.querySelector('.wrap').clientWidth + 2 * parseFloat(cs(ft.querySelector('.wrap'), 'paddingLeft'))) < 2);
@@ -113,7 +113,7 @@ window.addEventListener('load', async function () {
   ok('radius only 0 or 6px', [].slice.call(rad).every(function (r) { return r === '0px' || r === '6px'; }), [].slice.call(rad).join());
   ok('no horizontal overflow', document.documentElement.scrollWidth <= innerWidth, document.documentElement.scrollWidth + '/' + innerWidth);
   ok('no eyebrow / arrow / chips / grad / thin leftovers anywhere in the document', !/eyebrow|&rarr;|→|class="[^"]*\b(chips|grad|thin|center|measure|cta-band|process-card|bento|ind-card)\b/.test(document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g, '')));
-  ok('8 placeholders still marked in the DOM (13 while the 5 trust logos existed)', $$('[data-placeholder]').length === 8, $$('[data-placeholder]').length);
+  ok('6 DOM placeholders after logo and favicon replacement', $$('[data-placeholder]').length === 6, $$('[data-placeholder]').length);
   ok('no duplicate ids', (function () { var ids = $$('[id]').map(function (e) { return e.id; }); return ids.length === new Set(ids).size; })());
 
   var pre = document.createElement('pre'); pre.id = 'jsresult'; pre.textContent = R.join('\n'); document.body.appendChild(pre);

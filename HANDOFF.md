@@ -1,8 +1,18 @@
 # Handoff: UAE Growth Agency website
 
+**Branding update, 2026-12-22.** Branch `brand-assets` from local master `a80787a`, including the approved final close and footer. At branch creation origin/master tracked `87f1eff`, eight commits behind local master. Owner handles merges, pushes and branch deletion. Existing approvals including scroll overlap and 320px footer wrapping stand.
+
+Approved artwork, placement awaiting owner visual review. In public/assets/brand/ keep logo-dark.png and logo-light.png (2172 x 724) and favicon.png (1254 square) unchanged. Serve transparent PNG copies made with Pillow Lanczos, keeping full artwork and aspect ratios. Use logo-dark-600.png on white in the sticky nav and logo-light-600.png on navy in the footer. Both reserve 600 x 200, link to #top with accessible name "UAE Growth Agency home" and empty image alt to avoid repetition. Header loads eagerly and fits up to 180 x 60 in the existing 72px bar, shrinking beside the preserved CTA and toggle. At widths 390, 360 and 320 it measured 152.3, 148.6 and 112.9px wide. Footer stays lazy at 12.5rem wide (200 x 66.7px). Use favicon-16.png, favicon-32.png and favicon-48.png as sized image/png icons and favicon-180.png for Apple touch. The old public/assets/uga-logo.png is unused. Keep it until removal is approved.
+
+Local Chrome with public/ as the static root. Run node tests/tools/brand_test.mjs with the site served. All 15 widths from 320 to 1920 passed, including both sides of the header breakpoints. Verified keyboard focus, home links, sticky positioning, menu open and Escape, image proportions and four decoded PNG responses (HTTP 200). No observed layout shift, broken images or console errors. Previews in tests/.out/brand/. Live Render, browser tab artwork, physical devices and Apple home screen remain unverified.
+
+Regression evidence. Real-time t6app at 1440, 783 and 375 passed 44, 44 and 53 checks respectively. Replaced footer 240/121 ratio with the new 3/1 and file path, and eight DOM flags with six (metadata is comment-only). The harness expands URLs, so compare their suffixes. t14c_ovf checks the new image selector in place of the wordmark. Zero groups in 561 widths per font mode. kb2 reported 100 passes and the known BODY focus flag. No full Lighthouse run. The six referenced files total 125,877 bytes versus 1,517,049 bytes of source PNGs. Browser icon choice affects transfer.
+
 Written 2026-12-21 for a coding agent that has not seen this project. Status lines corrected 2026-12-22 against master `87f1eff`; sections dated 2026-12-21 are historical snapshots. "The owner" means the person who gives you tasks.
 
-**Current state, 2026-12-22 [owner, git].** Before `final-close` was merged locally, master and origin/master were both at `87f1eff`; origin has only master. Section 14 (Growth Blueprint) was approved by the owner on 2026-12-22 and is in master as `87f1eff`, together with the targeted shared form fixes H2 and M1 to M3. Nothing is pending visual review. The approved staircase, Industries, diagnostic and ecosystem sections are also in master. Preserve all approved designs. The owner also approved keeping the 6px backdrop blur on the hero supporting-line panel (2026-12-22). **Section 15 and the footer were redesigned on branch `final-close` (commits from `9155132` on, local only) and were approved by the owner on 2026-12-22. Nothing is pending visual review. The owner asked for a local fast-forward merge into master and no push; run `git log master` and `git status` for the current state.**
+**Before branding** (historical snapshot)
+
+**Earlier state, 2026-12-22 [owner, git].** Before `final-close` was merged locally, master and origin/master were both at `87f1eff`; origin has only master. Section 14 (Growth Blueprint) was approved by the owner on 2026-12-22 and is in master as `87f1eff`, together with the targeted shared form fixes H2 and M1 to M3. Nothing is pending visual review. The approved staircase, Industries, diagnostic and ecosystem sections are also in master. Preserve all approved designs. The owner also approved keeping the 6px backdrop blur on the hero supporting-line panel (2026-12-22). **Section 15 and the footer were redesigned on branch `final-close` (commits from `9155132` on, local only) and were approved by the owner on 2026-12-22. Nothing is pending visual review. The owner asked for a local fast-forward merge into master and no push; run `git log master` and `git status` for the current state.**
 
 **Earlier state, 2026-12-21 [owner, git] (superseded by the paragraph above).** Master included the Section 09 ecosystem (`620ebd2`) and Section 10 growth diagnostic (`eb756c7`). The owner visually approved both sections. The design freeze applies to both. The remaining technical findings, client inputs and production checks in sections 7 and 10 stay open.
 
@@ -47,7 +57,7 @@ A tag on a heading or table introduction covers everything under it unless a lin
 | `public/css/styles.css` | All styles, in numbered blocks. Tokens are in `:root` |
 | `public/js/main.js` | All behaviour, including the form handler and its config |
 | `public/assets/icons/sprite.svg` and `LICENSE` | Icon sprite source and Phosphor MIT licence |
-| `public/assets/uga-logo.png` | Logo used in the footer |
+| `public/assets/uga-logo.png` | Former footer asset, retained |
 | `public/fonts/` | Three woff2 files, two OFL licences, `README.txt` |
 | `public/images/industries/` | Seven industry WebPs, each with an additional -800 phone version. JPGs stay untracked. |
 | `public/img/hero/` | Hero photo, AVIF, WebP and JPEG at 480 to 2560px |
@@ -175,7 +185,7 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 
 ## 3. Repository baseline
 
-**Current baseline, checked with git on 2026-12-22 [git]:** HEAD, master and origin/master are all `87f1eff5c524bc98bd8e0476100bb43821b0454f`. The working tree was clean and no stashes existed. `master` is the only local branch and the only ref on origin. History is linear from `2ecb0dd` through `620ebd2`, `eb756c7`, `0127c4e`, `5abfc61`, `f092973`, `8d019bc` to `87f1eff`. Recheck before starting work. A push does not verify a Render deployment.
+**Historical baseline, checked with git on 2026-12-22 [git]:** HEAD, master and origin/master are all `87f1eff5c524bc98bd8e0476100bb43821b0454f`. The working tree was clean and no stashes existed. `master` is the only local branch and the only ref on origin. History is linear from `2ecb0dd` through `620ebd2`, `eb756c7`, `0127c4e`, `5abfc61`, `f092973`, `8d019bc` to `87f1eff`. Recheck before starting work. A push does not verify a Render deployment.
 
 The notes below this paragraph, down to "Branches that no longer exist", are dated snapshots and are historical.
 
@@ -339,7 +349,7 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 - Copy stays as it is; casing changes only.
 - Form handler: only a confirmed Web3Forms success shows the success message. EmailJS stays removed.
 - Phone and WhatsApp stay as obvious placeholders until the client supplies real ones. Do not fail a task over open placeholders.
-- Nav logo is a navy text wordmark until a navy logo file arrives; the gold PNG stays in the footer.
+- Use the supplied dark and light brand artwork as specified above.
 - Case study links keep their text, have no arrow and stay marked placeholders.
 - No `og:url`, `og:image` or canonical tag until there is a domain and an image. The long meta description stays.
 - Diagnostic: ten original challenges and service mappings, one pressed button, the same Blueprint CTA and reassurance. The owner approved the navy recommendation panel, numbering, scan icon, checks and limited motion in Section 10.
@@ -385,7 +395,7 @@ Historical audit of 2026-12-21: no critical application defect was confirmed and
 
 **Low**
 
-- Retain the accepted ledger fit limitation. Track the official logo, favicon, hero source URL and Arabic-language requirements below.
+- Retain the accepted ledger fit limitation. Branding addressed below. Track the hero source URL and Arabic-language requirements below.
 - Developer labels overflow at 149 sampled widths. Review test timing, zero-assertion reports and exit codes that can hide failures. See sections 8 and 9.
 - Reconcile stale spec and CSS comments in a separate documentation task. Check production caching and compression before considering CSS or JavaScript minification. Lighthouse estimated 56 KiB of initially unused CSS and 360ms of mobile render blocking locally. Later sections and interaction states may need those rules.
 
@@ -695,20 +705,18 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 10. Placeholders
 
-[code: line numbers re-checked against master `87f1eff` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
+[code: line numbers re-checked against `brand-assets` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
-| `public/index.html:98` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
-| `public/index.html:1429` | "Talk to a growth specialist" phone link, same number | Same number | Open |
-| `public/index.html:1508` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
-| `public/index.html:1184` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
-| `public/index.html:1223` | Same, fintech | Same | Open |
-| `public/index.html:1258` | Same, hospitality tech | Same | Open |
-| `public/index.html:86` | Nav logo: text wordmark | A navy or dark logo file | Open |
-| `public/index.html:19` | Favicon: blank `data:,` | Favicon files | Open |
+| `public/index.html:99` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
+| `public/index.html:1430` | "Talk to a growth specialist" phone link, same number | Same number | Open |
+| `public/index.html:1509` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
+| `public/index.html:1185` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
+| `public/index.html:1224` | Same, fintech | Same | Open |
+| `public/index.html:1259` | Same, hospitality tech | Same | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
 | `public/js/main.js:711` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
 | `public/js/main.js:715` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
 
-9 open, 2 integration confirmations and 1 business commitment to confirm. The owner must verify the one-business-day turnaround in Section 14 and the shared success message.
+7 open, 2 integration confirmations and 1 business commitment to confirm. The owner must verify the one-business-day turnaround in Section 14 and the shared success message.

@@ -15,8 +15,10 @@
     content="Built for businesses that want to grow in the UAE. Strategy, marketing, design and technology brought together to help UAE businesses attract better customers, convert more opportunities and scale with confidence.">
   <meta name="twitter:card" content="summary">
   <!-- PLACEHOLDER: og:url, og:image and canonical link. Needed: the live domain and a share image (1200x630) from the client. Add <meta property="og:url">, <meta property="og:image"> and <link rel="canonical"> once both exist. Left out on purpose so no invented URL or image ships. -->
-  <!-- PLACEHOLDER: favicon. Blank icon so browsers do not request /favicon.ico. Needed: favicon files from the client. -->
-  <link rel="icon" href="data:," data-placeholder="favicon">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/brand/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
+  <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/brand/favicon-180.png">
   <!-- Fonts are self-hosted (see css/styles.css section 1). Preloaded: only the weights used above the fold. -->
   <link rel="preload" href="fonts/Urbanist-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/OpenSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -82,9 +84,8 @@
   <!-- NAVIGATION -->
   <header class="nav">
     <div class="wrap nav__in">
-      <!-- PLACEHOLDER: logo. Interim navy text wordmark. Needed: a navy (or other dark) version of the logo from the client. The existing PNG has a near-white tagline that is too faint on a white nav. Swap the wordmark for the real file in assets/. -->
-      <a class="logo" href="#top" aria-label="UAE Growth Agency" data-placeholder="logo (navy version needed)">
-        <span class="logo__word">UAE Growth Agency</span>
+      <a class="logo" href="#top" aria-label="UAE Growth Agency home">
+        <img src="assets/brand/logo-dark-600.png" alt="" class="logo__img" width="600" height="200">
       </a>
 
       <nav class="nav__menu" id="site-menu" aria-label="Main navigation">
@@ -1493,8 +1494,8 @@
   <footer class="footer section--navy">
     <div class="wrap">
       <div class="footer__top grid">
-        <a class="logo g-4" href="#top" aria-label="UAE Growth Agency">
-          <img src="assets/uga-logo.png" alt="UAE Growth Agency Logo" class="logo__img" width="240" height="121" loading="lazy">
+        <a class="logo g-4" href="#top" aria-label="UAE Growth Agency home">
+          <img src="assets/brand/logo-light-600.png" alt="" class="logo__img" width="600" height="200" loading="lazy">
         </a>
         <p class="footer__where g-5 g-from-8">Strategy&nbsp;&middot; Marketing&nbsp;&middot; Design&nbsp;&middot; Technology<br>Dubai &amp; Abu Dhabi, UAE</p>
       </div>
