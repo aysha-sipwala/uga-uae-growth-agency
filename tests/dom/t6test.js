@@ -37,20 +37,26 @@ window.addEventListener('load', async function () {
 
   // ---- 15 finale ----
   var fin = $('section.finale');
-  ok('finale: centered', cs(fin, 'textAlign') === 'center' && cs(fin.querySelector('h2'), 'textAlign') === 'center');
+  ok('finale: left aligned, not centred', cs(fin, 'textAlign') !== 'center' && cs(fin.querySelector('h2'), 'textAlign') !== 'center');
   var centered = $$('main > section').filter(function (s) { return cs(s, 'textAlign') === 'center'; });
-  ok('finale: the ONLY centered section', centered.length === 1 && centered[0] === fin, centered.length);
-  ok('finale: white background, display headline, amber button with navy text', cs(fin, 'backgroundColor') === 'rgb(255, 255, 255)' && /Urbanist/.test(cs(fin.querySelector('h2'), 'fontFamily')) && cs(fin.querySelector('.btn'), 'backgroundColor') === 'rgb(252, 163, 17)' && cs(fin.querySelector('.btn'), 'color') === 'rgb(20, 33, 61)');
+  ok('finale: no section on the page is centred any more', centered.length === 0, centered.length);
+  var ftx = fin.querySelector('.finale__text'), fcard = fin.querySelector('.finale__card'), tr0 = ftx.getBoundingClientRect(), cr0 = fcard.getBoundingClientRect();
+  ok('finale: ' + (innerWidth >= 900 ? 'two columns, text left, card right' : 'one column, text first, card second'), innerWidth >= 900 ? (cr0.left >= tr0.right && Math.abs((tr0.top + tr0.height / 2) - (cr0.top + cr0.height / 2)) < 40) : (tr0.bottom <= cr0.top + 1 && Math.abs(tr0.left - cr0.left) < 2), tr0.right.toFixed(0) + '/' + cr0.left.toFixed(0));
+  ok('finale: paper background, display headline, amber button with navy text', cs(fin, 'backgroundColor') === 'rgb(245, 245, 245)' && /Urbanist/.test(cs(fin.querySelector('h2'), 'fontFamily')) && cs(fin.querySelector('.btn'), 'backgroundColor') === 'rgb(252, 163, 17)' && cs(fin.querySelector('.btn'), 'color') === 'rgb(20, 33, 61)');
   ok('finale: headline "Get found. Get chosen. Grow." and no grad/eyebrow', fin.querySelector('h2').textContent.replace(/\s+/g, ' ').trim() === 'Get found. Get chosen. Grow.' && !fin.querySelector('.grad,.eyebrow,.eyebrow-badge'));
-  ok('finale: desc keeps its two sentences', fin.querySelector('.finale__desc').textContent.replace(/\s+/g, ' ').trim() === 'Strategy, marketing, design and technology connected around one goal: Growing your business.');
+  ok('finale: "Grow." and the left kicker use --amber-text (rgb 159, 99, 2), kicker uppercase by CSS only', cs(fin.querySelector('.finale__grow'), 'color') === 'rgb(159, 99, 2)' && cs(fin.querySelector('.finale__kicker'), 'color') === 'rgb(159, 99, 2)' && cs(fin.querySelector('.finale__kicker'), 'textTransform') === 'uppercase' && fin.querySelector('.finale__kicker').textContent === 'Your next move');
+  ok('finale: desc text', fin.querySelector('.finale__desc').textContent.replace(/\s+/g, ' ').trim() === 'Strategy, marketing, design and technology. Connected around one goal: your growth.');
+  ok('finale: navy card, 6px radius, kicker, h3, three list items, button to #blueprint', cs(fcard, 'backgroundColor') === 'rgb(20, 33, 61)' && cs(fcard, 'borderTopLeftRadius') === '6px' && fcard.querySelector('.finale__card-kicker').textContent === 'Built for your business' && cs(fcard.querySelector('.finale__card-kicker'), 'color') === 'rgb(252, 163, 17)' && fcard.querySelector('h3').textContent.replace(/\s+/g, ' ').trim() === 'Your UAE Growth Blueprint.' && $$('.finale__list li').map(function (l) { return l.textContent; }).join('|') === 'Identify growth opportunities|Discover gaps in your digital presence|Build a clear roadmap for growth' && fcard.querySelector('.btn').getAttribute('href') === '#blueprint' && fcard.querySelector('.btn').textContent.trim() === 'Get your growth blueprint' && fcard.querySelector('.btn').getBoundingClientRect().height >= 44);
+  var fl = fcard.querySelector('.finale__lines');
+  ok('finale: diagonal lines are decorative (aria-hidden, no pointer events) and sit behind the text', fl.getAttribute('aria-hidden') === 'true' && cs(fl, 'pointerEvents') === 'none' && cs(fl, 'position') === 'absolute' && cs(fcard.querySelector('h3'), 'position') === 'relative' && cs(fcard, 'overflow') === 'hidden');
 
   // ---- footer ----
   var ft = $('footer.footer'), img = ft.querySelector('img');
-  ok('footer: navy background, white text role, muted text', cs(ft, 'backgroundColor') === 'rgb(20, 33, 61)' && cs(ft.querySelector('.footer__where'), 'color') === 'rgba(255, 255, 255, 0.72)');
+  ok('footer: navy background, white text, muted copyright', cs(ft, 'backgroundColor') === 'rgb(20, 33, 61)' && cs(ft.querySelector('.footer__where'), 'color') === 'rgb(255, 255, 255)' && cs(ft.querySelector('.footer__legal'), 'color') === 'rgba(255, 255, 255, 0.72)');
   ok('footer: double rule above (3px double navy), background stops at padding box', cs(ft, 'borderTopStyle') === 'double' && cs(ft, 'borderTopWidth') === '3px' && cs(ft, 'borderTopColor') === 'rgb(20, 33, 61)' && cs(ft, 'backgroundClip') === 'padding-box');
   ok('footer: PNG logo with explicit width/height and no distortion', img.getAttribute('width') === '240' && img.getAttribute('height') === '121' && Math.abs(img.getBoundingClientRect().width / img.getBoundingClientRect().height - 240 / 121) < 0.02, img.getBoundingClientRect().width.toFixed(0) + 'x' + img.getBoundingClientRect().height.toFixed(0));
   ok('footer: year span is the current year', $('#year').textContent === String(new Date().getFullYear()));
-  ok('footer: location line and copyright present', /Dubai & Abu Dhabi, United Arab Emirates/.test(ft.querySelector('.footer__where').textContent) && /All rights reserved/.test(ft.querySelector('.footer__legal').textContent));
+  ok('footer: location line and copyright present', /Strategy.{1,4}Marketing.{1,4}Design.{1,4}Technology/.test(ft.querySelector('.footer__where').textContent) && /Dubai & Abu Dhabi, UAE$/.test(ft.querySelector('.footer__where').textContent.trim()) && /All rights reserved/.test(ft.querySelector('.footer__legal').textContent));
   ok('footer: legal rule spans the full width', Math.abs(ft.querySelector('.footer__legal').getBoundingClientRect().width - ft.querySelector('.wrap').clientWidth + 2 * parseFloat(cs(ft.querySelector('.wrap'), 'paddingLeft'))) < 2);
 
   // ---- WhatsApp button ----
