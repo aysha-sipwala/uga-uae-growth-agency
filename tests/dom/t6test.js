@@ -29,8 +29,10 @@ window.addEventListener('load', async function () {
   var lis = $$('.cta__list li');
   ok('cta: all 13 areas grouped 4/4/5', lis.map(function (l) { return l.querySelector('p').textContent.split(', ').length; }).join() === '4,4,5');
   ok('cta: three vertically aligned categories', lis.length === 3 && new Set(lis.map(function (l) { return l.offsetLeft; })).size === 1);
+  var phone = $('.nav__phone');
+  ok('nav: official telephone in the shared menu', phone && phone.textContent.trim() === '+91 78599 51965' && phone.href === 'tel:+917859951965' && !phone.hasAttribute('data-placeholder'));
   var tel = $('#final-form a[href^="tel:"]');
-  ok('cta: phone link text sentence case, no arrow, still a marked placeholder', tel && tel.textContent.trim() === 'Talk to a growth specialist' && tel.hasAttribute('data-placeholder') && tel.getAttribute('href') === 'tel:+97100000000' && !/[→&]rarr|→/.test(tel.innerHTML));
+  ok('cta: phone link text sentence case, no arrow, official telephone', tel && tel.textContent.trim() === 'Talk to a growth specialist' && !tel.hasAttribute('data-placeholder') && tel.getAttribute('href') === 'tel:+917859951965' && !/[→&]rarr|→/.test(tel.innerHTML));
   var fr = fc.getBoundingClientRect(), cr = ct.getBoundingClientRect();
   ok('cta: value proposition left, panel right or stacked before groups', mq('(min-width: 60rem)') ? cr.right <= fr.left : cr.bottom <= fr.top && fr.bottom <= $('.cta__assessment').getBoundingClientRect().top + 1);
   ok('cta: labels in sentence case', $$('#final-form label').map(function (l) { return l.textContent.replace('*', '').trim(); }).join('|') === 'Your name|Business name / domain|Phone, WhatsApp, or email|Primary growth priority');
@@ -67,7 +69,7 @@ window.addEventListener('load', async function () {
   var rgbOf = function (v) { var q = v.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)/); return q ? [q[1], q[2], q[3]].map(function (x) { return Math.round(x * 255); }) : (v.match(/\d+/g) || []); };  // color-mix() computes to color(srgb ...)
   var green = $$('*').filter(function (e) { var m = rgbOf(cs(e, 'backgroundColor')); var c = rgbOf(cs(e, 'color')); var g = function (a) { return a.length >= 3 && +a[1] > +a[0] + 40 && +a[1] > +a[2] + 40; }; return g(m) || g(c); });
   ok('whatsapp: no green anywhere on the page', green.length === 0, green.length);
-  ok('whatsapp: link still the marked placeholder', wa.hasAttribute('data-placeholder') && /^https:\/\/wa\.me\/971000000000\?text=/.test(wa.getAttribute('href')) && wa.getAttribute('target') === '_blank' && /noopener/.test(wa.rel));
+  ok('whatsapp: official destination and encoded message', !wa.hasAttribute('data-placeholder') && wa.getAttribute('href') === 'https://wa.me/917859951965?text=Hi%20UAE%20Growth%20Agency%2C%20I%20would%20like%20to%20learn%20more%20about%20growing%20my%20business.' && wa.getAttribute('target') === '_blank' && /noopener/.test(wa.rel));
   ok('whatsapp: touch target >= 44px', wr.width >= 44 && wr.height >= 44, wr.width.toFixed(0) + 'x' + wr.height.toFixed(0));
   var tr = txt.getBoundingClientRect();
   ok('whatsapp: ' + (mobile ? 'icon only (label visually hidden but in the accessible name)' : 'icon and visible label'), mobile ? (tr.width <= 1 && wa.textContent.trim() === 'WhatsApp us' && wr.width <= 56) : (tr.width > 40 && wa.textContent.trim() === 'WhatsApp us'), 'label w=' + tr.width.toFixed(0));
@@ -113,7 +115,7 @@ window.addEventListener('load', async function () {
   ok('radius only 0 or 6px', [].slice.call(rad).every(function (r) { return r === '0px' || r === '6px'; }), [].slice.call(rad).join());
   ok('no horizontal overflow', document.documentElement.scrollWidth <= innerWidth, document.documentElement.scrollWidth + '/' + innerWidth);
   ok('no eyebrow / arrow / chips / grad / thin leftovers anywhere in the document', !/eyebrow|&rarr;|→|class="[^"]*\b(chips|grad|thin|center|measure|cta-band|process-card|bento|ind-card)\b/.test(document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g, '')));
-  ok('6 DOM placeholders after logo and favicon replacement', $$('[data-placeholder]').length === 6, $$('[data-placeholder]').length);
+  ok('only three case links remain marked', $$('[data-placeholder]').length === 3 && $$('.case__link[data-placeholder]').length === 3, $$('[data-placeholder]').length);
   ok('no duplicate ids', (function () { var ids = $$('[id]').map(function (e) { return e.id; }); return ids.length === new Set(ids).size; })());
 
   var pre = document.createElement('pre'); pre.id = 'jsresult'; pre.textContent = R.join('\n'); document.body.appendChild(pre);

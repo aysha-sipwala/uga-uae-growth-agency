@@ -4,7 +4,7 @@
 
 **Final visual approval and design freeze [owner].** The owner officially approved the entire website at `17a32c4`. This covers the navigation, Sections 01 through 15 including 04b, all redesigns, footer, floating controls and responsive layouts. It includes the final bilingual header and footer logos, sizing, spacing, favicon artwork and Apple touch variant. No visual review remains open. Do not redesign or change any approved visual detail without explicit owner approval. Preserve the documented exceptions and accepted behaviours, including the Section 15 and footer scroll overlaps and 320px wrap.
 
-**Next phase.** Visual redesign is complete. Work now focuses on production readiness. Use the latest verified master for each separately authorised implementation branch. See section 3 for Git evidence, section 4 for working rules, section 7 for priorities and audit history, and section 10 for the seven placeholders and confirmations. Visual approval does not establish live deployment, working lead delivery or launch clearance.
+**Next phase.** Visual redesign is complete. Work now focuses on production readiness. Use the latest verified master for each separately authorised implementation branch. See section 3 for Git evidence, section 4 for working rules, section 7 for priorities and audit history, and section 10 for the four placeholders and confirmations. Visual approval does not establish live deployment, working lead delivery or launch clearance.
 
 The pending refinement review in `project_spec.md` predates this approval and is superseded. That file and `PLACEHOLDERS.md` were left unchanged in this documentation-only update.
 
@@ -197,6 +197,8 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 
 ## 3. Repository baseline
 
+**Contact update.** Local branch `contact-details` started clean from master `9d416c1`, matching the local origin/master tracking ref. Branding is already merged. H1 is implemented locally and awaits owner merge and push. The snapshots below predate this work.
+
 **Verified before this documentation commit, 2026-12-22 [git].** Clean working tree on `master`. HEAD, local master, origin/master and live GitHub master matched `17a32c4014f7d286e81de159a8c646afd0ee87e6` (zero ahead and behind). This is the approved website baseline. GitHub HEAD points to master. Verified via status, branch listings, commit history, revision counts and `git ls-remote --symref origin HEAD "refs/heads/*"`.
 
 All ten commits after `87f1eff` are integrated into master and pushed to GitHub. The history is linear. No pending feature merge. Only master exists locally and on GitHub. The former local branches below are gone. Their absence remotely does not establish whether they were ever published.
@@ -207,7 +209,7 @@ All ten commits after `87f1eff` are integrated into master and pushed to GitHub.
 | `final-close` | `a80787a` | Section 15 and footer, tests, refinements and approvals |
 | `brand-assets` | `17a32c4` | Approved logos and icons from `7327c53` plus final sizing and favicon coverage |
 
-This HANDOFF-only commit will advance local master beyond that snapshot until the owner pushes. Recheck current refs before work. Production hosting remains unverified.
+The HANDOFF-only commit was subsequently included as `9d416c1`. Recheck current refs before work. Production hosting remains unverified.
 
 ### Previous Git snapshots
 
@@ -374,7 +376,7 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 - Fonts: Urbanist and Open Sans. The font trials are over.
 - Copy stays as it is; casing changes only.
 - Form handler: only a confirmed Web3Forms success shows the success message. EmailJS stays removed.
-- Phone and WhatsApp stay as obvious placeholders until the client supplies real ones. Do not fail a task over open placeholders.
+- Use the owner-supplied +91 number in section 10 for phone and WhatsApp. Do not fail a task over open placeholders.
 - Use the supplied dark and light brand artwork as specified above.
 - Case study links keep their text, have no arrow and stay marked placeholders.
 - No `og:url`, `og:image` or canonical tag until there is a domain and an image. The long meta description stays.
@@ -392,11 +394,19 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 
 ## 7. Open items
 
+### H1 contact verification on contact-details
+
+The production tree has exactly two telephone links and one WhatsApp destination in index.html. No footer contact link. Both telephone links target `tel:+917859951965`. The shared navigation shows +91 78599 51965. Preserve the final CTA wording. The floating link uses https://wa.me/917859951965 with byte-identical encoded message. The +971 hero hint is customer input guidance. Never treat it as a business number.
+
+Local Chrome tests. Rebuilt active DOM harness. t6app at 1440, 783 and 375 passed 45, 45 and 54 checks. Expectations changed from placeholder links to exact official destinations and encoded text, six DOM markers to three case links, plus a shared menu check. ioapp passed 7 desktop and 9 mobile checks (use ioapp.html at 375 for real time, ioh375.html gave no result with rt_dump). brand_test passed 18 widths, 320 to 1920, zero observed shift, no horizontal page overflow or console errors. Eleven targeted widths confirmed phone and visible WhatsApp focus, including after leaving form clearance. No live contact attempted.
+
+At 1120px the phone wraps as before (49.5px high with either string), with 24px before the CTA. The phone remains visible at 1120 and 1279 despite the CSS comment about hiding it. The more specific .nav__menu a display rule wins. Preserve the frozen layout. This observation and targeted focus checks do not resolve the separate mobile menu focus-exit defect.
+
 ### Production readiness in priority order
 
 These recommendations preserve the detailed findings below. They do not authorise implementation. No new browser audit or deployment was performed for the freeze.
 
-1. **High | Lead capture and customer contact.** Obtain and test the UAE phone in both placements and the WhatsApp destination. Confirm the one-business-day commitment, Web3Forms ownership, live-domain restriction, monitored recipient, routing and spam handling. With permission test both forms on the intended domain and confirm receipt with the recipient. Mock success alone cannot close this.
+1. **High | Lead capture and customer contact.** H1 is locally resolved. Verify both channels after deployment with permission. Confirm the one-business-day commitment, Web3Forms ownership, live-domain restriction, monitored recipient, routing and spam handling. With permission test both forms on the intended domain and confirm receipt with the recipient. Mock success alone cannot close this.
 2. **High | Keyboard navigation.** Resolve mobile menu focus leaving the open dropdown and becoming obscured. Recheck Tab, Shift+Tab, Escape, focus visibility and sticky clearance. Distinguish this defect from the known kb2 BODY flag.
 3. **High | Hosting.** Confirm live domain, Render service, master revision, public-only publish root, HTTPS, response headers, compression and caching. Check live image and favicon requests. Verify the actual deployment independently of GitHub.
 4. **Medium | Content and metadata.** Secure three case destinations or owner decisions on the links. Supply canonical and Open Graph URLs and the 1200 x 630 share image. See section 10.
@@ -415,7 +425,7 @@ Historical audit of 2026-12-21: no critical application defect was confirmed and
 
 **High**
 
-- Confirmed: both telephone links and WhatsApp use stand-ins. Obtain and test the real destinations before launch. See section 10.
+- H1 [high, resolved locally]. Both telephone links and WhatsApp previously used stand-ins and could lose enquiries. The owner supplied +91 78599 51965 for all three. See section 10 for evidence and remaining live checks.
 - H2 resolved on master in `87f1eff`. Mocked and intercepted tests verified POST markup, disabled JS fallback, and no navigation or form data in URLs on Enter or click for both forms.
 - Confirmed: keyboard focus leaves the mobile menu while it remains open. The next hero button was fully covered at 320 x 568 and partly covered at 768 and 1024px. Review focus exit and Escape handling and add regression coverage.
 - Unverified: check Web3Forms ownership, key validity, domain restrictions, mailbox monitoring, routing and spam filtering. Obtain permission for a controlled real delivery test. Existing form tests mock the network.
@@ -744,18 +754,15 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 10. Placeholders
 
-[code: line numbers re-checked against the branding implementation now on master at `17a32c4` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
+[code: line numbers re-checked against `contact-details` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to see the three case links outlined. Metadata is comment-only. H1 resolved locally at index.html lines 98, 1428 and 1505. See section 7.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
-| `public/index.html:99` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
-| `public/index.html:1430` | "Talk to a growth specialist" phone link, same number | Same number | Open |
-| `public/index.html:1509` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
-| `public/index.html:1185` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
-| `public/index.html:1224` | Same, fintech | Same | Open |
-| `public/index.html:1259` | Same, hospitality tech | Same | Open |
+| `public/index.html:1184` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
+| `public/index.html:1223` | Same, fintech | Same | Open |
+| `public/index.html:1258` | Same, hospitality tech | Same | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
 | `public/js/main.js:711` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
 | `public/js/main.js:715` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
 
-7 open, 2 integration confirmations and 1 business commitment to confirm. The owner must verify the one-business-day turnaround in Section 14 and the shared success message.
+4 open, 2 integration confirmations and 1 business commitment to confirm. The owner must verify the one-business-day turnaround in Section 14 and the shared success message.

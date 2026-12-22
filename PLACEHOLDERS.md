@@ -13,18 +13,15 @@ Each item is marked four ways: an HTML or JS comment `PLACEHOLDER:` next to it, 
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
 - Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-Last updated 2026-12-22 on `brand-assets`. Seven open placeholders, two integration confirmations and one business commitment.
+Last updated 2026-12-22 on `contact-details`. Four open placeholders, two integration confirmations and one business commitment.
 
-## Open placeholders (7)
+## Open placeholders (4)
 
 | Done | File and line | What it is | Needed from |
 |---|---|---|---|
-| [ ] | `public/index.html:99` | Nav phone (also the last row of the mobile menu), now with a 20px phone icon. Shows `+971 00 000 0000`, links to `tel:+97100000000`. | Client: real UAE phone number (update the visible text and the `tel:` link) |
-| [ ] | `public/index.html:1430` | Final form "Talk to a growth specialist" phone link (now with a 20px phone icon), `tel:+97100000000`. | Client: same real phone number |
-| [ ] | `public/index.html:1509` | Floating WhatsApp button (icon only on mobile, above the sticky bar). Link is `https://wa.me/971000000000` (not a real number). Prefilled message is the original. The old number was an Indian +91 number. | Client: real WhatsApp number (UAE format, no plus sign) and confirmation that the +91 number was a mistake or intended |
-| [ ] | `public/index.html:1185` | "Read the case study" link, insurtech. Points at `#blueprint`, no case study page exists. | Client: case study URL or page, or approval to remove the link |
-| [ ] | `public/index.html:1224` | "Read the case study" link, fintech. Same. | Client: same |
-| [ ] | `public/index.html:1259` | "Read the case study" link, hospitality tech. Same. | Client: same |
+| [ ] | `public/index.html:1184` | "Read the case study" link, insurtech. Points at `#blueprint`, no case study page exists. | Client: case study URL or page, or approval to remove the link |
+| [ ] | `public/index.html:1223` | "Read the case study" link, fintech. Same. | Client: same |
+| [ ] | `public/index.html:1258` | "Read the case study" link, hospitality tech. Same. | Client: same |
 | [ ] | `public/index.html:17` | Open Graph and canonical: `og:url`, `og:image` and `<link rel="canonical">` are deliberately not in the page yet (comment only, no tag), so no invented URL or image can ship. Other Open Graph tags (type, site name, locale, title, description) are in. | Client: the live domain, and a 1200x630 share image |
 
 ## Needs confirmation (may already be real, not a stand-in)
@@ -42,7 +39,13 @@ Last updated 2026-12-22 on `brand-assets`. Seven open placeholders, two integrat
 
 ## Resolved
 
-- [x] Header logo at public/index.html:87-88 and footer replacement at 1497-1498. See project_spec.md for sizing and verification.
+H1 is resolved in local source. The owner confirmed the +91 destination for both channels. Verify deployment, telephone routing and WhatsApp account availability separately. No call or message was made.
+
+- [x] public/index.html:98 shared desktop and mobile menu displays +91 78599 51965 and links to tel:+917859951965.
+- [x] public/index.html:1428 final Blueprint "Talk to a growth specialist" links to tel:+917859951965.
+- [x] public/index.html:1505 floating button links to https://wa.me/917859951965 with unchanged encoded message.
+
+- [x] Header logo at public/index.html:87-88 and footer replacement at 1495-1496. See project_spec.md for sizing and verification.
 - [x] Favicon and touch icons at public/index.html:18-21. Four local PNG resources verified. Deployment pending.
 
 - Unsplash case study photos: removed in Ticket 5 and replaced by inline SVG diagrams that use only words from each case's copy. No external image requests remain in sections 10 to 12. The new Section 12 photographs are locally hosted.
