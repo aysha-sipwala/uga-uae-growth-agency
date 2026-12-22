@@ -41,7 +41,7 @@ Last updated 2026-12-22 on `contact-details`. Four open placeholders, two integr
 
 H1 is resolved in local source. The owner confirmed the +91 destination for both channels. Verify deployment, telephone routing and WhatsApp account availability separately. No call or message was made.
 
-- [x] public/index.html:98 shared desktop and mobile menu displays +91 78599 51965 and links to tel:+917859951965.
+- [x] public/index.html:98 shared desktop and mobile menu displays "Contact us" and links to tel:+917859951965.
 - [x] public/index.html:1428 final Blueprint "Talk to a growth specialist" links to tel:+917859951965.
 - [x] public/index.html:1505 floating button links to https://wa.me/917859951965 with unchanged encoded message.
 

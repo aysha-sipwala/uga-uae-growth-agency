@@ -30,7 +30,7 @@ window.addEventListener('load', async function () {
   ok('cta: all 13 areas grouped 4/4/5', lis.map(function (l) { return l.querySelector('p').textContent.split(', ').length; }).join() === '4,4,5');
   ok('cta: three vertically aligned categories', lis.length === 3 && new Set(lis.map(function (l) { return l.offsetLeft; })).size === 1);
   var phone = $('.nav__phone');
-  ok('nav: official telephone in the shared menu', phone && phone.textContent.trim() === '+91 78599 51965' && phone.href === 'tel:+917859951965' && !phone.hasAttribute('data-placeholder'));
+  ok('nav: official telephone in the shared menu', phone && phone.textContent.trim() === 'Contact us' && phone.getAttribute('aria-label') === 'Contact us by phone at UAE Growth Agency' && phone.querySelector('use[href="#i-phone"]') && phone.href === 'tel:+917859951965' && !phone.hasAttribute('data-placeholder'));
   var tel = $('#final-form a[href^="tel:"]');
   ok('cta: phone link text sentence case, no arrow, official telephone', tel && tel.textContent.trim() === 'Talk to a growth specialist' && !tel.hasAttribute('data-placeholder') && tel.getAttribute('href') === 'tel:+917859951965' && !/[→&]rarr|→/.test(tel.innerHTML));
   var fr = fc.getBoundingClientRect(), cr = ct.getBoundingClientRect();

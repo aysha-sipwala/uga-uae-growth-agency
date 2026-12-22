@@ -228,7 +228,7 @@ The existing JS must keep working. Keep these hooks exactly:
 
 ### Known issues: flag these in your plan, do not silently fix
 
-1. H1 resolved locally on contact-details. Official telephone +91 78599 51965 in the shared desktop/mobile menu and tel:+917859951965 on both the menu and final "Talk to a growth specialist" links. The customer's +971 format hint stays unchanged.
+1. H1 resolved locally on contact-details. Show "Contact us" beside the existing phone icon in both menus. Use "Contact us by phone at UAE Growth Agency" as the accessible name so it includes the visible label. Keep the business number only in telephone and WhatsApp destinations, never in visible copy, tooltips or accessible names. Customer input hints are unaffected. Keep tel:+917859951965 on both the menu and final "Talk to a growth specialist" links. The customer's +971 format hint stays unchanged.
 2. Official WhatsApp destination https://wa.me/917859951965 with the original encoded text. The owner explicitly supplied the +91 number for both channels. No footer contact links. Live deployment, call routing and WhatsApp availability remain unverified.
 3. Resolved. Failure preserves entered values and shows an error.
 4. Resolved. Check HTTP status and explicit success before resetting. Live delivery still needs recipient verification.
