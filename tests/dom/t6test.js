@@ -23,16 +23,16 @@ window.addEventListener('load', async function () {
 
   // ---- 14 cta ----
   var cta = $('section.cta'), fc = cta.querySelector('.formcard'), ct = cta.querySelector('.cta__content');
-  ok('cta: paper background', cs(cta, 'backgroundColor') === 'rgb(245, 245, 245)');
+  ok('cta: navy background', cs(cta, 'backgroundColor') === 'rgb(20, 33, 61)');
   ok('cta: form hooks intact (#final-form, #final-msg, names, ids)', !!$('#final-form') && !!$('#final-msg') && $('#final-msg').getAttribute('role') === 'status' && ['name', 'business', 'contact', 'need'].every(function (n) { return $('#final-form [name="' + n + '"]'); }) && ['f-name', 'f-biz', 'f-contact', 'f-need'].every(function (i) { return document.getElementById(i); }));
-  ok('cta: same .formcard / .field styling as the hero', cs(fc, 'borderTopLeftRadius') === cs($('#blueprint-form'), 'borderTopLeftRadius') && cs(fc, 'borderTopColor') === cs($('#blueprint-form'), 'borderTopColor') && cs($('#f-name'), 'borderTopLeftRadius') === cs($('#h-name'), 'borderTopLeftRadius') && cs($('#f-name'), 'minHeight') === cs($('#h-name'), 'minHeight'));
+  ok('cta: borderless white form with 50px inputs', cs(fc, 'backgroundColor') === 'rgb(255, 255, 255)' && cs(fc, 'borderTopWidth') === '0px' && cs($('#f-name'), 'minHeight') === '50px');
   var lis = $$('.cta__list li');
-  ok('cta: 13 plain list items, no chips', lis.length === 13 && lis.every(function (l) { return cs(l, 'borderTopLeftRadius') === '0px' && cs(l, 'backgroundColor') === 'rgba(0, 0, 0, 0)'; }));
-  ok('cta: list is two columns', new Set(lis.map(function (l) { return Math.round(l.getBoundingClientRect().left); })).size === 2);
+  ok('cta: all 13 areas grouped 4/4/5', lis.map(function (l) { return l.querySelector('p').textContent.split(', ').length; }).join() === '4,4,5');
+  ok('cta: three vertically aligned categories', lis.length === 3 && new Set(lis.map(function (l) { return l.offsetLeft; })).size === 1);
   var tel = $('#final-form a[href^="tel:"]');
   ok('cta: phone link text sentence case, no arrow, still a marked placeholder', tel && tel.textContent.trim() === 'Talk to a growth specialist' && tel.hasAttribute('data-placeholder') && tel.getAttribute('href') === 'tel:+97100000000' && !/[→&]rarr|→/.test(tel.innerHTML));
   var fr = fc.getBoundingClientRect(), cr = ct.getBoundingClientRect();
-  ok('cta: ' + (mobile || !mq('(min-width: 56.25rem)') ? 'headline above form (stacked)' : 'form left, headline right'), (mobile || !mq('(min-width: 56.25rem)')) ? cr.top < fr.top : fr.right <= cr.left + 1);
+  ok('cta: value proposition left, panel right or stacked before groups', mq('(min-width: 60rem)') ? cr.right <= fr.left : cr.bottom <= fr.top && fr.bottom <= $('.cta__assessment').getBoundingClientRect().top + 1);
   ok('cta: labels in sentence case', $$('#final-form label').map(function (l) { return l.textContent.replace('*', '').trim(); }).join('|') === 'Your name|Business name / domain|Phone, WhatsApp, or email|Primary growth priority');
 
   // ---- 15 finale ----
@@ -96,7 +96,7 @@ window.addEventListener('load', async function () {
     ok('mobile: hero form on screen also hides them', document.documentElement.classList.contains('in-form') && cs(bar, 'visibility') === 'hidden');
   } else {
     fc.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(700);
-    ok('desktop: whatsapp stays visible while the form is on screen', cs(wa, 'visibility') === 'visible' && cs(wa, 'opacity') === '1');
+    ok('desktop: whatsapp yields to the final form', cs(wa, 'visibility') === 'hidden');
   }
 
   // ---- page-wide ----

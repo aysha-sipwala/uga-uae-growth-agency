@@ -606,13 +606,17 @@
 
 // 16. Mobile sticky bar and WhatsApp button: step aside while a form is on screen,
 // so neither can sit on top of a field or the submit button. CSS does the hiding
-// (html.in-form, mobile only); this only reports whether a form card is in view.
+// The final panel also occupies the floating link position on desktop.
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.formcard'));
   if (!cards.length || !('IntersectionObserver' in window)) return;
   var inView = [];
+  var floatingLink = document.getElementById('whatsapp-btn');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
+      if (floatingLink && en.target.closest('section.cta')) {
+        floatingLink.classList.toggle('over-blueprint', en.isIntersecting);
+      }
       var i = inView.indexOf(en.target);
       if (en.isIntersecting && i < 0) inView.push(en.target);
       if (!en.isIntersecting && i >= 0) inView.splice(i, 1);
@@ -711,113 +715,181 @@ const EMAIL_CONFIG = {
   admin_email: "admin@uaegrowthagency.com"
 };
 
-// Resolves to { success: true } only when Web3Forms confirms the send.
-// Any other outcome resolves to { success: false, message } so the caller never
-// shows a success message for a lead that was not actually delivered.
-async function sendAdminEmailNotification(payload) {
+// A successful API response confirms acceptance, not inbox delivery.
+async function sendAdminEmailNotification(payload, signal) {
   if (!EMAIL_CONFIG.web3forms_access_key || EMAIL_CONFIG.web3forms_access_key === "YOUR_WEB3FORMS_ACCESS_KEY") {
-    return { success: false, message: 'Web3Forms access key is not configured.' };
+    return false;
   }
-
   const formData = new FormData();
   formData.append("access_key", EMAIL_CONFIG.web3forms_access_key);
   formData.append("subject", `New UAE Growth Blueprint Request: ${payload.name} (${payload.business})`);
   formData.append("from_name", "UAE Growth Agency Website");
-  if (EMAIL_CONFIG.admin_email) {
-    formData.append("to_email", EMAIL_CONFIG.admin_email);
-  }
-  for (const [key, value] of Object.entries(payload)) {
-    formData.append(key, value);
-  }
-  const response = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    body: formData
-  });
+  if (EMAIL_CONFIG.admin_email) formData.append("to_email", EMAIL_CONFIG.admin_email);
+  for (const [key, value] of Object.entries(payload)) formData.append(key, value);
 
-  var result = null;
-  try {
-    result = await response.json();
-  } catch (e) {
-    result = null;
-  }
-  if (!response.ok || !result || result.success !== true) {
-    return { success: false, message: (result && result.message) || ('HTTP ' + response.status) };
-  }
-  return result;
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST", body: formData, signal, referrerPolicy: "no-referrer"
+  });
+  if (!response.ok) return false;
+  const result = await response.json();
+  return result && result.success === true;
 }
 
-// Form submission handlers
-function wireForm(formId, msgId, needsContact) {
-  var f = document.getElementById(formId), m = document.getElementById(msgId);
-  if (!f || !m) return;
-  var submitBtn = f.querySelector('button[type="submit"]');
-  var originalBtnText = submitBtn ? submitBtn.innerHTML : 'Submit';
+// Format checks only. Do not infer ownership, deliverability or WhatsApp membership.
+function blueprintEmail(value) {
+  const input = document.createElement('input');
+  input.type = 'email';
+  input.value = value;
+  return input.validity.valid && /@[^@\s]+\.[a-z]{2,}$/i.test(value) &&
+    !value.startsWith('.') && !value.includes('.@') && !value.includes('..');
+}
 
-  f.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var d = new FormData(f);
-    var name = (d.get('name') || '').trim();
-    var biz = (d.get('business') || '').trim();
-    var phone = (d.get('phone') || '').trim();
-    var email = (d.get('email') || '').trim();
-    var contact = (d.get('contact') || '').trim();
-    var need = (d.get('need') || '').trim();
-    var reach = needsContact ? contact : (phone || email);
+function blueprintPhone(value) {
+  if (!/^\+?[\d\s().-]+$/.test(value) || /[()]/.test(value.replace(/\(\d+\)/g, ''))) return false;
+  const digits = value.replace(/\D/g, '').replace(/^00/, '');
+  return digits.length >= 7 && digits.length <= 15 && !/^(\d)\1+$/.test(digits);
+}
 
-    m.hidden = false;
-    if (!name || !biz) {
-      m.className = 'msg msg--err';
-      m.textContent = 'Please enter your name and business name.';
-      return;
+function wireForm(formId, msgId, combined) {
+  const form = document.getElementById(formId), msg = document.getElementById(msgId);
+  if (!form || !msg) return;
+  const submit = form.querySelector('[type="submit"]');
+  const label = submit.textContent;
+  let sending = false;
+
+  function status(kind, text) {
+    msg.hidden = false;
+    msg.className = 'msg msg--' + kind;
+    msg.textContent = text;
+  }
+
+  function clearErrors() {
+    form.querySelectorAll('[aria-invalid]').forEach(function (input) {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    });
+  }
+
+  function invalid(fields, text) {
+    status('err', text);
+    fields.forEach(function (field) {
+      const input = form.elements.namedItem(field);
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', msgId);
+    });
+    form.elements.namedItem(fields[0]).focus();
+  }
+
+  form.addEventListener('input', function () {
+    if (sending) return;
+    clearErrors();
+    msg.textContent = '';
+  });
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (sending) return;
+    clearErrors();
+    const data = new FormData(form);
+    const value = key => (data.get(key) || '').trim();
+    const name = value('name'), business = value('business');
+    const missing = ['name', 'business'].filter(key => !value(key));
+    if (missing.length) return invalid(missing, 'Please enter your name and business name.');
+
+    const contact = value('contact') || value('phone') || value('email');
+    if (!contact) return invalid(combined ? ['contact'] : ['phone', 'email'], 'Please provide a phone number or email address.');
+    const phone = combined && !contact.includes('@') ? contact : value('phone');
+    const email = combined && contact.includes('@') ? contact : value('email');
+    if (phone && !blueprintPhone(phone)) {
+      return invalid([combined ? 'contact' : 'phone'], combined
+        ? 'Enter a phone number with 7 to 15 digits or a valid email address.'
+        : 'Enter a phone number with 7 to 15 digits.');
     }
-    if (!reach) {
-      m.className = 'msg msg--err';
-      m.textContent = 'Please provide a phone number or email address.';
-      return;
+    if (email && !blueprintEmail(email)) {
+      return invalid([combined ? 'contact' : 'email'], 'Enter a valid email address, such as name@example.com.');
     }
 
-    // Set button to loading state
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = 'Sending Blueprint Request...';
-    }
-
-    var payload = {
-      form_name: formId === 'hero-form' ? 'Hero Form (Top Blueprint)' : 'Final Form (Bottom Blueprint)',
-      name: name,
-      business: biz,
-      contact: reach,
-      phone: phone || (contact.match(/^[+0-9\s-]+$/) ? contact : 'Not specified'),
-      email: email || (contact.includes('@') ? contact : 'Not specified'),
-      growth_priority: need || 'Not specified (Hero Form)',
+    const payload = {
+      form_name: combined ? 'Final Form (Bottom Blueprint)' : 'Hero Form (Top Blueprint)',
+      name, business, contact,
+      phone: phone || 'Not specified',
+      email: email || 'Not specified',
+      growth_priority: value('need') || 'Not specified (Hero Form)',
       submitted_at: new Date().toLocaleString(),
-      page_url: window.location.href
+      page_url: window.location.origin
     };
-
+    sending = true;
+    submit.disabled = true;
+    submit.textContent = 'Sending request...';
+    status('sending', 'Sending your Blueprint request. Please keep this page open.');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      var result = await sendAdminEmailNotification(payload);
-      if (!result || result.success !== true) {
-        throw new Error((result && result.message) || 'Send was not confirmed');
+      const accepted = await sendAdminEmailNotification(payload, controller.signal);
+      if (!accepted) {
+        status('err', 'We could not send your request. Please check your details and try again.');
+        return;
       }
-      m.className = 'msg msg--ok';
-      m.textContent = 'Thank you, ' + name + '! A senior growth specialist will review ' + biz + ' and deliver your blueprint within one business day.';
-      f.reset();
-    } catch (err) {
-      // Honest failure: show an error and keep what the visitor typed so nothing is lost.
-      console.error('Email notification error:', err);
-      m.className = 'msg msg--err';
-      m.textContent = 'Sorry, we could not send your request just now. Your details are still in the form. Please try again in a moment.';
+      // Do not discard new edits made while the previous request was in flight.
+      if ([...data].every(([key, original]) => form.elements.namedItem(key).value === original)) form.reset();
+      status('ok', 'Thank you, ' + name + '! A senior growth specialist will review ' + business + ' and deliver your blueprint within one business day.');
+    } catch (error) {
+      status('err', controller.signal.aborted
+        ? 'The request timed out. We may still have received it. Your details are saved in this form.'
+        : 'We could not send your request. Check your connection and try again.');
     } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnText;
-      }
+      clearTimeout(timer);
+      sending = false;
+      submit.disabled = false;
+      submit.textContent = label;
     }
   });
+  // Without this handler, the button stays disabled and the form never defaults to GET.
+  submit.disabled = false;
 }
 wireForm('hero-form', 'hero-msg', false);
 wireForm('final-form', 'final-msg', true);
 
+// Section 14. Observe the panel separately so it can enter after the intro on phones.
+(function () {
+  const section = document.querySelector('section.cta');
+  if (!section || !window.IntersectionObserver) return;
+  const panel = section.querySelector('.formcard');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (calm.matches || !panel.animate) return;
+  let panelMotion;
+  const entrance = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      entrance.unobserve(el);
+      if (calm.matches || el.contains(document.activeElement)) return;
+      const delay = el.matches('li') ? Array.from(el.parentNode.children).indexOf(el) * 100 : 0;
+      const motion = el.animate([{ opacity: 0.35, transform: 'translateY(10px)' },
+                                 { opacity: 1, transform: 'translateY(0)' }],
+                                { duration: 480, delay, fill: 'backwards', easing: 'ease-out' });
+      if (el === panel) panelMotion = motion;
+    });
+  });
+  function immediate() {
+    entrance.unobserve(panel);
+    if (panelMotion) panelMotion.cancel();
+  }
+  function anchor() {
+    if (location.hash && Array.from(panel.querySelectorAll('[id]')).some(el => '#' + el.id === location.hash)) immediate();
+  }
+  section.querySelectorAll('.cta__content, .cta__list li, .formcard').forEach(el => entrance.observe(el));
+  panel.addEventListener('focusin', immediate);
+  panel.addEventListener('pointerdown', immediate);
+  window.addEventListener('hashchange', anchor);
+  anchor();
+  calm.addEventListener('change', function () {
+    if (calm.matches) {
+      entrance.disconnect();
+      section.getAnimations({subtree:true}).forEach(a => a.finish());
+    }
+  });
+})();
 
 // Section 13. The ordered list is complete without this decorative enhancement.
 (function () {

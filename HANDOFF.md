@@ -2,7 +2,7 @@
 
 Written 2026-12-21 for a coding agent that has not seen this project. "The owner" means the person who gives you tasks.
 
-**Current feature, 2026-12-22 [owner, git].** Section 13 is on `growth-staircase`, branched from a clean master at `f092973`. GitHub master and origin/master matched it before branching. Process awaits final visual review. Do not mark it approved or frozen. The owner identifies the cinematic Industries showcase as approved. Both Industries commits are in master. All 14 WebPs are present. The local JPGs were absent at the start of this task. If restored, keep them untracked.
+**Current feature, 2026-12-22 [owner, git].** Section 14 on `blueprint-conversion` is pending visual review. Local master, origin/master and GitHub master all matched `8d019bc` before branching. This includes the approved staircase, Industries, diagnostic and ecosystem. Preserve all other approved designs. The owner authorised targeted shared form fixes H2 and M1 to M3 only.
 
 **Current state, 2026-12-21 [owner, git].** Master includes the Section 09 ecosystem (`620ebd2`) and Section 10 growth diagnostic (`eb756c7`). The owner visually approved both sections. The design freeze applies to both. The remaining technical findings, client inputs and production checks in sections 7 and 10 stay open.
 
@@ -142,8 +142,8 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 10 | Growth diagnostic | `picker` | Ten numbered challenges and a live recommendation panel | `eb756c7` |
 | 11 | Selected work | `cases` | One large and two small cases | `eff47f8` (heading) |
 | 12 | Industries | `industries` | User-controlled photographic showcase with segmented index, approved | `f092973` |
-| 13 | Process | `process` | Six ascending stages, visual review pending | `growth-staircase` |
-| 14 | CTA with final form | see `index.html` | `#final-form` inside `#blueprint-form` | Ticket 6 |
+| 13 | Process | `process` | Approved growth staircase | `8d019bc` |
+| 14 | Growth Blueprint | `#final-form` | Navy split, white panel and three groups, pending review | `blueprint-conversion` |
 | 15 | Final close | see `index.html` | The only centred section | Ticket 6 |
 | | Footer, WhatsApp button, mobile bar | | Navy footer | Ticket 6 and 7 |
 
@@ -160,7 +160,7 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 
 ## 3. Repository baseline
 
-2026-12-22. Current master is `f092973`, including the seven-photo Industries showcase and its segmented navigation. The earlier baseline notes below are historical.
+2026-12-22. The baseline before the staircase was `f092973`, including the seven-photo Industries showcase and its segmented navigation. The earlier baseline notes below are historical.
 
 [owner] The owner merged `growth-diagnostic` into `master`, pushed master to GitHub and deleted the local feature branch.
 
@@ -345,14 +345,14 @@ No critical application defect was confirmed. No fixes were applied. Local check
 **High**
 
 - Confirmed: both telephone links and WhatsApp use stand-ins. Obtain and test the real destinations before launch. See section 10.
-- Confirmed: without JavaScript, both forms default to GET on the current page. Intercepted dummy requests included contact and business fields. Prevent personal data entering URLs, history and logs with a safe fallback.
+- H2 resolved locally on blueprint-conversion. Mocked and intercepted tests verified POST markup, disabled JS fallback, and no navigation or form data in URLs on Enter or click for both forms.
 - Confirmed: keyboard focus leaves the mobile menu while it remains open. The next hero button was fully covered at 320 x 568 and partly covered at 768 and 1024px. Review focus exit and Escape handling and add regression coverage.
 - Unverified: check Web3Forms ownership, key validity, domain restrictions, mailbox monitoring, routing and spam filtering. Obtain permission for a controlled real delivery test. Existing form tests mock the network.
 - Unverified: check the live Render service, branch, deployed revision, domain, headers and public-only publishing. Confirm production compression and caching. Git synchronisation alone cannot establish live status.
 
 **Medium**
 
-- Confirmed: both forms accepted a single-letter contact in mocked tests. Review email and international phone validation, accessible field errors and retry behaviour. No explicit request timeout exists, so a stalled submission could keep the button disabled. The payload includes the full URL. Review which query parameters and fragments may be forwarded.
+- M1, M2 and M3 resolved locally on blueprint-conversion. Both forms passed contact validation, duplicate and timeout tests and origin-only payload checks. See Section 14 below for limitations.
 - M6 resolved on master in `eb756c7`: activation now moves focus to the visible category below 900px. Before this change the picker scrolled its focused button out of view. Measured button tops after keyboard selection were about -562px, -373px and -30px at widths 320, 390 and 768. Review keyboard focus when revealing results.
 - Lighthouse flagged six decorative section 08 numbers at 1.25:1 contrast and three service tab name mismatches. Titles and descriptions are exposed separately. Verify screen reader and voice-control behaviour. Keep approved visuals unchanged.
 - Confirmed: section 07 fit varies sharply with height at 1024px wide. Button clearance measured -164px at 650, -46px at 768, +16px at 852 and -139px at 900. At 1280px wide it measured -1px at 780 and 0px at 781. See earlier measurements below.
@@ -473,7 +473,23 @@ git archive master public | tar -x -C /path/to/new/empty/folder
 
 Environment variables: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`.
 
-### Section 13 growth staircase, awaiting visual review
+### Section 14 Growth Blueprint, awaiting visual review
+
+Owner brief, 2026-12-22. Section 14 alone uses a full navy split with white panel. The original hero anchors #blueprint and #blueprint-form still point to the hero. #final-form remains the second form. From 60rem the left column gets 52.4% of available space after the gap. At narrower widths the HTML order is introduction, panel, assessment. The three assessment groups preserve all 13 original entries in order (4, 4, 5). The search, target, network, phone and shield use existing local sprite symbols. The business placeholder was shortened to fit at 320px. The required labels, names, autocomplete and seven priority options are unchanged. Inputs use 16px type, 50px minimum height. A single 480ms reveal with 10px travel applies per unit, staggered 100ms within the assessment. The panel skips or cancels entrance on direct targeting, pointer down or focus. Reduced motion disables the entrance. The existing observer now also clears WhatsApp on desktop while this panel is in view.
+
+Shared handler changes authorised for both forms. Keep the POST attributes, disabled submit controls until wiring and noscript notices. These are JS-dependent forms, with no server fallback. Name and business are required after trimming. The hero still accepts phone or email, checking both when supplied. The final form accepts either in contact. Email uses browser syntax with additional dot and domain checks. Phone accepts an initial plus, international 00 prefix, spaces, periods, hyphens and parenthesised digit groups, with 7 to 15 digits excluding 00. Single repeated digits are rejected. These are format checks only. Field errors use aria-invalid, aria-describedby, focus and a live status. Loading locks the individual form against duplicate requests. Preserve data on error or timeout, including any edits during a pending request. Reset unchanged data only after HTTP success and JSON success true. A 15s AbortController timeout stops waiting without retry. The server may already have received the request.
+
+Keep the Web3Forms endpoint, configuration and original lead fields. page_url now sends only location.origin. No path, query, fragment, campaign parameters or referrer accompanies the submission. form_name still distinguishes hero from final. There were no hidden form fields or separate honeypot in the original HTML. No credentials were added. Never treat mock acceptance as inbox proof. Before launch confirm key ownership, domain restriction, mailbox, routing, spam handling, the one-business-day commitment and actual delivery with recipient approval.
+
+Tests: run node tests/tools/blueprint_forms_test.mjs and node tests/tools/blueprint_layout_test.mjs against the local site. Both use fictional data and mock submissions. Check the active two-form DOM harness, not the retired one-card blueprint_test.mjs. Previews are under tests/.out/blueprint/ (six widths, six form states and blueprint.webm). The recording samples the actual entrance and a staged mock interaction. Tests do not establish real-device behaviour, assistive technology announcements or delivery.
+
+Verification on 2026-12-22. The new form suite passed for both forms with mocked success, network failure, rejection, concurrent submission attempts, 15-second stalls, field retention, contact formats, URL privacy and JS off. The layout suite passed at 12 widths with and without fonts, plus direct anchors, keyboard focus, hover, one-time motion and reduced motion. Hero panel screenshots matched master byte for byte at 320, 390, 1024 and 1440px. The same widths had zero unexpected shifts on delayed mock success after reserving more status space on narrow panels. Unusually long entries may expand the confirmation. Initial full scroll CLS was 0.0000 for 15 runs per build. Both 561-width overflow sweeps passed. With the final panel visible, the desktop WhatsApp link now yields. The observer stub picks the observer for both form cards, separate from the panel entrance observer.
+
+Active suites passed: t6app 39 desktop, 39 tablet and 48 mobile, ioapp 9 and 7, jsapp 32 at mobile size, t5app 37, heading 120 and icons 39. The ecosystem, Industries and staircase suites passed. The desktop jsapp run produced two mobile menu assertions because that harness expects a narrow viewport. kb2 had 100 passes and the existing BODY focus wrap flag. The Section 10 focus timeout occurred again. An in-memory rerun with extra settling time passed all 100 recommendation mappings and three touch widths on the branch. Master reproduced the 360px overlap. Keep both intermittent findings open.
+
+Local Lighthouse, master vs branch. Initial desktop 100 vs 93 and mobile medians 97 vs 93 under concurrent load. A fresh comparison without concurrent captures gave desktop 100 vs 99 (LCP 0.75 vs 0.74s) and mobile 98 vs 98 (LCP 1.97 vs 2.04s, FCP 1.82 vs 1.97s, TBT 0 vs 5ms). Accessibility 97 on both with the same Section 07 and 08 findings. Best practices and SEO 100. Recheck on production.
+
+### Section 13 growth staircase, approved on master
 
 The existing #process anchor, heading stack, ordered list, h3 headings and descriptions are intact. No HTML changes. The Section 13 block in styles.css uses a six-column grid from 75rem. Its natural row height includes the biggest sum of content height and top margin. At 1200px the text block alone reached 272px with 16px Open Sans and 24px line spacing. Each rise equals one such line. At 1440px the rendered stages measured about 210px wide and 329 to 449px high. From 48rem to below 75rem use two rows of three with no misleading return line. Narrower screens use a vertical progression with natural heights.
 
@@ -613,20 +629,20 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 10. Placeholders
 
-[code: line numbers updated for `industries-showcase`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
+[code: line numbers updated for `blueprint-conversion`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
 | `public/index.html:98` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
-| `public/index.html:1443` | "Talk to a growth specialist" phone link, same number | Same number | Open |
-| `public/index.html:1481` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
-| `public/index.html:1183` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
-| `public/index.html:1222` | Same, fintech | Same | Open |
-| `public/index.html:1257` | Same, hospitality tech | Same | Open |
+| `public/index.html:1429` | "Talk to a growth specialist" phone link, same number | Same number | Open |
+| `public/index.html:1494` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
+| `public/index.html:1184` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
+| `public/index.html:1223` | Same, fintech | Same | Open |
+| `public/index.html:1258` | Same, hospitality tech | Same | Open |
 | `public/index.html:86` | Nav logo: text wordmark | A navy or dark logo file | Open |
 | `public/index.html:19` | Favicon: blank `data:,` | Favicon files | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
-| `public/js/main.js:707` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
-| `public/js/main.js:711` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
+| `public/js/main.js:711` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
+| `public/js/main.js:715` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
 
-9 open, 2 to confirm.
+9 open, 2 integration confirmations and 1 business commitment to confirm. The owner must verify the one-business-day turnaround in Section 14 and the shared success message.

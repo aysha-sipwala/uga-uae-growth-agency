@@ -146,7 +146,8 @@
           <div class="formcard g-5 g-from-8" id="blueprint-form">
             <h2>Get your free UAE Growth Blueprint</h2>
             <p class="pitch">Tell us where your business wants to go</p>
-            <form id="hero-form" novalidate>
+            <form id="hero-form" method="post" novalidate>
+              <noscript><p class="msg msg--err">Please enable JavaScript to send your Blueprint request. This form cannot send without it.</p></noscript>
               <div class="frow">
                 <div class="field">
                   <label for="h-name">Name <span aria-hidden="true">*</span></label>
@@ -167,8 +168,8 @@
                 <label for="h-email">Work email</label>
                 <input id="h-email" name="email" type="email" placeholder="name@company.com" autocomplete="email">
               </div>
-              <button class="btn btn--primary btn--full" type="submit">Get your UAE Growth Blueprint</button>
-              <p class="msg" id="hero-msg" role="status" hidden></p>
+              <button class="btn btn--primary btn--full" type="submit" disabled>Get your UAE Growth Blueprint</button>
+              <p class="msg" id="hero-msg" role="status" aria-live="polite" aria-atomic="true"></p>
               <p class="reassure">A senior UAE growth specialist reviews your business personally. No obligation, no
                 sales pitch.</p>
             </form>
@@ -1381,42 +1382,27 @@
     </section>
 
     <!-- 14. CTA SECTION -->
-    <section class="cta section section--paper">
+    <section class="cta section section--navy">
       <div class="wrap">
-        <div class="cta__grid grid">
-          <div class="cta__content g-6 g-from-7">
+        <div class="cta__grid">
+          <div class="cta__content">
+            <p class="cta__kicker">Your next stage of growth</p>
             <h2>What is holding back your growth in the UAE?</h2>
             <p class="cta__lead">You may already know. Or you may only know that growth should be stronger than it is today. Either way, that is where the conversation starts.</p>
-
-            <p class="cta__k">Your UAE Growth Blueprint can examine:</p>
-            <ul class="cta__list">
-            <li>Google visibility</li>
-            <li>Google Maps</li>
-            <li>AI search</li>
-            <li>Paid media</li>
-            <li>Lead quality</li>
-            <li>Brand positioning</li>
-            <li>Website</li>
-            <li>Conversion</li>
-            <li>CRM</li>
-            <li>WhatsApp follow-up</li>
-            <li>Automation</li>
-            <li>Technology</li>
-            <li>Analytics</li>
-            </ul>
           </div>
 
-          <div class="formcard g-5">
+          <div class="formcard">
             <h2>Get your UAE Growth Blueprint.</h2>
             <p class="pitch">Tell us where your business is today and where you want it to go. We will help identify the gaps between the two.</p>
-            <form id="final-form" novalidate>
+            <form id="final-form" method="post" novalidate>
+              <noscript><p class="msg msg--err">Please enable JavaScript to send your Blueprint request. This form cannot send without it.</p></noscript>
               <div class="field">
                 <label for="f-name">Your name <span aria-hidden="true">*</span></label>
                 <input id="f-name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required>
               </div>
               <div class="field">
                 <label for="f-biz">Business name / domain <span aria-hidden="true">*</span></label>
-                <input id="f-biz" name="business" type="text" placeholder="Enter your business name or domain"
+                <input id="f-biz" name="business" type="text" placeholder="Business name or domain"
                   autocomplete="organization" required>
               </div>
               <div class="field">
@@ -1437,14 +1423,41 @@
                   </select>
                 </div>
               </div>
-              <button class="btn btn--primary btn--full" type="submit">Get my UAE Growth Blueprint</button>
+              <button class="btn btn--primary btn--full" type="submit" disabled>Get my UAE Growth Blueprint</button>
               <div class="btn-row">
                 <!-- PLACEHOLDER: client phone number for "Talk to a growth specialist". Links to tel:+97100000000. Needed: the real UAE phone number from the client. -->
                 <a class="btn btn--secondary btn--sm" href="tel:+97100000000" data-placeholder="phone number"><svg class="icon icon--sm" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Talk to a growth specialist</a>
               </div>
-              <p class="msg" id="final-msg" role="status" hidden></p>
-              <p class="reassure">Confidential, thorough, and returned within 1 business day.</p>
+              <p class="msg" id="final-msg" role="status" aria-live="polite" aria-atomic="true"></p>
+              <p class="reassure"><svg class="cta__icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#u-trust"/></svg><span>Confidential, thorough, and returned within 1 business day.</span></p>
             </form>
+          </div>
+
+          <div class="cta__assessment">
+            <p class="cta__k">Your UAE Growth Blueprint can examine:</p>
+            <ul class="cta__list">
+              <li>
+                <svg class="cta__icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#d-search"/></svg>
+                <div>
+                  <h3>Visibility &amp; acquisition</h3>
+                  <p>Google visibility, Google Maps, AI search, Paid media</p>
+                </div>
+              </li>
+              <li>
+                <svg class="cta__icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#u-competition"/></svg>
+                <div>
+                  <h3>Conversion &amp; positioning</h3>
+                  <p>Lead quality, Brand positioning, Website, Conversion</p>
+                </div>
+              </li>
+              <li>
+                <svg class="cta__icon" width="32" height="32" aria-hidden="true" focusable="false"><use href="#i-share-network"/></svg>
+                <div>
+                  <h3>Systems &amp; automation</h3>
+                  <p>CRM, WhatsApp follow-up, Automation, Technology, Analytics</p>
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
       </div>

@@ -4438,55 +4438,153 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   22. Section 14, final call to action. Paper. The form (same .formcard as the
-       hero) sits on the left from 56.25rem, the headline and a plain two-column
-       list on the right. DOM order stays headline first, so mobile reads
-       headline then form.
+   22. Section 14. The DOM follows the narrow layout: introduction, form, areas.
    -------------------------------------------------------------------------- */
 .cta__grid {
-  align-items: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.cta__kicker {
+  margin: 0 0 var(--space-4);
+  color: var(--amber);
+  font-size: 0.8125rem;
+  font-weight: var(--wt-heading);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cta__content h2 {
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  line-height: 1.08;
+  text-wrap: pretty;
 }
 
 .cta__lead {
   margin: var(--space-5) 0 0;
-  font-size: var(--text-lede);
-  line-height: 1.5;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.6;
   color: var(--fg-muted);
+}
+
+.cta__assessment {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
 }
 
 .cta__k {
-  margin: var(--space-7) 0 var(--space-3);
-  font-size: var(--text-small);
+  margin: 0 0 var(--space-5);
   font-weight: var(--wt-strong);
-  color: var(--fg-muted);
 }
 
 .cta__list {
-  columns: 2;
-  column-gap: var(--space-5);
+  display: grid;
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--hairline);
 }
 
 .cta__list li {
-  break-inside: avoid;
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  gap: var(--space-4);
 }
 
-/* Secondary phone link under the submit button */
-.btn-row {
+.cta__list h3 { font-size: 1.25rem; line-height: 1.25; }
+.cta__list p { color: var(--fg-muted); margin: 4px 0 0; }
+.cta__icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cta__list li:last-child .cta__icon { fill: var(--amber); stroke: none; }
+
+.cta .formcard {
+  --fg: var(--navy);
+  --fg-muted: var(--navy-muted);
+  --ring-inner: var(--navy);
+  color: var(--navy);
+  border: 0;
+  padding: clamp(16px, 3vw, 40px);
+  min-width: 0;
+}
+
+.cta .formcard h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+.cta .pitch { font-size: 1rem; }
+.cta .field, .cta .select { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.cta :is(input, select) { min-width: 0; min-height: 50px; background-color: var(--white); }
+.cta :is(input, select):focus-visible { outline: 2px solid var(--navy); box-shadow: none; }
+.cta .btn--full { min-height: 52px; padding-inline: 12px; font: var(--wt-heading) 1.125rem/1.25 var(--font-heading); }
+.cta .btn--primary:active:not(:disabled) { background: var(--amber); border-color: var(--navy); }
+.cta .btn-row { display: flex; justify-content: center; margin-top: var(--space-2); }
+.cta .reassure {
   display: flex;
   justify-content: center;
-  margin-top: var(--space-2);
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  max-width: none;
+}
+.cta .reassure .cta__icon { width: 20px; height: 20px; stroke: var(--navy); }
+#final-form { scroll-margin-top: 1rem; }
+.wa.over-blueprint:not(:focus) { visibility: hidden; }
+
+/* Both forms keep an initially empty live region in the accessibility tree. */
+.formcard .msg:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+  padding: 0;
+}
+.formcard .msg { overflow-wrap: anywhere; }
+.formcard .msg--sending {
+  background: var(--paper);
+  border-left: 3px solid var(--amber);
+}
+/* Reserve the same space for pending and completed requests. Narrow panels
+   need more lines for the confirmation. Long names can expand the message. */
+.formcard .msg:not(:empty) { min-height: 6.25em; }
+@container (max-width: 29rem) {
+  .formcard .msg:not(:empty) { min-height: 8em; }
+}
+@container (max-width: 21rem) {
+  .formcard .msg:not(:empty) { min-height: 9.5em; }
+}
+@container (max-width: 17rem) {
+  .formcard .msg:not(:empty) { min-height: 12.5em; }
+}
+.formcard:has(input[aria-invalid]) .msg--err, .formcard noscript .msg:not(:empty) { min-height: 0; }
+.formcard input[aria-invalid="true"] { border-color: var(--error); }
+.formcard noscript .msg { margin: 0 0 var(--space-4); }
+
+@media (max-width: 25rem) {
+  .cta :is(input, select) { padding-inline: 8px; }
+  .cta .select select { padding-right: 24px; }
+  .cta .select::after { right: 10px; }
+  .cta .btn--full { padding-inline: 6px; font-size: 1rem; }
 }
 
-@media (min-width: 56.25rem) {
-  .cta__grid > * {
-    grid-row: 1;
+@media (min-width: 60rem) {
+  .cta__grid {
+    max-width: none;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(40px, 6vw, 96px);
   }
+  .cta__content { align-self: end; }
+  .cta .formcard { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  .cta__assessment { grid-area: 2 / 1; align-self: start; }
 }
 
 /* --------------------------------------------------------------------------
