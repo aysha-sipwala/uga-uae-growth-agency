@@ -1,8 +1,18 @@
 # Handoff: UAE Growth Agency website
 
-**Branding update, 2026-12-22.** Branch `brand-assets` from local master `a80787a`, including the approved final close and footer. At branch creation origin/master tracked `87f1eff`, eight commits behind local master. Owner handles merges, pushes and branch deletion. Existing approvals including scroll overlap and 320px footer wrapping stand.
+## Current status | Production readiness | 2026-12-22
 
-Owner approved the overall branding at `7327c53`. Refined sizing on `brand-assets` awaits final visual review. In public/assets/brand/ keep logo-dark.png and logo-light.png (2172 x 724) and favicon.png (1254 square) unchanged. Serve transparent PNG copies made with Pillow Lanczos, keeping full artwork and aspect ratios. Use logo-dark-600.png on white in the sticky nav and logo-light-600.png on navy in the footer. Both reserve 600 x 200, link to #top with accessible name "UAE Growth Agency home" and empty image alt to avoid repetition. Header loads eagerly at up to 198 x 66 (previously 180 x 60) in the same 72px bar. At 440px and narrower use an 8px gap and compact CTA padding with unchanged typography and 44px targets. At 383px and below offset the logo by 6px to account for the transparent edge. At widths 390, 360 and 320 the header logo measured 173.8, 160.3 and 120.3px wide respectively. Footer stays lazy at 15rem (240 x 80px, previously 200 x 66.7). Visible logo widths already span about 93% and 91% of the PNGs, so both remain intact. Use favicon-16.png, favicon-32.png and favicon-48.png as sized image/png icons and favicon-180.png for Apple touch. The old public/assets/uga-logo.png is unused. Keep it until removal is approved.
+**Final visual approval and design freeze [owner].** The owner officially approved the entire website at `17a32c4`. This covers the navigation, Sections 01 through 15 including 04b, all redesigns, footer, floating controls and responsive layouts. It includes the final bilingual header and footer logos, sizing, spacing, favicon artwork and Apple touch variant. No visual review remains open. Do not redesign or change any approved visual detail without explicit owner approval. Preserve the documented exceptions and accepted behaviours, including the Section 15 and footer scroll overlaps and 320px wrap.
+
+**Next phase.** Visual redesign is complete. Work now focuses on production readiness. Use the latest verified master for each separately authorised implementation branch. See section 3 for Git evidence, section 4 for working rules, section 7 for priorities and audit history, and section 10 for the seven placeholders and confirmations. Visual approval does not establish live deployment, working lead delivery or launch clearance.
+
+The pending refinement review in `project_spec.md` predates this approval and is superseded. That file and `PLACEHOLDERS.md` were left unchanged in this documentation-only update.
+
+### Approved branding and earlier verification
+
+**Branding history, 2026-12-22.** Branch `brand-assets` from local master `a80787a`, including the approved final close and footer. At branch creation origin/master tracked `87f1eff`, eight commits behind local master. Owner handles merges, pushes and branch deletion. Existing approvals including scroll overlap and 320px footer wrapping stand.
+
+Owner approved the overall branding at `7327c53`. The owner approved the final refinements at `17a32c4`. In public/assets/brand/ keep logo-dark.png and logo-light.png (2172 x 724) and favicon.png (1254 square) unchanged. Serve transparent PNG copies made with Pillow Lanczos, keeping full artwork and aspect ratios. Use logo-dark-600.png on white in the sticky nav and logo-light-600.png on navy in the footer. Both reserve 600 x 200, link to #top with accessible name "UAE Growth Agency home" and empty image alt to avoid repetition. Header loads eagerly at up to 198 x 66 (previously 180 x 60) in the same 72px bar. At 440px and narrower use an 8px gap and compact CTA padding with unchanged typography and 44px targets. At 383px and below offset the logo by 6px to account for the transparent edge. At widths 390, 360 and 320 the header logo measured 173.8, 160.3 and 120.3px wide respectively. Footer stays lazy at 15rem (240 x 80px, previously 200 x 66.7). Visible logo widths already span about 93% and 91% of the PNGs, so both remain intact. Use favicon-16.png, favicon-32.png and favicon-48.png as sized image/png icons and favicon-180.png for Apple touch. The old public/assets/uga-logo.png is unused. Keep it until removal is approved.
 
 Favicon refinement. The visible mark spans about 837 x 843 of 1254 square pixels at alpha >= 8. Centred Lanczos sampling boxes from original favicon.png are (169,161,1089,1081) for browser PNGs and (119,111,1139,1131) for Apple, excluding only alpha 0 or 1 out of 255. Approximate coverage by height before raster rounding went from 67% to 92% and 83% respectively. Extra Apple margin protects the corners. Four files total 29,218 bytes, previously 21,796. See tests/.out/brand/favicon-comparison.png for native sizes.
 
@@ -187,6 +197,20 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 
 ## 3. Repository baseline
 
+**Verified before this documentation commit, 2026-12-22 [git].** Clean working tree on `master`. HEAD, local master, origin/master and live GitHub master matched `17a32c4014f7d286e81de159a8c646afd0ee87e6` (zero ahead and behind). This is the approved website baseline. GitHub HEAD points to master. Verified via status, branch listings, commit history, revision counts and `git ls-remote --symref origin HEAD "refs/heads/*"`.
+
+All ten commits after `87f1eff` are integrated into master and pushed to GitHub. The history is linear. No pending feature merge. Only master exists locally and on GitHub. The former local branches below are gone. Their absence remotely does not establish whether they were ever published.
+
+| Former branch | Included tip | Work in master |
+|---|---|---|
+| `docs/section9-mismatch-fixes` | `0398366` | Documentation corrections |
+| `final-close` | `a80787a` | Section 15 and footer, tests, refinements and approvals |
+| `brand-assets` | `17a32c4` | Approved logos and icons from `7327c53` plus final sizing and favicon coverage |
+
+This HANDOFF-only commit will advance local master beyond that snapshot until the owner pushes. Recheck current refs before work. Production hosting remains unverified.
+
+### Previous Git snapshots
+
 **Historical baseline, checked with git on 2026-12-22 [git]:** HEAD, master and origin/master are all `87f1eff5c524bc98bd8e0476100bb43821b0454f`. The working tree was clean and no stashes existed. `master` is the only local branch and the only ref on origin. History is linear from `2ecb0dd` through `620ebd2`, `eb756c7`, `0127c4e`, `5abfc61`, `f092973`, `8d019bc` to `87f1eff`. Recheck before starting work. A push does not verify a Render deployment.
 
 The notes below this paragraph, down to "Branches that no longer exist", are dated snapshots and are historical.
@@ -331,7 +355,7 @@ Contrast rules [spec]: never amber text on white, paper or alabaster; amber fill
 | 03 card | Uppercase tracked kicker and panel label, 2 x 2 identical cards, hover lift (fine pointer only), `--amber-text`, soft card shadows |
 | 03 ledger | Icons in amber circles, 01 to 06 numbers, navy hover block, 24px radius, `--on-navy-soft` |
 | 04 and 04b | Uppercase kicker labels, identical node boxes, navy as a third dark surface with a 48px light strip before section 05, `--navy-raised` |
-| 05 | Navy section (approved from the start, client confirmation pending), numbered cards, 24px radius (16px under 48rem) |
+| 05 | Navy section (owner approved and frozen), numbered cards, 24px radius (16px under 48rem) |
 | 06 | Navy open card, 3px amber glow on the open drawing's points, six wireframe illustrations, six equal cards, uppercase kicker, 16px radius, hover layout shift accepted |
 | 07 | Cards instead of rows, navy selected selector, identical card grid with amber hover border, two-colour icons in a grey box (including a spark on SEO & AI search), 10px radius |
 | 08 | Uppercase for the kicker and the panel's first line (tracked 0.08em), navy panel, decorative numbers 01 to 06, tighter section padding, 15px descriptions, a second skyline, rounded panel and icon boxes, more than two or three amber things on screen |
@@ -368,7 +392,20 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 
 ## 7. Open items
 
-### Design approval and freeze [owner, 2026-12-21]
+### Production readiness in priority order
+
+These recommendations preserve the detailed findings below. They do not authorise implementation. No new browser audit or deployment was performed for the freeze.
+
+1. **High | Lead capture and customer contact.** Obtain and test the UAE phone in both placements and the WhatsApp destination. Confirm the one-business-day commitment, Web3Forms ownership, live-domain restriction, monitored recipient, routing and spam handling. With permission test both forms on the intended domain and confirm receipt with the recipient. Mock success alone cannot close this.
+2. **High | Keyboard navigation.** Resolve mobile menu focus leaving the open dropdown and becoming obscured. Recheck Tab, Shift+Tab, Escape, focus visibility and sticky clearance. Distinguish this defect from the known kb2 BODY flag.
+3. **High | Hosting.** Confirm live domain, Render service, master revision, public-only publish root, HTTPS, response headers, compression and caching. Check live image and favicon requests. Verify the actual deployment independently of GitHub.
+4. **Medium | Content and metadata.** Secure three case destinations or owner decisions on the links. Supply canonical and Open Graph URLs and the 1200 x 630 share image. See section 10.
+5. **Medium | Accessibility and release QA.** Review service tab names and CTA clearance, decorative number contrast and Section 08 WhatsApp collisions. Retain accepted exceptions. Test real phones, changing browser heights, orientation, Safari, Firefox, screen readers and voice control. Recheck diagnostic focus and intermittent timing. Run regression, overflow, CLS and production performance checks before launch.
+6. **Low | Follow-up.** Recheck developer labels after branding, harness timing and false passes, CSS and documentation discrepancies, photo provenance, Arabic requirements and measured performance opportunities. Keep the issue details below until independently verified.
+
+**Already resolved in master.** H2 and M1 to M3 at `87f1eff` cover GET exposure, contact validation, submission handling and URL minimisation. M6 at `eb756c7` addresses diagnostic focus. Preserve regression coverage. The logo and favicon placeholders are closed. The following dated measurements remain historical evidence.
+
+### Design approval and freeze [owner, final 2026-12-22]
 
 Preserve the current visuals, including the section 08 numbers, colours, radii, icons, skyline, breakpoints and spacing, the 16px leads in 05, 09, 11 and 13, and the compact 14px/12px selector gap in 07. Earlier pending visual choices in the spec and history are superseded. Obtain explicit direction before changing the design. Technical recommendations below are findings only. Client confirmations remain separate.
 
@@ -397,7 +434,7 @@ Historical audit of 2026-12-21: no critical application defect was confirmed and
 
 **Low**
 
-- Retain the accepted ledger fit limitation. Branding addressed below. Track the hero source URL and Arabic-language requirements below.
+- Retain the accepted ledger fit limitation. Branding resolved at `17a32c4`. Track the hero source URL and Arabic-language requirements below.
 - Developer labels overflow at 149 sampled widths. Review test timing, zero-assertion reports and exit codes that can hide failures. See sections 8 and 9.
 - Reconcile stale spec and CSS comments in a separate documentation task. Check production caching and compression before considering CSS or JavaScript minification. Lighthouse estimated 56 KiB of initially unused CSS and 360ms of mobile render blocking locally. Later sections and interaction states may need those rules.
 
@@ -453,7 +490,7 @@ Found while checking the documents against master `87f1eff`. The documentation c
 ### Waiting for the client (launch inputs, visual design frozen)
 
 - Everything in section 10.
-- Confirm navy on section 05 and the footer.
+- Navy on Section 05 and the footer is visually approved. Earlier notes requested separate client confirmation. No separate client record was verified.
 - Will there be an Arabic version? It needs a different font pairing.
 - The Unsplash page URL of the hero photo (licence: Unsplash; the spec still says "to be added").
 - Confirm the Web3Forms account and restrict the key to the live domain.
@@ -707,7 +744,7 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 10. Placeholders
 
-[code: line numbers re-checked against `brand-assets` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
+[code: line numbers re-checked against the branding implementation now on master at `17a32c4` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
