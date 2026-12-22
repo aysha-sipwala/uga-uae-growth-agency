@@ -728,7 +728,7 @@ select:focus-visible {
 .nav .logo {
   flex-shrink: 1;
   min-width: 0;
-  width: 180px;
+  width: 198px;
 }
 
 .logo__img {
@@ -824,27 +824,27 @@ select:focus-visible {
   transform: rotate(-45deg);
 }
 
-/* Very small phones (320px class): tighten the bar so logo, CTA and menu button fit */
-@media (max-width: 23.9375rem) {
+/* Let the bilingual mark use available space without shrinking either control. */
+@media (max-width: 27.5rem) {
   .nav__in {
     gap: var(--space-2);
   }
 
   .nav__cta {
-    padding-inline: 0.75em;
-    font-size: 0.875rem;
-    font-weight: var(--wt-strong);
+    padding-inline: 0.65em;
   }
 }
 
-/* Leave the logo the remaining space beside the CTA and toggle. */
-@media (max-width: 21.25rem) {
-  .nav__in {
-    gap: var(--space-2);
+@media (max-width: 23.9375rem) {
+  /* Align the visible mark with the gutter, discounting its transparent edge. */
+  .nav .logo {
+    margin-inline-start: -6px;
   }
 
   .nav__cta {
-    padding-inline: 0.6em;
+    padding-inline: 0.55em;
+    font-size: 0.875rem;
+    font-weight: var(--wt-strong);
   }
 }
 
@@ -4733,7 +4733,7 @@ select:focus-visible {
 }
 
 .footer .logo__img {
-  width: 12.5rem;
+  width: 15rem;
   height: auto;
 }
 

@@ -20,7 +20,7 @@ try {
       for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.shifts += entry.value;
     }).observe({ type: 'layout-shift', buffered: true });
   });
-  for (const width of [1920, 1440, 1280, 1279, 1120, 1119, 1024, 768, 390, 384, 383, 360, 341, 340, 320]) {
+  for (const width of [1920, 1440, 1280, 1279, 1120, 1119, 1024, 768, 441, 440, 437, 390, 384, 383, 360, 341, 340, 320]) {
     await page.setViewport({ width, height: width < 768 ? 844 : 900 });
     await page.goto(BASE, { waitUntil: 'networkidle2' });
     await page.evaluate(() => document.fonts.ready);
@@ -66,9 +66,9 @@ try {
       return {
         width: a.width, shifts: window.shifts,
         ok: document.documentElement.scrollWidth <= innerWidth && nav.top === 0 && nav.height === 73 &&
-          Math.abs(a.top + a.height / 2 - 36) < 1 && a.width >= 100 && a.height <= 72 &&
-          controls.every(r => r.left > a.right && r.right <= innerWidth && r.height >= 44) &&
-          b.width === 200 && b.left >= 0 && b.right <= innerWidth && b.bottom <= innerHeight &&
+          Math.abs(a.top + a.height / 2 - 36) < 1 && a.width >= (innerWidth >= 437 ? 198 : 120) && a.left >= 4 && a.height <= 66 &&
+          controls.every(r => r.left >= a.right + 7.99 && r.right <= innerWidth && r.height >= 44) &&
+          b.width === 240 && b.left >= 0 && b.right <= innerWidth && b.bottom <= innerHeight &&
           dark.src.endsWith('/logo-dark-600.png') && light.src.endsWith('/logo-light-600.png') &&
           [dark, light].every(img => img.naturalWidth === 600 && img.naturalHeight === 200 &&
             img.closest('a').getAttribute('aria-label') === 'UAE Growth Agency home' &&
