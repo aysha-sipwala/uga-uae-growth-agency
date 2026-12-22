@@ -818,3 +818,108 @@ function wireForm(formId, msgId, needsContact) {
 wireForm('hero-form', 'hero-msg', false);
 wireForm('final-form', 'final-msg', true);
 
+
+// Section 13. The ordered list is complete without this decorative enhancement.
+(function () {
+  var list = document.querySelector('#process .steps');
+  if (!list || !window.IntersectionObserver) return;
+  var steps = Array.from(list.children);
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'process__line');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  list.before(svg);
+
+  function shape(tag) {
+    var el = document.createElementNS(svg.namespaceURI, tag);
+    svg.appendChild(el);
+    return el;
+  }
+  var links = steps.slice(1).map(function () {
+    var line = shape('line');
+    line.setAttribute('pathLength', '1');
+    return line;
+  });
+  var nodes = steps.map(function () {
+    var dot = shape('circle');
+    dot.setAttribute('r', '5');
+    return dot;
+  });
+
+  function draw() {
+    var vertical = steps[0].offsetLeft === steps[1].offsetLeft;
+    // Two rows read across independently. Avoid a misleading diagonal return.
+    var twoRows = !vertical && steps[0].offsetLeft === steps[3].offsetLeft;
+    svg.style.display = twoRows ? 'none' : '';
+    if (twoRows) return;
+    var points = steps.map(function (step) {
+      var num = step.firstElementChild;
+      return vertical
+        ? [step.offsetLeft - 18, step.offsetTop + step.clientTop + num.offsetTop + num.offsetHeight / 2]
+        : [step.offsetLeft + step.offsetWidth / 2, step.offsetTop - 28];
+    });
+    points.forEach(function (point, i) {
+      nodes[i].setAttribute('cx', point[0]);
+      nodes[i].setAttribute('cy', point[1]);
+      if (!i) return;
+      var line = links[i - 1];
+      line.setAttribute('x1', points[i - 1][0]);
+      line.setAttribute('y1', points[i - 1][1]);
+      line.setAttribute('x2', point[0]);
+      line.setAttribute('y2', point[1]);
+    });
+  }
+  draw();
+  if (window.ResizeObserver) {
+    var layout = new ResizeObserver(draw);
+    layout.observe(list.parentElement);
+    steps.forEach(function (step) { layout.observe(step); });
+  } else {
+    window.addEventListener('resize', draw);
+  }
+
+  if (list.animate && !calm.matches) {
+    var entrance = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      entrance.disconnect();
+      if (calm.matches) return;
+      steps.forEach(function (step, i) {
+        step.animate([{ opacity: 0, transform: 'translateY(12px)' },
+                      { opacity: 1, transform: 'translateY(0)' }],
+                     { duration: 540, delay: i * 120, easing: 'ease-out', fill: 'backwards' });
+      });
+      if (svg.style.display === 'none') return;
+      links.forEach(function (line, i) {
+        line.animate([{ strokeDasharray: '1 1', strokeDashoffset: '1' },
+                      { strokeDasharray: '1 1', strokeDashoffset: '0' }],
+                     { duration: 260, delay: 160 + i * 260, fill: 'backwards' });
+      });
+      nodes.forEach(function (node, i) {
+        node.animate([{ opacity: 0 }, { opacity: 1 }],
+                     { duration: 160, delay: 100 + i * 260, fill: 'backwards' });
+      });
+    });
+    entrance.observe(list);
+    calm.addEventListener('change', function () {
+      if (calm.matches) list.parentElement.getAnimations({ subtree: true }).forEach(function (a) { a.finish(); });
+    });
+  }
+
+  // Yield only when the fixed control crosses the process content. Keep keyboard focus visible.
+  var wa = document.getElementById('whatsapp-btn');
+  if (!wa) return;
+  var overlap;
+  function watchButton() {
+    if (overlap) overlap.disconnect();
+    var r = wa.getBoundingClientRect();
+    var margins = [-r.top, r.right - innerWidth, r.bottom - innerHeight, -r.left];
+    overlap = new IntersectionObserver(function (entries) {
+      wa.classList.toggle('over-process', entries[0].isIntersecting);
+    }, { rootMargin: margins.map(function (n) { return Math.ceil(n) + 'px'; }).join(' ') });
+    overlap.observe(list.parentElement);
+  }
+  watchButton();
+  window.addEventListener('resize', watchButton);
+  if (window.ResizeObserver) new ResizeObserver(watchButton).observe(wa);
+})();

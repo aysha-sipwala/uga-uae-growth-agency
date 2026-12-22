@@ -11,14 +11,15 @@ window.addEventListener('load', async function () {
   var steps = $$('#process .step');
   ok('process: 6 steps in an <ol>, numbers 01..06', steps.length === 6 && $('#process ol.steps') && steps.map(function (s) { return s.querySelector('.step__num').textContent; }).join() === '01,02,03,04,05,06');
   ok('process: titles in sentence case', steps.map(function (s) { return s.querySelector('h3').textContent; }).join('|') === 'Understand the business|Find the growth constraint|Build the roadmap|Execute as one team|Measure commercial progress|Keep improving');
-  var tops = steps.map(function (s) { return Math.round(s.getBoundingClientRect().top); });
-  if (wide) ok('process: desktop = all six on one horizontal line', new Set(tops).size === 1, tops.join());
+  var tops = steps.map(function (s) { return s.offsetTop; });
+  if (wide) ok('process: ascending desktop steps share a baseline', steps.every(function (s, i) {
+    return (!i || tops[i] < tops[i-1]) && Math.abs(tops[i] + s.offsetHeight - tops[0] - steps[0].offsetHeight) <= 1;
+  }), tops.join());
   else if (tablet) ok('process: tablet = 3 + 3', new Set(tops).size === 2 && tops[0] === tops[2] && tops[3] === tops[5], tops.join());
   else ok('process: mobile = stacked vertically', tops.every(function (t, i) { return i === 0 || t > tops[i - 1]; }), tops.join());
-  var mk = cs(steps[0], 'backgroundColor', '::before');
-  ok('process: amber marker on the first step only', mk === 'rgb(252, 163, 17)' && cs(steps[1], 'content', '::before') === 'none', mk);
-  ok('process: line is a 1px hairline-strong', cs(steps[0], 'borderTopWidth') === '1px' && cs(steps[0], 'borderTopStyle') === 'solid');
-  ok('process: no cards (no radius, no bg, no shadow)', steps.every(function (s) { return cs(s, 'borderTopLeftRadius') === '0px' && cs(s, 'backgroundColor') === 'rgba(0, 0, 0, 0)' && cs(s, 'boxShadow') === 'none'; }));
+  ok('process: six amber top edges', steps.every(function (s) { return cs(s, 'borderTopColor') === 'rgb(252, 163, 17)' && cs(s, 'borderTopWidth') === '3px'; }));
+  ok('process: navy final stage', cs(steps[5], 'backgroundColor') === 'rgb(20, 33, 61)');
+  ok('process: no shadows or extra tab stops', steps.every(function (s) { return cs(s, 'boxShadow') === 'none' && s.tabIndex === -1; }));
 
   // ---- 14 cta ----
   var cta = $('section.cta'), fc = cta.querySelector('.formcard'), ct = cta.querySelector('.cta__content');
@@ -90,7 +91,7 @@ window.addEventListener('load', async function () {
     ok('mobile: with the final form on screen, html.in-form is set', document.documentElement.classList.contains('in-form'));
     ok('mobile: ...and the bar and the WhatsApp button are hidden (visibility:hidden, so not focusable either)', cs(bar, 'visibility') === 'hidden' && cs(wa, 'visibility') === 'hidden', cs(bar, 'visibility') + '/' + cs(wa, 'visibility'));
     $('#process').scrollIntoView({ block: 'start', behavior: 'instant' }); await wait(700);
-    ok('mobile: with no form on screen (process section) the bar and button are visible again', !document.documentElement.classList.contains('in-form') && cs(bar, 'visibility') === 'visible' && cs(wa, 'visibility') === 'visible', document.documentElement.className);
+    ok('mobile: bar returns while WhatsApp yields to the process list', !document.documentElement.classList.contains('in-form') && cs(bar, 'visibility') === 'visible' && wa.classList.contains('over-process') && !vis(wa), document.documentElement.className);
     $('#blueprint-form').scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(700);
     ok('mobile: hero form on screen also hides them', document.documentElement.classList.contains('in-form') && cs(bar, 'visibility') === 'hidden');
   } else {

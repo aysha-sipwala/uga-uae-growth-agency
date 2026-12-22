@@ -2,7 +2,7 @@
 
 Written 2026-12-21 for a coding agent that has not seen this project. "The owner" means the person who gives you tasks.
 
-**Current feature, 2026-12-22 [owner, git].** `industries-showcase` started from local master `0127c4e`. Section 12 only is open for visual review. The owner supplied the photos and approved the canvas and motion. The segmented navigation follows review of the first showcase commit 5abfc61 and the subsequent text-only strip. Final visual approval and freeze are pending. Keep the original seven untracked JPGs locally. Stage only the 14 production WebPs in the industry image folder.
+**Current feature, 2026-12-22 [owner, git].** Section 13 is on `growth-staircase`, branched from a clean master at `f092973`. GitHub master and origin/master matched it before branching. Process awaits final visual review. Do not mark it approved or frozen. The owner identifies the cinematic Industries showcase as approved. Both Industries commits are in master. All 14 WebPs are present. The local JPGs were absent at the start of this task. If restored, keep them untracked.
 
 **Current state, 2026-12-21 [owner, git].** Master includes the Section 09 ecosystem (`620ebd2`) and Section 10 growth diagnostic (`eb756c7`). The owner visually approved both sections. The design freeze applies to both. The remaining technical findings, client inputs and production checks in sections 7 and 10 stay open.
 
@@ -141,8 +141,8 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 09 | Why UAE Growth Agency | `why-us` | Three inputs, circular hub, three outcomes and closing statement. Section 02 alone carries the five statistics. | `620ebd2` |
 | 10 | Growth diagnostic | `picker` | Ten numbered challenges and a live recommendation panel | `eb756c7` |
 | 11 | Selected work | `cases` | One large and two small cases | `eff47f8` (heading) |
-| 12 | Industries | `industries` | User-controlled photographic showcase with seven-item index, visual review pending | `industries-showcase` |
-| 13 | Process | `process` | Six steps on a hairline | `eff47f8` (heading) |
+| 12 | Industries | `industries` | User-controlled photographic showcase with segmented index, approved | `f092973` |
+| 13 | Process | `process` | Six ascending stages, visual review pending | `growth-staircase` |
 | 14 | CTA with final form | see `index.html` | `#final-form` inside `#blueprint-form` | Ticket 6 |
 | 15 | Final close | see `index.html` | The only centred section | Ticket 6 |
 | | Footer, WhatsApp button, mobile bar | | Navy footer | Ticket 6 and 7 |
@@ -159,6 +159,8 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 - The note that keeps the intro layouts of 08 and 09 unchanged until a polish pass: superseded by the heading stack.
 
 ## 3. Repository baseline
+
+2026-12-22. Current master is `f092973`, including the seven-photo Industries showcase and its segmented navigation. The earlier baseline notes below are historical.
 
 [owner] The owner merged `growth-diagnostic` into `master`, pushed master to GitHub and deleted the local feature branch.
 
@@ -433,6 +435,7 @@ bash tests/run17a.sh
 
 # Not in the runner: run these too
 node tests/tools/diff_test.mjs       # section 08
+node tests/tools/staircase_test.mjs # Process geometry, copy, motion, hover and touch
 node tests/tools/industries_test.mjs # Section 12 navigation, gestures, responsive photos and fallback
 node tests/tools/diagnostic_test.mjs # section 10 mappings, focus, CTA, touch and reduced motion
 node tests/tools/ecosystem_test.mjs  # section 09 geometry, motion and controls
@@ -470,7 +473,19 @@ git archive master public | tar -x -C /path/to/new/empty/folder
 
 Environment variables: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`.
 
-### Section 12 industry showcase, awaiting visual review
+### Section 13 growth staircase, awaiting visual review
+
+The existing #process anchor, heading stack, ordered list, h3 headings and descriptions are intact. No HTML changes. The Section 13 block in styles.css uses a six-column grid from 75rem. Its natural row height includes the biggest sum of content height and top margin. At 1200px the text block alone reached 272px with 16px Open Sans and 24px line spacing. Each rise equals one such line. At 1440px the rendered stages measured about 210px wide and 329 to 449px high. From 48rem to below 75rem use two rows of three with no misleading return line. Narrower screens use a vertical progression with natural heights.
+
+The closing main.js function builds a decorative SVG from layout offsets. ResizeObserver updates the connector on reflow. Mobile node positions include the 3px top border. IntersectionObserver triggers one reveal, with 540ms per step and a 120ms stagger. Five 260ms strokes begin at 160ms. Node fades complete at 1560ms. Reduced motion and missing JS leave readable static steps. Fine-pointer hover takes 240ms. The floating link yields over Process content while unfocused. No new controls, network requests or dependencies.
+
+Local Chrome checks on 2026-12-22. Run tests/tools/staircase_test.mjs with the local site server. All 14 widths from 320 through 1920 passed with fonts available, fonts blocked and JavaScript disabled. Verified no clipped text, stage order, baseline, line and node positions, one-time timing, touch, reduced motion, hover and contrast (minimum 5.47:1 at rest). Both 561-width overflow sweeps passed. Full scroll CLS was 0.0000 on master and branch across three runs at each of 390, 768, 1024, 1440 and 2560px. The real-time two-form t6app passed 39/39 desktop, 39/39 tablet and 48/48 phone. The active tests now check rising tops with aligned bottoms, amber edges, navy final step and WhatsApp clearance. Heading stack 120/120. Icons 39/39, both sprites match. Ecosystem and Industries passed. Preview files in tests/.out/stair include six width-named PNGs and reveal.webm (49 sampled browser animation frames). No physical device, screen reader or deployed-site verification.
+
+Lighthouse on local master f092973 and final branch, 2026-12-22. Both desktop runs scored 100 performance with LCP 0.72s. Three-run mobile performance medians were 97 and 94 (LCP 1.97s each, TBT 148 vs 237ms). Alternating master and branch reversed the direction at 95 and 98 (LCP 2.26 vs 2.01s, TBT 183 vs 5ms). Local variation prevents attributing a change to the staircase. Accessibility stayed 97 with the Section 07 tab names and Section 08 contrast findings. Best practices and SEO stayed 100.
+
+Outstanding Section 10 observation, reproduced on both master and branch. The original diagnostic_test.mjs sometimes times out on the 3.5s focus check. An in-memory repeat allowing 1.25s for each page load passed all 100 keyboard mappings on both versions. After that width sequence, at 360x844 choice 2, the visible WhatsApp button began at y=708 and the diagnostic wrapper ended at y=734.53, still overlapping after another 500ms. No text obstruction was established. Isolated touch checks passed at 360, 768 and 1024px on both builds. Investigate viewport changes separately. No edits made to Section 10 or its tests.
+
+### Section 12 industry showcase, approved on master
 
 Seven static articles hold the headings and comma-separated service copy extracted from master. JS enhances the region with seven roving text buttons, live status and horizontal pointer gestures. The #industries anchor stays unchanged. First photo requested within 400px of the stage. Decode before a 700ms fade and 1.04 to 1 scale. Latest request wins. On failure navy and the full text remain. No automatic changes. Position settings are in main.js and in CSS for the two locally filtered images. The controls and index remain stable because all slides share a grid cell.
 
