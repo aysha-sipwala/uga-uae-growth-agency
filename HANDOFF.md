@@ -2,7 +2,7 @@
 
 Written 2026-12-21 for a coding agent that has not seen this project. Status lines corrected 2026-12-22 against master `87f1eff`; sections dated 2026-12-21 are historical snapshots. "The owner" means the person who gives you tasks.
 
-**Current state, 2026-12-22 [owner, git].** Master and origin/master are both at `87f1eff`; master is the only branch, locally and on origin. Section 14 (Growth Blueprint) was approved by the owner on 2026-12-22 and is in master as `87f1eff`, together with the targeted shared form fixes H2 and M1 to M3. Nothing is pending visual review. The approved staircase, Industries, diagnostic and ecosystem sections are also in master. Preserve all approved designs. The owner also approved keeping the 6px backdrop blur on the hero supporting-line panel (2026-12-22).
+**Current state, 2026-12-22 [owner, git].** Master and origin/master are both at `87f1eff`; master is the only branch, locally and on origin. Section 14 (Growth Blueprint) was approved by the owner on 2026-12-22 and is in master as `87f1eff`, together with the targeted shared form fixes H2 and M1 to M3. Nothing is pending visual review. The approved staircase, Industries, diagnostic and ecosystem sections are also in master. Preserve all approved designs. The owner also approved keeping the 6px backdrop blur on the hero supporting-line panel (2026-12-22). **Section 15 and the footer were redesigned on branch `final-close` (commits `9155132` code and `c76b55b` tests, local only, not merged or pushed) and are built, pending the owner's visual review.**
 
 **Earlier state, 2026-12-21 [owner, git] (superseded by the paragraph above).** Master included the Section 09 ecosystem (`620ebd2`) and Section 10 growth diagnostic (`eb756c7`). The owner visually approved both sections. The design freeze applies to both. The remaining technical findings, client inputs and production checks in sections 7 and 10 stay open.
 
@@ -159,8 +159,8 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 12 | Industries | `industries` | User-controlled photographic showcase with segmented index, approved | `f092973` |
 | 13 | Process | `process` | Approved growth staircase | `8d019bc` |
 | 14 | Growth Blueprint | `#final-form` (on the form; the section has no id) | Navy split, white panel and three groups, approved 2026-12-22 | `87f1eff` |
-| 15 | Final close | see `index.html` | The only centred section | Ticket 6 |
-| | Footer, WhatsApp button, mobile bar | | Navy footer | Ticket 6 and 7 |
+| 15 | Final close | none on the section (see `index.html`) | Two columns: text left on paper, navy card right. Built, pending visual review | `9155132` on `final-close` |
+| | Footer, WhatsApp button, mobile bar | | Navy footer: logo left, two lines of text right, copyright under a hairline. Footer redesign built, pending visual review | Ticket 6 and 7; footer `9155132` |
 
 ### Notes of the previous agent that are out of date
 
@@ -325,6 +325,7 @@ Contrast rules [spec]: never amber text on white, paper or alabaster; amber fill
 | 08 | Uppercase for the kicker and the panel's first line (tracked 0.08em), navy panel, decorative numbers 01 to 06, tighter section padding, 15px descriptions, a second skyline, rounded panel and icon boxes, more than two or three amber things on screen |
 | 05, 07, 09, 11, 13 | Lead directly under the heading, flush left, in place of the asymmetric split |
 | 09, phone links, WhatsApp | Icons allowed despite the original "no icons" rule |
+| 15 | Two columns instead of the only centred section; navy card with a list and a button; "Grow." in `--amber-text` on paper; faint decorative diagonal lines in the card (built 2026-12-22, pending visual review) |
 | 14 | A further navy surface with a split layout and white panel; uppercase tracked kicker in `--amber` on navy; amber icons; a one-time 480ms reveal (approved 2026-12-22) |
 
 The section 06 navy open card and the section 08 panel are further exceptions to the "navy in two places" rule [spec].
@@ -350,6 +351,7 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 - Section 07: the three capabilities shown first (SEO & AI search: Technical SEO, Local SEO, AI search visibility; CRO: Website analysis, Forms optimization, Continuous A/B testing; AI & automation: AI assistants, Customer automation, Workflow automation; other cards: the first three in the list); "Show fewer" on open cards; icon on top at 720px high or less, with scrolling to the button accepted; the button cut off at 1024 x 768 accepted; the other items recorded as approved in spec row 07.
 - Section 08: six factors (no "Rapid business growth"), no closing block, exact copy as in spec row 08.
 - Heading stack on sections 05, 07, 09, 11 and 13.
+- Section 15 and the footer are not yet approved: built on `final-close`, pending the owner's visual review.
 - Section 14 as built on master (`87f1eff`), approved 2026-12-22, and the hero panel's 6px backdrop blur, approved to keep on the same date.
 
 ## 7. Open items
@@ -422,7 +424,6 @@ Found while checking the documents against master `87f1eff`. The documentation c
 - `public/css/styles.css:88`: the comment on `--navy-raised` still says it needs approval. It was approved on 2026-12-18.
 - `public/css/styles.css:1100`: a fallback `#0B1220` sits outside `:root` (a color-mix override follows at 1102). Raw `rgba()` values sit outside `:root` at lines 1033, 1065, 1100, 2190 (a local `--art-ink`), 2305 and 2558. The spec rule is no hard-coded colours outside `:root`. These are findings, not approved exceptions.
 - `public/css/styles.css:1287`, `1311` and `2115`: comments use the word "eyebrow". The page test (`tests/dom/t6test.js:108`) checks the document only, so nothing catches it.
-- `public/css/styles.css:4591`: the comment says "serif"; the site uses Urbanist.
 - `public/js/main.js:1-5`: the header comment says the handler keeps the original validation and payload. Validation and `page_url` changed in `87f1eff`.
 - `tests/README.md` (not changed by the documentation commit) does not list `blueprint_forms_test`, `blueprint_layout_test`, `diagnostic_test`, `ecosystem_test`, `industries_test` or `staircase_test`, and lists `cls5.mjs` under the retired hero-consolidate-form branch although it is used generally.
 - `--tint-panel` is defined (`styles.css:97`) and never used.
@@ -525,6 +526,28 @@ Verification on 2026-12-22. The new form suite passed for both forms with mocked
 Active suites passed: t6app 39 desktop, 39 tablet and 48 mobile, ioapp 9 and 7, jsapp 32 at mobile size, t5app 37, heading 120 and icons 39. The ecosystem, Industries and staircase suites passed. The desktop jsapp run produced two mobile menu assertions because that harness expects a narrow viewport. kb2 had 100 passes and the existing BODY focus wrap flag. The Section 10 focus timeout occurred again. An in-memory rerun with extra settling time passed all 100 recommendation mappings and three touch widths on the branch. Master reproduced the 360px overlap. Keep both intermittent findings open.
 
 Local Lighthouse, master vs branch. Initial desktop 100 vs 93 and mobile medians 97 vs 93 under concurrent load. A fresh comparison without concurrent captures gave desktop 100 vs 99 (LCP 0.75 vs 0.74s) and mobile 98 vs 98 (LCP 1.97 vs 2.04s, FCP 1.82 vs 1.97s, TBT 0 vs 5ms). Accessibility 97 on both with the same Section 07 and 08 findings. Best practices and SEO 100. Recheck on production.
+
+### Section 15 and footer, built on `final-close`, pending visual review
+
+Owner brief and mockup, 2026-12-22. Commits `9155132` (markup and CSS) and `c76b55b` (tests), local, from `0398366`. Only `public/index.html` (section 15, the footer's text line) and CSS blocks 23 and 24 changed. No JavaScript, token, sprite symbol, animation or form code changed. The WhatsApp placeholder moved from `index.html:1494` to `1508`; `main.js` lines are unchanged.
+
+What was built: see the section 15 and Footer rows in `project_spec.md`. The card is not a `.formcard`, so the sticky-bar and WhatsApp hiding hooks (`.in-form`, `.over-blueprint`) are unchanged. The check marks reuse the section 10 CSS recipe because the sprite has no check symbol.
+
+Measured on 2026-12-22 in Chrome with a local server [test]:
+- Seven window sizes (320x700, 375x800, 768x1000, 1024x768, 1280x800, 1920x1080, 1920x852): no horizontal overflow, one h1, stacked below 900px with text first, two columns from 1024. The card button is 48px high (64px at 320 where the label wraps to two lines).
+- With the page scrolled to the bottom at each size: no footer text, logo or card button overlaps the WhatsApp button or the mobile bar.
+- Contrast: "Grow." 4.52:1, left kicker 4.52:1 (both `--amber-text` on paper), card kicker 7.90:1, button label 7.90:1, headings 14.65:1 and 15.97:1, intro 5.47:1, footer right text 15.97:1, copyright 8.84:1.
+- Suites: t6app real-time 43/0 at 1440, 43/0 at 783 and 52/0 at 375; t6 virtual time 43/0 at 1440 and 783; icontest 40/0; kb2 101 pass with the one known BODY failure; t14c_ovf 0 groups over 561 widths loaded and with fonts blocked; ioh375 9/0, ioapp 7/0, jsharness 32/0, t5app 37/0, ov5h 0 offenders at six widths.
+- t6h375 in virtual time fails 4 checks (master fails 3): the extra one, "with the final form on screen, html.in-form is set", passes in real time (52/0), so it is the known observer limitation.
+
+Changed test expectations, old to new [code]:
+- `t6test.js`: finale "centered" and "the ONLY centered section" became "left aligned" and "no section is centred"; white background became paper `rgb(245, 245, 245)`; the old desc and the old white-background checks were replaced by the new copy, card, kicker colour and decorative-line checks; footer text colour `rgba(255,255,255,0.72)` became white, with the copyright kept at 72%; location "Dubai & Abu Dhabi, United Arab Emirates" became "Dubai & Abu Dhabi, UAE".
+- `icontest.mjs`: 29 outline icon placements became 30 and 10 icons at 20px became 11 (the button arrow).
+- `t6test.one-card.js` still holds the old finale checks. It belongs to the retired one-form variant and was not changed.
+
+Not as in the mockup, and why: no circle around the check marks (radius rule 0 or 6px, and no new icon); kicker tracking is 0.08em, not the mockup's wider spacing; the button arrow is the sprite icon `i-arrow-up-right`, not the emoji; the mockup's rounded outer frame is a screenshot artefact. Kept although the mockup does not show them, pending the owner's decision: the footer's 3px double rule and the logo link to `#top`. The left column is vertically centred against the card.
+
+Not run: stacktest, hovertest, t10, pain, gap, journey, heading, diff, cls5, Lighthouse, any real device, screen reader or Safari or Firefox check. Headless Edge printed no output on this machine today, so the dom suites and kb2 and icontest ran in Chrome (`EDGE_PATH` set to Chrome).
 
 ### Section 13 growth staircase, approved on master
 
@@ -672,7 +695,7 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 |---|---|---|---|
 | `public/index.html:98` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
 | `public/index.html:1429` | "Talk to a growth specialist" phone link, same number | Same number | Open |
-| `public/index.html:1494` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
+| `public/index.html:1508` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
 | `public/index.html:1184` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
 | `public/index.html:1223` | Same, fintech | Same | Open |
 | `public/index.html:1258` | Same, hospitality tech | Same | Open |

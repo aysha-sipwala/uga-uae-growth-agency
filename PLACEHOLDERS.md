@@ -13,7 +13,7 @@ Each item is marked four ways: an HTML or JS comment `PLACEHOLDER:` next to it, 
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
 - Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-Last updated 2026-12-22 against master `87f1eff`. Every line number in the tables below was re-checked against `public/index.html` and `public/js/main.js` at that commit. Earlier notes about line numbers moving between branches were removed; they are in git history. Section 14 was approved by the owner on 2026-12-22 and is in master. No placeholder was added or removed. 9 open placeholders, 2 to confirm and 1 business commitment.
+Last updated 2026-12-22 against branch `final-close` (master `87f1eff` plus the section 15 and footer redesign; the WhatsApp line moved from 1494 to 1508, nothing else moved). Every line number in the tables below was re-checked against `public/index.html` and `public/js/main.js` at that commit. Earlier notes about line numbers moving between branches were removed; they are in git history. Section 14 was approved by the owner on 2026-12-22 and is in master. No placeholder was added or removed. 9 open placeholders, 2 to confirm and 1 business commitment.
 
 ## Open placeholders (9)
 
@@ -21,7 +21,7 @@ Last updated 2026-12-22 against master `87f1eff`. Every line number in the table
 |---|---|---|---|
 | [ ] | `public/index.html:98` | Nav phone (also the last row of the mobile menu), now with a 20px phone icon. Shows `+971 00 000 0000`, links to `tel:+97100000000`. | Client: real UAE phone number (update the visible text and the `tel:` link) |
 | [ ] | `public/index.html:1429` | Final form "Talk to a growth specialist" phone link (now with a 20px phone icon), `tel:+97100000000`. | Client: same real phone number |
-| [ ] | `public/index.html:1494` | Floating WhatsApp button (icon only on mobile, above the sticky bar). Link is `https://wa.me/971000000000` (not a real number). Prefilled message is the original. The old number was an Indian +91 number. | Client: real WhatsApp number (UAE format, no plus sign) and confirmation that the +91 number was a mistake or intended |
+| [ ] | `public/index.html:1508` | Floating WhatsApp button (icon only on mobile, above the sticky bar). Link is `https://wa.me/971000000000` (not a real number). Prefilled message is the original. The old number was an Indian +91 number. | Client: real WhatsApp number (UAE format, no plus sign) and confirmation that the +91 number was a mistake or intended |
 | [ ] | `public/index.html:1184` | "Read the case study" link, insurtech. Points at `#blueprint`, no case study page exists. | Client: case study URL or page, or approval to remove the link |
 | [ ] | `public/index.html:1223` | "Read the case study" link, fintech. Same. | Client: same |
 | [ ] | `public/index.html:1258` | "Read the case study" link, hospitality tech. Same. | Client: same |
