@@ -433,7 +433,6 @@
   var photos = show.querySelector('.ind__photos');
   var slides = Array.from(show.querySelectorAll('.ind__slide'));
   var strip = show.querySelector('.ind__index');
-  var arrows = show.querySelectorAll('.ind__controls button');
   var status = show.querySelector('[role="status"]');
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var current = 0, request = 0, loaded = false;
@@ -447,18 +446,15 @@
     'local-services': ['50% 3%', '24% 15%']
   };
 
-  function number(n) { return String(n).padStart(2, '0'); }
-
   var buttons = slides.map(function (slide, i) {
     var button = document.createElement('button');
-    var name = document.createElement('span'), index = document.createElement('span');
+    var name = document.createElement('span');
     name.className = 'ind__name';
     name.textContent = slide.querySelector('h3').textContent;
-    index.textContent = number(i + 1);
-    index.setAttribute('aria-hidden', 'true');
     button.type = 'button';
     button.setAttribute('aria-controls', 'industry-copy');
-    button.append(index, slide.querySelector('svg'), name);
+    button.setAttribute('aria-label', name.textContent);
+    button.appendChild(name);
     button.addEventListener('click', function () { select(i); });
     strip.appendChild(button);
     return button;
@@ -505,6 +501,20 @@
     if (calm.matches) show.getAnimations({ subtree: true }).forEach(function (a) { a.finish(); });
   });
 
+  // Each button clips the same moving rectangle in its own coordinates.
+  // Negative insets keep both edges aligned across unequal widths and interrupted transitions.
+  function positionSelection(animate) {
+    var boxes = buttons.map(function (button) { return button.getBoundingClientRect(); });
+    var target = boxes[current];
+    strip.classList.toggle('is-moving', animate);
+    buttons.forEach(function (button, i) {
+      button.style.setProperty('--start', (target.left - boxes[i].left) + 'px');
+      button.style.setProperty('--end', (boxes[i].right - target.right) + 'px');
+    });
+    strip.scrollTo({ left: buttons[current].offsetLeft -
+      (strip.clientWidth - target.width) / 2, behavior: animate && !calm.matches ? 'smooth' : 'instant' });
+  }
+
   function render() {
     slides.forEach(function (slide, i) {
       var active = current === i;
@@ -513,8 +523,6 @@
       buttons[i].setAttribute('aria-pressed', active);
       buttons[i].tabIndex = active ? 0 : -1;
     });
-    show.style.setProperty('--industry-index', current);
-    show.querySelector('.ind__count').textContent = number(current + 1) + ' / ' + number(slides.length);
   }
 
   function select(i) {
@@ -522,16 +530,12 @@
     if (next === current) return;
     current = next;
     render();
-    var active = buttons[current];
-    strip.scrollTo({ left: active.offsetLeft - buttons[0].offsetLeft -
-      (strip.clientWidth - active.offsetWidth) / 2, behavior: calm.matches ? 'instant' : 'smooth' });
+    positionSelection(true);
     status.textContent = slides[current].querySelector('h3').textContent + '. ' +
       slides[current].querySelector('p').textContent;
     if (loaded) picture();
   }
 
-  arrows[0].addEventListener('click', function () { select(current - 1); });
-  arrows[1].addEventListener('click', function () { select(current + 1); });
   strip.addEventListener('keydown', function (e) {
     var destinations = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 };
     if (!Object.hasOwn(destinations, e.key)) return;
@@ -542,7 +546,7 @@
 
   var start = null;
   stage.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'mouse' || !e.isPrimary || e.target.closest('button')) {
+    if (e.pointerType === 'mouse' || !e.isPrimary) {
       start = null;
       return;
     }
@@ -558,7 +562,14 @@
 
   render();
   show.classList.add('is-ready');
-  show.querySelectorAll('[hidden]').forEach(function (el) { el.hidden = false; });
+  show.querySelectorAll('.ind__kicker, .ind__index').forEach(function (el) { el.hidden = false; });
+  positionSelection(false);
+  if (window.ResizeObserver) {
+    var sizing = new ResizeObserver(function () { positionSelection(false); });
+    buttons.forEach(function (button) { sizing.observe(button); });
+  } else {
+    window.addEventListener('resize', function () { positionSelection(false); });
+  }
   var near = new IntersectionObserver(function (entries) {
     if (!entries[0].isIntersecting) return;
     near.disconnect();

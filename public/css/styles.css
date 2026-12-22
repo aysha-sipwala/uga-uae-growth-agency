@@ -156,7 +156,7 @@
      Open Sans; ch would follow whichever font is active. */
   --measure: 33em;
   --icon-l: 24px;            /* service and reason icons, WhatsApp */
-  --icon-s: 20px;            /* industries and phone links */
+  --icon-s: 20px;            /* phone links */
   --nav-h: 72px;
   --bar-h: calc(4.5rem + env(safe-area-inset-bottom, 0px));   /* mobile sticky bar, incl. the home-indicator inset */
 
@@ -436,7 +436,7 @@ small {
        top of <body> (<use href="#i-name">). Outline only, no container, no
        background shape, no hover change. Colour is always currentColor: navy on
        light sections, white on navy, never amber. Decorative icons are aria-hidden.
-       24px for services, reasons and WhatsApp; 20px for industries and phone links.
+       24px for services, reasons and WhatsApp; 20px for phone links.
    -------------------------------------------------------------------------- */
 .sprite {
   position: absolute;
@@ -4158,7 +4158,6 @@ select:focus-visible {
 .is-ready .ind__stage {
   display: grid;
   align-content: end;
-  gap: var(--space-5);
   position: relative;
   isolation: isolate;
   padding: var(--photo-height) var(--inset) var(--space-5);
@@ -4255,126 +4254,63 @@ select:focus-visible {
   text-wrap: pretty;
 }
 
-.ind__controls:not([hidden]), .ind__position {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.ind__position {
-  flex: 1;
-  gap: var(--space-3);
-  margin-right: var(--space-3);
-  font: 500 var(--text-small)/1 var(--font-body);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.ind__track {
-  flex: 1;
-  max-width: 16rem;
-  height: 2px;
-  background: var(--hairline-on-navy);
-}
-
-.ind__track::before {
-  content: "";
-  display: block;
-  height: 100%;
-  width: calc(100% / 7);
-  background: var(--amber);
-  transform: translateX(calc(var(--industry-index) * 100%));
-  transition: transform 400ms var(--ease);
-}
-
-.ind__controls button {
-  position: relative;
-  width: 46px;
-  height: 46px;
-  background: var(--navy);
-  color: var(--white);
-  border: 1px solid var(--on-navy-muted);
-  border-radius: var(--radius-ui);
-  cursor: pointer;
-  transition: color var(--dur-ui), border-color var(--dur-ui);
-}
-
-.ind__controls button::before,
-.ind__controls button::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 19px;
-  border-top: 2px solid;
-  transform: translate(-50%, -50%);
-}
-
-.ind__controls button::after {
-  width: 10px;
-  height: 10px;
-  border-right: 2px solid;
-  transform: translate(33%, -50%) rotate(45deg);
-}
-
-.ind__controls button:first-of-type { transform: rotate(180deg); }
 .ind__index:not([hidden]) {
+  position: relative;
   display: flex;
+  margin-top: 12px;
+  padding: 6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+  border-radius: var(--radius-ui);
 }
 
 .ind__index button {
   position: relative;
-  flex: 1 0 9.25rem;
+  flex: 1 0 auto;
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-content: start;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: none;
-  border-right: 1px solid var(--hairline);
-  background: var(--white);
-  color: var(--navy-muted);
-  text-align: left;
-  font: 500 var(--text-small)/1.35 var(--font-body);
+  place-items: center;
+  padding: 16px clamp(12px, 1.3vw, 20px);
+  border: 0;
+  border-radius: var(--radius-ui);
+  background: transparent;
+  color: var(--navy);
+  font: 700 clamp(1rem, 1.28vw, 1.125rem)/1.3 var(--font-heading);
+  text-align: center;
+  text-wrap: balance;
   cursor: pointer;
-  transition: color var(--dur-ui), background-color var(--dur-ui);
+  transition: background-color 220ms var(--ease);
 }
 
-.ind__index button:last-child { border-right: 0; }
-.ind__index .icon { color: var(--navy); }
-.ind__index button > span:first-child { min-height: var(--icon-s); }
-.ind__index .ind__name { grid-column: 1 / -1; text-wrap: balance; }
-.ind__index button[aria-pressed="true"] { color: var(--navy); background: var(--paper); }
+/* Clip a matching white label and navy fill together as the selection crosses each button. */
 .ind__index button::before {
-  content: "";
+  content: attr(aria-label);
   position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--amber);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 320ms var(--ease);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: inherit;
+  color: var(--white);
+  background: var(--navy);
+  clip-path: inset(0 var(--end, 100%) 0 var(--start, 0px) round var(--radius-ui));
+  pointer-events: none;
 }
 
-.ind__index button[aria-pressed="true"]::before { transform: scaleX(1); }
-.ind__index button:focus-visible { outline: 2px solid var(--navy); outline-offset: -5px; }
-.ind__controls button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.ind__index.is-moving button::before { transition: clip-path 360ms var(--ease); }
+.ind__index button:focus-visible { outline: 3px solid var(--amber-text); outline-offset: 1px; z-index: 1; }
 .wa.over-industries:not(:focus) { visibility: hidden; }
 
 @media (hover: hover) {
-  .ind__index button:hover { color: var(--navy); background: var(--paper); }
-  .ind__controls button:hover { border-color: var(--amber); color: var(--amber); }
+  .ind__index button[aria-pressed="false"]:hover {
+    background: color-mix(in srgb, var(--amber) 16%, var(--paper));
+  }
 }
 
 @media (min-width: 48rem) {
   .is-ready .ind__stage {
     min-height: clamp(460px, 38vw, 520px);
     padding: var(--inset);
-    gap: var(--space-6);
   }
   .ind__photos { height: 100%; }
   .ind__photos [data-detail="office"] { --crop: 65%; }
@@ -4387,11 +4323,10 @@ select:focus-visible {
   .ind__copy { max-width: 60%; }
   .is-ready .ind__slide h3 { font-size: clamp(2.75rem, 4.6vw, 4rem); }
   .is-ready .ind__slide p { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
-  .ind__position { gap: var(--space-5); }
 }
 
 @media (min-width: 64rem) {
-  .ind__index button { flex-basis: 0; min-width: 0; padding-inline: clamp(12px, 1.1vw, 16px); }
+  .ind__index button { flex: 1 1 auto; padding-inline: clamp(9px, 1vw, 16px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

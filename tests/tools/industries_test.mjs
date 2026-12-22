@@ -14,7 +14,7 @@ const expected = [
 ];
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-const strip = '.ind__index button', arrows = '.ind__controls button';
+const strip = '.ind__index button';
 const copy = page => page.$$eval('.ind__slide', rows =>
   rows.map(el => [el.querySelector('h3').textContent, el.querySelector('p').textContent]));
 const settled = async (p, index) => {
@@ -38,23 +38,47 @@ try {
   await p.$eval('.ind__show', el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await settled(p, 0);
   assert.equal(requests.length, 1);
-  await p.click(arrows + ':first-of-type');
-  await settled(p, 6);
-  await p.click(arrows + ':last-of-type');
+  assert.equal(await p.$('.ind__controls, .ind__track, .ind__count, .ind__index svg'), null);
+  assert.deepEqual(await p.$$eval(strip, els => els.map(b => b.textContent)), expected.map(x => x[0]));
+  const second = strip + ':nth-child(2)';
+  for (let n = 2; n <= 7; n++) {
+    const item = strip + ':nth-child(' + n + ')';
+    await p.hover(item);
+    await wait(300);
+    assert.notEqual(await p.$eval(item, el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
+  }
+  assert.equal(requests.length, 1);
+  assert.equal(await p.$eval(strip, el => el.getAttribute('aria-pressed')), 'true');
+  await p.click(second);
+  await p.waitForFunction(() => document.querySelector('.ind__index').getAnimations({subtree:true})
+    .some(a => a.transitionProperty === 'clip-path' && a.effect.getTiming().duration === 360));
+  await settled(p, 1);
+  await p.hover(strip);
+  await wait(300);
+  assert.equal(requests.length, 2);
+  await p.click(strip);
   await settled(p, 0);
   await p.focus(strip);
   for (const [key, index] of [['End', 6], ['ArrowRight', 0], ['ArrowLeft', 6], ['Home', 0]]) {
     await p.keyboard.press(key);
+    assert.equal(await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle), 'solid');
     assert.equal(await p.evaluate(() => document.activeElement.getAttribute('aria-pressed')), 'true');
     assert.equal(await p.evaluate(s => [...document.querySelectorAll(s)].indexOf(document.activeElement), strip), index);
   }
-  await p.evaluate(s => {
+  await p.evaluate(async s => {
     const items = document.querySelectorAll(s);
-    for (let i = 0; i < 30; i++) items[i % 7].click();
+    for (let i = 0; i < 30; i++) {
+      items[i % 7].click();
+      await new Promise(requestAnimationFrame);
+    }
   }, strip);
   await settled(p, 1);
+  assert.ok(await p.$eval(second, b => {
+    const clip = getComputedStyle(b, '::before').clipPath;
+    return b.getAttribute('aria-pressed') === 'true' && clip.startsWith('inset(0px round');
+  }));
   assert.equal(await p.$$eval('.ind__slide[aria-hidden=false]', els => els.length), 1);
-  console.log('PASS exact copy, lazy first image, arrows, wrap, keyboard, rapid selection and decode');
+  console.log('PASS exact copy, lazy first image, hover, sliding selection, focus, wrap, keyboard, rapid selection and decode');
 
   await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   for (const width of [1440, 1024, 768, 390, 320]) {
@@ -72,20 +96,27 @@ try {
         const nav = rect('.ind__index'), active = rect('[aria-pressed=true]');
         const w = document.querySelector('.wa'), wa = w.getBoundingClientRect(), area = root.getBoundingClientRect();
         return {
-          stable: [rect('.ind__stage').height, rect('.ind__controls').top - area.top],
+          stable: [rect('.ind__stage').height, nav.top - area.top],
           fits: getComputedStyle(root.querySelector('.ind__photos')).overflow === 'hidden' &&
             (innerWidth < 1024 || root.querySelector('.ind__index').scrollWidth <= nav.width + 1) &&
             active.left >= nav.left - 1 && active.right <= nav.right + 1 &&
-            document.documentElement.scrollWidth <= innerWidth && rect('.ind__controls button').width >= 44,
+            document.documentElement.scrollWidth <= innerWidth && active.height >= 44 && active.width >= 44,
           motion: root.getAnimations({ subtree: true }).length,
           overlap: getComputedStyle(w).visibility === 'visible' && wa.left < area.right &&
             wa.top < area.bottom && wa.bottom > area.top,
+          selected: [...root.querySelectorAll('.ind__index button')].every(b => {
+            const box = b.getBoundingClientRect(), css = getComputedStyle(b, '::before');
+            return Math.abs(box.left + parseFloat(b.style.getPropertyValue('--start')) - active.left) < 1 &&
+              Math.abs(box.right - parseFloat(b.style.getPropertyValue('--end')) - active.right) < 1 &&
+              css.backgroundColor === 'rgb(20, 33, 61)' && css.color === 'rgb(255, 255, 255)' &&
+              parseFloat(getComputedStyle(b).fontSize) >= 16 && b.scrollWidth <= b.clientWidth + 1;
+          }),
           icons: root.querySelectorAll('.ind__index svg.icon').length
         };
       });
       geometry ??= facts.stable;
       assert.deepEqual(facts.stable, geometry);
-      assert.ok(facts.fits && !facts.motion && !facts.overlap && facts.icons === 7, JSON.stringify(facts));
+      assert.ok(facts.fits && !facts.motion && !facts.overlap && facts.icons === 0 && facts.selected, JSON.stringify(facts));
     }
     console.log('PASS 7 selections, touch, active visibility, control placement, reduced motion, overflow, WhatsApp', width);
   }
@@ -102,6 +133,7 @@ try {
   }
   await swipe(-110, 0);
   await settled(p, 0);
+  assert.equal(await p.$eval('.ind__index', el => el.scrollLeft), 0);
   await swipe(110, 0);
   await settled(p, 6);
   const top = await p.evaluate(() => scrollY);
@@ -117,7 +149,7 @@ try {
   await fallback.goto(BASE + '#industries', { waitUntil: 'networkidle0' });
   assert.equal(await fallback.$('.ind__photos img'), null);
   assert.equal(await fallback.$eval('.ind__slide.is-current', e => e.innerText.includes('Real estate')), true);
-  await fallback.click(arrows + ':last-of-type');
+  await fallback.click(second);
   await settled(fallback, 1);
   await fallback.setJavaScriptEnabled(false);
   await fallback.reload({ waitUntil: 'networkidle0' });

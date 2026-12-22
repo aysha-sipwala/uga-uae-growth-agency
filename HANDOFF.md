@@ -2,7 +2,7 @@
 
 Written 2026-12-21 for a coding agent that has not seen this project. "The owner" means the person who gives you tasks.
 
-**Current feature, 2026-12-21 [owner, git].** `industries-showcase` started from local master `0127c4e`. Section 12 only is open for visual review. The owner approved the direction and provided the photos. Final visual approval and freeze are pending. Keep the original seven untracked JPGs locally. Stage only the 14 production WebPs in the industry image folder.
+**Current feature, 2026-12-22 [owner, git].** `industries-showcase` started from local master `0127c4e`. Section 12 only is open for visual review. The owner supplied the photos and approved the canvas and motion. The segmented navigation follows review of the first showcase commit 5abfc61 and the subsequent text-only strip. Final visual approval and freeze are pending. Keep the original seven untracked JPGs locally. Stage only the 14 production WebPs in the industry image folder.
 
 **Current state, 2026-12-21 [owner, git].** Master includes the Section 09 ecosystem (`620ebd2`) and Section 10 growth diagnostic (`eb756c7`). The owner visually approved both sections. The design freeze applies to both. The remaining technical findings, client inputs and production checks in sections 7 and 10 stay open.
 
@@ -286,8 +286,8 @@ Contrast rules [spec]: never amber text on white, paper or alabaster; amber fill
 
 ### Icons [code]
 
-- One sprite: `public/assets/icons/sprite.svg` and an identical copy inline at the top of `<body>` in `index.html`. Keep them in step by hand. 49 symbols.
-- `i-*` (25): Phosphor 2.1.1 regular, MIT. Colour by `currentColor`: navy on light, white on navy. 24px for services and reasons, 20px for industries and phone links.
+- One sprite: `public/assets/icons/sprite.svg` and an identical copy inline at the top of `<body>` in `index.html`. Keep them in step by hand. 42 symbols.
+- `i-*` (18): Phosphor 2.1.1 regular, MIT. Colour by `currentColor`: navy on light, white on navy. 24px for services and reasons, 20px for phone links and small arrows.
 - `d-*` (18, section 07) and `u-*` (6, section 08): original two-colour drawings, 32-unit box, navy 1.8 stroke, amber accents. Decorative icons are `aria-hidden`.
 - Never draw brand marks.
 
@@ -304,7 +304,7 @@ Contrast rules [spec]: never amber text on white, paper or alabaster; amber fill
 | 07 | Cards instead of rows, navy selected selector, identical card grid with amber hover border, two-colour icons in a grey box (including a spark on SEO & AI search), 10px radius |
 | 08 | Uppercase for the kicker and the panel's first line (tracked 0.08em), navy panel, decorative numbers 01 to 06, tighter section padding, 15px descriptions, a second skyline, rounded panel and icon boxes, more than two or three amber things on screen |
 | 05, 07, 09, 11, 13 | Lead directly under the heading, flush left, in place of the asymmetric split |
-| 09, 12, phone links, WhatsApp | Icons allowed despite the original "no icons" rule |
+| 09, phone links, WhatsApp | Icons allowed despite the original "no icons" rule |
 
 The section 06 navy open card and the section 08 panel are further exceptions to the "navy in two places" rule [spec].
 
@@ -472,13 +472,17 @@ Environment variables: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PA
 
 ### Section 12 industry showcase, awaiting visual review
 
-Seven static articles hold the headings and comma-separated service copy extracted from master. JS enhances the region with the existing icons, roving index buttons, previous/next, live status and horizontal pointer gestures. The #industries anchor stays unchanged. First photo requested within 400px of the stage. Decode before a 700ms fade and 1.04 to 1 scale. Latest request wins. On failure navy and the full text remain. No automatic changes. Position settings are in main.js and in CSS for the two locally filtered images. The controls and index remain stable because all slides share a grid cell.
+Seven static articles hold the headings and comma-separated service copy extracted from master. JS enhances the region with seven roving text buttons, live status and horizontal pointer gestures. The #industries anchor stays unchanged. First photo requested within 400px of the stage. Decode before a 700ms fade and 1.04 to 1 scale. Latest request wins. On failure navy and the full text remain. No automatic changes. Position settings are in main.js and in CSS for the two locally filtered images. The controls and index remain stable because all slides share a grid cell.
 
 Owner-supplied originals total 23,066,185 bytes. Desktop WebP total 1,155,004 bytes, phone versions 437,536 bytes. Combined 1,592,540 bytes (93.10% smaller). Three portrait originals retain their aspect ratio with responsive cropping. The original real-estate file is named real-eastate.jpg. The two detailed wide-screen Dubai files exceed the approximate 200 KB target to preserve quality. No missing images or invented licences. See project_spec.md for source notes.
 
-Changed expectations in the active two-form suites: table rows, scope headers and comma lists -> seven labelled articles, matching selectors and the same offering counts. Row icons and no images -> seven index icons and a decorative photo layer. Table fit -> stage and index fit. Icon/row alignment -> icon/number alignment and level index names. Page overflow probes now allow horizontal scrolling of descendants of the industry index only when contained by overflow-x auto. The index and document widths are still checked. The retired one-form variants were left alone.
+Changed expectations in the active two-form suites: table rows, scope headers and comma lists -> seven labelled articles, matching selectors and the same offering counts. The only visible selectors are the industry names. Both sprites omit the seven former industry symbols. Check stage and index fit, label contrast and selection alignment. Page overflow probes now allow horizontal scrolling of descendants of the industry index only when contained by overflow-x auto. The index and document widths are still checked. The retired one-form variants were left alone.
 
-Local Chrome validation on 2026-12-21. tests/tools/industries_test.mjs passed 35 slide/width combinations including contrast (minimum 5.74:1), navigation, swipe, lazy loading, image failure, reduced motion and JS off. No page overflow in either 561-width sweep with fonts loaded or blocked. Full-scroll CLS was 0.0000 in 15 runs per version at five widths. All 49 sprite definitions match. Known BODY wrap and virtual-time observer failures remain. The real-time observer, picker and blocked-font hover repeats passed. Local previews and showcase.webm are under tests/.out/industry (ignored).
+Navigation refinement on 2026-12-22. The light grey strip sits 12px below the canvas. Urbanist 700 names use navy on grey, light amber on hover (220ms background only) and white on navy when selected. Each button clips its part of one sliding rectangle (360ms), using its accessible name for the white label. ResizeObserver recalculates the edges on font and width changes. Reduced motion switches instantly. Arrow keys, Home, End and swiping remain available. No visible arrows, progress, numbers, icons or underline. New previews are tests/.out/industry/segments-*.png. The earlier video and unprefixed screenshots show the previous controls.
+
+Refinement checks, 2026-12-22. All seven selections at 320, 390, 768, 1024 and 1440px passed, including the label bounds, motion preference and active segment placement. Also checked hover without selection, animation and rapid interruption, keyboard focus, swipe, fallback and JS off. The icon suite passed 39 checks and the real-time t5app passed 37. Both 561-width overflow sweeps passed. Full-scroll CLS measured 0.0000 across two sets of 15 runs at five widths from 390 to 2560px. Local Lighthouse compared 5abfc61 with this refinement. Desktop performance 99 to 100 and three-run mobile median 97 to 98. Mobile median LCP 2.10 to 1.98 seconds and blocking time 2 to 9ms. Accessibility remained 97 with the same findings in Sections 07 and 08. Best practices and SEO remained 100. Treat small differences as lab variation.
+
+Original showcase validation at 5abfc61 on 2026-12-21. tests/tools/industries_test.mjs passed 35 slide/width combinations including contrast (minimum 5.74:1), navigation, swipe, lazy loading, image failure, reduced motion and JS off. No page overflow in either 561-width sweep with fonts loaded or blocked. Full-scroll CLS was 0.0000 in 15 runs per version at five widths. All 49 sprite definitions match. Known BODY wrap and virtual-time observer failures remain. The real-time observer, picker and blocked-font hover repeats passed. Local previews and showcase.webm are under tests/.out/industry (ignored).
 
 Lighthouse master vs feature. Desktop performance 100 on both. Initial three-run mobile medians 98 vs 96 (LCP 1.97 vs 2.26 seconds). Alternating three-run repeat 92 vs 95 (LCP 2.23 vs 2.05 seconds). No industry image requests during the repeat. No consistent performance change established. Accessibility 97, best practices and SEO 100 throughout. Recheck mobile on deployment and keep the Section 07 and 08 accessibility findings open. Physical device and screen reader review still pending.
 
@@ -598,16 +602,16 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
-| `public/index.html:105` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
-| `public/index.html:1457` | "Talk to a growth specialist" phone link, same number | Same number | Open |
-| `public/index.html:1495` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
-| `public/index.html:1190` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
-| `public/index.html:1229` | Same, fintech | Same | Open |
-| `public/index.html:1264` | Same, hospitality tech | Same | Open |
-| `public/index.html:93` | Nav logo: text wordmark | A navy or dark logo file | Open |
+| `public/index.html:98` | Nav phone `+971 00 000 0000`, `tel:+97100000000` | Real UAE number (text and link) | Open |
+| `public/index.html:1443` | "Talk to a growth specialist" phone link, same number | Same number | Open |
+| `public/index.html:1481` | WhatsApp button, `wa.me/971000000000` | Real number. The original site had an Indian +91 number; confirm that was a mistake | Open |
+| `public/index.html:1183` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
+| `public/index.html:1222` | Same, fintech | Same | Open |
+| `public/index.html:1257` | Same, hospitality tech | Same | Open |
+| `public/index.html:86` | Nav logo: text wordmark | A navy or dark logo file | Open |
 | `public/index.html:19` | Favicon: blank `data:,` | Favicon files | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
-| `public/js/main.js:696` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
-| `public/js/main.js:700` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
+| `public/js/main.js:707` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
+| `public/js/main.js:711` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
 
 9 open, 2 to confirm.

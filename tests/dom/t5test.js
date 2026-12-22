@@ -57,8 +57,8 @@ window.addEventListener('load', async function () {
     slides.every(function (slide, i) { return slide.querySelector('h3').textContent === index[i].querySelector('.ind__name').textContent; }));
   ok('industries: offering counts 6,5,5,4,5,5,6', slides.map(function (slide) { return slide.querySelector('p').textContent.split(', ').length; }).join() === '6,5,5,4,5,5,6');
   ok('industries: region labelled by the h2', $('.ind__show').getAttribute('aria-labelledby') === 'industries-title' && !!$('#industries-title'));
-  ok('industries: one 20px icon per selector, decorative photos', index.every(function (button) {
-    return button.querySelectorAll('svg.icon').length === 1 && cs(button.querySelector('svg.icon'), 'width') === '20px';
+  ok('industries: name-only selectors, decorative photos', index.every(function (button) {
+    return !button.querySelector('svg') && button.textContent === button.getAttribute('aria-label');
   }) && $('.ind__photos').getAttribute('aria-hidden') === 'true');
   ok('industries: canvas and index fit the page', ['.ind__stage', '.ind__index'].every(function (sel) {
     return $(sel).getBoundingClientRect().right <= innerWidth + 0.5;
