@@ -1,10 +1,10 @@
 # Handoff: UAE Growth Agency website
 
-Written 2026-12-21 for a coding agent that has not seen this project. "The owner" means the person who gives you tasks.
+Written 2026-12-21 for a coding agent that has not seen this project. Status lines corrected 2026-12-22 against master `87f1eff`; sections dated 2026-12-21 are historical snapshots. "The owner" means the person who gives you tasks.
 
-**Current feature, 2026-12-22 [owner, git].** Section 14 on `blueprint-conversion` is pending visual review. Local master, origin/master and GitHub master all matched `8d019bc` before branching. This includes the approved staircase, Industries, diagnostic and ecosystem. Preserve all other approved designs. The owner authorised targeted shared form fixes H2 and M1 to M3 only.
+**Current state, 2026-12-22 [owner, git].** Master and origin/master are both at `87f1eff`; master is the only branch, locally and on origin. Section 14 (Growth Blueprint) was approved by the owner on 2026-12-22 and is in master as `87f1eff`, together with the targeted shared form fixes H2 and M1 to M3. Nothing is pending visual review. The approved staircase, Industries, diagnostic and ecosystem sections are also in master. Preserve all approved designs. The owner also approved keeping the 6px backdrop blur on the hero supporting-line panel (2026-12-22).
 
-**Current state, 2026-12-21 [owner, git].** Master includes the Section 09 ecosystem (`620ebd2`) and Section 10 growth diagnostic (`eb756c7`). The owner visually approved both sections. The design freeze applies to both. The remaining technical findings, client inputs and production checks in sections 7 and 10 stay open.
+**Earlier state, 2026-12-21 [owner, git] (superseded by the paragraph above).** Master included the Section 09 ecosystem (`620ebd2`) and Section 10 growth diagnostic (`eb756c7`). The owner visually approved both sections. The design freeze applies to both. The remaining technical findings, client inputs and production checks in sections 7 and 10 stay open.
 
 **Workflow [owner].** Start every redesign or implementation on its own feature branch from the latest local `master`. Local commits are authorised. The owner handles all merges, pushes and branch deletions manually. Recheck the branch and working tree before each task.
 
@@ -124,6 +124,21 @@ Also in this period, never merged: a colour experiment (brown and teal) on `colo
 | `eff47f8` | Heading stack on sections 05, 09, 11, 13; section 07 pending items approved; open cards read "Show fewer"; icon stays on top in short windows | Owner's decisions |
 | `8913890` | Section 07: button now fits in windows 721 to 760px high | Owner's follow-up |
 
+### Phase 6: sections 09, 10, 12, 13 and 14, written on master (2026-12-21 to 22)
+
+Hashes and dates are from `git log` [git]. All seven commits carry a `Co-authored-by: Codex` line and the git user `aysha-sipwala`. The reasons come from the documents [doc].
+
+| Commit | What | Brief or decision |
+|---|---|---|
+| `2ecb0dd` | The original handoff document | Written for Codex |
+| `620ebd2` | Section 09 redesigned as an animated growth ecosystem | Approved as an exception to the visual freeze |
+| `eb756c7` | Section 10 redesigned as an interactive growth diagnostic | Approved as an exception to the freeze |
+| `0127c4e` | Documentation of sections 09 and 10 and the master workflow | |
+| `5abfc61` | Section 12 rebuilt as a photographic industries showcase | Owner supplied the seven photographs |
+| `f092973` | Section 12 navigation simplified to sliding navy segments | Approved |
+| `8d019bc` | Section 13 rebuilt as a growth staircase | Approved |
+| `87f1eff` | Section 14 rebuilt as a navy split with a white panel; shared form fixes H2 and M1 to M3 | Approved by the owner on 2026-12-22 |
+
 ### Section by section, current state
 
 Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file numbers its blocks differently (page section 08 is CSS block 16, page section 09 is block 17).
@@ -143,7 +158,7 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 11 | Selected work | `cases` | One large and two small cases | `eff47f8` (heading) |
 | 12 | Industries | `industries` | User-controlled photographic showcase with segmented index, approved | `f092973` |
 | 13 | Process | `process` | Approved growth staircase | `8d019bc` |
-| 14 | Growth Blueprint | `#final-form` | Navy split, white panel and three groups, pending review | `blueprint-conversion` |
+| 14 | Growth Blueprint | `#final-form` (on the form; the section has no id) | Navy split, white panel and three groups, approved 2026-12-22 | `87f1eff` |
 | 15 | Final close | see `index.html` | The only centred section | Ticket 6 |
 | | Footer, WhatsApp button, mobile bar | | Navy footer | Ticket 6 and 7 |
 
@@ -160,7 +175,9 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 
 ## 3. Repository baseline
 
-2026-12-22. The baseline before the staircase was `f092973`, including the seven-photo Industries showcase and its segmented navigation. The earlier baseline notes below are historical.
+**Current baseline, checked with git on 2026-12-22 [git]:** HEAD, master and origin/master are all `87f1eff5c524bc98bd8e0476100bb43821b0454f`. The working tree was clean and no stashes existed. `master` is the only local branch and the only ref on origin. History is linear from `2ecb0dd` through `620ebd2`, `eb756c7`, `0127c4e`, `5abfc61`, `f092973`, `8d019bc` to `87f1eff`. Recheck before starting work. A push does not verify a Render deployment.
+
+The notes below this paragraph, down to "Branches that no longer exist", are dated snapshots and are historical.
 
 [owner] The owner merged `growth-diagnostic` into `master`, pushed master to GitHub and deleted the local feature branch.
 
@@ -177,6 +194,7 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 | `services-explorer` | `ebed2a0` | Section 07 included in master. Deleted locally and remotely. |
 | `market-intel` | `9097fde` | Section 08 included in master. Deleted locally and remotely. |
 | `heading-stack` | `2ecb0dd` | Heading updates, section 07 fit fix and original handoff included in master. Deleted locally and remotely. |
+| `blueprint-conversion` | not recorded | Section 14 work is in master as `87f1eff`. The branch no longer exists locally or on origin [git]. When and how it was removed: [unverified]. |
 
 History is linear from the previous master tip `573da76`. Only HANDOFF.md differs between the audited implementation `8913890` and `2ecb0dd`. The GitHub update does not verify a Render deployment.
 
@@ -297,7 +315,7 @@ Contrast rules [spec]: never amber text on white, paper or alabaster; amber fill
 
 | Section | Approved exception |
 |---|---|
-| Hero | Photo with a `--midnight` overlay (a third dark surface), translucent panel, amber pill button, white rounded form card over the photo |
+| Hero | Photo with a `--midnight` overlay (a third dark surface), translucent panel with a 6px backdrop blur (blur approved by the owner 2026-12-22), amber pill button, white rounded form card over the photo |
 | 03 card | Uppercase tracked kicker and panel label, 2 x 2 identical cards, hover lift (fine pointer only), `--amber-text`, soft card shadows |
 | 03 ledger | Icons in amber circles, 01 to 06 numbers, navy hover block, 24px radius, `--on-navy-soft` |
 | 04 and 04b | Uppercase kicker labels, identical node boxes, navy as a third dark surface with a 48px light strip before section 05, `--navy-raised` |
@@ -307,6 +325,7 @@ Contrast rules [spec]: never amber text on white, paper or alabaster; amber fill
 | 08 | Uppercase for the kicker and the panel's first line (tracked 0.08em), navy panel, decorative numbers 01 to 06, tighter section padding, 15px descriptions, a second skyline, rounded panel and icon boxes, more than two or three amber things on screen |
 | 05, 07, 09, 11, 13 | Lead directly under the heading, flush left, in place of the asymmetric split |
 | 09, phone links, WhatsApp | Icons allowed despite the original "no icons" rule |
+| 14 | A further navy surface with a split layout and white panel; uppercase tracked kicker in `--amber` on navy; amber icons; a one-time 480ms reveal (approved 2026-12-22) |
 
 The section 06 navy open card and the section 08 panel are further exceptions to the "navy in two places" rule [spec].
 
@@ -331,6 +350,7 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 - Section 07: the three capabilities shown first (SEO & AI search: Technical SEO, Local SEO, AI search visibility; CRO: Website analysis, Forms optimization, Continuous A/B testing; AI & automation: AI assistants, Customer automation, Workflow automation; other cards: the first three in the list); "Show fewer" on open cards; icon on top at 720px high or less, with scrolling to the button accepted; the button cut off at 1024 x 768 accepted; the other items recorded as approved in spec row 07.
 - Section 08: six factors (no "Rapid business growth"), no closing block, exact copy as in spec row 08.
 - Heading stack on sections 05, 07, 09, 11 and 13.
+- Section 14 as built on master (`87f1eff`), approved 2026-12-22, and the hero panel's 6px backdrop blur, approved to keep on the same date.
 
 ## 7. Open items
 
@@ -340,19 +360,19 @@ Preserve the current visuals, including the section 08 numbers, colours, radii, 
 
 ### Technical audit and launch checklist [test, code, 2026-12-21]
 
-No critical application defect was confirmed. No fixes were applied. Local checks used the two-form implementation at `8913890`, identical to the site on master at `2ecb0dd`. Priorities describe the audit, not authorisation to change frozen visuals.
+Historical audit of 2026-12-21: no critical application defect was confirmed and no fixes were applied. Local checks used the two-form implementation at `8913890`, identical to the site on master at `2ecb0dd`. Sections 09, 10, 12, 13 and 14 changed afterwards; their own notes are further down. Priorities describe the audit, not authorisation to change frozen visuals.
 
 **High**
 
 - Confirmed: both telephone links and WhatsApp use stand-ins. Obtain and test the real destinations before launch. See section 10.
-- H2 resolved locally on blueprint-conversion. Mocked and intercepted tests verified POST markup, disabled JS fallback, and no navigation or form data in URLs on Enter or click for both forms.
+- H2 resolved on master in `87f1eff`. Mocked and intercepted tests verified POST markup, disabled JS fallback, and no navigation or form data in URLs on Enter or click for both forms.
 - Confirmed: keyboard focus leaves the mobile menu while it remains open. The next hero button was fully covered at 320 x 568 and partly covered at 768 and 1024px. Review focus exit and Escape handling and add regression coverage.
 - Unverified: check Web3Forms ownership, key validity, domain restrictions, mailbox monitoring, routing and spam filtering. Obtain permission for a controlled real delivery test. Existing form tests mock the network.
 - Unverified: check the live Render service, branch, deployed revision, domain, headers and public-only publishing. Confirm production compression and caching. Git synchronisation alone cannot establish live status.
 
 **Medium**
 
-- M1, M2 and M3 resolved locally on blueprint-conversion. Both forms passed contact validation, duplicate and timeout tests and origin-only payload checks. See Section 14 below for limitations.
+- M1, M2 and M3 resolved on master in `87f1eff`. Both forms passed contact validation, duplicate and timeout tests and origin-only payload checks. See Section 14 below for limitations.
 - M6 resolved on master in `eb756c7`: activation now moves focus to the visible category below 900px. Before this change the picker scrolled its focused button out of view. Measured button tops after keyboard selection were about -562px, -373px and -30px at widths 320, 390 and 768. Review keyboard focus when revealing results.
 - Lighthouse flagged six decorative section 08 numbers at 1.25:1 contrast and three service tab name mismatches. Titles and descriptions are exposed separately. Verify screen reader and voice-control behaviour. Keep approved visuals unchanged.
 - Confirmed: section 07 fit varies sharply with height at 1024px wide. Button clearance measured -164px at 650, -46px at 768, +16px at 852 and -139px at 900. At 1280px wide it measured -1px at 780 and 0px at 781. See earlier measurements below.
@@ -389,11 +409,24 @@ The brief asked to include the numbering clash if it is not fixed. There is no c
 
 Checked against the code [code]. The code is right.
 
-- Section 6 says content is at most 1200px wide: it is 1320px.
-- Section 8 known issues: the handler no longer shows success on failure and does check `success`; the WhatsApp number is a placeholder, not a +91 number; the year no longer uses `document.write`; the logo is a file, not inline base64.
+- Section 6 said content is at most 1200px wide: it is 1320px. Corrected in the spec on 2026-12-22.
+- Section 8 known issues said the handler shows success on failure, that the WhatsApp number is +91, that the year uses `document.write` and that the logo is inline base64. None is true now. Corrected in the spec on 2026-12-22.
 - Section 3 says `--amber-text` is only for the section 03 kicker and icons: sections 04, 06 and 08 use it too.
 - Section 5 allows numbers only on process and growth model: sections 03, 04, 06 and 08 also have approved numbers.
 - Row 04 says `--navy-raised` both awaits approval and was approved. It was approved.
+
+### Mismatches found on 2026-12-22 in code comments and documents, not yet fixed
+
+Found while checking the documents against master `87f1eff`. The documentation commit fixed the spec, HANDOFF.md and PLACEHOLDERS.md only. The items below need a code or test-document change and need the owner's go-ahead [code].
+
+- `public/css/styles.css:88`: the comment on `--navy-raised` still says it needs approval. It was approved on 2026-12-18.
+- `public/css/styles.css:1100`: a fallback `#0B1220` sits outside `:root` (a color-mix override follows at 1102). Raw `rgba()` values sit outside `:root` at lines 1033, 1065, 1100, 2190 (a local `--art-ink`), 2305 and 2558. The spec rule is no hard-coded colours outside `:root`. These are findings, not approved exceptions.
+- `public/css/styles.css:1287`, `1311` and `2115`: comments use the word "eyebrow". The page test (`tests/dom/t6test.js:108`) checks the document only, so nothing catches it.
+- `public/css/styles.css:4591`: the comment says "serif"; the site uses Urbanist.
+- `public/js/main.js:1-5`: the header comment says the handler keeps the original validation and payload. Validation and `page_url` changed in `87f1eff`.
+- `tests/README.md` (not changed by the documentation commit) does not list `blueprint_forms_test`, `blueprint_layout_test`, `diagnostic_test`, `ecosystem_test`, `industries_test` or `staircase_test`, and lists `cls5.mjs` under the retired hero-consolidate-form branch although it is used generally.
+- `--tint-panel` is defined (`styles.css:97`) and never used.
+- The generated pages `tests/dom/*app.html` are older than the files in `public/`; run `python tests/dom/rebuild.py` before any dom suite.
 
 ### Not verified
 
@@ -440,6 +473,8 @@ node tests/tools/industries_test.mjs # Section 12 navigation, gestures, responsi
 node tests/tools/diagnostic_test.mjs # section 10 mappings, focus, CTA, touch and reduced motion
 node tests/tools/ecosystem_test.mjs  # section 09 geometry, motion and controls
 node tests/tools/heading_test.mjs    # lead under heading, sections 05, 07, 09, 11, 13
+node tests/tools/blueprint_forms_test.mjs   # section 14 and hero forms, mocked network
+node tests/tools/blueprint_layout_test.mjs  # section 14 layout at 12 widths, anchors, motion
 
 # Layout shift at five widths (about 10 minutes)
 node tests/tools/cls5.mjs 5703
@@ -473,7 +508,9 @@ git archive master public | tar -x -C /path/to/new/empty/folder
 
 Environment variables: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`.
 
-### Section 14 Growth Blueprint, awaiting visual review
+### Section 14 Growth Blueprint, approved on master (`87f1eff`)
+
+Approved by the owner on 2026-12-22 [owner]. The notes below were written while the work was on `blueprint-conversion`; that branch is now gone and its work is in master.
 
 Owner brief, 2026-12-22. Section 14 alone uses a full navy split with white panel. The original hero anchors #blueprint and #blueprint-form still point to the hero. #final-form remains the second form. From 60rem the left column gets 52.4% of available space after the gap. At narrower widths the HTML order is introduction, panel, assessment. The three assessment groups preserve all 13 original entries in order (4, 4, 5). The search, target, network, phone and shield use existing local sprite symbols. The business placeholder was shortened to fit at 320px. The required labels, names, autocomplete and seven priority options are unchanged. Inputs use 16px type, 50px minimum height. A single 480ms reveal with 10px travel applies per unit, staggered 100ms within the assessment. The panel skips or cancels entrance on direct targeting, pointer down or focus. Reduced motion disables the entrance. The existing observer now also clears WhatsApp on desktop while this panel is in view.
 
@@ -629,7 +666,7 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 10. Placeholders
 
-[code: line numbers updated for `blueprint-conversion`]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
+[code: line numbers re-checked against master `87f1eff` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to the URL to see them outlined.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
