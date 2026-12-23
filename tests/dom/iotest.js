@@ -12,8 +12,8 @@ window.addEventListener('load', async function () {
   fire(fin, true);
   ok('final form enters view -> html.in-form set', html.classList.contains('in-form'));
   await wait(500);
-  if (mobile) { ok('  -> bar hidden (visibility:hidden, translated down)', cs(bar, 'visibility') === 'hidden' && cs(bar, 'transform') !== 'none'); ok('  -> WhatsApp button hidden', cs(wa, 'visibility') === 'hidden' && cs(wa, 'opacity') === '0'); }
-  else ok('  -> desktop: WhatsApp clears final panel', cs(bar, 'display') === 'none' && cs(wa, 'visibility') === 'hidden');
+  if (mobile) { ok('  -> bar hidden (visibility:hidden, translated down)', cs(bar, 'visibility') === 'hidden' && cs(bar, 'transform') !== 'none'); ok('  -> WhatsApp button visible', cs(wa, 'visibility') === 'visible' && cs(wa, 'opacity') === '1'); }
+  else ok('  -> desktop: WhatsApp stays visible near final panel', cs(bar, 'display') === 'none' && cs(wa, 'visibility') === 'visible');
   fire(hero, true);
   fire(fin, false);
   ok('both in view then one leaves -> still in-form (the other form is still on screen)', html.classList.contains('in-form'));

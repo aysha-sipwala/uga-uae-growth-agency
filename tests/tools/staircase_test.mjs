@@ -48,13 +48,12 @@ async function geometry(p, width, js) {
       }) : !frame.width;
     }
     const button = document.querySelector('.wa'), w = rect(button);
-    checks.clear = getComputedStyle(button).visibility === 'hidden' ||
-      boxes.every(r => r.right <= w.left || r.top >= w.bottom || r.bottom <= w.top);
+    checks.persistent = getComputedStyle(button).visibility === 'visible' && w.bottom <= innerHeight;
     return {checks, svg: !!svg, motion: list.parentElement.getAnimations({subtree:true}).length};
   });
   assert.equal(result.svg, js);
   for (const [name,pass] of Object.entries(result.checks)) {
-    if (js || name !== 'clear') assert.ok(pass, width + ' ' + name);
+    assert.ok(pass, width + ' ' + name);
   }
   assert.equal(result.motion, 0);
 }

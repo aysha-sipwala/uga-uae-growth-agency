@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import puppeteer from 'puppeteer-core';
+import { BASE, CHROME, OUT } from './lib/env.mjs';
+
+const folder = path.join(OUT, 'contact');
+fs.mkdirSync(folder, { recursive: true });
+const browser = await puppeteer.launch({ executablePath: CHROME });
+const errors = [];
+try {
+  const page = await browser.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('response', response => { if (response.status() >= 400) errors.push(response.url()); });
+  page.on('requestfailed', request => errors.push(request.url()));
+  await page.evaluateOnNewDocument(() => {
+    window.shifts = 0;
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.shifts += entry.value;
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  const settle = () => page.evaluate(() => new Promise(done =>
+    requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => done())))));
+  const shot = name => page.screenshot({ path: path.join(folder, name + '.png') });
+  for (const [width,height] of [[1920,1080],[1440,900],[1366,768],[1280,800],[1024,768],
+    [768,900],[440,860],[390,844],[360,640],[320,568]]) {
+    await page.setViewport({ width,height });
+    await page.goto(BASE, { waitUntil: 'networkidle2' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => {
+      window.misses = [];
+      const wa = document.querySelector('.wa');
+      window.checkButton = () => {
+        const r = wa.getBoundingClientRect(), css = getComputedStyle(wa);
+        const hit = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2);
+        if (css.position !== 'fixed' || css.visibility !== 'visible' || css.opacity !== '1' ||
+            r.width < 44 || r.height < 44 || r.right > innerWidth || r.bottom > innerHeight ||
+            !wa.contains(hit)) window.misses.push([scrollY,hit?.className]);
+      };
+      window.addEventListener('scroll', window.checkButton, { passive: true });
+      window.checkButton();
+    });
+    assert.equal(await page.$$eval('a[href^="https://wa.me/"]', links => links.map(a => a.href).join()),
+      'https://wa.me/917859951965?text=Hi%20UAE%20Growth%20Agency%2C%20I%20would%20like%20to%20learn%20more%20about%20growing%20my%20business.');
+    assert(await page.evaluate(() => {
+      const email = document.querySelector('footer a[href^="mailto:"]');
+      return email.textContent === 'connect@uaegrowthagency.com' && email.href === 'mailto:' + email.textContent &&
+        document.querySelector('.nav__phone').textContent.trim() === 'Contact us' &&
+        !document.body.innerText.replace(/\D/g,'').includes('917859951965') &&
+        [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.href).join() === 'tel:+917859951965,tel:+917859951965' &&
+        document.documentElement.scrollWidth <= innerWidth;
+    }));
+    if (width < 1120) {
+      await page.focus('.nav__toggle');
+      await page.keyboard.press('Enter');
+      await settle();
+      assert(await page.evaluate(() => document.activeElement.matches('#site-menu a')));
+      await page.evaluate(() => window.checkButton());
+      assert(await page.evaluate(() => {
+        const w = document.querySelector('.wa').getBoundingClientRect();
+        return [...document.querySelectorAll('#site-menu a')].every(link => {
+          const r = link.getBoundingClientRect();
+          return r.bottom <= w.top || r.top >= w.bottom || r.right <= w.left;
+        });
+      }),width+' menu clearance');
+      await page.keyboard.press('Escape');
+      assert(await page.evaluate(() => document.activeElement.matches('.nav__toggle')));
+    }
+    for (const selector of ['#blueprint-form input[type=email]', '#f-contact']) {
+      await page.$eval(selector, el => {
+        const w = document.querySelector('.wa').getBoundingClientRect();
+        scrollBy({top:el.getBoundingClientRect().top - w.top,behavior:'instant'});
+        el.focus({preventScroll:true});
+      });
+      await settle();
+      assert(await page.$eval(selector, el => {
+        const w = document.querySelector('.wa').getBoundingClientRect(), r = el.getBoundingClientRect();
+        return document.activeElement === el && (r.right <= w.left || r.bottom <= w.top);
+      }),width+' focus clearance '+selector);
+    }
+    const sections = await page.$$eval('main section', els => els.length);
+    const positions = Array.from({length:sections}, (_,i) => ['main section',i]);
+    for (const [selector,i] of [...positions,['#blueprint-form',0],['#final-form',0],['footer',0]]) {
+      await page.$$eval(selector, (els,index) => els[index].scrollIntoView({block:'center',behavior:'instant'}),i);
+      await settle();
+      await page.evaluate(() => window.checkButton());
+    }
+    if ([1440,390,320].includes(width)) {
+      for (const [selector,name] of [['#differentiation','section08'],['.cta .formcard','blueprint'],['footer','footer']]) {
+        await page.$eval(selector, el => el.scrollIntoView({block:'center',behavior:'instant'}));
+        await new Promise(done => setTimeout(done,700));
+        await shot(name+'-'+width);
+      }
+    }
+    const result = await page.evaluate(() => {
+      const email = document.querySelector('footer a[href^="mailto:"]');
+      const r = email.getBoundingClientRect();
+      return { misses:window.misses, shifts:window.shifts, email:r.left>=0 && r.right<=innerWidth &&
+        r.height>0 && getComputedStyle(email).visibility==='visible' &&
+        email.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)) };
+    });
+    await page.focus('footer .logo');
+    for (const selector of ['footer a[href^="mailto:"]','.wa']) {
+      await page.keyboard.press('Tab');
+      assert(await page.evaluate(s => document.activeElement.matches(s+':focus-visible') &&
+        getComputedStyle(document.activeElement).outlineStyle !== 'none',selector),width+' focus '+selector);
+    }
+    console.log(width,JSON.stringify(result));
+    assert(result.email && result.shifts < 0.001 && !result.misses.length);
+  }
+  assert.deepEqual(errors,[]);
+} finally {
+  await browser.close();
+}

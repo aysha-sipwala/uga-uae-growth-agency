@@ -2,7 +2,11 @@
 
 ## Current status | Production readiness | 2026-12-23
 
-**Local hardening branch.** Start with the current register in section 7. The approved baseline is master `42c323a`, including the Contact us label. The owner authorised compact service spacing, temporary WhatsApp clearance and exact-value token extraction for this task only. All other visual freeze decisions stand. Implementation on `production-hardening` awaits owner review and merge. No live deployment verified.
+**Client contact refinements** on `client-contact-refinements` from master and origin/master at `df413b2`. See section 7. Local only.
+
+**Client contacts, 2026-12-23.** Official email received and implemented locally as an underlined mailto link below the existing footer location, connect@uaegrowthagency.com. Keep Contact us and the business digits hidden in visible copy. Lead recipient unconfirmed. Web3Forms account ownership, configuration and domain rules unverified. Actual delivery untested. Both forms share one key. Verify the key's mailbox with the client and reconcile the separate admin setting privately before authorised live tests of both forms. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
+
+**M8, approved design decision.** Keep WhatsApp fixed and visible across all sections and open navigation. This supersedes historical automatic concealment for Section 08, diagnostic, industries, process and forms. Only the mobile Blueprint bar yields near forms. Separate overlap risk remains as content moves behind the link. Short dropdowns reserve space and overlapping keyboard-focused main controls scroll clear with owner approval. Check touch and virtual keyboards on real devices before release.
 
 **Final visual approval and design freeze [owner].** The owner officially approved the entire website at `17a32c4`. This covers the navigation, Sections 01 through 15 including 04b, all redesigns, footer, floating controls and responsive layouts. It includes the final bilingual header and footer logos, sizing, spacing, favicon artwork and Apple touch variant. No visual review remains open. Do not redesign or change any approved visual detail without explicit owner approval. Preserve the documented exceptions and accepted behaviours, including the Section 15 and footer scroll overlaps and 320px wrap.
 
@@ -184,7 +188,7 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 13 | Process | `process` | Approved growth staircase | `8d019bc` |
 | 14 | Growth Blueprint | `#final-form` (on the form; the section has no id) | Navy split, white panel and three groups, approved 2026-12-22 | `87f1eff` |
 | 15 | Final close | none on the section (see `index.html`) | Two columns: text left on paper, navy card right. Approved 2026-12-22 | `9155132` on `final-close` |
-| | Footer, WhatsApp button, mobile bar | | Navy footer: logo left, two lines of text right, copyright under a hairline. Footer redesign approved 2026-12-22 | Ticket 6 and 7; footer `9155132` |
+| | Footer, WhatsApp button, mobile bar | | Navy footer: logo left, service list, location and email right, copyright under a hairline. Footer redesign approved 2026-12-22 | Ticket 6 and 7; footer `9155132` |
 
 ### Notes of the previous agent that are out of date
 
@@ -197,7 +201,13 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 - Notes about a "Trusted by" marquee, a sliding tab indicator, dropdown services and a hub diagram: all removed or replaced [code].
 - The note that keeps the intro layouts of 08 and 09 unchanged until a polish pass: superseded by the heading stack.
 
+### Contact verification, 2026-12-23
+
+Local Chrome contact_test passed 1920, 1440, 1366, 1280, 1024, 768, 440, 390, 360 and 320px. Zero measured unexpected shifts, no observed overflow, browser errors or resource failures. The initial 320x568 menu covered the link. After approved clearance, menu hit testing and keyboard focus passed, including induced field overlaps in both forms. Footer mailto and WhatsApp tab focus passed. Screenshots in ignored tests/.out/contact. Brand, hardening, diagnostic, industries, Blueprint layout and mocked form tests passed. Real-time t6app and ioapp passed at 375 and 1440. No external submission or live deployment check. See section 7 for outstanding issues.
+
 ## 3. Repository baseline
+
+Current branch point is df413b2 including production hardening. Earlier snapshots follow.
 
 **Hardening baseline.** The working tree was clean on master at `42c323a`, matching the local origin/master tracking ref. The contact branch was already integrated. Remote status was not refreshed for this task. Older Git snapshots follow.
 
@@ -398,7 +408,7 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 
 ### Technical hardening | 2026-12-23
 
-This register supersedes earlier status descriptions. Baseline is 42c323a. Evidence is local Windows headless Chrome unless marked historical. Local verification does not establish deployment, assistive technology support or delivery. See section 10 for owner inputs.
+This register supersedes earlier status descriptions. Contact baseline is df413b2. Prior hardening comparisons used 42c323a. Evidence is local Windows headless Chrome unless marked historical. Local verification does not establish deployment, assistive technology support or delivery. See section 10 for owner inputs.
 
 | ID | Original issue and cause | Change and evidence | Status and remaining limits |
 |---|---|---|---|
@@ -412,7 +422,7 @@ This register supersedes earlier status descriptions. Baseline is 42c323a. Evide
 | M5 | aria-labelledby omitted the visible service subtitle, which was description only | Reference both visible spans in order with whitespace. Three name mismatches became zero. Chrome accessibility tree matched all three combined labels | Resolved and verified locally. Voice-control checks pending |
 | M6 | Narrow diagnostic scrolled the focused choice away | eb756c7 focuses result category and supports Escape return. Ten mappings at ten widths passed | Resolved and verified locally. See timing notes below |
 | M7 | Height breakpoints restored roomy spacing before wrapped rows fit | Owner-approved compact gaps and padding. CTA clearance at 1024 x 900 changed from -138.27 to +40.48px and at 1280 x 780 from -0.14 to +7.86px at the section anchor. 355 service assertions passed. An additional iframe sweep checked 1,049 combinations, widths 1024 to 1440 by 4 and heights 721, 761, 767, 768, 780, 785, 848, 881, 961, 1057 excluding 1024 x 768. No negative gaps in that sample | Resolved and verified locally for sampled collapsed desktop layouts. Accepted scrolling through 720px high and at 1024 x 768 remains. Expanded panels can scroll |
-| M8 | Section 08 was missing from the fixed-link collision observer | Track the set of intersecting factor text blocks and numbers. The unfocused link yields on overlap. Baseline collisions at 390, 1024, 1366 and 1536 cleared. Already-focused link remains visible and yields on blur. Footer visibility passed | Resolved and verified locally. Preserve accepted end-of-page overlaps |
+| M8 | Section 08 overlap | Previous hide-on-collision fix intentionally superseded. Keep the link visible everywhere | Approved client decision. Transient overlap tracked separately above |
 
 ### Harness and maintenance findings
 
@@ -437,11 +447,11 @@ Serve public and follow tests/README.md. Run `node tests/tools/hardening_test.mj
 
 The owner approved contact functionality at `0f6ddd8` and requested the label policy below. Label placement approved and merged. H1 remains resolved in source. Production, account and routing checks remain open.
 
-The production tree has exactly two telephone links and one WhatsApp destination in index.html. No footer contact link. Both telephone links target `tel:+917859951965`. Show "Contact us" beside the existing phone icon in both menus. Use "Contact us by phone at UAE Growth Agency" as the accessible name so it includes the visible label. Keep the business number only in telephone and WhatsApp destinations, never in visible copy, tooltips or accessible names. Customer input hints are unaffected. Preserve the final CTA wording. The floating link uses https://wa.me/917859951965 with byte-identical encoded message. The +971 hero hint is customer input guidance. Never treat it as a business number.
+The production tree has exactly two telephone links and one WhatsApp destination in index.html. Footer email only. Both telephone links target `tel:+917859951965`. Show "Contact us" beside the existing phone icon in both menus. Use "Contact us by phone at UAE Growth Agency" as the accessible name so it includes the visible label. Keep the business number only in telephone and WhatsApp destinations, never in visible copy, tooltips or accessible names. Customer input hints are unaffected. Preserve the final CTA wording. The floating link uses https://wa.me/917859951965 with byte-identical encoded message. The +971 hero hint is customer input guidance. Never treat it as a business number.
 
 Label refinement checks in local Chrome. An initial probe followed the logo to #top and skipped the menu. Starting Tab traversal from the desktop logo or open mobile menu verified visible phone focus. The branding suite with added contact probes passed at 18 widths from 320 to 1920 with zero observed layout shift. Updated t6app expected the label, accessible name and retained icon instead of visible digits. It passed 45/45, 45/45 and 54/54 at 1440, 783 and 375. Only href attributes contain the business digits. Previews under tests/.out/brand/contact-{1440,1120,390}.png.
 
-Earlier local Chrome tests at `0f6ddd8`. Rebuilt active DOM harness. t6app at 1440, 783 and 375 passed 45, 45 and 54 checks. Expectations changed from placeholder links to exact official destinations and encoded text, six DOM markers to three case links, plus a shared menu check. ioapp passed 7 desktop and 9 mobile checks (use ioapp.html at 375 for real time, ioh375.html gave no result with rt_dump). brand_test passed 18 widths, 320 to 1920, zero observed shift, no horizontal page overflow or console errors. Eleven targeted widths confirmed phone and visible WhatsApp focus, including after leaving form clearance. No live contact attempted.
+Earlier local Chrome tests at `0f6ddd8`. Rebuilt active DOM harness. t6app at 1440, 783 and 375 passed 45, 45 and 54 checks. Expectations changed from placeholder links to exact official destinations and encoded text, six DOM markers to three case links, plus a shared menu check. ioapp passed 7 desktop and 9 mobile checks (use ioapp.html at 375 for real time, ioh375.html gave no result with rt_dump). brand_test passed 18 widths, 320 to 1920, zero observed shift, no horizontal page overflow or console errors. Eleven targeted widths confirmed phone and visible WhatsApp focus, under the previous form clearance policy. No live contact attempted.
 
 At 1120px the new label wraps as before (49.5px high), with 24px before the CTA. The phone remains visible at 1120 and 1279 despite the CSS comment about hiding it. The more specific .nav__menu a display rule wins. Preserve the frozen layout. H3 separately covers focus exit.
 
@@ -802,7 +812,7 @@ These describe pre-hardening runners. See section 7 for the updated checks.
 | `public/index.html:1223` | Same, fintech | Same | Open |
 | `public/index.html:1258` | Same, hospitality tech | Same | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
-| `public/js/main.js:731` | Web3Forms access key (configured, do not print) | Confirm ownership and restrict to the domain | To confirm |
-| `public/js/main.js:735` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
+| `public/js/main.js:693` | Web3Forms access key (configured, do not print) | Confirm ownership and restrict to the domain | To confirm |
+| `public/js/main.js:697` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
 
 4 open, 2 integration confirmations and 1 business commitment to confirm. The owner must verify the one-business-day turnaround in Section 14 and the shared success message.

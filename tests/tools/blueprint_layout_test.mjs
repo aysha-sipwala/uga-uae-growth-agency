@@ -41,12 +41,12 @@ try {
             el.offsetHeight>=44 && (el.tagName==='A'||parseFloat(getComputedStyle(el).fontSize)>=16)),
           icons:[...section.querySelectorAll('svg')].every(el=>el.getAttribute('aria-hidden')==='true' && el.getAttribute('focusable')==='false'),
           motion:section.getAnimations({subtree:true}).length===0,
-          clear:getComputedStyle(document.querySelector('.wa')).visibility==='hidden'
+          persistent:getComputedStyle(document.querySelector('.wa')).visibility==='visible'
         };
       });
       for(const [k,v] of Object.entries(facts)) assert.ok(v,width+' '+k+' blocked='+block);
     }
-    console.log('PASS 12 widths, area copy, controls, text, reduced motion and clearance, blocked='+block);
+    console.log('PASS 12 widths, area copy, controls, text, reduced motion and persistent WhatsApp, blocked='+block);
     await p.close();
   }
   // Replacing the loading announcement after the recent-input window should

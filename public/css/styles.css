@@ -878,6 +878,19 @@ select:focus-visible {
   display: flex;
 }
 
+/* Leave the fixed WhatsApp target clear in short dropdowns. */
+@media (max-height: 40rem) and (max-width: 69.999rem) {
+  .nav__menu.is-open {
+    padding-inline-end: max(var(--gutter), 5rem);
+  }
+}
+
+@media (max-height: 40rem) and (min-width: 48rem) and (max-width: 69.999rem) {
+  .nav__menu.is-open {
+    padding-inline-end: 13rem;
+  }
+}
+
 .nav__menu a {
   min-height: 56px;
   font-size: 1.0625rem;
@@ -3994,8 +4007,6 @@ select:focus-visible {
 
 .pout .btn { width: 100%; scroll-margin-block: var(--space-5); }
 .pout .reassure { color: var(--on-navy-muted); margin-top: var(--space-3); line-height: 1.45; }
-.wa.over-differentiation:not(:focus),
-.wa.over-diagnostic:not(:focus) { visibility: hidden; }
 
 @media (max-width: 23rem) {
   .pbtn { padding-inline: var(--space-3); gap: var(--space-2); }
@@ -4366,7 +4377,6 @@ select:focus-visible {
 
 .ind__index.is-moving button::before { transition: clip-path 360ms var(--ease); }
 .ind__index button:focus-visible { outline: 3px solid var(--amber-text); outline-offset: 1px; z-index: 1; }
-.wa.over-industries:not(:focus) { visibility: hidden; }
 
 @media (hover: hover) {
   .ind__index button[aria-pressed="false"]:hover {
@@ -4478,7 +4488,6 @@ select:focus-visible {
   fill: var(--amber);
 }
 .process__line line { stroke: var(--amber); stroke-width: 2; }
-.wa.over-process:not(:focus) { visibility: hidden; }
 
 @media (min-width: 48rem) {
   .steps {
@@ -4602,7 +4611,6 @@ select:focus-visible {
 }
 .cta .reassure .cta__icon { width: 20px; height: 20px; stroke: var(--navy); }
 #final-form { scroll-margin-top: 1rem; }
-.wa.over-blueprint:not(:focus) { visibility: hidden; }
 
 /* Both forms keep an initially empty live region in the accessibility tree. */
 .formcard .msg:empty {
@@ -4791,7 +4799,7 @@ select:focus-visible {
 /* --------------------------------------------------------------------------
    24. Footer. Navy, directly below section 15 with no rule above it (the double
        rule was removed from the footer on 2026-12-22; --rule-double is still used by the
-       trust band). Logo left; two lines of text right (white), then the copyright under a
+       trust band). Logo left; services, location and email right (white), then the copyright under a
        hairline.
    -------------------------------------------------------------------------- */
 .footer {
@@ -4814,6 +4822,13 @@ select:focus-visible {
   line-height: 1.7;
   font-weight: var(--wt-ui);
   color: var(--fg);
+}
+
+.footer__where a {
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .footer__legal {
@@ -4842,12 +4857,11 @@ select:focus-visible {
    25. WhatsApp button and the mobile sticky bar. The button is a small navy
        control with a white icon and label (icon only on mobile, sitting above the
        bar). A white 1px edge keeps it visible when it floats over the navy footer.
-       The bar is mobile only. Both step aside while a form is on screen (main.js
-       sets .in-form on <html>) so neither covers a field.
+       Only the mobile bar steps aside near forms. WhatsApp stays visible.
    -------------------------------------------------------------------------- */
 .wa {
   position: fixed;
-  z-index: 91;
+  z-index: 101;
   right: var(--space-4);
   bottom: calc(var(--bar-h) + var(--space-4));
   display: inline-flex;
@@ -4923,11 +4937,6 @@ select:focus-visible {
     visibility: hidden;
     transition: transform var(--dur-ui) var(--ease), visibility 0s var(--dur-ui);
   }
-
-  .in-form .wa {
-    opacity: 0;
-    visibility: hidden;
-  }
 }
 
 @media (min-width: 48rem) {
@@ -4982,13 +4991,6 @@ select:focus-visible {
   vertical-align: middle;
 }
 
-/* The WhatsApp button is fixed and tiny on mobile: park its dev label above it */
-.is-dev .wa::after {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 6px);
-  margin: 0;
-}
 
 /* --------------------------------------------------------------------------
    27. Motion preferences

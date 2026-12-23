@@ -411,40 +411,6 @@
 
 })();
 
-// Shared fixed-link clearance for the UAE factors and diagnostic.
-(function () {
-  if (!window.IntersectionObserver) return;
-  var wa = document.getElementById('whatsapp-btn');
-  if (!wa) return;
-  var overlap;
-  function observeOverlap() {
-    if (overlap) overlap.disconnect();
-    var r = wa.getBoundingClientRect();
-    var margins = [-r.top, r.right - innerWidth, r.bottom - innerHeight, -r.left];
-    var diagnostic = document.querySelector('#picker .wrap');
-    var hits = new Set();
-    overlap = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.target === diagnostic) {
-          wa.classList.toggle('over-diagnostic', entry.isIntersecting);
-        } else if (entry.isIntersecting) {
-          hits.add(entry.target);
-        } else {
-          hits.delete(entry.target);
-        }
-      });
-      wa.classList.toggle('over-differentiation', hits.size > 0);
-    }, { rootMargin: margins.map(function (n) { return Math.ceil(n) + 'px'; }).join(' ') });
-    if (diagnostic) overlap.observe(diagnostic);
-    document.querySelectorAll('#differentiation .diff__text, #differentiation .diff__num').forEach(function (item) {
-      overlap.observe(item);
-    });
-  }
-  observeOverlap();
-  window.addEventListener('resize', observeOverlap);
-  if (window.ResizeObserver) new ResizeObserver(observeOverlap).observe(wa);
-})();
-
 // 12. Industry showcase. Static articles remain readable without enhancement.
 (function () {
   var show = document.querySelector('.ind__show');
@@ -606,37 +572,33 @@
     }
   });
   entrance.observe(show);
-
-  var wa = document.getElementById('whatsapp-btn');
-  if (!wa) return;
-  var overlap;
-  function observeOverlap() {
-    if (overlap) overlap.disconnect();
-    var r = wa.getBoundingClientRect();
-    var margins = [-r.top, r.right - innerWidth, r.bottom - innerHeight, -r.left];
-    overlap = new IntersectionObserver(function (entries) {
-      wa.classList.toggle('over-industries', entries[0].isIntersecting);
-    }, { rootMargin: margins.map(function (n) { return Math.ceil(n) + 'px'; }).join(' ') });
-    overlap.observe(show);
-  }
-  observeOverlap();
-  window.addEventListener('resize', observeOverlap);
-  if (window.ResizeObserver) new ResizeObserver(observeOverlap).observe(wa);
 })();
 
-// 16. Mobile sticky bar and WhatsApp button: step aside while a form is on screen,
-// so neither can sit on top of a field or the submit button. CSS does the hiding
-// The final panel also occupies the floating link position on desktop.
+// Keep keyboard focus and text entry clear of the fixed WhatsApp link.
+(function () {
+  var wa = document.querySelector('.wa');
+  if (!wa) return;
+  document.addEventListener('focusin', function (event) {
+    var el = event.target;
+    if (!el.closest('main') || !el.matches('input, textarea, select, button, a')) return;
+    requestAnimationFrame(function () {
+      if (document.activeElement !== el || !el.matches(':focus-visible')) return;
+      var r = el.getBoundingClientRect();
+      var w = wa.getBoundingClientRect();
+      if (r.right > w.left && r.left < w.right && r.bottom > w.top && r.top < w.bottom) {
+        window.scrollBy({ top: r.bottom - w.top + 8, behavior: 'instant' });
+      }
+    });
+  });
+})();
+
+// Only the mobile Blueprint bar yields while either form is on screen.
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.formcard'));
   if (!cards.length || !('IntersectionObserver' in window)) return;
   var inView = [];
-  var floatingLink = document.getElementById('whatsapp-btn');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
-      if (floatingLink && en.target.closest('section.cta')) {
-        floatingLink.classList.toggle('over-blueprint', en.isIntersecting);
-      }
       var i = inView.indexOf(en.target);
       if (en.isIntersecting && i < 0) inView.push(en.target);
       if (!en.isIntersecting && i >= 0) inView.splice(i, 1);
@@ -997,21 +959,4 @@ wireForm('final-form', 'final-msg', true);
       if (calm.matches) list.parentElement.getAnimations({ subtree: true }).forEach(function (a) { a.finish(); });
     });
   }
-
-  // Yield only when the fixed control crosses the process content. Keep keyboard focus visible.
-  var wa = document.getElementById('whatsapp-btn');
-  if (!wa) return;
-  var overlap;
-  function watchButton() {
-    if (overlap) overlap.disconnect();
-    var r = wa.getBoundingClientRect();
-    var margins = [-r.top, r.right - innerWidth, r.bottom - innerHeight, -r.left];
-    overlap = new IntersectionObserver(function (entries) {
-      wa.classList.toggle('over-process', entries[0].isIntersecting);
-    }, { rootMargin: margins.map(function (n) { return Math.ceil(n) + 'px'; }).join(' ') });
-    overlap.observe(list.parentElement);
-  }
-  watchButton();
-  window.addEventListener('resize', watchButton);
-  if (window.ResizeObserver) new ResizeObserver(watchButton).observe(wa);
 })();

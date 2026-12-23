@@ -103,8 +103,8 @@ try {
       });
       return [hits.length,getComputedStyle(wa).visibility];
     });
-    check('WhatsApp '+width,overlaps[0]>0 && overlaps[1]==='hidden',overlaps);
-    // Hidden links are intentionally out of the tab order. Focus it in a clear
+    check('WhatsApp '+width,overlaps[0]>0 && overlaps[1]==='visible',overlaps);
+    // Focus the persistent WhatsApp link in a clear
     // area, then scroll the same content under it to test focus preservation.
     const y = await p.evaluate(() => scrollY);
     await p.evaluate(() => scrollTo(0, document.body.scrollHeight));
@@ -115,7 +115,7 @@ try {
     check('focused link '+width,await p.$eval('.wa',e=>e===document.activeElement && getComputedStyle(e).visibility==='visible'));
     await p.evaluate(()=>document.activeElement.blur());
     await settle();
-    check('yield after blur '+width,await p.$eval('.wa',e=>getComputedStyle(e).visibility==='hidden'));
+    check('visible after blur '+width,await p.$eval('.wa',e=>getComputedStyle(e).visibility==='visible'));
     await p.evaluate(()=>scrollTo(0,document.body.scrollHeight));
     await settle();
     check('footer link '+width,await p.$eval('.wa',e=>getComputedStyle(e).visibility==='visible'));

@@ -61,6 +61,7 @@ The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783
 | Suite | Covers | Applies to |
 |---|---|---|
 | `tools/hardening_test.mjs` | Menu exit and Escape, service CTA clearance, axe contrast and names, accessibility tree, WhatsApp and dev flags. Screenshots in .out/hardening. Run normally for assertions. --baseline records prior failures only on a served old revision. | production-hardening |
+| `tools/contact_test.mjs` | Ten widths from 320 to 1920. Persistent WhatsApp during scroll, menu and form focus clearance, destinations, phone concealment, footer email, tab focus, overflow, layout shifts and browser failures. Ignored screenshots under .out/contact. | client contacts |
 | `tools/blueprint_forms_test.mjs`, `tools/blueprint_layout_test.mjs` | Two forms with mocked transport, layout, focus and motion | current |
 | `tools/diagnostic_test.mjs`, `tools/ecosystem_test.mjs`, `tools/industries_test.mjs`, `tools/staircase_test.mjs` | Component interaction, geometry, motion and responsive checks | current |
 | `tools/brand_test.mjs`, `tools/diff_test.mjs`, `tools/heading_test.mjs` | Logo and navigation, UAE factors, heading layout | current |
@@ -86,7 +87,7 @@ The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783
 | `dom/t6test.js` (`t6app`, `t6h783`, `t6h375`) | Process, CTA form styling, finale, footer, WhatsApp button, mobile sticky bar | all |
 | `dom/tabtest.js` (`tabapp`) | Services tab ARIA and keyboard behaviour | all |
 | `dom/jstest2.js` (`jsharness`) | Menu, services tabs, picker, honest form outcomes | all |
-| `dom/iotest.js` (`ioapp`, `ioh375`) | Mobile sticky bar and WhatsApp hiding while a form card is on screen | all |
+| `dom/iotest.js` (`ioapp`, `ioh375`) | Only the mobile sticky bar hides near forms. WhatsApp stays visible | all |
 | `dom/ovmeasure.js` (`ov5h`) | Page overflow at 320, 360, 390, 768, 1024, 1440 | all |
 
 `dom/jstest.js` is an older copy of the form-handler checks; no runner uses it.

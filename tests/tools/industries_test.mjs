@@ -94,7 +94,7 @@ try {
         const root = document.querySelector('.ind__show');
         const rect = sel => root.querySelector(sel).getBoundingClientRect();
         const nav = rect('.ind__index'), active = rect('[aria-pressed=true]');
-        const w = document.querySelector('.wa'), wa = w.getBoundingClientRect(), area = root.getBoundingClientRect();
+        const w = document.querySelector('.wa'), area = root.getBoundingClientRect();
         return {
           stable: [rect('.ind__stage').height, nav.top - area.top],
           fits: getComputedStyle(root.querySelector('.ind__photos')).overflow === 'hidden' &&
@@ -102,8 +102,7 @@ try {
             active.left >= nav.left - 1 && active.right <= nav.right + 1 &&
             document.documentElement.scrollWidth <= innerWidth && active.height >= 44 && active.width >= 44,
           motion: root.getAnimations({ subtree: true }).length,
-          overlap: getComputedStyle(w).visibility === 'visible' && wa.left < area.right &&
-            wa.top < area.bottom && wa.bottom > area.top,
+          persistent: getComputedStyle(w).visibility === 'visible' && getComputedStyle(w).opacity === '1',
           selected: [...root.querySelectorAll('.ind__index button')].every(b => {
             const box = b.getBoundingClientRect(), css = getComputedStyle(b, '::before');
             return Math.abs(box.left + parseFloat(b.style.getPropertyValue('--start')) - active.left) < 1 &&
@@ -116,7 +115,7 @@ try {
       });
       geometry ??= facts.stable;
       assert.deepEqual(facts.stable, geometry);
-      assert.ok(facts.fits && !facts.motion && !facts.overlap && facts.icons === 0 && facts.selected, JSON.stringify(facts));
+      assert.ok(facts.fits && !facts.motion && facts.persistent && facts.icons === 0 && facts.selected, JSON.stringify(facts));
     }
     console.log('PASS 7 selections, touch, active visibility, control placement, reduced motion, overflow, WhatsApp', width);
   }

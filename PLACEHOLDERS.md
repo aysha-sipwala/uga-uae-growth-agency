@@ -13,7 +13,11 @@ Each item is marked four ways: an HTML or JS comment `PLACEHOLDER:` next to it, 
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
 - Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-Last updated 2026-12-22 on `production-hardening` (script line references refreshed). Four open placeholders, two integration confirmations and one business commitment.
+**Client contacts, 2026-12-23.** Official email received and implemented locally as an underlined mailto link below the existing footer location, connect@uaegrowthagency.com. Keep Contact us and the business digits hidden in visible copy. Lead recipient unconfirmed. Web3Forms account ownership, configuration and domain rules unverified. Actual delivery untested. Both forms share one key. Verify the key's mailbox with the client and reconcile the separate admin setting privately before authorised live tests of both forms. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
+
+**M8, approved design decision.** Keep WhatsApp fixed and visible across all sections and open navigation. This supersedes historical automatic concealment for Section 08, diagnostic, industries, process and forms. Only the mobile Blueprint bar yields near forms. Separate overlap risk remains as content moves behind the link. Short dropdowns reserve space and overlapping keyboard-focused main controls scroll clear with owner approval. Check touch and virtual keyboards on real devices before release.
+
+Last updated 2026-12-23 on `client-contact-refinements` (script line references refreshed). Four open placeholders, two integration confirmations and one business commitment.
 
 ## Open placeholders (4)
 
@@ -28,13 +32,13 @@ Last updated 2026-12-22 on `production-hardening` (script line references refres
 
 | Done | File and line | What it is | Needed from |
 |---|---|---|---|
-| [ ] | `public/js/main.js:731` | Web3Forms access key. Carried over from the original. Currently the only working delivery route for leads. | Client: confirm it is theirs, and restrict it to the live domain in the Web3Forms dashboard |
-| [ ] | `public/js/main.js:735` | `admin_email` is configured in the browser script. Carried over from the original. | Client: confirm this mailbox exists and is monitored |
+| [ ] | `public/js/main.js:693` | Web3Forms access key. Carried over from the original. Currently the only working delivery route for leads. | Client: confirm it is theirs, and restrict it to the live domain in the Web3Forms dashboard |
+| [ ] | `public/js/main.js:697` | `admin_email` is configured in the browser script. Carried over from the original. | Client: confirm this mailbox exists and is monitored |
 
 ## Not placeholders, kept for context
 
 - Hero phone input hint `+971 -- --- ----` (`public/index.html`, `#h-phone`) is a format hint made of dashes, not a number.
-- Icons (Ticket 8) are Phosphor Icons, regular weight, MIT. The licence is in `public/assets/icons/LICENSE`. No icon is a placeholder. There are deliberately no mail or footer contact icons until real contact details exist.
+- Icons (Ticket 8) are Phosphor Icons, regular weight, MIT. The licence is in `public/assets/icons/LICENSE`. No icon is a placeholder. The footer email is a text link.
 - Footer uses the approved light variant on navy.
 
 ## Resolved

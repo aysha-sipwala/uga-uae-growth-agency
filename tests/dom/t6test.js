@@ -59,7 +59,7 @@ window.addEventListener('load', async function () {
   ok('finale: each check mark sits in a thin amber ring (1px, 50% radius, 22px)', $$('.finale__list li').length === 3 && $$('.finale__list li').every(function (l) { return cs(l, 'borderTopLeftRadius', '::before') === '50%' && cs(l, 'borderTopWidth', '::before') === '1px' && cs(l, 'borderTopColor', '::before') === 'rgb(252, 163, 17)' && cs(l, 'width', '::before') === '22px' && cs(l, 'height', '::before') === '22px'; }));
   ok('footer: PNG logo with explicit width/height and no distortion', img.src.endsWith('/assets/brand/logo-light-600.png') && img.getAttribute('width') === '600' && img.getAttribute('height') === '200' && Math.abs(img.getBoundingClientRect().width / img.getBoundingClientRect().height - 3) < 0.02, img.getBoundingClientRect().width.toFixed(0) + 'x' + img.getBoundingClientRect().height.toFixed(0));
   ok('footer: year span is the current year', $('#year').textContent === String(new Date().getFullYear()));
-  ok('footer: location line and copyright present', /Strategy.{1,4}Marketing.{1,4}Design.{1,4}Technology/.test(ft.querySelector('.footer__where').textContent) && /Dubai & Abu Dhabi, UAE$/.test(ft.querySelector('.footer__where').textContent.trim()) && /All rights reserved/.test(ft.querySelector('.footer__legal').textContent));
+  ok('footer: location line and copyright present', /Strategy.{1,4}Marketing.{1,4}Design.{1,4}Technology/.test(ft.querySelector('.footer__where').textContent) && /Dubai & Abu Dhabi, UAEconnect@uaegrowthagency\.com$/.test(ft.querySelector('.footer__where').textContent.trim()) && /All rights reserved/.test(ft.querySelector('.footer__legal').textContent));
   ok('footer: legal rule spans the full width', Math.abs(ft.querySelector('.footer__legal').getBoundingClientRect().width - ft.querySelector('.wrap').clientWidth + 2 * parseFloat(cs(ft.querySelector('.wrap'), 'paddingLeft'))) < 2);
 
   // ---- WhatsApp button ----
@@ -83,7 +83,7 @@ window.addEventListener('load', async function () {
     ok('whatsapp: sits above the sticky bar with a gap', wr.bottom <= br.top - 8, 'gap=' + (br.top - wr.bottom).toFixed(0));
   } else ok('sticky: not displayed on tablet/desktop', cs(bar, 'display') === 'none');
 
-  // mobile: nothing covers the footer's last line, nothing covers a form when it is in view
+  // The mobile bar still yields to forms. WhatsApp remains visible.
   if (mobile) {
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); await wait(500);
     var lg = $('.footer__legal').getBoundingClientRect(), b2 = bar.getBoundingClientRect();
@@ -98,14 +98,14 @@ window.addEventListener('load', async function () {
     ok('mobile: at page bottom bar and button are visible', vis(bar) && vis(wa) && !document.documentElement.classList.contains('in-form'));
     fc.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(700);
     ok('mobile: with the final form on screen, html.in-form is set', document.documentElement.classList.contains('in-form'));
-    ok('mobile: ...and the bar and the WhatsApp button are hidden (visibility:hidden, so not focusable either)', cs(bar, 'visibility') === 'hidden' && cs(wa, 'visibility') === 'hidden', cs(bar, 'visibility') + '/' + cs(wa, 'visibility'));
+    ok('mobile: only the bar hides near forms', cs(bar, 'visibility') === 'hidden' && vis(wa), cs(bar, 'visibility') + '/' + cs(wa, 'visibility'));
     $('#process').scrollIntoView({ block: 'start', behavior: 'instant' }); await wait(700);
-    ok('mobile: bar returns while WhatsApp yields to the process list', !document.documentElement.classList.contains('in-form') && cs(bar, 'visibility') === 'visible' && wa.classList.contains('over-process') && !vis(wa), document.documentElement.className);
+    ok('mobile: bar returns and WhatsApp stays visible over process', !document.documentElement.classList.contains('in-form') && cs(bar, 'visibility') === 'visible' && vis(wa), document.documentElement.className);
     $('#blueprint-form').scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(700);
-    ok('mobile: hero form on screen also hides them', document.documentElement.classList.contains('in-form') && cs(bar, 'visibility') === 'hidden');
+    ok('mobile: hero hides only the bar', document.documentElement.classList.contains('in-form') && cs(bar, 'visibility') === 'hidden' && vis(wa));
   } else {
     fc.scrollIntoView({ block: 'center', behavior: 'instant' }); await wait(700);
-    ok('desktop: whatsapp yields to the final form', cs(wa, 'visibility') === 'hidden');
+    ok('desktop: WhatsApp visible near the final form', cs(wa, 'visibility') === 'visible');
   }
 
   // ---- page-wide ----

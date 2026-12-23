@@ -114,14 +114,10 @@ try {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())))));
       assert.equal(await page.$eval('.pout__summary p', el => el.textContent), original[i][0]);
       assert.equal(await page.$eval('#picker', el => el.getAnimations({ subtree: true }).length), 0);
-      const overlap = await page.evaluate(() => {
-        const wa = document.querySelector('.wa'), w = wa.getBoundingClientRect();
-        const r = document.querySelector('#picker .wrap').getBoundingClientRect();
-        return getComputedStyle(wa).visibility === 'visible' && w.left < r.right && w.top < r.bottom && w.bottom > r.top;
-      });
-      assert.equal(overlap, false, 'WhatsApp overlap at ' + width + ', choice ' + (i + 1));
+      assert(await page.$eval('.wa', e => getComputedStyle(e).visibility === 'visible' &&
+        getComputedStyle(e).opacity === '1'), 'WhatsApp must remain visible at ' + width);
     }
-    console.log('PASS touch, reduced motion, WhatsApp clearance', width);
+    console.log('PASS touch, reduced motion, persistent WhatsApp', width);
   }
   assert.deepEqual(errors, []);
 } finally {
