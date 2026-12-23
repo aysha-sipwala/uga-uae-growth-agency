@@ -1396,32 +1396,48 @@
             <p class="pitch">Tell us where your business is today and where you want it to go. We will help identify the gaps between the two.</p>
             <form id="final-form" method="post" novalidate>
               <noscript><p class="msg msg--err">Please enable JavaScript to send your Blueprint request. This form cannot send without it.</p></noscript>
-              <div class="field">
-                <label for="f-name">Your name <span aria-hidden="true">*</span></label>
-                <input id="f-name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="f-biz">Business name / domain <span aria-hidden="true">*</span></label>
-                <input id="f-biz" name="business" type="text" placeholder="Business name or domain"
-                  autocomplete="organization" required>
-              </div>
-              <div class="field">
-                <label for="f-contact">Phone, WhatsApp, or email <span aria-hidden="true">*</span></label>
-                <input id="f-contact" name="contact" type="text" placeholder="How should we reach you?" required>
-              </div>
-              <div class="field">
-                <label for="f-need">Primary growth priority</label>
-                <div class="select">
-                  <select id="f-need" name="need">
-                    <option>More of the right customers</option>
-                    <option>Better lead quality</option>
-                    <option>A website that converts</option>
-                    <option>Follow-up, WhatsApp &amp; CRM</option>
-                    <option>A custom platform or app</option>
-                    <option>AI automation &amp; workflows</option>
-                    <option>Not sure yet, need full audit</option>
-                  </select>
+              <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="enquiry-fields">
+                <div class="field">
+                  <label for="f-name">Full name <span aria-hidden="true">*</span></label>
+                  <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
                 </div>
+                <div class="field">
+                  <label for="f-biz">Company name <span aria-hidden="true">*</span></label>
+                  <input id="f-biz" name="company_name" type="text" placeholder="Company name" autocomplete="organization" required>
+                </div>
+                <div class="field">
+                  <label for="f-contact">Corporate email <span aria-hidden="true">*</span></label>
+                  <input id="f-contact" name="email" type="email" placeholder="Work email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="f-need">Service required <span aria-hidden="true">*</span></label>
+                  <div class="select">
+                    <select id="f-need" name="service" required>
+                      <option value="" disabled selected>Select your service</option>
+                      <option>Growth strategy</option>
+                      <option>SEO &amp; AI search</option>
+                      <option>Paid media</option>
+                      <option>Lead generation</option>
+                      <option>CRO</option>
+                      <option>CRM &amp; automation</option>
+                      <option>Brand strategy</option>
+                      <option>Website design</option>
+                      <option>UI/UX design</option>
+                      <option>Conversion design</option>
+                      <option>Web development</option>
+                      <option>Ecommerce</option>
+                      <option>Custom web apps</option>
+                      <option>Mobile apps</option>
+                      <option>AI &amp; automation</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-details">Project details <span aria-hidden="true">*</span></label>
+                <textarea id="f-details" name="project_details" rows="4" placeholder="Tell us about your requirements, goals or challenges." required></textarea>
               </div>
               <button class="btn btn--primary btn--full" type="submit" disabled>Get my UAE Growth Blueprint</button>
               <div class="booking">

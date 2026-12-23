@@ -54,7 +54,7 @@ window.addEventListener('load', async function () {
   EMAIL_CONFIG.web3forms_access_key = key;
   // final form uses the same path
   window.fetch = function () { return resp(true, 200, { success: false }); };
-  $('#f-name').value = 'A'; $('#f-biz').value = 'B'; $('#f-contact').value = 'a@b.co'; submit('#final-form'); await wait(80);
+  $('#f-name').value = 'A'; $('#f-biz').value = 'B'; $('#f-contact').value = 'a@b.co'; $('#f-need').selectedIndex = 1; $('#f-details').value = 'Example'; submit('#final-form'); await wait(80);
   ok('final form: success:false -> error in #final-msg', $('#final-msg').className === 'msg msg--err');
   // styling of the error state
   ok('error state uses #B42318 text and border', cs($('#final-msg'), 'color') === 'rgb(180, 35, 24)' && cs($('#final-msg'), 'borderTopColor') === 'rgb(180, 35, 24)', cs($('#final-msg'), 'color'));
