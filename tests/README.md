@@ -62,6 +62,7 @@ The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783
 
 | Suite | Covers | Applies to |
 |---|---|---|
+| `tools/navigation_test.mjs` | Shared menu order, focus, offsets, reduced motion, history, Portfolio, section transition and responsive screenshots | current |
 | `tools/hardening_test.mjs` | Menu exit and Escape, service CTA clearance, axe contrast and names, accessibility tree, WhatsApp and dev flags. Screenshots in .out/hardening. Run normally for assertions. --baseline records prior failures only on a served old revision. | production-hardening |
 | `tools/contact_test.mjs` | Twelve widths from 320 to 1920. Persistent WhatsApp during scroll, menu and form focus clearance, destinations, phone concealment, footer email, tab focus, overflow, layout shifts and browser failures. Ignored screenshots under .out/contact. | client contacts |
 | `tools/blueprint_forms_test.mjs`, `tools/blueprint_layout_test.mjs` | Two forms with mocked transport, layout, focus and motion | current |
@@ -85,7 +86,7 @@ The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783
 | `tools/t15_lh.sh <port> <label>` | Lighthouse: 1 desktop and 3 mobile runs, summary with CLS, LCP, TBT | all |
 | `tools/lcpel.mjs <label>` | Which element was the LCP, from those Lighthouse runs | all |
 | `tools/rt_dump.mjs <page.html> <width>` | Runs a built `dom/*app.html` page in real Chrome (real time) | all |
-| `dom/t5test.js` (`t5app`) | Picker, case studies, industries | all |
+| `dom/t5test.js` (`t5app`) | Picker, retired case section, disabled Portfolio, industries | current |
 | `dom/t6test.js` (`t6app`, `t6h783`, `t6h375`) | Process, CTA form styling, finale, footer, WhatsApp button, mobile sticky bar | all |
 | `dom/tabtest.js` (`tabapp`) | Services tab ARIA and keyboard behaviour | all |
 | `dom/jstest2.js` (`jsharness`) | Menu, services tabs, picker, honest form outcomes | all |

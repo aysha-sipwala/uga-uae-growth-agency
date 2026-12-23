@@ -127,7 +127,7 @@
   --wt-heading: 700;
   --wt-body: 400;
   --wt-ui: 400;
-  --wt-strong: 500;          /* buttons, labels, case labels, strong and b */
+  --wt-strong: 500;          /* buttons, labels, strong and b */
 
   /* Heading tracking: Urbanist is a little loose at display sizes, so it tightens
      slightly as size grows. One place to tune it. */
@@ -216,7 +216,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: var(--nav-h);
+  scroll-padding-top: var(--stack-header);
 }
 
 body {
@@ -311,7 +311,7 @@ p {
 .pain__lede, .pain__card p, .pain__list p, .gap__lead,
 .intro-stack p, .stage__body > p, .core__lead, .journey__desc,
 .services__intro p, .svc__desc, .diff__lead, .diff__row p,
-.case__dl dd, .case__out, .lead, .ind__slide p,
+.lead, .ind__slide p,
 .step p, .cta__lead, .cta__list p, .finale__desc {
   font: var(--wt-body) var(--text-body)/1.6 var(--font-body);
   text-wrap: pretty;
@@ -768,7 +768,7 @@ select:focus-visible,
   white-space: nowrap;
 }
 
-.nav__menu a {
+.nav__menu :is(a, .nav__portfolio) {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -780,6 +780,10 @@ select:focus-visible,
   text-underline-offset: 0.4em;
   transition: text-decoration-color var(--dur-ui) var(--ease);
 }
+
+.nav__portfolio { gap: 0.25rem; }
+.nav__portfolio .icon { width: 1em; height: 1em; }
+.nav__portfolio[aria-disabled] { color: var(--navy-muted); cursor: default; }
 
 .nav__menu a:hover {
   text-decoration-color: var(--amber);
@@ -907,7 +911,7 @@ select:focus-visible,
   }
 }
 
-.nav__menu a {
+.nav__menu :is(a, .nav__portfolio) {
   min-height: 56px;
   font-size: 1.0625rem;
   border-bottom: 1px solid var(--hairline);
@@ -937,7 +941,7 @@ select:focus-visible,
     border-bottom: 0;
   }
 
-  .nav__menu a {
+  .nav__menu :is(a, .nav__portfolio) {
     min-height: 44px;
     font-size: 0.9375rem;
     font-weight: var(--wt-ui);
@@ -1639,7 +1643,7 @@ select:focus-visible,
    12. Section 04, the growth gap. Part 1 (paper): text left, five hairline rows right,
        each row one link to the growth model. Part 2 (navy band, section 04b): a centre
        circle and eight nodes joined by dashed lines. Links use the site's existing
-       hover: the nav's underline that turns amber, the case link's amber 2px underline.
+       hover: the nav's underline that turns amber.
        No lift, scale or new animation.
    -------------------------------------------------------------------------- */
 .gap__grid {
@@ -4026,197 +4030,6 @@ select:focus-visible,
 }
 
 /* --------------------------------------------------------------------------
-   19. Section 11, selected work. Paper. One large case (diagram left, text right),
-       then two smaller ones (diagram on top). Cases are the one place a bordered
-       box is allowed: white, 1px hairline, 6px radius, no shadow. Each photo is
-       replaced by an inline SVG diagram drawn in navy hairlines with one amber node;
-       every label in a diagram is a word from that case's copy. Tags are plain
-       small text.
-   -------------------------------------------------------------------------- */
-
-.cases {
-  display: grid;
-  gap: var(--space-5);
-  margin-top: var(--space-8);
-}
-
-.case {
-  display: flex;
-  flex-direction: column;
-  background: var(--white);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-ui);
-}
-
-.case__fig {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding: var(--space-6) var(--space-4);   /* tight sides on mobile: the labels need the width */
-  border-bottom: 1px solid var(--hairline);
-}
-
-.dg {
-  display: block;
-  width: 100%;
-  max-width: 23.75rem;
-  height: auto;
-  overflow: visible;
-}
-
-.dg-line,
-.dg-box,
-.dg-key {
-  stroke: var(--navy);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.dg-line {
-  fill: none;
-}
-
-.dg-box {
-  fill: var(--white);
-}
-
-.dg-key {
-  fill: var(--amber);
-}
-
-.dg-head,
-.dg-dot {
-  fill: var(--navy);
-}
-
-.dg-txt {
-  fill: var(--navy);
-  font-family: var(--font-body);
-  font-size: 13.5px;
-  font-weight: var(--wt-ui);
-}
-
-.dg-txt--key {
-  font-weight: var(--wt-strong);
-}
-
-.case__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: var(--space-5);
-}
-
-.case__tag {
-  margin: 0 0 var(--space-2);
-  font-size: var(--text-small);
-  font-weight: var(--wt-strong);
-  color: var(--fg-muted);
-}
-
-.case__title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 1.9vw, 1.625rem);
-  font-weight: var(--wt-heading);
-  line-height: 1.12;
-  letter-spacing: var(--track-l);
-}
-
-.case__dl {
-  display: grid;
-  gap: var(--space-4);
-  margin: var(--space-5) 0 0;
-}
-
-.case__dl dt {
-  margin-bottom: var(--space-1);
-  font-size: var(--text-small);
-  font-weight: var(--wt-strong);
-  color: var(--fg-muted);
-}
-
-.case__dl dd {
-  margin: 0;
-}
-
-.case__out {
-  margin: var(--space-5) 0 0;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--hairline);
-}
-
-.case__out-k {
-  font-weight: var(--wt-strong);
-}
-
-.case__link {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  min-height: 44px;
-  margin-top: auto;
-  padding-top: var(--space-4);
-  font-weight: var(--wt-strong);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-}
-
-.case__link:hover {
-  text-decoration-color: var(--amber);
-  text-decoration-thickness: 2px;
-}
-
-@media (min-width: 48rem) {
-  .cases {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .case__fig {
-    padding-inline: var(--space-5);
-  }
-
-  .case--lead {
-    grid-column: 1 / -1;
-  }
-
-  .case__body {
-    padding: var(--space-6);
-  }
-}
-
-@media (min-width: 56.25rem) {
-  .case--lead {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-
-  .case--lead .case__fig {
-    padding: var(--space-7) var(--space-6);
-    border-right: 1px solid var(--hairline);
-    border-bottom: 0;
-  }
-
-  .case--lead .dg {
-    max-width: 26rem;
-  }
-
-  .case--lead .case__title {
-    font-size: clamp(2rem, 3vw, 2.5rem);
-  }
-
-  .case--lead .case__dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-5);
-  }
-
-  .case--lead .case__body {
-    padding: var(--space-7);
-  }
-}
-
-/* --------------------------------------------------------------------------
    20. Section 12. The unenhanced page exposes all seven descriptions.
    -------------------------------------------------------------------------- */
 .ind__show {
@@ -5065,9 +4878,14 @@ select:focus-visible,
   outline-offset: 2px;
 }
 
-.is-dev .case__link {
+.is-dev .nav__portfolio {
+  position: relative;
   max-width: 100%;
   flex-wrap: wrap;
+}
+
+@media (min-width: 70rem) {
+  .is-dev .nav__portfolio::after { position: absolute; top: 100%; left: 0; }
 }
 
 .is-dev [data-placeholder]::after {

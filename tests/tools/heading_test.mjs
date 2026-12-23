@@ -1,4 +1,4 @@
-// Sections 05, 07, 09, 11 and 13: the lead sits directly under its heading, both flush left.
+// Sections 05, 07, 09 and 13: the lead sits directly under its heading, both flush left.
 import { BASE, CHROME } from './lib/env.mjs';
 import puppeteer from 'puppeteer-core';
 const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox', '--hide-scrollbars'] });
@@ -8,7 +8,6 @@ const LEADS = {
   'growth-model': 'A proven, holistic 6-step framework designed to eliminate leakage between attention, conversion, and sales.',
   'services': 'Not a collection of disconnected services. Three capabilities built around the same commercial goal.',
   'why-us': 'Our perspective comes from real execution, continuous optimization, and deep regional understanding.',
-  'cases': 'That is why our case studies focus on the business problem first.',
   'process': 'A disciplined, step-by-step methodology focused strictly on measurable business momentum.',
 };
 

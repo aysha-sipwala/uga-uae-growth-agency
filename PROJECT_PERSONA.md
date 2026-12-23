@@ -8,6 +8,8 @@ Maintain the approved site and its regression tests. Use [HANDOFF.md](HANDOFF.md
 - Preserve the visual freeze, including approved exceptions. Obtain approval for visual changes, new colours or tokens. Keep owner-supplied wording, proper nouns and established sentence case. Use straight apostrophes and no emoji. Never invent contact details, copy or brand marks.
 - Keep the static HTML, CSS and vanilla JavaScript architecture under `public/`. Preserve IDs, anchors, form mappings, keyboard access, responsive behaviour and reduced motion. Keep the inline sprite and asset in sync. Inspect supplied assets, verify licences and follow the handoff's attribution rules.
 
+- Preserve the owner-approved desktop and mobile navigation, including the disabled Portfolio item and external arrow. Keep Portfolio unavailable until the client supplies the URL. Follow PLACEHOLDERS.md for activation. The former internal case study milestone is cancelled.
+
 ## Protect the working tree and private information
 
 - Check `git branch -vv` and status first. Preserve existing work. Start implementation on a separate branch from current master using the owner's branch name when supplied. Never recreate `color-theme-test`.

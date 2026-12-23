@@ -6,6 +6,12 @@ Updated 2026-12-23. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rul
 
 The Section 14 refinement merged at `8c246e2` and Web3Forms configuration at `6ea6e53`. The owner approved the Web3Forms implementation after testing a live enquiry on the successfully deployed Render site. The client confirmed receipt at connect@uaegrowthagency.com. The submitted form was not identified, so neither Hero nor Section 14 has individual live verification. The old hardcoded key was removed. Both forms use WEB3FORMS_ACCESS_KEY through the established local .env and Render environment configuration.
 
+## Navigation and Portfolio
+
+The client cancelled the three internal case studies and approved external Portfolio navigation. The team implemented and locally tested the revision on `navigation-portfolio-refactor` from `99eefc0`. The owner approved it on 2026-12-23 after a visual and functional review of the local preview. Production deployment of this revision is unconfirmed. Section 11 was removed. The diagnostic now leads directly into Industries with the existing hairline divider. Keep subsequent section numbers stable.
+
+Approach (#growth-model), Services (#services), Expertise (#differentiation), Industries (#industries), Process (#process), then Portfolio with a decorative external arrow. Contact us remains a separate action. Both menu layouts share the same markup. Native fragment navigation preserves history, respects reduced motion and offsets the sticky header including its border. Targets accept focus without adding Tab stops. Portfolio stays muted, disabled and outside the Tab order until the client supplies the external URL. See PLACEHOLDERS.md for activation. Do not create internal portfolio or case study pages.
+
 ## 2. What it does
 
 A one-page marketing site for UAE Growth Agency (strategy, marketing, design, technology for UAE businesses). One goal: a visitor submits the "UAE Growth Blueprint" form (hero `#hero-form` or final `#final-form`), taps WhatsApp, or phones. It is a light redesign of an old dark single file kept in [reference/uae-growth-agency-cro.html](reference/uae-growth-agency-cro.html) (never served). Visual design is approved and frozen by the owner ([HANDOFF.md](HANDOFF.md) top). Booking and email are additional contact paths.
@@ -19,7 +25,7 @@ Plain HTML, CSS, vanilla JS. No framework, one configuration generation step, no
 | Path | Purpose |
 |---|---|
 | `public/` | The deployed site, and the only thing served |
-| `public/index.html` | The whole page: 15 numbered sections plus footer, WhatsApp link, mobile bar, and an inline copy of the icon sprite |
+| `public/index.html` | The whole page: sections 01 to 10 (including 04b) and 12 to 15 plus footer, WhatsApp link, mobile bar, and an inline copy of the icon sprite |
 | `public/css/styles.css` | All styles in 27 numbered blocks; tokens in `:root` |
 | `public/js/main.js` | All behaviour, one IIFE per feature, plus the form handler |
 | `public/assets/brand/` | Logos and favicons (a 600px copy of each is the one used on the page) |
@@ -71,8 +77,8 @@ Tests only: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_
 
 ## 9. Verification and open work
 
-Run `blueprint_forms_test`, `enquiry_test`, `blueprint_layout_test`, `contact_test`, `kb2` and `hardening_test` individually from tests/tools using the command above. The historical run17a runner omits newer suites. Rebuild the two-card fixtures and check jsapp at 390, t6app at 375 and 1440 and ioapp at 375 using rt_dump. See tests/README.md for other suites and timing caveats.
+Run `navigation_test`, `blueprint_forms_test`, `enquiry_test`, `blueprint_layout_test`, `contact_test`, `kb2` and `hardening_test` individually from tests/tools using the command above. The historical run17a runner omits newer suites. Rebuild the two-card fixtures and check jsapp at 390, t6app at 375 and 1440 and ioapp at 375 using rt_dump. See tests/README.md for other suites and timing caveats.
 
-The final form alone forwards botcheck when checked. This deprecated signal offers no assurance of filtering. No CAPTCHA was added. Confirm domain rules, spam filtering and CAPTCHA policy. Track form-specific receipt separately. Confirm the one-business-day promise. The Insurtech, Fintech and Hospitality Technology links still lead to #blueprint. Each placeholder stays open until implementation and approval. Domain and share metadata await client input.
+The final form alone forwards botcheck when checked. This deprecated signal offers no assurance of filtering. No CAPTCHA was added. Confirm domain rules, spam filtering and CAPTCHA policy. Track form-specific receipt separately. Confirm the one-business-day promise. The external Portfolio URL is pending. Domain and share metadata await client input.
 
 Verify the deployed revision, HTTPS, headers, mobile keyboards and WhatsApp overlap, assistive technology, browser coverage and release performance separately. Historical measurements and older one-card test variants in HANDOFF.md do not establish current results.
