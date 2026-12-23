@@ -1,0 +1,71 @@
+# PROJECT_CONTEXT: UAE Growth Agency site
+
+Updated 2026-12-23. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rules, [HANDOFF.md](HANDOFF.md) for history and evidence, [project_spec.md](project_spec.md) for approved requirements and [PLACEHOLDERS.md](PLACEHOLDERS.md) for client inputs.
+
+## 1. Pre-merge state
+
+`blueprint-form-refinement`, local master and the local origin/master ref point to `8da8f2f`. The owner visually approved the current Section 14 revision on December 23. It remains uncommitted and unmerged. The December 22 snapshot at `42c323a` predates hardening, permanent WhatsApp visibility, footer contacts, Calendly and typography changes. Remote and deployed state are unverified.
+
+## 2. What it does
+
+A one-page marketing site for UAE Growth Agency (strategy, marketing, design, technology for UAE businesses). One goal: a visitor submits the "UAE Growth Blueprint" form (hero `#hero-form` or final `#final-form`), taps WhatsApp, or phones. It is a light redesign of an old dark single file kept in [reference/uae-growth-agency-cro.html](reference/uae-growth-agency-cro.html) (never served). Visual design is approved and frozen by the owner ([HANDOFF.md](HANDOFF.md) top). Booking and email are additional contact paths.
+
+## 3. Stack
+
+Plain HTML, CSS, vanilla JS. No framework, no build step, no runtime dependencies, no backend. Fonts are self-hosted: Urbanist 700, Open Sans 400 and 500 ([public/fonts/](public/fonts/)). Icons are Phosphor (MIT), inline sprite of 42 symbols. Leads go from the browser to Web3Forms. Deploy target is a Render static site ([render.yaml](render.yaml): publish `./public`, build command is an `echo`). Tests only: `puppeteer-core` 26.1.0, `lighthouse` 13.8.0 ([tests/package.json](tests/package.json)); `axe-core` is used by the hardening test but is not a direct dependency (guess: it arrives through lighthouse). Developed on Windows 10 with Node 26.13.1 and Python 3.12.10 only.
+
+## 4. Folders
+
+| Path | Purpose |
+|---|---|
+| `public/` | The deployed site, and the only thing served |
+| `public/index.html` | The whole page: 15 numbered sections plus footer, WhatsApp link, mobile bar, and an inline copy of the icon sprite |
+| `public/css/styles.css` | All styles in 27 numbered blocks; tokens in `:root` |
+| `public/js/main.js` | All behaviour, one IIFE per feature, plus the form handler |
+| `public/assets/brand/` | Logos and favicons (a 600px copy of each is the one used on the page) |
+| `public/assets/icons/` | `sprite.svg` (must match the inline sprite) and the Phosphor licence |
+| `public/assets/uga-logo.png` | Old footer logo, unused by the page, kept until the owner approves removal |
+| `public/img/hero/`, `public/images/industries/` | Hero photo (AVIF, WebP, JPG, six widths) and seven industry WebPs (desktop and `-800`). Two similar folder names |
+| `tests/` | Browser test harnesses, never served: `tools/*.mjs` (puppeteer), `dom/` (in-page suites on generated pages) |
+| `reference/` | The original site, for reference only |
+| `HANDOFF.md`, `project_spec.md`, `PLACEHOLDERS.md` | State and rules, source of truth for design, open stand-ins |
+
+## 5. How it works
+
+- **Forms** in `public/js/main.js`. Both POST forms require JS. The hero requires name, business and a phone or email. Validate each supplied contact. Section 14 requires full name, company name, corporate email (syntax only), service from the original 16 enabled options and project details. The earlier combined contact and priority controls are superseded. See spec section 8 for exact payloads, service order and the approved 27rem container layout.
+- **Submission**. Trim values, focus the first invalid field and associate error text. Lock each form independently. Send FormData to Web3Forms with origin-only page URL and no referrer. Abort after 15 seconds without retry. Preserve failures and edits in flight. Reset an unchanged form only on HTTP success and JSON success true. Provider acceptance cannot establish inbox delivery.
+- **Contacts**. One shared navigation telephone link, footer email and two external Calendly links (footer and final card). WhatsApp stays visible across sections and open navigation. Keyboard focus can trigger clearance scrolling. Only the mobile Blueprint bar yields near form cards.
+
+- **Enhancements** (each guarded, page readable without JS): nav disclosure menu below 70rem; section 06 expanding accordion; section 07 service tabs with hover intent; section 09 hub drawing; section 10 diagnostic (`#pbtns` buttons fill `#levers`, nothing is sent to the form); section 12 industry showcase (photos are loaded by JS from `data-photo`, so with no JS the seven articles show no photos); section 13 staircase; section 14 one-time reveal; trust-band count-up; footer year.
+- **Data**: nothing stored. No cookies, localStorage, database, API routes or models.
+
+## 6. Commands
+
+```
+cd tests && npm ci                                        # once
+python -m http.server 5703 --bind 127.0.0.1 --directory public   # serve (separate terminal)
+python tests/dom/rebuild.py          # REQUIRED after any change to public/ or branch switch
+node tests/tools/<suite>.mjs         # one suite; prints PASS/FAIL lines
+bash tests/dom/t15_dump.sh           # dom suites
+node tests/tools/rt_dump.mjs t6app.html 375    # real-time run of a built dom page
+```
+Build: none. Deploy: Render reads `render.yaml`; whether the service exists or what is live is unverified. Do not run `tests/run17a.sh` or `run17b.sh` (they `rm -f` their own marker file; the owner's rule is to ask first).
+
+## 7. Environment variables
+
+Site: none. Tests only: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`, `BLOCK=1` (for `rebuild.py`). On this machine headless Edge printed nothing on 2026-12-22, so set `EDGE_PATH` to Chrome.
+
+## 8. Conventions
+
+- Owner rules ([HANDOFF.md](HANDOFF.md) section 4): never delete files; owner does merges, pushes and branch deletes; one task, report, stop; no change to copy; sentence case (casing only); no emoji; straight apostrophes; no new colours or tokens without approval; never print the Web3Forms key or admin email; one branch per task from `master`; reports are plain text, one code block, no em dashes.
+- Design: palette navy `#14213D`, amber `#FCA311`, paper, white, alabaster plus listed approved additions; amber text on light uses `--amber-text`; radius 0, or 6px for buttons and inputs, with documented exceptions; no gradients or glows; colours only in `:root` (the working tree now meets this: I found no hex or `rgba()` outside `:root`).
+- Banned in the page body: the word "eyebrow", the arrow glyph, class names containing chips, grad, thin, center, measure, cta-band, process-card, bento, ind-card (checked by [tests/dom/t6test.js](tests/dom/t6test.js)). Small labels use `__kicker`.
+- Files are LF in git; on this machine the working copies of site and root files are CRLF (`core.autocrlf`), `tests/` is forced LF. `sprite.svg` and the inline sprite must stay identical (I compared: both 42 symbols, same ids, none unused).
+
+## 9. Verification and open work
+
+Run `blueprint_forms_test`, `enquiry_test`, `blueprint_layout_test`, `contact_test`, `kb2` and `hardening_test` individually from tests/tools using the command above. The historical run17a runner omits newer suites. Rebuild the two-card fixtures and check jsapp at 390, t6app at 375 and 1440 and ioapp at 375 using rt_dump. See tests/README.md for other suites and timing caveats.
+
+The final form alone forwards botcheck when checked. This deprecated signal offers no assurance of filtering. No CAPTCHA was added. Confirm provider ownership, domain rules, recipient, spam policy and authorised delivery for both forms. Confirm the one-business-day promise. Three deferred case links still lead to #blueprint. Domain and share metadata await client input.
+
+Verify Render deployment, HTTPS, headers, real contact routing, booking, mobile keyboards and WhatsApp overlap, assistive technology, browser coverage and release performance separately. Historical measurements and older one-card test variants in HANDOFF.md do not establish current results.

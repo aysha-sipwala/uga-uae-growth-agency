@@ -15,7 +15,7 @@ try {
     assert.deepEqual(areas, ['Google visibility, Google Maps, AI search, Paid media',
       'Lead quality, Brand positioning, Website, Conversion',
       'CRM, WhatsApp follow-up, Automation, Technology, Analytics']);
-    for (const width of [320,360,390,414,768,900,959,960,1024,1280,1440,1920]) {
+    for (const width of [320,360,390,414,440,768,900,959,960,1024,1120,1280,1366,1440,1536,1920]) {
       await p.setViewport({width,height:900});
       await p.$eval('#final-form', f=>f.scrollIntoView({behavior:'instant',block:'center'}));
       await wait(240);
@@ -23,10 +23,10 @@ try {
         const section=document.querySelector('section.cta');
         const box=s=>section.querySelector(s).getBoundingClientRect();
         const form=box('.formcard'), intro=box('.cta__content'), groups=box('.cta__assessment');
-        const clipped=[...section.querySelectorAll('p,h2,h3,label,button,a,input,select')].filter(el=>
+        const clipped=[...section.querySelectorAll('p,h2,h3,label,button,a,input:not([hidden]),select,textarea')].filter(el=>
           el.scrollWidth>el.clientWidth+1 || el.getBoundingClientRect().right>innerWidth+1);
         const context=document.createElement('canvas').getContext('2d');
-        const textFits=[...section.querySelectorAll('input,select')].every(el=>{
+        const textFits=[...section.querySelectorAll('input:not([hidden]),select')].every(el=>{
           const style=getComputedStyle(el);
           context.font=style.font;
           const texts=el.options?[...el.options].map(o=>o.text):[el.placeholder];
@@ -37,7 +37,7 @@ try {
           fit:!clipped.length && document.documentElement.scrollWidth<=innerWidth && box('.cta__grid').width<=1320,
           layout: innerWidth>=960 ? form.left>intro.right && form.left>groups.right :
             form.top>intro.bottom && groups.top>form.bottom,
-          controls:[...section.querySelectorAll('input,select,button,a')].every(el=>
+          controls:[...section.querySelectorAll('input:not([hidden]),select,textarea,button,a')].every(el=>
             el.offsetHeight>=44 && (el.tagName==='A'||parseFloat(getComputedStyle(el).fontSize)>=16)),
           icons:[...section.querySelectorAll('svg')].every(el=>el.getAttribute('aria-hidden')==='true' && el.getAttribute('focusable')==='false'),
           motion:section.getAnimations({subtree:true}).length===0,
@@ -46,7 +46,7 @@ try {
       });
       for(const [k,v] of Object.entries(facts)) assert.ok(v,width+' '+k+' blocked='+block);
     }
-    console.log('PASS 12 widths, area copy, controls, text, reduced motion and persistent WhatsApp, blocked='+block);
+    console.log('PASS 16 widths, area copy, controls, text, reduced motion and persistent WhatsApp, blocked='+block);
     await p.close();
   }
   // Replacing the loading announcement after the recent-input window should
@@ -60,8 +60,10 @@ try {
     await slow.setViewport({width,height:1050});
     await slow.$eval('#final-form', f=>{
       f.elements.namedItem('name').value='Alex Example';
-      f.elements.namedItem('business').value='Example Studio';
-      f.elements.namedItem('contact').value='alex@example.com';
+      f.elements.namedItem('company_name').value='Example Studio';
+      f.elements.namedItem('email').value='alex@example.com';
+      f.elements.service.selectedIndex=1;
+      f.elements.project_details.value='Mock project';
       f.scrollIntoView({block:'center',behavior:'instant'});
       window.fetch=async()=>new Promise(resolve=>setTimeout(()=>resolve({
         ok:true,json:async()=>({success:true})

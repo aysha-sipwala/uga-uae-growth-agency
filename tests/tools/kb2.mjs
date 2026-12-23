@@ -123,15 +123,16 @@ async function formRun(label,formId,msgId,fieldIds,vals,w){
   const sendClick=async()=>{await page.evaluate(`document.getElementById('${formId}').scrollIntoView({behavior:'instant',block:'center'})`);await page.click(submit);await sleep(500);};
   // validation: empty
   await sendClick();let m=await msg();
-  ok(label+': empty submit shows the validation error',!m.hidden&&/msg--err/.test(m.cls)&&/name and business/i.test(m.txt),m.txt);
+  ok(label+': empty submit shows the validation error',!m.hidden&&/msg--err/.test(m.cls)&&(fieldIds.contact ? /required fields/i : /name and business/i).test(m.txt),m.txt);
   ok(label+': validation sent no network request',reqs.filter(r=>r.url.includes('web3forms')).length===0);
   ok(label+': message region is announced (role or aria-live)',!!(m.role||m.live),`role=${m.role} live=${m.live}`);
   // name + biz but no contact
   await page.type('#'+fieldIds.name,vals.name);await page.type('#'+fieldIds.biz,vals.biz);await sendClick();m=await msg();
-  ok(label+': missing contact shows the contact error',/phone number or email/i.test(m.txt)&&/msg--err/.test(m.cls),m.txt);
+  ok(label+': missing contact shows the contact error',(fieldIds.contact ? /required fields/i : /phone number or email/i).test(m.txt)&&/msg--err/.test(m.cls),m.txt);
   ok(label+': still no request sent',reqs.filter(r=>r.url.includes('web3forms')).length===0);
   // failure modes keep values
   const contactId=fieldIds.contact||fieldIds.phone;await page.type('#'+contactId,vals.contact);
+  if(fieldIds.contact){await page.select('#f-need','Other');await page.type('#f-details','Mock project');}
   const modes=[['HTTP 500',{status:500,body:{success:false,message:'server'}}],['200 but success:false',{status:200,body:{success:false,message:'bad key'}}],['network abort',{abort:true}],['HTTP 200 invalid body',{status:200,body:null}]];
   for(const [nm,mk] of modes){
     page.__mock=mk;const before=reqs.filter(r=>r.url.includes('web3forms')).length;await sendClick();m=await msg();
@@ -167,6 +168,8 @@ await formRun('hero form @390','hero-form','hero-msg',{name:'h-name',biz:'h-biz'
   const {page,reqs}=await open(1440,900);page.__mock={status:200,body:{success:true}};
   await page.evaluate("document.getElementById('final-form').scrollIntoView({behavior:'instant'})");
   await page.focus('#f-name');await page.keyboard.type('Key Board');await page.keyboard.press('Tab');await page.keyboard.type('Key Co');await page.keyboard.press('Tab');await page.keyboard.type('k@example.com');
+  await page.keyboard.press('Tab');await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Tab');await page.keyboard.type('Test project');await page.keyboard.press('Tab');
   const t=await page.evaluate("document.activeElement.id");
   await page.keyboard.press('Enter');await sleep(600);
   const m=await page.evaluate("document.getElementById('final-msg').className");

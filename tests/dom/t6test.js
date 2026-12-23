@@ -24,7 +24,7 @@ window.addEventListener('load', async function () {
   // ---- 14 cta ----
   var cta = $('section.cta'), fc = cta.querySelector('.formcard'), ct = cta.querySelector('.cta__content');
   ok('cta: navy background', cs(cta, 'backgroundColor') === 'rgb(20, 33, 61)');
-  ok('cta: form hooks intact (#final-form, #final-msg, names, ids)', !!$('#final-form') && !!$('#final-msg') && $('#final-msg').getAttribute('role') === 'status' && ['name', 'business', 'contact', 'need'].every(function (n) { return $('#final-form [name="' + n + '"]'); }) && ['f-name', 'f-biz', 'f-contact', 'f-need'].every(function (i) { return document.getElementById(i); }));
+  ok('cta: form hooks intact (#final-form, #final-msg, names, ids)', !!$('#final-form') && !!$('#final-msg') && $('#final-msg').getAttribute('role') === 'status' && ['name', 'company_name', 'email', 'service', 'project_details'].every(function (n) { return $('#final-form [name="' + n + '"]'); }) && ['f-name', 'f-biz', 'f-contact', 'f-need', 'f-details'].every(function (i) { return document.getElementById(i); }));
   ok('cta: borderless white form with 50px inputs', cs(fc, 'backgroundColor') === 'rgb(255, 255, 255)' && cs(fc, 'borderTopWidth') === '0px' && cs($('#f-name'), 'minHeight') === '50px');
   var lis = $$('.cta__list li');
   ok('cta: all 13 areas grouped 4/4/5', lis.map(function (l) { return l.querySelector('p').textContent.split(', ').length; }).join() === '4,4,5');
@@ -35,7 +35,7 @@ window.addEventListener('load', async function () {
   ok('cta: secondary booking link with arrow', booking && booking.textContent.trim() === 'Book a Free Growth Call' && booking.href === 'https://calendly.com/connect-uaegrowthagency/30min' && booking.querySelector('use[href="#i-arrow-right"]') && !$('#final-form a[href^="tel:"]'));
   var fr = fc.getBoundingClientRect(), cr = ct.getBoundingClientRect();
   ok('cta: value proposition left, panel right or stacked before groups', mq('(min-width: 60rem)') ? cr.right <= fr.left : cr.bottom <= fr.top && fr.bottom <= $('.cta__assessment').getBoundingClientRect().top + 1);
-  ok('cta: labels in sentence case', $$('#final-form label').map(function (l) { return l.textContent.replace('*', '').trim(); }).join('|') === 'Your name|Business name / domain|Phone, WhatsApp, or email|Primary growth priority');
+  ok('cta: labels in sentence case', $$('#final-form label').map(function (l) { return l.textContent.replace('*', '').trim(); }).join('|') === 'Full name|Company name|Corporate email|Service required|Project details');
 
   // ---- 15 finale ----
   var fin = $('section.finale');

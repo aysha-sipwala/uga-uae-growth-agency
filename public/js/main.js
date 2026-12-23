@@ -704,7 +704,7 @@ async function sendAdminEmailNotification(payload, signal) {
   }
   const formData = new FormData();
   formData.append("access_key", EMAIL_CONFIG.web3forms_access_key);
-  formData.append("subject", `New UAE Growth Blueprint Request: ${payload.name} (${payload.business})`);
+  formData.append("subject", `New UAE Growth Blueprint Request: ${payload.name} (${payload.company_name || payload.business})`);
   formData.append("from_name", "UAE Growth Agency Website");
   if (EMAIL_CONFIG.admin_email) formData.append("to_email", EMAIL_CONFIG.admin_email);
   for (const [key, value] of Object.entries(payload)) formData.append(key, value);
@@ -732,11 +732,13 @@ function blueprintPhone(value) {
   return digits.length >= 7 && digits.length <= 15 && !/^(\d)\1+$/.test(digits);
 }
 
-function wireForm(formId, msgId, combined) {
+function wireForm(formId, msgId, final) {
   const form = document.getElementById(formId), msg = document.getElementById(msgId);
   if (!form || !msg) return;
   const submit = form.querySelector('[type="submit"]');
   const label = submit.textContent;
+  const services = final && new Set(Array.from(form.elements.service.options)
+    .filter(option => !option.disabled && option.value).map(option => option.value));
   let sending = false;
 
   function status(kind, text) {
@@ -774,32 +776,34 @@ function wireForm(formId, msgId, combined) {
     clearErrors();
     const data = new FormData(form);
     const value = key => (data.get(key) || '').trim();
-    const name = value('name'), business = value('business');
-    const missing = ['name', 'business'].filter(key => !value(key));
-    if (missing.length) return invalid(missing, 'Please enter your name and business name.');
-
-    const contact = value('contact') || value('phone') || value('email');
-    if (!contact) return invalid(combined ? ['contact'] : ['phone', 'email'], 'Please provide a phone number or email address.');
-    const phone = combined && !contact.includes('@') ? contact : value('phone');
-    const email = combined && contact.includes('@') ? contact : value('email');
-    if (phone && !blueprintPhone(phone)) {
-      return invalid([combined ? 'contact' : 'phone'], combined
-        ? 'Enter a phone number with 7 to 15 digits or a valid email address.'
-        : 'Enter a phone number with 7 to 15 digits.');
-    }
-    if (email && !blueprintEmail(email)) {
-      return invalid([combined ? 'contact' : 'email'], 'Enter a valid email address, such as name@example.com.');
-    }
-
+    const name = value('name'), business = value(final ? 'company_name' : 'business');
+    const email = value('email');
     const payload = {
-      form_name: combined ? 'Final Form (Bottom Blueprint)' : 'Hero Form (Top Blueprint)',
-      name, business, contact,
-      phone: phone || 'Not specified',
-      email: email || 'Not specified',
-      growth_priority: value('need') || 'Not specified (Hero Form)',
+      form_name: final ? 'Final Form (Bottom Blueprint)' : 'Hero Form (Top Blueprint)',
+      name,
       submitted_at: new Date().toLocaleString(),
       page_url: window.location.origin
     };
+    if (final) {
+      const missing = ['name', 'company_name', 'email', 'service', 'project_details'].filter(key => !value(key));
+      if (missing.length) return invalid(missing, 'Please complete all required fields.');
+      if (!blueprintEmail(email)) return invalid(['email'], 'Enter a valid email address, such as name@example.com.');
+      if (!services.has(value('service'))) return invalid(['service'], 'Select a service from the list.');
+      Object.assign(payload, { company_name: business, email, service: value('service'), project_details: value('project_details') });
+      // Native form semantics: Web3Forms receives botcheck=on only when checked.
+      if (data.has('botcheck')) payload.botcheck = data.get('botcheck');
+    } else {
+      const missing = ['name', 'business'].filter(key => !value(key));
+      if (missing.length) return invalid(missing, 'Please enter your name and business name.');
+      const phone = value('phone');
+      if (!phone && !email) return invalid(['phone', 'email'], 'Please provide a phone number or email address.');
+      if (phone && !blueprintPhone(phone)) return invalid(['phone'], 'Enter a phone number with 7 to 15 digits.');
+      if (email && !blueprintEmail(email)) return invalid(['email'], 'Enter a valid email address, such as name@example.com.');
+      Object.assign(payload, {
+        business, contact: phone || email, phone: phone || 'Not specified',
+        email: email || 'Not specified', growth_priority: 'Not specified (Hero Form)'
+      });
+    }
     sending = true;
     submit.disabled = true;
     submit.textContent = 'Sending request...';

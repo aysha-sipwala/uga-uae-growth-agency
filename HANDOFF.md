@@ -2,7 +2,15 @@
 
 ## Current status | Production readiness | 2026-12-23
 
-**Typography review, 2026-12-23.** The owner approved the entire 5c639f4 baseline, including the Calendly pill, Get in touch footer, contact details and persistent WhatsApp. The freeze continues. Only body typography and text measure changed. The owner authorised compact Services copy for CTA clearance. Final visual review of this pass is pending.
+**Section 14 enquiry, 2026-12-23.** Master 8da8f2f is the approved frozen baseline including typography and contacts. Only the final form and supporting logic changed on blueprint-form-refinement. The owner visually approved the five required fields, service catalogue and responsive layout on 2026-12-23, including retention of the current validation and submission behaviour. The refinement is uncommitted and unmerged. Visual approval establishes neither functional test results nor live delivery. The five required fields are Full name (name), Company name (company_name), Corporate email (email), Service required (service) and Project details (project_details). First four in pairs from 27rem of usable card width, stacked below. Four-row resizable textarea spans the full card content width. Preserve the primary button, or, Calendly and confidentiality text.
+
+Grow, Design and Build choices in order: Growth strategy, SEO & AI search, Paid media, Lead generation, CRO, CRM & automation, Brand strategy, Website design, UI/UX design, Conversion design, Web development, Ecommerce, Custom web apps, Mobile apps, AI & automation, Other. IT consulting and agency partnerships are unconfirmed and omitted. Use a disabled empty prompt and validate against the original enabled options. Trim required values, reject blanks and malformed email, allow public domains, focus the first invalid field and associate the live error. The final POST replaces business, contact, phone and growth_priority with company_name, email, service and project_details alongside name and existing safe metadata. The hero keeps its original fields and validation. Preserve the request lock, 15-second abort, retention, origin-only page_url, no referrer and JS-disabled safeguards.
+
+No CAPTCHA, widgets or extra scripts. The final form uses the [documented Web3Forms honeypot](https://docs.web3forms.com/getting-started/customizations/spam-protection/spam-protection). The hidden botcheck checkbox is excluded from keyboard and screen readers with autocomplete off. Omit when unchecked and forward on when checked. Web3Forms marks this method deprecated. It is a limited signal, with no assurance of spam rejection. Revisit CAPTCHA only with approval if spam warrants it. Verify existing account enforcement privately before live testing. Escalate any CAPTCHA requirement without disabling it. Configuration, owner, recipient, anti-spam enforcement and delivery to connect@uaegrowthagency.com remain unverified. No live enquiries or bookings.
+
+**Local pre-merge verification, 2026-12-23.** Chrome passed blueprint_forms_test with mocked requests, enquiry_test and contact_test at 12 widths each, blueprint_layout_test at 16 widths with normal and blocked fonts, kb2 (103 checks) and hardening_test (50 checks including targeted axe checks). Rebuilt two-card fixtures passed in rt_dump at 390px (jsapp 32), 375px (t6app 54 and ioapp 9) and 1440px (t6app 45). These focused checks exclude real delivery, booking, deployment and full release benchmarking.
+
+**Typography review, 2026-12-23.** The owner approved the entire 5c639f4 baseline, including the Calendly pill, Get in touch footer, contact details and persistent WhatsApp. The freeze continues. Only body typography and text measure changed. The owner authorised compact Services copy for CTA clearance. Approved in master 8da8f2f.
 
 Use Urbanist 700 (--font-heading, --wt-heading) for headings. Editorial paragraphs use Open Sans 400 (--font-body, --wt-body), normal tracking and unitless line height 1.6. --text-body is 1rem below 48rem and 1.125rem from 48rem (16/25.6px and 18/28.8px at default settings). This replaces earlier size notes for ordinary copy, including the separate --text-lede and --step-desc sizes. Keep --measure at 33em for longer reading. Short stacked leads and Industries use available width and text-wrap pretty without forced breaks or nowrap. The old 44rem balanced Industries lead wrapped even at 1920.
 
@@ -66,6 +74,7 @@ A tag on a heading or table introduction covers everything under it unless a lin
 2. `project_spec.md`: the source of truth for design, copy and behaviour. Some statements in it are out of date (listed in section 7).
 3. `PLACEHOLDERS.md`: everything that is still a stand-in.
 4. `tests/README.md`: how the test harnesses work.
+5. `PROJECT_PERSONA.md` summarises section 4. `PROJECT_CONTEXT.md` maps the current architecture and focused checks.
 
 ## 1. Project
 
@@ -196,7 +205,7 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 11 | Selected work | `cases` | One large and two small cases | `eff47f8` (heading) |
 | 12 | Industries | `industries` | User-controlled photographic showcase with segmented index, approved | `f092973` |
 | 13 | Process | `process` | Approved growth staircase | `8d019bc` |
-| 14 | Growth Blueprint | `#final-form` (on the form; the section has no id) | Navy split, white panel and three groups, approved 2026-12-22 | `87f1eff` |
+| 14 | Growth Blueprint | `#final-form` (on the form; the section has no id) | Navy split and white panel with five mandatory fields, visually approved 2026-12-23 | Working tree on `8da8f2f` |
 | 15 | Final close | none on the section (see `index.html`) | Two columns: text left on paper, navy card right. Approved 2026-12-22 | `9155132` on `final-close` |
 | | Footer, WhatsApp button, mobile bar | | Navy footer: logo left, service list, location and email right, copyright under a hairline. Footer redesign approved 2026-12-22 | Ticket 6 and 7; footer `9155132` |
 
@@ -221,7 +230,7 @@ Local Chrome contact_test passed 1920, 1440, 1366, 1280, 1024, 768, 440, 390, 36
 
 ## 3. Repository baseline
 
-Current branch point is df413b2 including production hardening. Earlier snapshots follow.
+On 2026-12-23, blueprint-form-refinement, master and the local origin/master ref point to 8da8f2f. The form refinement and documentation are working-tree changes. No remote refresh. The following snapshots are historical.
 
 **Hardening baseline.** The working tree was clean on master at `42c323a`, matching the local origin/master tracking ref. The contact branch was already integrated. Remote status was not refreshed for this task. Older Git snapshots follow.
 
@@ -416,7 +425,7 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 - Section 08: six factors (no "Rapid business growth"), no closing block, exact copy as in spec row 08.
 - Heading stack on sections 05, 07, 09, 11 and 13.
 - Section 15 and the footer are approved (2026-12-22), including the thin ring around the check marks and the footer without the double rule. Accepted behaviour, no change: while the page scrolls, the fixed mobile bar and the WhatsApp button pass over the card and the footer text (as over every section; at rest nothing overlaps); and the footer location line wraps at 320px with the middot ending a line.
-- Section 14 as built on master (`87f1eff`), approved 2026-12-22, and the hero panel's 6px backdrop blur, approved to keep on the same date.
+- Preserve the Section 14 split and hero panel's 6px backdrop blur approved 2026-12-22. The December 23 enquiry approval above supersedes the original final fields. Keep both approved Calendly links.
 
 ## 7. Consolidated audit register and open items
 
@@ -630,7 +639,7 @@ git archive master public | tar -x -C /path/to/new/empty/folder
 
 Environment variables: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`.
 
-### Section 14 Growth Blueprint, approved on master (`87f1eff`)
+### Historical Section 14 baseline, superseded for final fields and contact actions (`87f1eff`)
 
 Approved by the owner on 2026-12-22 [owner]. The notes below were written while the work was on `blueprint-conversion`; that branch is now gone and its work is in master.
 
@@ -818,7 +827,7 @@ These describe pre-hardening runners. See section 7 for the updated checks.
 
 ## 10. Placeholders
 
-[code: line numbers re-checked against `contact-details` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to see the three case links outlined. Metadata is comment-only. H1 resolved locally at index.html lines 98 and 1511 with the former final phone replaced by Calendly at 1429. See section 7.
+[code: line numbers re-checked against `contact-details` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to see the three case links outlined. Metadata is comment-only. H1 resolved locally at index.html lines 98 and 1527 with the former final phone replaced by Calendly at 1445. See section 7.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|

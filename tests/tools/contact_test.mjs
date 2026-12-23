@@ -23,7 +23,7 @@ try {
   const settle = () => page.evaluate(() => new Promise(done =>
     requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => done())))));
   const shot = name => page.screenshot({ path: path.join(folder, name + '.png') });
-  for (const [width,height] of [[1920,1080],[1440,900],[1366,768],[1280,800],[1024,768],
+  for (const [width,height] of [[1920,1080],[1536,864],[1440,900],[1366,768],[1280,800],[1120,780],[1024,768],
     [768,900],[440,860],[390,844],[360,640],[320,568]]) {
     await page.mouse.move(0,0);
     await page.setViewport({ width,height });
@@ -69,7 +69,7 @@ try {
       await page.keyboard.press('Escape');
       assert(await page.evaluate(() => document.activeElement.matches('.nav__toggle')));
     }
-    for (const selector of ['#blueprint-form input[type=email]', '#f-contact']) {
+    for (const selector of ['#blueprint-form input[type=email]', '#f-contact','#f-details']) {
       await page.$eval(selector, el => {
         const w = document.querySelector('.wa').getBoundingClientRect();
         scrollBy({top:el.getBoundingClientRect().top - w.top,behavior:'instant'});

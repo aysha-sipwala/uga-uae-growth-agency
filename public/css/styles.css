@@ -597,7 +597,8 @@ small {
 }
 
 input,
-select {
+select,
+.cta textarea {
   width: 100%;
   min-height: 48px;
   padding: 0.625rem 0.875rem;
@@ -613,7 +614,8 @@ select {
   transition: border-color var(--dur-ui) var(--ease), background-color var(--dur-ui) var(--ease);
 }
 
-input::placeholder {
+input::placeholder,
+.cta textarea::placeholder {
   color: var(--navy-muted);
   opacity: 1;
 }
@@ -621,18 +623,21 @@ input::placeholder {
 /* Some fonts join a double hyphen into one dash. The phone hint is made of hyphens,
    so keep letters separate inside fields. */
 input,
-select {
+select,
+.cta textarea {
   font-variant-ligatures: none;
   font-feature-settings: "calt" 0, "liga" 0;
 }
 
 input:hover,
-select:hover {
+select:hover,
+.cta textarea:hover {
   border-color: var(--navy);
 }
 
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+.cta textarea:focus-visible {
   border-color: var(--navy);
   background: var(--white);
 }
@@ -4582,9 +4587,21 @@ select:focus-visible {
 }
 
 .cta .formcard h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+.enquiry-fields {
+  display: grid;
+  column-gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 27rem) {
+  .enquiry-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.cta textarea { resize: vertical; }
+.cta select:invalid { color: var(--navy-muted); }
 .cta .field, .cta .select { min-width: 0; grid-template-columns: minmax(0, 1fr); }
-.cta :is(input, select) { min-width: 0; min-height: 50px; background-color: var(--white); }
-.cta :is(input, select):focus-visible { outline: 2px solid var(--navy); box-shadow: none; }
+.cta :is(input, select, textarea) { min-width: 0; min-height: 50px; background-color: var(--white); }
+.cta :is(input, select, textarea):focus-visible { outline: 2px solid var(--navy); box-shadow: none; }
 .cta .btn--full { min-height: 52px; padding-inline: 12px; font: var(--wt-heading) 1.125rem/1.25 var(--font-heading); }
 .cta .btn--primary:active:not(:disabled) { background: var(--amber); border-color: var(--navy); }
 .calendly-mark {
@@ -4681,12 +4698,12 @@ select:focus-visible {
 @container (max-width: 17rem) {
   .formcard .msg:not(:empty) { min-height: 12.5em; }
 }
-.formcard:has(input[aria-invalid]) .msg--err, .formcard noscript .msg:not(:empty) { min-height: 0; }
-.formcard input[aria-invalid="true"] { border-color: var(--error); }
+.formcard:has(input[aria-invalid]) .msg--err, .cta .formcard:has([aria-invalid]) .msg--err, .formcard noscript .msg:not(:empty) { min-height: 0; }
+.formcard input[aria-invalid="true"], .cta :is(select, textarea)[aria-invalid="true"] { border-color: var(--error); }
 .formcard noscript .msg { margin: 0 0 var(--space-4); }
 
 @media (max-width: 25rem) {
-  .cta :is(input, select) { padding-inline: 8px; }
+  .cta :is(input, select, textarea) { padding-inline: 8px; }
   .cta .select select { padding-right: 24px; }
   .cta .select::after { right: 10px; }
   .cta .btn--full { padding-inline: 6px; font-size: 1rem; }

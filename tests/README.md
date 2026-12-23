@@ -61,7 +61,7 @@ The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783
 | Suite | Covers | Applies to |
 |---|---|---|
 | `tools/hardening_test.mjs` | Menu exit and Escape, service CTA clearance, axe contrast and names, accessibility tree, WhatsApp and dev flags. Screenshots in .out/hardening. Run normally for assertions. --baseline records prior failures only on a served old revision. | production-hardening |
-| `tools/contact_test.mjs` | Ten widths from 320 to 1920. Persistent WhatsApp during scroll, menu and form focus clearance, destinations, phone concealment, footer email, tab focus, overflow, layout shifts and browser failures. Ignored screenshots under .out/contact. | client contacts |
+| `tools/contact_test.mjs` | Twelve widths from 320 to 1920. Persistent WhatsApp during scroll, menu and form focus clearance, destinations, phone concealment, footer email, tab focus, overflow, layout shifts and browser failures. Ignored screenshots under .out/contact. | client contacts |
 | `tools/blueprint_forms_test.mjs`, `tools/blueprint_layout_test.mjs` | Two forms with mocked transport, layout, focus and motion | current |
 | `tools/diagnostic_test.mjs`, `tools/ecosystem_test.mjs`, `tools/industries_test.mjs`, `tools/staircase_test.mjs` | Component interaction, geometry, motion and responsive checks | current |
 | `tools/brand_test.mjs`, `tools/diff_test.mjs`, `tools/heading_test.mjs` | Logo and navigation, UAE factors, heading layout | current |
@@ -128,3 +128,7 @@ Serve public and run `node tests/tools/typography_test.mjs before` on the baseli
 Updated heading_test from fixed 16px, journey_test from 20px intro and 15-16px copy, pain_test from 17px/1.65 and stacktest from 19-21.5px descriptions to the shared 16/18px scale. Services keeps compact type where required by M7. Journey measure still equals 33em. Existing heading, clearance and geometry checks remain.
 
 Known baseline results reconfirmed against 5c639f4. Use tabapp at 768px or wider on a hover device. Its hover prerequisite fails at 375. At 375 t5app reports a 10.7px diagram label and the Sections 10-12 shadow check. Keep these separate from the editorial copy pass. blueprint_test is the historical single-form branch suite. Use blueprint_forms_test and blueprint_layout_test for the current two forms.
+
+## Section 14 final enquiry
+
+Run `node tests/tools/enquiry_test.mjs` against the local preview. Checks 12 widths, 27rem card threshold, labels, textarea bounds, keyboard order, hit targets, WhatsApp, CLS, errors and external requests. Tall captures under ignored tests/.out/enquiry show complete forms. Use contact_test for shorter windows, focused field clearance and Calendly. Run blueprint_layout_test for 16 widths with normal and blocked fonts, delayed mock responses and motion. Run blueprint_forms_test for both forms with mocked fetch, including all catalogue options, an injected option, blank values, email validation, botcheck omitted versus checked, privacy, lossless failure, timeouts, duplicates and no JS. The final flow now requires company_name, email, service and project_details in place of the old business, combined contact and optional priority. kb2 and DOM fixtures exercise the updated controls. Run jsapp in a mobile viewport (360 or 390), t6app at 375 and 1440. Mocks cannot establish provider spam handling or delivery.
