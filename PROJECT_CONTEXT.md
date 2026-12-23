@@ -2,9 +2,9 @@
 
 Updated 2026-12-23. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rules, [HANDOFF.md](HANDOFF.md) for history and evidence, [project_spec.md](project_spec.md) for approved requirements and [PLACEHOLDERS.md](PLACEHOLDERS.md) for client inputs.
 
-## 1. Pre-merge state
+## 1. Configuration branch
 
-`blueprint-form-refinement`, local master and the local origin/master ref point to `8da8f2f`. The owner visually approved the current Section 14 revision on December 23. It remains uncommitted and unmerged. The December 22 snapshot at `42c323a` predates hardening, permanent WhatsApp visibility, footer contacts, Calendly and typography changes. Remote and deployed state are unverified.
+The approved Section 14 refinement merged at `8c246e2`. The current `web3forms-env-config` branch starts there. The configuration work is local. Deployment and inbox delivery remain unverified.
 
 ## 2. What it does
 
@@ -12,7 +12,7 @@ A one-page marketing site for UAE Growth Agency (strategy, marketing, design, te
 
 ## 3. Stack
 
-Plain HTML, CSS, vanilla JS. No framework, no build step, no runtime dependencies, no backend. Fonts are self-hosted: Urbanist 700, Open Sans 400 and 500 ([public/fonts/](public/fonts/)). Icons are Phosphor (MIT), inline sprite of 42 symbols. Leads go from the browser to Web3Forms. Deploy target is a Render static site ([render.yaml](render.yaml): publish `./public`, build command is an `echo`). Tests only: `puppeteer-core` 26.1.0, `lighthouse` 13.8.0 ([tests/package.json](tests/package.json)); `axe-core` is used by the hardening test but is not a direct dependency (guess: it arrives through lighthouse). Developed on Windows 10 with Node 26.13.1 and Python 3.12.10 only.
+Plain HTML, CSS, vanilla JS. No framework, one configuration generation step, no runtime dependencies, no backend. Fonts are self-hosted: Urbanist 700, Open Sans 400 and 500 ([public/fonts/](public/fonts/)). Icons are Phosphor (MIT), inline sprite of 42 symbols. Leads go from the browser to Web3Forms. Deploy target is a Render static site ([render.yaml](render.yaml): publish `./public`, build command is an `echo`). Tests only: `puppeteer-core` 26.1.0, `lighthouse` 13.8.0 ([tests/package.json](tests/package.json)); `axe-core` is used by the hardening test but is not a direct dependency (guess: it arrives through lighthouse). Developed on Windows 10 with Node 26.13.1 and Python 3.12.10 only.
 
 ## 4. Folders
 
@@ -42,18 +42,25 @@ Plain HTML, CSS, vanilla JS. No framework, no build step, no runtime dependencie
 ## 6. Commands
 
 ```
-cd tests && npm ci                                        # once
+cd tests && npm ci && cd ..                                        # once
+node --env-file=.env build-config.mjs
 python -m http.server 5703 --bind 127.0.0.1 --directory public   # serve (separate terminal)
 python tests/dom/rebuild.py          # REQUIRED after any change to public/ or branch switch
 node tests/tools/<suite>.mjs         # one suite; prints PASS/FAIL lines
 bash tests/dom/t15_dump.sh           # dom suites
 node tests/tools/rt_dump.mjs t6app.html 375    # real-time run of a built dom page
 ```
-Build: none. Deploy: Render reads `render.yaml`; whether the service exists or what is live is unverified. Do not run `tests/run17a.sh` or `run17b.sh` (they `rm -f` their own marker file; the owner's rule is to ask first).
+Build: generate browser configuration as described below. Deploy: Render reads `render.yaml`; whether the service exists or what is live is unverified. Do not run `tests/run17a.sh` or `run17b.sh` (they `rm -f` their own marker file; the owner's rule is to ask first).
 
 ## 7. Environment variables
 
-Site: none. Tests only: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`, `BLOCK=1` (for `rebuild.py`). On this machine headless Edge printed nothing on 2026-12-22, so set `EDGE_PATH` to Chrome.
+Use Node 22 or newer for the commands above. Keep the root .env outside public/. For a fresh checkout use .env.example as a template only if .env is absent. Set WEB3FORMS_ACCESS_KEY privately. An exported variable takes precedence over the file. Regenerate after changes and refresh the page.
+
+Render static site settings use the repository root, build command `node build-config.mjs`, publish directory `./public` and WEB3FORMS_ACCESS_KEY set in the dashboard. The Blueprint uses sync: false. Existing dashboard services need their settings checked manually. Rebuild after key changes.
+
+The script writes only the UUID to ignored public/js/web3forms-config.js. It loads before main.js. Missing or malformed input clears the generated value and fails the build. Without valid configuration both forms use the existing failure message without posting. Browser users can read the key. Never publish .env or serve the repository root. A valid format does not establish provider acceptance or delivery.
+
+Tests only: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`, `BLOCK=1` (for `rebuild.py`). On this machine headless Edge printed nothing on 2026-12-22, so set `EDGE_PATH` to Chrome.
 
 ## 8. Conventions
 
@@ -66,6 +73,6 @@ Site: none. Tests only: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_P
 
 Run `blueprint_forms_test`, `enquiry_test`, `blueprint_layout_test`, `contact_test`, `kb2` and `hardening_test` individually from tests/tools using the command above. The historical run17a runner omits newer suites. Rebuild the two-card fixtures and check jsapp at 390, t6app at 375 and 1440 and ioapp at 375 using rt_dump. See tests/README.md for other suites and timing caveats.
 
-The final form alone forwards botcheck when checked. This deprecated signal offers no assurance of filtering. No CAPTCHA was added. Confirm provider ownership, domain rules, recipient, spam policy and authorised delivery for both forms. Confirm the one-business-day promise. Three deferred case links still lead to #blueprint. Domain and share metadata await client input.
+The final form alone forwards botcheck when checked. This deprecated signal offers no assurance of filtering. No CAPTCHA was added. Confirm domain rules, routing, spam policy and authorised delivery for both forms. Confirm the one-business-day promise. Three deferred case links still lead to #blueprint. Domain and share metadata await client input.
 
 Verify Render deployment, HTTPS, headers, real contact routing, booking, mobile keyboards and WhatsApp overlap, assistive technology, browser coverage and release performance separately. Historical measurements and older one-card test variants in HANDOFF.md do not establish current results.

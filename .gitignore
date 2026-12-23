@@ -1,0 +1,7 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated browser configuration
+/public/js/web3forms-config.js
