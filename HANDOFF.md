@@ -4,9 +4,9 @@
 
 **Client contact refinements** on `client-contact-refinements` from master and origin/master at `df413b2`. See section 7. Local only.
 
-**Client contacts, 2026-12-23.** Official email received and implemented locally as an underlined mailto link below the existing footer location, connect@uaegrowthagency.com. Keep Contact us and the business digits hidden in visible copy. Lead recipient unconfirmed. Web3Forms account ownership, configuration and domain rules unverified. Actual delivery untested. Both forms share one key. Verify the key's mailbox with the client and reconcile the separate admin setting privately before authorised live tests of both forms. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
+**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. Lead recipient unconfirmed. Web3Forms account ownership, configuration and domain rules unverified. Actual delivery untested. Both forms share one key. Verify the key's mailbox with the client and reconcile the separate admin setting privately before authorised live tests of both forms. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
 
-**Footer email refinement, 2026-12-23.** The client approved persistent WhatsApp and the contact changes in aba3564. The requested footer detail awaits visual review. Keep one underlined mailto link with the address as its accessible name. The decorative 18px inline envelope uses currentColor, stays centred with an 8px gap and cannot shrink. Both inherit the footer colour and turn --amber on hover or keyboard focus with the existing outline on focus. The 200ms colour transition runs only without reduced motion. No change to delivery settings.
+**Calendly and footer, 2026-12-23.** The approved contact baseline is fbb5a13. New changes await visual review. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Slots, booking completion, notifications and deployed links remain unverified. No booking made.
 
 **M8, approved design decision.** Keep WhatsApp fixed and visible across all sections and open navigation. This supersedes historical automatic concealment for Section 08, diagnostic, industries, process and forms. Only the mobile Blueprint bar yields near forms. Separate overlap risk remains as content moves behind the link. Short dropdowns reserve space and overlapping keyboard-focused main controls scroll clear with owner approval. Check touch and virtual keyboards on real devices before release.
 
@@ -203,7 +203,11 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 - Notes about a "Trusted by" marquee, a sliding tab indicator, dropdown services and a hub diagram: all removed or replaced [code].
 - The note that keeps the intro layouts of 08 and 09 unchanged until a polish pass: superseded by the heading stack.
 
-### Contact verification, 2026-12-23
+### Calendly verification, 2026-12-23
+
+Chrome contact_test passed ten widths (320 to 1920), including the updated tab order, external link attributes, CTA colours, footer links, WhatsApp and zero measured unexpected shifts. On short screens scroll the booking action into view because the form exceeds the viewport. Separate settled form checks passed at 360. Local click checks prevented external navigation. t6app passed 54 checks at 375 and 45 at 1440. Blueprint layout and mocked form tests passed. No live submission. Screenshots in tests/.out/contact.
+
+### Prior contact verification, 2026-12-23
 
 Local Chrome contact_test passed 1920, 1440, 1366, 1280, 1024, 768, 440, 390, 360 and 320px. Zero measured unexpected shifts, no observed overflow, browser errors or resource failures. The initial 320x568 menu covered the link. After approved clearance, menu hit testing and keyboard focus passed, including induced field overlaps in both forms. Footer mailto and WhatsApp tab focus passed. Screenshots in ignored tests/.out/contact. Brand, hardening, diagnostic, industries, Blueprint layout and mocked form tests passed. Real-time t6app and ioapp passed at 375 and 1440. No external submission or live deployment check. See section 7 for outstanding issues.
 
@@ -414,7 +418,7 @@ This register supersedes earlier status descriptions. Contact baseline is df413b
 
 | ID | Original issue and cause | Change and evidence | Status and remaining limits |
 |---|---|---|---|
-| H1 | Three placeholder destinations could lose enquiries | Both tel links and the floating link use the owner number. Contact us label merged in 42c323a | Resolved in source. Pending production verification of routing and account availability |
+| H1 | Three placeholder destinations could lose enquiries | The menu and floating link use the owner number. Contact us label merged in 42c323a | Resolved in source. Pending production verification of routing and account availability |
 | H2 | Default GET could put personal details in URLs | 87f1eff added POST and disabled unwired submissions. Mocked JS-off and URL tests passed again | Resolved and verified locally. JS required |
 | H3 | Tab moved behind the open disclosure because only clicks, Escape and resizing closed it | Close on focus entering another control outside menu and toggle. Tab and Shift+Tab retain natural order. Escape restores the toggle. Reproduced open state in both directions at 320, 390, 768 and 1024. All four passed after the change | Resolved and verified locally. Real devices and screen readers pending |
 | M1 | Invalid contacts passed weak format checks | Shared validators in 87f1eff. Both mocked forms passed validation and error focus | Resolved and verified locally. Format cannot verify ownership |
@@ -449,7 +453,7 @@ Serve public and follow tests/README.md. Run `node tests/tools/hardening_test.mj
 
 The owner approved contact functionality at `0f6ddd8` and requested the label policy below. Label placement approved and merged. H1 remains resolved in source. Production, account and routing checks remain open.
 
-The production tree has exactly two telephone links and one WhatsApp destination in index.html. Footer email only. Both telephone links target `tel:+917859951965`. Show "Contact us" beside the existing phone icon in both menus. Use "Contact us by phone at UAE Growth Agency" as the accessible name so it includes the visible label. Keep the business number only in telephone and WhatsApp destinations, never in visible copy, tooltips or accessible names. Customer input hints are unaffected. Preserve the final CTA wording. The floating link uses https://wa.me/917859951965 with byte-identical encoded message. The +971 hero hint is customer input guidance. Never treat it as a business number.
+The production tree has one telephone link and one WhatsApp destination in index.html. The menu targets `tel:+917859951965`. Show "Contact us" beside the existing phone icon in both menus. Use "Contact us by phone at UAE Growth Agency" as the accessible name so it includes the visible label. Keep the business number only in telephone and WhatsApp destinations, never in visible copy, tooltips or accessible names. Customer input hints are unaffected. Preserve the final CTA wording. The floating link uses https://wa.me/917859951965 with byte-identical encoded message. The +971 hero hint is customer input guidance. Never treat it as a business number.
 
 Label refinement checks in local Chrome. An initial probe followed the logo to #top and skipped the menu. Starting Tab traversal from the desktop logo or open mobile menu verified visible phone focus. The branding suite with added contact probes passed at 18 widths from 320 to 1920 with zero observed layout shift. Updated t6app expected the label, accessible name and retained icon instead of visible digits. It passed 45/45, 45/45 and 54/54 at 1440, 783 and 375. Only href attributes contain the business digits. Previews under tests/.out/brand/contact-{1440,1120,390}.png.
 
@@ -806,7 +810,7 @@ These describe pre-hardening runners. See section 7 for the updated checks.
 
 ## 10. Placeholders
 
-[code: line numbers re-checked against `contact-details` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to see the three case links outlined. Metadata is comment-only. H1 resolved locally at index.html lines 98, 1428 and 1505. See section 7.
+[code: line numbers re-checked against `contact-details` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to see the three case links outlined. Metadata is comment-only. H1 resolved locally at index.html lines 98 and 1511 with the former final phone replaced by Calendly at 1429. See section 7.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|

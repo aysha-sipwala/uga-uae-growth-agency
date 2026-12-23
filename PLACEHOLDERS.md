@@ -13,7 +13,9 @@ Each item is marked four ways: an HTML or JS comment `PLACEHOLDER:` next to it, 
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
 - Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-**Client contacts, 2026-12-23.** Official email received and implemented locally as an underlined mailto link below the existing footer location, connect@uaegrowthagency.com. Keep Contact us and the business digits hidden in visible copy. Lead recipient unconfirmed. Web3Forms account ownership, configuration and domain rules unverified. Actual delivery untested. Both forms share one key. Verify the key's mailbox with the client and reconcile the separate admin setting privately before authorised live tests of both forms. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
+**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. Lead recipient unconfirmed. Web3Forms account ownership, configuration and domain rules unverified. Actual delivery untested. Both forms share one key. Verify the key's mailbox with the client and reconcile the separate admin setting privately before authorised live tests of both forms. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
+
+**Calendly and footer, 2026-12-23.** The approved contact baseline is fbb5a13. New changes await visual review. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Slots, booking completion, notifications and deployed links remain unverified. No booking made.
 
 **M8, approved design decision.** Keep WhatsApp fixed and visible across all sections and open navigation. This supersedes historical automatic concealment for Section 08, diagnostic, industries, process and forms. Only the mobile Blueprint bar yields near forms. Separate overlap risk remains as content moves behind the link. Short dropdowns reserve space and overlapping keyboard-focused main controls scroll clear with owner approval. Check touch and virtual keyboards on real devices before release.
 
@@ -38,7 +40,7 @@ Last updated 2026-12-23 on `client-contact-refinements` (script line references 
 ## Not placeholders, kept for context
 
 - Hero phone input hint `+971 -- --- ----` (`public/index.html`, `#h-phone`) is a format hint made of dashes, not a number.
-- Icons (Ticket 8) are Phosphor Icons, regular weight, MIT. The licence is in `public/assets/icons/LICENSE`. No icon is a placeholder. The footer email is a text link.
+- Icons (Ticket 8) are Phosphor Icons, regular weight, MIT. The licence is in `public/assets/icons/LICENSE`. No icon is a placeholder. The footer uses a decorative envelope and the official Calendly mark.
 - Footer uses the approved light variant on navy.
 
 ## Resolved
@@ -46,10 +48,10 @@ Last updated 2026-12-23 on `client-contact-refinements` (script line references 
 H1 is resolved in local source. The owner confirmed the +91 destination for both channels. Verify deployment, telephone routing and WhatsApp account availability separately. No call or message was made.
 
 - [x] public/index.html:98 shared desktop and mobile menu displays "Contact us" and links to tel:+917859951965.
-- [x] public/index.html:1428 final Blueprint "Talk to a growth specialist" links to tel:+917859951965.
-- [x] public/index.html:1505 floating button links to https://wa.me/917859951965 with unchanged encoded message.
+- [x] public/index.html:1429 and 1503 Calendly replaces the former final telephone action and adds a footer link. Line 1502 links to the official mailbox.
+- [x] public/index.html:1511 floating button links to https://wa.me/917859951965 with unchanged encoded message.
 
-- [x] Header logo at public/index.html:87-88 and footer replacement at 1495-1496. See project_spec.md for sizing and verification.
+- [x] Header logo at public/index.html:87-88 and footer replacement at 1496-1497. See project_spec.md for sizing and verification.
 - [x] Favicon and touch icons at public/index.html:18-21. Four local PNG resources verified. Deployment pending.
 
 - Unsplash case study photos: removed in Ticket 5 and replaced by inline SVG diagrams that use only words from each case's copy. No external image requests remain in sections 10 to 12. The new Section 12 photographs are locally hosted.

@@ -46,10 +46,11 @@ try {
       'https://wa.me/917859951965?text=Hi%20UAE%20Growth%20Agency%2C%20I%20would%20like%20to%20learn%20more%20about%20growing%20my%20business.');
     assert(await page.evaluate(() => {
       const email = document.querySelector('footer a[href^="mailto:"]');
-      return email.textContent === 'connect@uaegrowthagency.com' && email.href === 'mailto:' + email.textContent &&
+      return email.textContent === 'Email us' && email.href === 'mailto:connect@uaegrowthagency.com' &&
+        !document.body.innerText.includes('connect@uaegrowthagency.com') &&
         document.querySelector('.nav__phone').textContent.trim() === 'Contact us' &&
         !document.body.innerText.replace(/\D/g,'').includes('917859951965') &&
-        [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.href).join() === 'tel:+917859951965,tel:+917859951965' &&
+        [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.href).join() === 'tel:+917859951965' &&
         document.documentElement.scrollWidth <= innerWidth;
     }));
     if (width < 1120) {
@@ -80,6 +81,7 @@ try {
         return document.activeElement === el && (r.right <= w.left || r.bottom <= w.top);
       }),width+' focus clearance '+selector);
     }
+    await page.evaluate(() => document.activeElement.blur());
     const sections = await page.$$eval('main section', els => els.length);
     const positions = Array.from({length:sections}, (_,i) => ['main section',i]);
     for (const [selector,i] of [...positions,['#blueprint-form',0],['#final-form',0],['footer',0]]) {
@@ -88,7 +90,7 @@ try {
       await page.evaluate(() => window.checkButton());
     }
     if ([1440,390,320].includes(width)) {
-      for (const [selector,name] of [['#differentiation','section08'],['.cta .formcard','blueprint'],['footer','footer']]) {
+      for (const [selector,name] of [['#differentiation','section08'],[height < 800 ? '.booking__link' : '.cta .formcard','blueprint'],['footer','footer']]) {
         await page.$eval(selector, el => el.scrollIntoView({block:'center',behavior:'instant'}));
         await new Promise(done => setTimeout(done,700));
         await shot(name+'-'+width);
@@ -101,42 +103,82 @@ try {
         r.height>0 && getComputedStyle(email).visibility==='visible' &&
         email.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)) };
     });
-    const link = 'footer a[href^="mailto:"]';
-    const checkMail = async active => page.$eval(link, (a,highlight) => {
-      const svg = a.querySelector('svg'), icon = svg.getBoundingClientRect();
-      const label = a.querySelector('span').getBoundingClientRect();
-      const css = getComputedStyle(a);
-      const expected = highlight ? 'rgb(252, 163, 17)' : getComputedStyle(a.parentElement).color;
-      return svg.getAttribute('aria-hidden') === 'true' && icon.width === 18 && icon.height === 18 &&
-        Math.abs(icon.top+9-label.top-label.height/2) < 1 && label.left-icon.right === 8 &&
-        css.color === expected && getComputedStyle(svg).stroke === expected &&
-        document.documentElement.scrollWidth <= innerWidth &&
-        (matchMedia('(prefers-reduced-motion: reduce)').matches ? css.transitionProperty !== 'color' :
-          css.transitionProperty === 'color' && css.transitionDuration === '0.2s');
-    },active);
-    assert(await checkMail(false),width+' default');
-    const before = await (await page.$(link)).boundingBox();
-    for (const part of ['svg','span']) {
-      await page.hover(link+' '+part);
-      await new Promise(done => setTimeout(done,270));
-      assert(await checkMail(true),width+' hover '+part);
-      assert.deepEqual(await (await page.$(link)).boundingBox(),before);
-      if (width === 1440 && part === 'span') await shot('footer-hover-1440');
-      await page.mouse.move(0,0);
-      await new Promise(done => setTimeout(done,260));
+    const link = 'footer a[href^="mailto:"]', talk = 'footer a[href^="https://calendly.com/"]';
+    assert(await page.evaluate(() => {
+      const links = [...document.querySelectorAll('a[href^="https://calendly.com/"]')];
+      const [logo,info,group] = [...document.querySelector('.footer__top').children].map(e => e.getBoundingClientRect());
+      const clear = a => {
+        const r = a.getBoundingClientRect();
+        return a.contains(document.elementFromPoint(r.right-4,r.top+r.height/2));
+      };
+      return (innerWidth >= 768 ? logo.right <= info.left && info.right <= group.left :
+        logo.bottom <= info.top && info.bottom <= group.top) &&
+        links.length === 2 && links.map(a=>a.textContent).join('|') === "Book a Free Growth Call|Let's talk" &&
+        links.every(a=>a.href==='https://calendly.com/connect-uaegrowthagency/30min' &&
+          a.target==='_blank' && a.rel==='noopener noreferrer' &&
+          getComputedStyle(a.querySelector('.calendly-mark')).maskImage.includes('calendly.svg')) &&
+        [...document.querySelectorAll('.footer__contact a')].every(clear);
+    }), width+' group and links');
+    for (const selector of [link,talk]) {
+      const checkMail = async active => page.$eval(selector, (a,highlight) => {
+        const svg = a.firstElementChild, icon = svg.getBoundingClientRect();
+        const label = a.lastElementChild.getBoundingClientRect();
+        const css = getComputedStyle(a);
+        const expected = highlight ? 'rgb(252, 163, 17)' : getComputedStyle(a.parentElement).color;
+        return svg.getAttribute('aria-hidden') === 'true' && icon.width === 18 && icon.height === 18 &&
+          Math.abs(icon.top+9-label.top-label.height/2) < 1 && label.left-icon.right === 8 &&
+          css.color === expected && (svg.matches('svg') ? getComputedStyle(svg).stroke : getComputedStyle(svg).backgroundColor) === expected &&
+          document.documentElement.scrollWidth <= innerWidth &&
+          (matchMedia('(prefers-reduced-motion: reduce)').matches ? css.transitionProperty !== 'color' :
+            css.transitionProperty === 'color' && css.transitionDuration === '0.2s');
+      },active);
+      assert(await checkMail(false),width+' default');
+      const before = await (await page.$(selector)).boundingBox();
+      for (const part of [':first-child',':last-child']) {
+        await page.hover(selector+' '+part);
+        await new Promise(done => setTimeout(done,270));
+        assert(await checkMail(true),width+' hover '+part);
+        assert.deepEqual(await (await page.$(selector)).boundingBox(),before);
+        if (width === 1440 && part === ':last-child') await shot(selector===link?'footer-hover-1440':'footer-calendly-1440');
+        await page.mouse.move(0,0);
+        await new Promise(done => setTimeout(done,260));
+      }
     }
     await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
     await page.focus('footer .logo');
-    for (const selector of ['footer a[href^="mailto:"]','.wa']) {
+    for (const selector of [link,talk,'.wa']) {
       await page.keyboard.press('Tab');
-      if (selector === link) {
-        await settle();
-        assert(await checkMail(true),width+' reduced focus');
-      }
+      await settle();
+      if (selector !== '.wa') assert(await page.$eval(selector,a =>
+        getComputedStyle(a).color === 'rgb(252, 163, 17)' && getComputedStyle(a).transitionProperty !== 'color'));
       assert(await page.evaluate(s => document.activeElement.matches(s+':focus-visible') &&
         getComputedStyle(document.activeElement).outlineStyle !== 'none',selector),width+' focus '+selector);
     }
     await page.emulateMediaFeatures([]);
+    const book = '.booking__link';
+    await page.$eval(height < 800 ? book : '.cta .formcard', e=>e.scrollIntoView({behavior:'instant',block:'center'}));
+    await settle();
+    assert(await page.$eval(book,a=>{
+      const r=a.getBoundingClientRect(), css=getComputedStyle(a);
+      return r.height>=44 && css.color==='rgb(20, 33, 61)' && css.backgroundColor==='rgb(255, 255, 255)' &&
+        a.previousElementSibling.textContent==='or' && [r.left+10,r.left+r.width/2,r.right-10].every(x=>a.contains(document.elementFromPoint(x,r.top+r.height/2)));
+    }),width+' booking position');
+    await page.hover(book);
+    await new Promise(done=>setTimeout(done,300));
+    assert(await page.$eval(book,a=>getComputedStyle(a).backgroundColor==='rgb(20, 33, 61)' &&
+      getComputedStyle(a).color==='rgb(255, 255, 255)'));
+    if (width===1440) await shot('blueprint-hover-1440');
+    assert(await page.$eval(book,a=>{
+      let submitted=false, clicked=false;
+      a.closest('form').addEventListener('submit',e=>{ submitted=true; e.preventDefault(); },{once:true});
+      a.addEventListener('click',e=>{clicked=true; e.preventDefault();},{once:true});
+      a.click();
+      return clicked && !submitted;
+    }));
+    await page.mouse.move(0,0);
+    await page.focus('#final-form button[type=submit]');
+    await page.keyboard.press('Tab');
+    assert(await page.$eval(book,a=>a.matches(':focus-visible') && getComputedStyle(a).outlineStyle!=='none'));
     result.shifts = await page.evaluate(() => window.shifts);
     console.log(width,JSON.stringify(result));
     assert(result.email && result.shifts < 0.001 && !result.misses.length);

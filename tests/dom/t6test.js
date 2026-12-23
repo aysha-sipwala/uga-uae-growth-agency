@@ -31,8 +31,8 @@ window.addEventListener('load', async function () {
   ok('cta: three vertically aligned categories', lis.length === 3 && new Set(lis.map(function (l) { return l.offsetLeft; })).size === 1);
   var phone = $('.nav__phone');
   ok('nav: official telephone in the shared menu', phone && phone.textContent.trim() === 'Contact us' && phone.getAttribute('aria-label') === 'Contact us by phone at UAE Growth Agency' && phone.querySelector('use[href="#i-phone"]') && phone.href === 'tel:+917859951965' && !phone.hasAttribute('data-placeholder'));
-  var tel = $('#final-form a[href^="tel:"]');
-  ok('cta: phone link text sentence case, no arrow, official telephone', tel && tel.textContent.trim() === 'Talk to a growth specialist' && !tel.hasAttribute('data-placeholder') && tel.getAttribute('href') === 'tel:+917859951965' && !/[→&]rarr|→/.test(tel.innerHTML));
+  var booking = $('#final-form .booking__link');
+  ok('cta: secondary booking link with arrow', booking && booking.textContent.trim() === 'Book a Free Growth Call' && booking.href === 'https://calendly.com/connect-uaegrowthagency/30min' && booking.querySelector('use[href="#i-arrow-right"]') && !$('#final-form a[href^="tel:"]'));
   var fr = fc.getBoundingClientRect(), cr = ct.getBoundingClientRect();
   ok('cta: value proposition left, panel right or stacked before groups', mq('(min-width: 60rem)') ? cr.right <= fr.left : cr.bottom <= fr.top && fr.bottom <= $('.cta__assessment').getBoundingClientRect().top + 1);
   ok('cta: labels in sentence case', $$('#final-form label').map(function (l) { return l.textContent.replace('*', '').trim(); }).join('|') === 'Your name|Business name / domain|Phone, WhatsApp, or email|Primary growth priority');
@@ -59,7 +59,7 @@ window.addEventListener('load', async function () {
   ok('finale: each check mark sits in a thin amber ring (1px, 50% radius, 22px)', $$('.finale__list li').length === 3 && $$('.finale__list li').every(function (l) { return cs(l, 'borderTopLeftRadius', '::before') === '50%' && cs(l, 'borderTopWidth', '::before') === '1px' && cs(l, 'borderTopColor', '::before') === 'rgb(252, 163, 17)' && cs(l, 'width', '::before') === '22px' && cs(l, 'height', '::before') === '22px'; }));
   ok('footer: PNG logo with explicit width/height and no distortion', img.src.endsWith('/assets/brand/logo-light-600.png') && img.getAttribute('width') === '600' && img.getAttribute('height') === '200' && Math.abs(img.getBoundingClientRect().width / img.getBoundingClientRect().height - 3) < 0.02, img.getBoundingClientRect().width.toFixed(0) + 'x' + img.getBoundingClientRect().height.toFixed(0));
   ok('footer: year span is the current year', $('#year').textContent === String(new Date().getFullYear()));
-  ok('footer: location line and copyright present', /Strategy.{1,4}Marketing.{1,4}Design.{1,4}Technology/.test(ft.querySelector('.footer__where').textContent) && /Dubai & Abu Dhabi, UAEconnect@uaegrowthagency\.com$/.test(ft.querySelector('.footer__where').textContent.trim()) && /All rights reserved/.test(ft.querySelector('.footer__legal').textContent));
+  ok('footer: location line and copyright present', /Strategy.{1,4}Marketing.{1,4}Design.{1,4}Technology/.test(ft.querySelector('.footer__where').textContent) && /Dubai & Abu Dhabi, UAE$/.test(ft.querySelector('.footer__where').textContent.trim()) && /All rights reserved/.test(ft.querySelector('.footer__legal').textContent));
   ok('footer: legal rule spans the full width', Math.abs(ft.querySelector('.footer__legal').getBoundingClientRect().width - ft.querySelector('.wrap').clientWidth + 2 * parseFloat(cs(ft.querySelector('.wrap'), 'paddingLeft'))) < 2);
 
   // ---- WhatsApp button ----
