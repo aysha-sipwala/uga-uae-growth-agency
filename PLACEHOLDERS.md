@@ -24,7 +24,7 @@ Updated 2026-12-23 on `navigation-portfolio-refactor`, based on `99eefc0`. Two o
 
 | Done | File and line | What it is | Needed from |
 |---|---|---|---|
-| [ ] | `public/index.html:98` | Portfolio disabled in the shared menu | Client to supply the external HTTPS URL |
+| [ ] | `public/index.html:152` | Portfolio disabled in the shared menu | Client to supply the external HTTPS URL |
 | [ ] | `public/index.html:17` | Open Graph and canonical: `og:url`, `og:image` and `<link rel="canonical">` are deliberately not in the page yet (comment only, no tag), so no invented URL or image can ship. Other Open Graph tags (type, site name, locale, title, description) are in. | Client: the live domain, and a 1200x630 share image |
 
 ## Activate Portfolio only after receiving the client URL
@@ -35,6 +35,21 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 2. Remove role, aria-disabled, data-placeholder and its placeholder comment. The existing menu link styles and click handler apply automatically. No configuration or JavaScript change is needed.
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
+
+## Growth Strategy publishing gates (separate from homepage placeholders)
+
+- [x] Owner visually approved the refined hero and Overview including comparison card layout, styling and spacing. Both are frozen.
+- [x] Owner visually approved the assessment layout and proportions. Keep the normal appearance frozen.
+- [x] Assessment hover colours approved.
+- [x] Owner visually approved both campaign comparison cards.
+- [ ] Review the Commercial Insight Panel and complete Investment Decisions section, then complete page and template review. Release approval remains separate. This page is local only.
+- [ ] Confirm the advertised free review and the one-business-day response.
+- [ ] Agree who prepares both illustrative comparisons and which research belongs in the paid scope. No figures represent client results or guaranteed returns.
+- [ ] Confirm the production origin before adding the absolute canonical and og:url for /services/growth-strategy/.
+- [ ] Decide whether to retain the provisional #hospitality example and where its summary should go. The supplied /#cases was retired. Do not assume Portfolio is its replacement.
+- [ ] Confirm service-specific live routing separately when authorised. Previous integration evidence applies to the earlier site.
+
+The 14 inactive directory entries are future scope. In the service fragment, data-related records the intended destinations for brand positioning, lead generation, organic search, conversion optimisation, CRM follow-ups and paid advertising. Convert only when their pages are approved and available.
 
 ## Remaining integration checks
 
@@ -53,11 +68,11 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 - [x] The owner approved the Web3Forms implementation after testing a live enquiry on the successfully deployed Render site. The client confirmed receipt at connect@uaegrowthagency.com. The submitted form was not identified, so neither Hero nor Section 14 has individual live verification. The old hardcoded key was removed. Both forms use WEB3FORMS_ACCESS_KEY through the established local .env and Render environment configuration.
 - [x] H1 resolved. The owner manually verified telephone and WhatsApp using the approved destinations.
 
-- [x] public/index.html:99 shared desktop and mobile menu displays "Contact us" and links to tel:+917859951965.
-- [x] public/index.html:1323 and 1397 Calendly replaces the former final telephone action and adds a footer link. Line 1396 links to the official mailbox.
-- [x] public/index.html:1405 floating button links to https://wa.me/917859951965 with unchanged encoded message.
+- [x] public/index.html:153 shared desktop and mobile menu displays "Contact us" and links to tel:+917859951965.
+- [x] public/index.html:1377 and 1451 Calendly replaces the former final telephone action and adds a footer link. Line 1450 links to the official mailbox.
+- [x] public/index.html:1459 floating button links to https://wa.me/917859951965 with unchanged encoded message.
 
-- [x] Header logo at public/index.html:87-88 and footer replacement at 1390-1391. See project_spec.md for sizing and verification.
+- [x] Header logo at public/index.html:87-88 and footer replacement at 1444-1445. See project_spec.md for sizing and verification.
 - [x] Favicon and touch icons at public/index.html:18-21. Four local PNG resources verified. Live favicon requests still need checking.
 
 - Unsplash case study photos: removed in Ticket 5 and replaced by inline SVG diagrams that use only words from each case's copy. No external image requests remain in sections 10 to 12. The new Section 12 photographs are locally hosted.

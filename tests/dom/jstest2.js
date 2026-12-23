@@ -15,7 +15,7 @@ window.addEventListener('load', async function () {
   ok('menu: phone link is inside the menu', !!m.querySelector('a[href^="tel:"]'));
   document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   ok('menu: Escape closes and returns focus to the button', !m.classList.contains('is-open') && document.activeElement === t);
-  t.click(); m.querySelector('a[href="#services"]').click();
+  t.click(); m.querySelector('.directory-toggle').click(); m.querySelector('a[href="#services"]').click();
   ok('menu: choosing a link closes it', !m.classList.contains('is-open') && t.getAttribute('aria-expanded') === 'false');
   t.click(); document.body.click();
   ok('menu: click outside closes it', !m.classList.contains('is-open'));

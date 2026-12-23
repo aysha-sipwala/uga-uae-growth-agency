@@ -31,6 +31,10 @@ Environment variables (all optional):
 
 ## Run
 
+The Services disclosure replaces the former direct header anchor. The overview is inside the disclosure. The service card and Blueprint CTA are the two expected links in #services. The responsive type checks use the existing compact exception. The 1440 by 900 Services section padding check also fails on f1ac0de. The icon inventory includes three repeated directory icons, the disabled Portfolio arrow and the booking arrow.
+
+Build from the repository root before serving. `node --env-file=.env build-config.mjs` also generates the service page. For markup-only refreshes use `node build-pages.mjs`. No client originals are required. Run `node tests/tools/service_test.mjs` with the local server for disclosure, nested navigation, responsive layout, FAQ, asset and mocked service enquiry checks. Captures are in tests/.out/. Test the homepage with navigation_test, hardening_test, brand_test, contact_test, t10, kb2 and blueprint_forms_test.
+
 From the repository root, run `node --env-file=.env build-config.mjs` before serving or rebuilding fixtures. See PROJECT_CONTEXT.md for setup. Both forms must send the generated key. The mock records only the comparison result and strips the key and recipient.
 
 1. Serve the site (a separate terminal), from the repo root:

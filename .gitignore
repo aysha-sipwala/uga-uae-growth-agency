@@ -5,3 +5,9 @@
 
 # Generated browser configuration
 /public/js/web3forms-config.js
+
+# Generated from pages/ and the shared homepage shell
+/public/services/*/index.html
+
+# Private client reference documents
+/client-content/

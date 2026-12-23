@@ -22,7 +22,8 @@ const URL=BASE;
       notHidden:svgs.filter(s=>s.getAttribute('aria-hidden')!=='true'||s.getAttribute('focusable')!=='false').length,total:svgs.length,
       extHref:[...document.querySelectorAll('use')].filter(u=>!u.getAttribute('href').startsWith('#')).length,
       sizes:svgs.map(s=>{const c=getComputedStyle(s);return parseInt(c.width)+'x'+parseInt(c.height)}),
-      colors:[...new Set(svgs.filter(s=>!s.classList.contains('pain__icon')).map(s=>getComputedStyle(s).fill))],
+      portfolio:getComputedStyle(document.querySelector('.nav__portfolio .icon')).fill,
+      colors:[...new Set(svgs.filter(s=>!s.classList.contains('pain__icon')&&!s.closest('.nav__portfolio')).map(s=>getComputedStyle(s).fill))],
       painFill:[...new Set(svgs.filter(s=>s.classList.contains('pain__icon')).map(s=>getComputedStyle(s).fill))],
       painTr:[...new Set(svgs.filter(s=>s.classList.contains('pain__icon')).map(s=>getComputedStyle(s).transitionProperty+'/'+getComputedStyle(s).animationName))],
       strokes:[...new Set(svgs.map(s=>getComputedStyle(s).stroke))],
@@ -31,15 +32,15 @@ const URL=BASE;
   });
   ok('sprite: every <use> resolves to a symbol',info.unresolved.length===0,'unresolved: '+info.unresolved.join(','));
   ok('sprite: contains only icons the page uses (no unused symbols)',info.unused.length===0,'unused: '+info.unused.join(','));
-  ok('sprite: 42 symbols, 30 outline icon placements (section 15 card button adds the up-right arrow; section 07 moved its 15 service icons to two-colour symbols: 12 outline symbols dropped, 18 two-colour ones added; section 08 adds 6 two-colour)',info.syms.length===42&&info.total===30,info.syms.length+' symbols, '+info.total+' icons');
+  ok('sprite: 42 symbols and 31 outline placements including Portfolio and booking',info.syms.length===42&&info.total===31,info.syms.length+' symbols, '+info.total+' icons');
   ok('icons: all use same-document href (no external file, no request)',info.extHref===0);
   ok('icons: every icon is aria-hidden and not focusable',info.notHidden===0,info.notHidden+' not hidden');
   const exp={s24:info.sizes.filter(s=>s==='24x24').length,s20:info.sizes.filter(s=>s==='20x20').length};
-  ok('two-colour icons: 24 (18 in section 07, 6 in section 08), all different, hidden from assistive tech, one navy 1.8 stroke, no fill',info.svcN===24&&info.svcDistinct===24&&info.svcHidden&&info.svcStroke.length===1&&info.svcStroke[0]==='rgb(20, 33, 61) 1.8px none',JSON.stringify([info.svcN,info.svcDistinct,info.svcStroke]));
-  ok('icons: 19 at 24px (3 reasons, WhatsApp, 4 section 03 cards, 6 ledger, 5 section 04 row arrows) and 11 at 20px (2 phone links, section 04 link arrow and down arrow, 6 section 06 card arrows, section 15 button arrow)',exp.s24===19&&exp.s20===11,JSON.stringify(exp)+' other: '+info.sizes.filter(s=>s!=='24x24'&&s!=='20x20').join(','));
+  ok('two-colour icons: 27 placements (3 directory, 18 services, 6 UAE), 24 distinct, hidden from assistive tech, one navy 1.8 stroke, no fill',info.svcN===27&&info.svcDistinct===24&&info.svcHidden&&info.svcStroke.length===1&&info.svcStroke[0]==='rgb(20, 33, 61) 1.8px none',JSON.stringify([info.svcN,info.svcDistinct,info.svcStroke]));
+  ok('icons: 19 at 24px (3 reasons, WhatsApp, 4 section 03 cards, 6 ledger, 5 section 04 row arrows) and one 18px booking arrow, one muted 15px Portfolio arrow and 10 at 20px (one phone link, section 04 link arrow and down arrow, 6 section 06 card arrows, section 15 button arrow)',exp.s24===19&&exp.s20===10&&info.sizes.filter(s=>s==="18x18").length===1&&info.sizes.filter(s=>s==="15x15").length===1,JSON.stringify(exp)+' other: '+info.sizes.filter(s=>s!=='24x24'&&s!=='20x20').join(','));
   ok('icons: no container, no background, no border, no transition or animation (the four section 03 card icons are checked on their own below)',info.bg===0&&info.anim===0);
   ok('icons: the four section 03 card icons transition transform only (hover move, fine pointer), no animation, fill --amber-text',info.painTr.length===1&&/^transform\/none$/.test(info.painTr[0])&&info.painFill.length===1&&info.painFill[0]==='rgb(159, 99, 2)',info.painTr.join(' | ')+' ; '+info.painFill.join(' | '));
-  ok('icons: fill is a navy or white (never amber)',info.colors.every(c=>c==='rgb(20, 33, 61)'||c==='rgb(255, 255, 255)'),info.colors.join(' | '));
+  ok('icons: muted Portfolio arrow, other standard icons navy or white',info.portfolio==='rgb(90, 100, 119)'&&info.colors.every(c=>c==='rgb(20, 33, 61)'||c==='rgb(255, 255, 255)'),info.colors.join(' | '));
   ok('icons: no stroke attribute (single outline weight comes from the drawing)',info.strokes.every(s=>s==='none'),info.strokes.join(','));
   // sprite file vs inline copy
   const file=fs.readFileSync(SITE_DIR+'/assets/icons/sprite.svg','utf8');

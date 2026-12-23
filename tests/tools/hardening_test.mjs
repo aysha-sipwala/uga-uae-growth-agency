@@ -39,7 +39,7 @@ try {
     await p.keyboard.press('Escape');
     assert(await closed() && await p.evaluate(() => document.activeElement.matches('.nav__toggle')));
     await open();
-    const count = await p.$$eval('#site-menu a', links => links.length);
+    const count = await p.$$eval('#site-menu > a, .directory-toggle', links => links.length);
     for (let i = 0; i < count; i++) await p.keyboard.press('Tab');
     const exited = await closed();
     await p.keyboard.press('Tab');

@@ -4,6 +4,24 @@ Read this whole file before writing any code. Follow it exactly. If something he
 
 ---
 
+## Service extension (awaiting owner review)
+
+Service pages foundation, local review on `service-pages-foundation` from `f1ac0de`. The approved homepage navigation remains the baseline. Services now opens a shared disclosure. Only Growth strategy is linked at `/services/growth-strategy/`. The other 14 entries display their supplied names without active URLs. Local only. Full page and template approval remain open.
+
+**Commercial Insight Panel (Option A).** The owner selected this direction for the conclusion of Investment Decisions. The panel and complete section await visual approval. Align the static panel to the campaign grid 24px below the disclaimer. Keep both client paragraphs, the deferred performance marketing reference and the existing review CTA. Use the approved insight heading, two editorial labels and supporting sentence. Use equal columns and a horizontal CTA row from 48rem, stacking in reading order below. Only the original CTA is interactive.
+
+**Investment decisions (Option B, Side-by-side Campaign Cards).** The owner visually approved the campaign cards. Preserve them and the disclaimer. Use the shared wrap and compact section spacing. Replace the table and duplicate banner with two static campaign-card articles and labelled definition lists. Align rows from 48rem and stack A before B below it. Keep A neutral and B permanently navy with an amber outcome. The decorative 6px bars compare counts against the same maximum for each metric across both cards. Enquiries use 100 and 40 out of 100. Signed projects use 5 and 8 out of 8. These are not conversion rates. Preserve the financial values, disclaimer immediately below the grid, both conclusions, deferred service reference and review CTA. Do not animate or apply this pattern to other comparisons without approval.
+
+**Editorial Assessment Panels (Option B).** The owner visually approved and froze the layout and proportions. The hover enhancement is approved and frozen. Use the same wrap, eyebrow and responsive 40 to 64px padding as the Overview. Keep the paper background, white panels, 24px gaps and full-width heading rows with muted visual identifiers. Preserve all methodology and example text and service references. Use equal columns from 48rem for the current copy, with an amber left rule on the paper example. Stack below that breakpoint. Keep natural heights. The sole animation exception is a 200ms colour transition on fine pointers with hover support. Keep white panels at rest and on touch devices. Hover changes only the current panel to navy with white headings, soft white copy, amber labels, number and icon tile, and a raised navy example. Preserve the amber rule and icon detail. Disable transitions for reduced motion. Keep panels informational. This reusable service component is optional.
+
+**Service comparison (Option A).** The approved direction is Wider, Structured Comparison. The owner visually approved the Overview including card styling, spacing and layout. The hero and Overview are design-frozen. Use the shared hero wrap and limit only the intro measure. Keep the H2 scale and natural wrapping. Use compact vertical spacing up to 64px per side, a 24px gap and aligned card rows from 48rem. Stack on smaller screens. Preserve the client paragraphs. The eyebrow, numbers and summary labels are approved additions. Keep the cards informational with no animation. This component is optional on future pages.
+
+**The owner visually approved the refined hero illustration, typography, spacing and proportions.** The owner accepted the palette, copy, CTA, typography hierarchy, supporting line width and circular illustration direction. Option B uses a flat circular assessment with concentric outlines, the team and globe choices, and an amber check above the spending decision. Preserve all supplied hero copy. The heading scales from 36 to 58px, the opening question sits 2px above the body size, and the 14px supporting sentence uses the full column 12px below the CTA. These styles are local to the service hero. Keep height content-driven. From 60rem use two tracks, a 3vw column gap capped at 51px and an aspect-preserving SVG up to 572px. Stacked artwork remains capped at 440px. Allow longer headings and either CTA pattern to wrap without fixed row heights. The reusable template remains provisional. The shared Services menu uses a 16px heading-to-description gap and reserves two description lines on desktop before the first entries.
+
+The authoritative first brief is UGA-Growth-Strategy-Revised.md. Preserve the title, description, breadcrumb, headings, paragraphs, illustrative AED comparison and disclaimer, expansion questions, four deliverables, provisional hospitality example, delivery scope and five complete FAQs. The original single-page scope below is superseded for this milestone. Retain the growth card title UAE growth strategy and existing tab controls.
+
+Use a white overlay at 70rem and above, nested category disclosures below. Services overview and the menu Blueprint action go to the homepage. Service header, mobile bar and primary review buttons target #get-your-uae-growth-blueprint. Keep the no-script fallback /#blueprint-form. The disabled Portfolio remains unchanged. Provisional publication decisions are in PLACEHOLDERS.md.
+
 ## 1. What this is
 
 An existing single-page marketing site for **UAE Growth Agency** (a growth partner for UAE businesses: strategy, marketing, design, technology). The file is `uae-growth-agency-cro.html` (about 3,500 lines, one file, inline CSS and JS).
@@ -183,7 +201,7 @@ General rhythm: white, paper, white, paper. One navy band (growth model). Conten
 
 The client cancelled the three internal case studies and approved external Portfolio navigation. The team implemented and locally tested the revision on `navigation-portfolio-refactor` from `99eefc0`. The owner approved it on 2026-12-23 after a visual and functional review of the local preview. Production deployment of this revision is unconfirmed. Section 11 was removed. The diagnostic now leads directly into Industries with the existing hairline divider. Keep subsequent section numbers stable.
 
-Approach (#growth-model), Services (#services), Expertise (#differentiation), Industries (#industries), Process (#process), then Portfolio with a decorative external arrow. Contact us remains a separate action. Both menu layouts share the same markup. Native fragment navigation preserves history, respects reduced motion and offsets the sticky header including its border. Targets accept focus without adding Tab stops. Portfolio stays muted, disabled and outside the Tab order until the client supplies the external URL. See PLACEHOLDERS.md for activation. Do not create internal portfolio or case study pages.
+Approach (#growth-model), Services (disclosure with #services overview), Expertise (#differentiation), Industries (#industries), Process (#process), then Portfolio with a decorative external arrow. Contact us remains a separate action. Both menu layouts share the same markup. Native fragment navigation preserves history, respects reduced motion and offsets the sticky header including its border. Targets accept focus without adding Tab stops. Portfolio stays muted, disabled and outside the Tab order until the client supplies the external URL. See PLACEHOLDERS.md for activation. Do not create internal portfolio or case study pages.
 
 Keep remaining sections in order. Keep every `id` (`#blueprint`, `#growth-model`, `#services`, `#differentiation`, `#why-us`, `#picker`, `#industries`, `#process`, `#blueprint-form`, `#final-form`). You can simplify the markup inside each section freely.
 
@@ -269,7 +287,7 @@ All seven JPGs were supplied by the owner in `public/images/industries/`. Origin
 
 ## 10. Technical requirements
 
-- **Static site, no framework, no Tailwind.** The only build step is `node build-config.mjs` on Render. See PROJECT_CONTEXT.md section 7 for local .env setup. Both forms use the generated public key without a hardcoded fallback. Plain HTML, CSS, JS (it deploys as a static site on Render).
+- **Static site, no framework, no Tailwind.** The only build step is `node build-config.mjs` on Render. See PROJECT_CONTEXT.md section 7 for local .env setup. All forms use the generated public key without a hardcoded fallback. Plain HTML, CSS, JS (it deploys as a static site on Render).
 - Split the single file for maintainability:
   ```
   public/index.html

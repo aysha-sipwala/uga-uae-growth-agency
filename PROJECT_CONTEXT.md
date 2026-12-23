@@ -2,6 +2,18 @@
 
 Updated 2026-12-23. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rules, [HANDOFF.md](HANDOFF.md) for history and evidence, [project_spec.md](project_spec.md) for approved requirements and [PLACEHOLDERS.md](PLACEHOLDERS.md) for client inputs.
 
+## Service page build
+
+Service pages foundation, local review on `service-pages-foundation` from `f1ac0de`. The approved homepage navigation remains the baseline. Services now opens a shared disclosure. Only Growth strategy is linked at `/services/growth-strategy/`. The other 14 entries display their supplied names without active URLs. Local only. Full page and template approval remain open.
+
+The owner accepted the circular Option B direction, typography, palette, content and CTA. The owner visually approved the refined hero including illustration, typography, spacing and proportions. The owner also visually approved the Overview cards, layout and spacing. Both sections are design-frozen. The owner also approved and froze the Option B editorial assessment layout and proportions. The assessment hover treatment is approved and frozen. The investment comparison uses the selected Option B side-by-side campaign cards with a permanent navy second card. The owner approved the campaign cards. Keep them and the disclaimer frozen. The Option A Commercial Insight Panel below them awaits visual review before approval of Investment Decisions. The hero uses inline SVG in pages/growth-strategy.html and its styles in public/css/service.css. The Services category spacing is shared through public/css/styles.css. The shared service hero uses content-driven rows and fluid SVG sizing without slug-specific rules. Neither the complete page nor the service template has final approval.
+
+The homepage is the source of the header, service directory, icon sprite, footer, floating controls and asset declarations. The existing `node --env-file=.env build-config.mjs` command validates and generates the browser configuration, then invokes `build-pages.mjs`. Render still uses `node build-config.mjs` and publishes only public/. No dashboard settings changed. Run `node build-pages.mjs` alone to refresh nested HTML after changing the shared shell or reviewed page fragments. Do not edit generated public/services/*/index.html files. A fresh checkout needs the full build before serving. A merge into an auto-deploy branch could publish this page.
+
+To add an approved service, create pages/<slug>.html with the head metadata and main content separated by the CONTENT comment used in pages/growth-strategy.html. Replace its directory span with an anchor using the supplied data-path and label. Rebuild and verify cross-page destinations, current state, content, form mapping and publication conditions. The builder reads active directory anchors, never the private documents. Reuse public/css/service.css. The available pages and homepage use the same main.js. The short service form sends its data-service identifier and optional investment as growth_priority. Homepage forms retain their original mappings.
+
+All 15 private briefs agree on the 6/4/5 directory and canonical paths. Briefs 01 to 05 use the local Blueprint CTA and short form. Briefs 06 to 15 specify Calendly and the longer company enquiry. Preserve these distinctions and individual offers when authorised. Directory labels differ from form identifiers for SEO & AI search, Paid media, CRO, CRM & automation, Web development, Ecommerce, Custom web apps, Mobile apps and AI & automation. Conversion design uses landing-page-design. Do not derive service identifiers or URL paths from marketing labels. The retired /#cases dependency also occurs in briefs 02, 05, 08, 09, 11 and 14.
+
 ## 1. Approved production integration
 
 The Section 14 refinement merged at `8c246e2` and Web3Forms configuration at `6ea6e53`. The owner approved the Web3Forms implementation after testing a live enquiry on the successfully deployed Render site. The client confirmed receipt at connect@uaegrowthagency.com. The submitted form was not identified, so neither Hero nor Section 14 has individual live verification. The old hardcoded key was removed. Both forms use WEB3FORMS_ACCESS_KEY through the established local .env and Render environment configuration.
@@ -10,22 +22,22 @@ The Section 14 refinement merged at `8c246e2` and Web3Forms configuration at `6e
 
 The client cancelled the three internal case studies and approved external Portfolio navigation. The team implemented and locally tested the revision on `navigation-portfolio-refactor` from `99eefc0`. The owner approved it on 2026-12-23 after a visual and functional review of the local preview. Production deployment of this revision is unconfirmed. Section 11 was removed. The diagnostic now leads directly into Industries with the existing hairline divider. Keep subsequent section numbers stable.
 
-Approach (#growth-model), Services (#services), Expertise (#differentiation), Industries (#industries), Process (#process), then Portfolio with a decorative external arrow. Contact us remains a separate action. Both menu layouts share the same markup. Native fragment navigation preserves history, respects reduced motion and offsets the sticky header including its border. Targets accept focus without adding Tab stops. Portfolio stays muted, disabled and outside the Tab order until the client supplies the external URL. See PLACEHOLDERS.md for activation. Do not create internal portfolio or case study pages.
+Approach (#growth-model), Services (disclosure with #services overview), Expertise (#differentiation), Industries (#industries), Process (#process), then Portfolio with a decorative external arrow. Contact us remains a separate action. Both menu layouts share the same markup. Native fragment navigation preserves history, respects reduced motion and offsets the sticky header including its border. Targets accept focus without adding Tab stops. Portfolio stays muted, disabled and outside the Tab order until the client supplies the external URL. See PLACEHOLDERS.md for activation. Do not create internal portfolio or case study pages.
 
 ## 2. What it does
 
-A one-page marketing site for UAE Growth Agency (strategy, marketing, design, technology for UAE businesses). One goal: a visitor submits the "UAE Growth Blueprint" form (hero `#hero-form` or final `#final-form`), taps WhatsApp, or phones. It is a light redesign of an old dark single file kept in [reference/uae-growth-agency-cro.html](reference/uae-growth-agency-cro.html) (never served). Visual design is approved and frozen by the owner ([HANDOFF.md](HANDOFF.md) top). Booking and email are additional contact paths.
+A static marketing site for UAE Growth Agency (strategy, marketing, design, technology for UAE businesses). One goal: a visitor submits the "UAE Growth Blueprint" form (hero `#hero-form` or final `#final-form`), taps WhatsApp, or phones. It is a light redesign of an old dark single file kept in [reference/uae-growth-agency-cro.html](reference/uae-growth-agency-cro.html) (never served). Visual design is approved and frozen by the owner ([HANDOFF.md](HANDOFF.md) top). Booking and email are additional contact paths.
 
 ## 3. Stack
 
-Plain HTML, CSS, vanilla JS. No framework, one configuration generation step, no runtime dependencies, no backend. Fonts are self-hosted: Urbanist 700, Open Sans 400 and 500 ([public/fonts/](public/fonts/)). Icons are Phosphor (MIT), inline sprite of 42 symbols. Leads go from the browser to Web3Forms. Deploy target is a Render static site ([render.yaml](render.yaml): publish `./public`, build command `node build-config.mjs`). Tests only: `puppeteer-core` 26.1.0, `lighthouse` 13.8.0 ([tests/package.json](tests/package.json)); `axe-core` is used by the hardening test but is not a direct dependency (guess: it arrives through lighthouse). Developed on Windows 10 with Node 26.13.1 and Python 3.12.10 only.
+Plain HTML, CSS, vanilla JS. No framework, one build command for configuration and nested pages, no runtime dependencies, no backend. Fonts are self-hosted: Urbanist 700, Open Sans 400 and 500 ([public/fonts/](public/fonts/)). Icons are Phosphor (MIT), inline sprite of 42 symbols. Leads go from the browser to Web3Forms. Deploy target is a Render static site ([render.yaml](render.yaml): publish `./public`, build command `node build-config.mjs`). Tests only: `puppeteer-core` 26.1.0, `lighthouse` 13.8.0 ([tests/package.json](tests/package.json)); `axe-core` is used by the hardening test but is not a direct dependency (guess: it arrives through lighthouse). Developed on Windows 10 with Node 26.13.1 and Python 3.12.10 only.
 
 ## 4. Folders
 
 | Path | Purpose |
 |---|---|
 | `public/` | The deployed site, and the only thing served |
-| `public/index.html` | The whole page: sections 01 to 10 (including 04b) and 12 to 15 plus footer, WhatsApp link, mobile bar, and an inline copy of the icon sprite |
+| `public/index.html` | Homepage and shared shell: sections 01 to 10 (including 04b) and 12 to 15 plus footer, WhatsApp link, mobile bar, and an inline copy of the icon sprite |
 | `public/css/styles.css` | All styles in 27 numbered blocks; tokens in `:root` |
 | `public/js/main.js` | All behaviour, one IIFE per feature, plus the form handler |
 | `public/assets/brand/` | Logos and favicons (a 600px copy of each is the one used on the page) |
@@ -38,7 +50,7 @@ Plain HTML, CSS, vanilla JS. No framework, one configuration generation step, no
 
 ## 5. How it works
 
-- **Forms** in `public/js/main.js`. Both POST forms require JS. The hero requires name, business and a phone or email. Validate each supplied contact. Section 14 requires full name, company name, corporate email (syntax only), service from the original 16 enabled options and project details. The earlier combined contact and priority controls are superseded. See spec section 8 for exact payloads, service order and the approved 27rem container layout.
+- **Forms** in `public/js/main.js`. All three POST forms require JS. The hero requires name, business and a phone or email. Validate each supplied contact. Section 14 requires full name, company name, corporate email (syntax only), service from the original 16 enabled options and project details. The earlier combined contact and priority controls are superseded. See spec section 8 for exact payloads, service order and the approved 27rem container layout.
 - **Submission**. Trim values, focus the first invalid field and associate error text. Lock each form independently. Send FormData to Web3Forms with origin-only page URL and no referrer. Abort after 15 seconds without retry. Preserve failures and edits in flight. Reset an unchanged form only on HTTP success and JSON success true. Provider acceptance cannot establish inbox delivery.
 - **Contacts**. The owner manually verified the telephone, WhatsApp and Calendly integrations. This confirmation covers only the owner's manual tests. Calendly slot availability, completed bookings and notifications were not separately confirmed. One shared navigation telephone link, footer email and two external Calendly links (footer and final card). WhatsApp stays visible across sections and open navigation. Keyboard focus can trigger clearance scrolling. Only the mobile Blueprint bar yields near form cards.
 
@@ -64,7 +76,7 @@ Use Node 22 or newer for the commands above. Keep the root .env outside public/.
 
 Render static site settings use the repository root, build command `node build-config.mjs`, publish directory `./public` and WEB3FORMS_ACCESS_KEY set in the dashboard. The Blueprint uses sync: false. Existing dashboard services need their settings checked manually. Rebuild after key changes.
 
-The script writes only the UUID to ignored public/js/web3forms-config.js. It loads before main.js. Missing or malformed input clears the generated value and fails the build. Without valid configuration both forms use the existing failure message without posting. Browser users can read the key. Never publish .env or serve the repository root. A valid format does not establish provider acceptance or delivery.
+The script writes only the UUID to ignored public/js/web3forms-config.js. It loads before main.js. Missing or malformed input clears the generated value and fails the build. Without valid configuration all forms use the existing failure message without posting. Browser users can read the key. Never publish .env or serve the repository root. A valid format does not establish provider acceptance or delivery.
 
 Tests only: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_PATH`, `FONTS=block`, `BLOCK=1` (for `rebuild.py`). On this machine headless Edge printed nothing on 2026-12-22, so set `EDGE_PATH` to Chrome.
 
@@ -77,7 +89,7 @@ Tests only: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_
 
 ## 9. Verification and open work
 
-Run `navigation_test`, `blueprint_forms_test`, `enquiry_test`, `blueprint_layout_test`, `contact_test`, `kb2` and `hardening_test` individually from tests/tools using the command above. The historical run17a runner omits newer suites. Rebuild the two-card fixtures and check jsapp at 390, t6app at 375 and 1440 and ioapp at 375 using rt_dump. See tests/README.md for other suites and timing caveats.
+Run `service_test`, `navigation_test`, `blueprint_forms_test`, `enquiry_test`, `blueprint_layout_test`, `contact_test`, `kb2` and `hardening_test` individually from tests/tools using the command above. The historical run17a runner omits newer suites. Rebuild the two-card fixtures and check jsapp at 390, t6app at 375 and 1440 and ioapp at 375 using rt_dump. See tests/README.md for other suites and timing caveats.
 
 The final form alone forwards botcheck when checked. This deprecated signal offers no assurance of filtering. No CAPTCHA was added. Confirm domain rules, spam filtering and CAPTCHA policy. Track form-specific receipt separately. Confirm the one-business-day promise. The external Portfolio URL is pending. Domain and share metadata await client input.
 

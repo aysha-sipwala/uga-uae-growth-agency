@@ -90,7 +90,61 @@
 
       <nav class="nav__menu" id="site-menu" aria-label="Main navigation">
         <a href="#growth-model">Approach</a>
-        <a href="#services">Services</a>
+        <button class="directory-toggle" type="button" aria-expanded="false" aria-controls="directory">Services</button>
+        <div id="directory" class="directory" hidden>
+          <div class="directory__grid">
+            <div class="directory__group">
+              <h2><svg class="svc-icon" aria-hidden="true" focusable="false"><use href="#d-grow"/></svg><span>Grow</span>
+                <button type="button" aria-controls="directory-grow" aria-expanded="false">Grow</button>
+              </h2>
+              <div id="directory-grow">
+                <p>Acquire more of the right customers.</p>
+                <ul>
+                  <li><a href="/services/growth-strategy/">Growth strategy</a></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/seo/">SEO and AI search</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/performance-marketing/">Performance marketing</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/lead-generation/">Lead generation</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/conversion-rate-optimisation/">Conversion rate optimisation</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/crm-automation/">CRM and automation</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="directory__group">
+              <h2><svg class="svc-icon" aria-hidden="true" focusable="false"><use href="#d-design"/></svg><span>Design</span>
+                <button type="button" aria-controls="directory-design" aria-expanded="false">Design</button>
+              </h2>
+              <div id="directory-design">
+                <p>Look like the business customers should trust.</p>
+                <ul>
+                  <li><span role="link" aria-disabled="true" data-path="/services/brand-strategy/">Brand strategy</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/website-design/">Website design</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/ui-ux-design/">UI/UX design</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/landing-page-design/">Conversion design</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="directory__group">
+              <h2><svg class="svc-icon" aria-hidden="true" focusable="false"><use href="#d-build"/></svg><span>Build</span>
+                <button type="button" aria-controls="directory-build" aria-expanded="false">Build</button>
+              </h2>
+              <div id="directory-build">
+                <p>Build what your next stage of growth requires.</p>
+                <ul>
+                  <li><span role="link" aria-disabled="true" data-path="/services/website-development/">Website development</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/ecommerce-development/">Ecommerce development</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/custom-software-development/">Custom software development</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/mobile-app-development/">Mobile app development</span></li>
+                  <li><span role="link" aria-disabled="true" data-path="/services/ai-automation/">AI and automation</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="directory__foot">
+            <a href="#services">Services overview</a>
+            <span>Not sure where to start?</span>
+            <a href="#blueprint-form">Get your Growth Blueprint</a>
+          </div>
+        </div>
         <a href="#differentiation">Expertise</a>
         <a href="#industries">Industries</a>
         <a href="#process">Process</a>
@@ -756,7 +810,7 @@
               <ul class="svc-list">
                 <li class="svc">
                   <span class="svc__icon" aria-hidden="true"><svg class="svc-icon" width="34" height="34" aria-hidden="true" focusable="false"><use href="#d-strategy"/></svg></span>
-                  <h4 id="svc-strategy">UAE growth strategy</h4>
+                  <h4 id="svc-strategy"><a href="/services/growth-strategy/">UAE growth strategy</a></h4>
                   <p class="svc__desc">Understand the opportunity before investing in channels.</p>
                   <ul class="svc__items" id="caps-strategy">
                     <li>Market research</li>
@@ -1006,7 +1060,7 @@
 
         <ul class="diff__list" role="list">
           <li class="diff__row">
-            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false"><use href="#u-competition"/></svg></span>
+            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false" focusable="false"><use href="#u-competition"/></svg></span>
             <div class="diff__text">
               <h3>Heavy competition</h3>
               <p>Stand out when multiple businesses compete for the same customer.</p>
@@ -1014,7 +1068,7 @@
             <span class="diff__num" aria-hidden="true" data-number="01"></span>
           </li>
           <li class="diff__row">
-            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false"><use href="#u-audiences"/></svg></span>
+            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false" focusable="false"><use href="#u-audiences"/></svg></span>
             <div class="diff__text">
               <h3>International audiences</h3>
               <p>Connect with diverse cultures, expectations and buying behaviours.</p>
@@ -1022,7 +1076,7 @@
             <span class="diff__num" aria-hidden="true" data-number="02"></span>
           </li>
           <li class="diff__row">
-            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false"><use href="#u-languages"/></svg></span>
+            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false" focusable="false"><use href="#u-languages"/></svg></span>
             <div class="diff__text">
               <h3>English and Arabic experiences</h3>
               <p>Make discovery and customer journeys accessible across languages.</p>
@@ -1030,7 +1084,7 @@
             <span class="diff__num" aria-hidden="true" data-number="03"></span>
           </li>
           <li class="diff__row">
-            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false"><use href="#u-mobile"/></svg></span>
+            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false" focusable="false"><use href="#u-mobile"/></svg></span>
             <div class="diff__text">
               <h3>Mobile-first decisions</h3>
               <p>Connect Google, websites, social media, calls and WhatsApp.</p>
@@ -1038,7 +1092,7 @@
             <span class="diff__num" aria-hidden="true" data-number="04"></span>
           </li>
           <li class="diff__row">
-            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false"><use href="#u-trust"/></svg></span>
+            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false" focusable="false"><use href="#u-trust"/></svg></span>
             <div class="diff__text">
               <h3>Reputation and trust</h3>
               <p>Build digital credibility before customers make contact.</p>
@@ -1046,7 +1100,7 @@
             <span class="diff__num" aria-hidden="true" data-number="05"></span>
           </li>
           <li class="diff__row">
-            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false"><use href="#u-response"/></svg></span>
+            <span class="diff__icon"><svg class="svc-icon" aria-hidden="true" focusable="false" focusable="false"><use href="#u-response"/></svg></span>
             <div class="diff__text">
               <h3>Fast response expectations</h3>
               <p>Turn enquiries into opportunities while customer intent is high.</p>

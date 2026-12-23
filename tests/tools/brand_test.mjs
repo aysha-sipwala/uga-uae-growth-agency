@@ -61,7 +61,7 @@ try {
       const rect = s => document.querySelector(s).getBoundingClientRect();
       const [dark, light] = document.querySelectorAll('.logo img');
       const a = rect('.nav .logo img'), b = rect('footer img'), nav = rect('.nav');
-      const controls = [...document.querySelectorAll('.nav__cta,.nav__toggle,.nav__menu a')]
+      const controls = [...document.querySelectorAll('.nav__cta,.nav__toggle,.directory-toggle,.nav__menu a')]
         .map(el => el.getBoundingClientRect()).filter(r => r.width);
       return {
         width: a.width, shifts: window.shifts,

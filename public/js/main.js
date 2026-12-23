@@ -17,10 +17,37 @@
   if (!toggle || !menu) return;
   var desktop = window.matchMedia('(min-width: 70rem)');
 
+  const trigger = menu.querySelector('.directory-toggle');
+  const directory = menu.querySelector('#directory');
+  const groups = directory.querySelectorAll('button[aria-controls]');
+
+  function expand(button, open) {
+    button.setAttribute('aria-expanded', String(open));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+  }
+  function closeDirectory() {
+    expand(trigger, false);
+    groups.forEach(button => expand(button, desktop.matches));
+  }
+  closeDirectory();
+  trigger.addEventListener('click', () => {
+    if (directory.hidden) expand(trigger, true);
+    else closeDirectory();
+  });
+  groups.forEach(button => button.addEventListener('click', () => {
+    expand(button, button.getAttribute('aria-expanded') !== 'true');
+  }));
+  function dismiss(event) {
+    if (!directory.hidden && !directory.contains(event.target) && !trigger.contains(event.target)) closeDirectory();
+  }
+  document.addEventListener('focusin', dismiss);
+  document.addEventListener('click', dismiss);
+
   function isOpen() {
     return menu.classList.contains('is-open');
   }
   function setOpen(open, focusTarget) {
+    if (!open) closeDirectory();
     menu.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (focusTarget) focusTarget.focus();
@@ -38,13 +65,19 @@
     if (isOpen() && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && isOpen()) setOpen(false, toggle);
+    if (e.key !== 'Escape') return;
+    if (!directory.hidden) {
+      closeDirectory();
+      trigger.focus();
+    } else if (isOpen()) setOpen(false, toggle);
   });
   document.addEventListener('click', function (e) {
     if (isOpen() && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
   desktop.addEventListener('change', function (e) {
-    if (e.matches) setOpen(false);
+    const inside = menu.contains(document.activeElement);
+    setOpen(false);
+    if (inside) (e.matches ? trigger : toggle).focus();
   });
 })();
 
@@ -731,6 +764,7 @@ function blueprintPhone(value) {
 function wireForm(formId, msgId, final) {
   const form = document.getElementById(formId), msg = document.getElementById(msgId);
   if (!form || !msg) return;
+  const service = form.dataset.service;
   const submit = form.querySelector('[type="submit"]');
   const label = submit.textContent;
   const services = final && new Set(Array.from(form.elements.service.options)
@@ -775,7 +809,7 @@ function wireForm(formId, msgId, final) {
     const name = value('name'), business = value(final ? 'company_name' : 'business');
     const email = value('email');
     const payload = {
-      form_name: final ? 'Final Form (Bottom Blueprint)' : 'Hero Form (Top Blueprint)',
+      form_name: service || (final ? 'Final Form (Bottom Blueprint)' : 'Hero Form (Top Blueprint)'),
       name,
       submitted_at: new Date().toLocaleString(),
       page_url: window.location.origin
@@ -797,9 +831,10 @@ function wireForm(formId, msgId, final) {
       if (email && !blueprintEmail(email)) return invalid(['email'], 'Enter a valid email address, such as name@example.com.');
       Object.assign(payload, {
         business, contact: phone || email, phone: phone || 'Not specified',
-        email: email || 'Not specified', growth_priority: 'Not specified (Hero Form)'
+        email: email || 'Not specified', growth_priority: service ? value('investment') : 'Not specified (Hero Form)'
       });
     }
+    if (service) payload.service = service;
     sending = true;
     submit.disabled = true;
     submit.textContent = 'Sending request...';
@@ -814,7 +849,7 @@ function wireForm(formId, msgId, final) {
       }
       // Do not discard new edits made while the previous request was in flight.
       if ([...data].every(([key, original]) => form.elements.namedItem(key).value === original)) form.reset();
-      status('ok', 'Thank you, ' + name + '! A senior growth specialist will review ' + business + ' and deliver your blueprint within one business day.');
+      status('ok', service ? 'Thank you, ' + name + '! Expect a reply within one business day.' : 'Thank you, ' + name + '! A senior growth specialist will review ' + business + ' and deliver your blueprint within one business day.');
     } catch (error) {
       status('err', controller.signal.aborted
         ? 'The request timed out. We may still have received it. Your details are saved in this form.'
@@ -831,6 +866,7 @@ function wireForm(formId, msgId, final) {
 }
 wireForm('hero-form', 'hero-msg', false);
 wireForm('final-form', 'final-msg', true);
+wireForm('service-form', 'service-msg', false);
 
 // Section 14. Observe the panel separately so it can enter after the intro on phones.
 (function () {

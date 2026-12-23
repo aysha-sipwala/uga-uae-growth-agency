@@ -17,7 +17,7 @@ const R=[];const ok=(c,m,d)=>R.push((c?'PASS ':'FAIL ')+m+(d!==undefined?'  ['+(
   const caps=n(/<li>|<li class="svc__extra">/g);
   ok(n(/<li class="svc">/g)===15&&caps===87&&n(/<h4 id="svc-/g)===15&&n(/class="svc__desc"/g)===15,'served HTML holds 15 service cards, their descriptions and all 87 capabilities',[n(/<li class="svc">/g),caps,n(/class="svc__desc"/g)]);
   ok(n(/class="svc__more" aria-expanded="false"/g)===15,'15 buttons for the further capabilities, all closed');
-  ok(n(/<a /g)===1&&/<a class="btn btn--primary" href="#blueprint">Get your UAE Growth Blueprint<\/a>/.test(sec),'the one link is the button to the form');
+  ok(n(/<a /g)===2&&sec.includes('<a href="/services/growth-strategy/">UAE growth strategy</a>')&&/<a class="btn btn--primary" href="#blueprint">Get your UAE Growth Blueprint<\/a>/.test(sec),'only Growth strategy and the Blueprint action are linked');
 }
 
 // [width, window height, must fit under the nav]
@@ -72,7 +72,10 @@ for(const [W,H,fit] of sizes){
       return {g1:Math.round(t.top-a.bottom),g2:Math.round(n.top-t.bottom),font:cs.fontSize,color:cs.color,lines:Math.round(t.height/parseFloat(cs.lineHeight)),left:[a.left,t.left,n.left].map(Math.round)}});
     // gap above the selectors: 24, 20 under 780px high, 14 or 12 (under 1366 wide) from 721 to 760
     const gap=W===1024&&H===900?20:W<1024||H>779?24:H>=721&&H<=760?(W<1366?12:14):20;
-    ok(new Set(h.left).size===1&&h.g1>=8&&h.g1<=12&&h.g2===gap&&h.font==='16px'&&h.color!=='rgb(20, 33, 61)'&&(W<1024||h.lines===1),`@${W}x${H} description under the heading, flush left, ${h.g1}px below it, ${h.g2}px above the selectors, 16px grey, ${h.lines} line(s)`,h);
+    // Match the approved responsive editorial scale and compact Services exception.
+    const compact = W>=1024 && ((W<=1365 && H<=1088) || H<900);
+    const expected = W>=768 && !compact ? '18px' : '16px';
+    ok(new Set(h.left).size===1&&h.g1>=8&&h.g1<=12&&h.g2===gap&&h.font===expected&&h.color!=='rgb(20, 33, 61)'&&(W<1024||h.lines===1),`@${W}x${H} description under the heading, flush left, ${h.g1}px below it, ${h.g2}px above the selectors, ${expected} grey, ${h.lines} line(s)`,h);
   }
   if(W===1440&&H===900){
     await p.evaluate(()=>document.getElementById('tab-grow').click());
@@ -80,13 +83,13 @@ for(const [W,H,fit] of sizes){
       rows:[['service title',g('.svc h4'),g('.svc','backgroundColor')],['description',g('.svc__desc'),g('.svc','backgroundColor')],['capabilities',g('.svc__items li'),g('.svc','backgroundColor')],
         ['active name',g('#tab-grow .tab-btn__name'),g('#tab-grow','backgroundColor')],['active subtitle',g('#tab-grow .tab-btn__sub'),g('#tab-grow','backgroundColor')],
         ['inactive name',g('#tab-design .tab-btn__name'),g('#tab-design','backgroundColor')],['inactive subtitle',g('#tab-design .tab-btn__sub'),g('#tab-design','backgroundColor')]],
-      icon:[g('.svc-icon','stroke'),g('.svc .svc__icon','backgroundColor')],
+      icon:[g('#services .svc-icon','stroke'),g('.svc .svc__icon','backgroundColor')],
       box:[g('.svc .svc__icon','width'),g('.svc .svc__icon','borderTopLeftRadius'),g('.svc','borderTopLeftRadius'),g('.svc','boxShadow'),g('.svc','backgroundImage')],
       type:[g('.svc h4','fontSize'),g('.svc__desc','fontSize'),g('.svc__items li','fontSize'),g('.svc','paddingTop'),g('.svc','paddingLeft'),g('.svc-list','rowGap')]};});
     for(const [n,f,bg] of c.rows){const v=cr(parse(f),parse(bg));ok(v>=4.5,`contrast ${n} ${f} on ${bg} = ${v.toFixed(2)}:1 (AA 4.5)`);}
     const iv=cr(parse(c.icon[0]),parse(c.icon[1]));ok(iv>=3,`contrast icon outline on its box = ${iv.toFixed(2)}:1 (3:1)`);
     ok(c.box.join()==='56px,10px,10px,none,none','icon box 56px with 10px corners, cards 10px, no shadow, no gradient',c.box);
-    ok(c.type.join()==='18px,15px,13px,22px,24px,16px','tall window: titles 18px, text 15px, tags 13px, padding 22 and 24px, gap 16px',c.type);
+    ok(c.type.join()==='18px,18px,13px,22px,24px,16px','tall window: titles 18px, text 18px, tags 13px, padding 22 and 24px, gap 16px',c.type);
   }
   // ---- "+X capabilities"
   if(W>=1024||W===390){

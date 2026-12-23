@@ -61,7 +61,7 @@ try {
       await page.evaluate(() => window.checkButton());
       assert(await page.evaluate(() => {
         const w = document.querySelector('.wa').getBoundingClientRect();
-        return [...document.querySelectorAll('#site-menu a')].every(link => {
+        return [...document.querySelectorAll('#site-menu > a, .directory-toggle')].every(link => {
           const r = link.getBoundingClientRect();
           return r.bottom <= w.top || r.top >= w.bottom || r.right <= w.left;
         });

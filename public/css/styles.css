@@ -598,7 +598,7 @@ small {
 
 input,
 select,
-.cta textarea {
+:is(.cta, .review) textarea {
   width: 100%;
   min-height: 48px;
   padding: 0.625rem 0.875rem;
@@ -615,7 +615,7 @@ select,
 }
 
 input::placeholder,
-.cta textarea::placeholder {
+:is(.cta, .review) textarea::placeholder {
   color: var(--navy-muted);
   opacity: 1;
 }
@@ -624,20 +624,20 @@ input::placeholder,
    so keep letters separate inside fields. */
 input,
 select,
-.cta textarea {
+:is(.cta, .review) textarea {
   font-variant-ligatures: none;
   font-feature-settings: "calt" 0, "liga" 0;
 }
 
 input:hover,
 select:hover,
-.cta textarea:hover {
+:is(.cta, .review) textarea:hover {
   border-color: var(--navy);
 }
 
 input:focus-visible,
 select:focus-visible,
-.cta textarea:focus-visible {
+:is(.cta, .review) textarea:focus-visible {
   border-color: var(--navy);
   background: var(--white);
 }
@@ -768,7 +768,7 @@ select:focus-visible,
   white-space: nowrap;
 }
 
-.nav__menu :is(a, .nav__portfolio) {
+.nav__menu > :is(a, .nav__portfolio, .directory-toggle) {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -785,7 +785,7 @@ select:focus-visible,
 .nav__portfolio .icon { width: 1em; height: 1em; }
 .nav__portfolio[aria-disabled] { color: var(--navy-muted); cursor: default; }
 
-.nav__menu a:hover {
+.nav__menu a:hover, .directory-toggle:hover, .directory-toggle[aria-expanded="true"] {
   text-decoration-color: var(--amber);
 }
 
@@ -911,7 +911,7 @@ select:focus-visible,
   }
 }
 
-.nav__menu :is(a, .nav__portfolio) {
+.nav__menu > :is(a, .nav__portfolio, .directory-toggle) {
   min-height: 56px;
   font-size: 1.0625rem;
   border-bottom: 1px solid var(--hairline);
@@ -933,7 +933,8 @@ select:focus-visible,
     flex-direction: row;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--space-5);
+    /* Keep the 198px logo beside the disclosure at the desktop threshold. */
+    gap: clamp(var(--space-4), 10vw - 6rem, var(--space-5));
     max-height: none;
     padding: 0;
     overflow: visible;
@@ -941,7 +942,7 @@ select:focus-visible,
     border-bottom: 0;
   }
 
-  .nav__menu :is(a, .nav__portfolio) {
+  .nav__menu > :is(a, .nav__portfolio, .directory-toggle) {
     min-height: 44px;
     font-size: 0.9375rem;
     font-weight: var(--wt-ui);
@@ -955,6 +956,87 @@ select:focus-visible,
 
   .nav__cta {
     margin-inline-start: 0;
+  }
+}
+
+/* Shared Services disclosure. Mobile categories expand within the scrolling menu. */
+.directory-toggle, .directory button {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  cursor: pointer;
+  color: var(--navy);
+}
+.directory-toggle::after, .directory button::after {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.directory-toggle[aria-expanded=true]::after,
+.directory button[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
+.directory { background: var(--white); flex: none; border-top: 2px solid var(--amber); }
+.directory__group { padding: 0 12px; border-bottom: 1px solid var(--hairline); }
+.directory h2 { display: flex; gap: 12px; align-items: center; font-size: 1.375rem; }
+.directory h2 span { display: none; }
+.directory .svc-icon { width: 30px; height: 30px; flex: none; }
+.directory button { flex: 1; min-height: 54px; font: inherit; }
+.directory p { color: var(--navy-muted); font-size: .9375rem; margin-block: var(--space-4) var(--space-3); }
+.directory ul { list-style: none; margin: 0; padding: 0; }
+.directory li > *, .directory__foot a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .9375rem;
+}
+.directory [aria-disabled] { color: var(--navy-muted); }
+.directory a, #svc-strategy a {
+  color: inherit;
+  font-weight: var(--wt-ui);
+  text-decoration: underline 2px var(--amber);
+  text-underline-offset: .25em;
+}
+#svc-strategy a { font-weight: inherit; }
+.directory a:is(:hover,:focus-visible,[aria-current]) { background: var(--paper); }
+.directory__foot { padding: 12px; background: var(--paper); font-size: .9375rem; }
+.directory__foot span { display: block; margin-top: 8px; }
+@media (min-width: 70rem) {
+  .directory {
+    position: absolute;
+    inset: 100% 0 auto;
+    margin-inline: auto;
+    width: min(68rem, 94%);
+    box-shadow: var(--shadow-card);
+    border-inline: 1px solid var(--hairline);
+    max-height: calc(100dvh - var(--stack-header) - 88px);
+    overflow-y: auto;
+  }
+  .directory__grid { display: grid; grid-template-columns: repeat(3,1fr); padding: 23px 0; }
+  .directory__group { padding: 0 32px; border-bottom: none; }
+  .directory__group + .directory__group { border-left: 1px solid var(--hairline); }
+  .directory h2 span { display: inline; }
+  .directory button { display: none; }
+  .directory p { min-height: 2lh; }
+  .directory__foot { display: flex; gap: 18px; align-items: center; padding: 10px 32px; }
+  .directory__foot span { margin: 0 0 0 auto; }
+}
+
+/* Keep the expanded list clear of the floating contact and mobile bar. */
+@media (max-width: 69.999rem) {
+  .nav__menu:has(.directory-toggle[aria-expanded=true]) {
+    max-height: max(10rem, calc(100dvh - var(--stack-header) - 90px));
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 47.999rem) {
+  .nav__menu:has(.directory-toggle[aria-expanded=true]) {
+    max-height: max(10rem, calc(100dvh - var(--stack-header) - var(--bar-h) - 80px));
   }
 }
 
@@ -4410,7 +4492,7 @@ select:focus-visible,
   .enquiry-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.cta textarea { resize: vertical; }
+:is(.cta, .review) textarea { resize: vertical; }
 .cta select:invalid { color: var(--navy-muted); }
 .cta .field, .cta .select { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .cta :is(input, select, textarea) { min-width: 0; min-height: 50px; background-color: var(--white); }

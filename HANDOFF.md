@@ -1,5 +1,31 @@
 # Handoff: UAE Growth Agency website
 
+## Service pages
+
+Service pages foundation, local review on `service-pages-foundation` from `f1ac0de`. The approved homepage navigation remains the baseline. Services now opens a shared disclosure. Only Growth strategy is linked at `/services/growth-strategy/`. The other 14 entries display their supplied names without active URLs. Local only. Full page and template approval remain open.
+
+**Commercial Insight Panel awaiting owner review.** The owner selected Option A. The reusable commercial-insight component spans the campaign grid 24px below the disclaimer. At 1440px the conclusion widened from 823 to 1312px and the complete section grew from 1068 to 1193px. Local Chrome checks at 320, 390, 768, 1024, 1280, 1440 and 1920px confirmed alignment, matching Assessment body type, no overflow, CTA navigation and focus. The columns and CTA row stack below 48rem. The campaign and disclaimer captures matched byte for byte. Both original paragraphs, the deferred performance marketing reference and ten values were verified. The service and navigation suites passed. Homepage t10 retained its documented 1440 by 900 fit failure with 354 checks passing. Evidence is in tests/.out/commercial-insight/. Pause for visual approval of the panel and Investment Decisions.
+
+**Campaign cards visually approved and frozen.** The owner selected Option B (Side-by-side Campaign Cards). At #investment the reusable campaign-grid replaces the table and duplicate results banner. Campaign B stays navy with an amber outcome. At 1440px the shared wrap widened usable content from 976 to 1312px, padding fell from 112 to 64px per side and section height fell from 1334 to 1068px. Local Chrome captures in tests/.out/investment-comparison/ cover 320, 390, 768, 1024, 1280, 1440 and 1920px. Stacking adds height on phones. The service test now checks both cards, all five labelled values per campaign, row alignment, bar ratios and the disclaimer in place of table selectors. Client copy, figures, service reference and review CTA checked against the source. Full page, template and release approval remain open.
+
+**Assessment hover approved and frozen.** The owner approved and froze the Editorial Assessment Panel layout, typography, spacing, proportions, icons and content columns. The requested exception allows only a 200ms colour transition on the hovered panel with a fine hover pointer. The white resting state stays unchanged. Touch screens retain the original colours and reduced motion disables transitions. See tests/.out/assessment-hover/ for local captures.
+
+**Approved assessment layout.** The owner selected Option B (Editorial Assessment Panels). The reusable service-assessment section preserves the three headings, six paragraphs and five inactive service references in client order. Equal columns from 48rem accommodate long examples. Below this width the text stacks. No animation added. At 1440px the shared wrap increased usable width from 976 to 1312px and padding fell from 112 to 64px per side. Local Chrome evidence at seven widths from 320 to 1920px is in tests/.out/assessment/. Full page, template and release approval remain open.
+
+**Overview visually approved.** The owner approved the comparison styling, spacing and layout. The hero and Overview are design-frozen. The owner selected Option A (Wider, Structured Comparison). The optional service-comparison component is implemented at #overview. No animation added. Chrome checks at 320, 390, 768, 1024, 1280, 1440 and 1920px confirmed hero alignment and anchor clearance. At 1440px the usable width increased from 976 to 1312px, vertical padding dropped from 112 to 64px per side and height fell from 767 to 678px. Stacked cards are taller on mobile. Local captures are under tests/.out/overview/.
+
+**Proportion review.** The owner accepted Option B, the palette, type hierarchy, copy, CTA and supporting line width. The owner visually approved the refined hero, including its illustration, typography, spacing and proportions. At 1440px in Chrome the breadcrumb gap changed from 57.6 to 37.4px, bottom padding from 86.4 to 57.6px, column gap from 57.6 to 43.2px and SVG from 440 by 464px to 572 by 603.2px. Top padding remains 26px. Hero height changed from 780.1 to 765px. No minimum height was present. No shared token or homepage edits.
+
+The two pages share container edges, Urbanist headings, Open Sans body, amber actions and 6px form cards. The photo hero uses a pill CTA and a 12-column grid with a form. The service hero uses a standard button and two flexible columns. At 1024px the homepage stacks while the service stays split. Review homepage form stacking at tablet widths only if the owner wants earlier form visibility. No blanket spacing changes recommended. See tests/.out/proportions for matched local captures and measurements.
+
+**Previous refinement.** The owner selected Option B for the Growth Strategy hero. The local implementation replaces the rectangular flowchart with a circular comparison and checkmark. The Services descriptions now sit 16px below the category headings. The hero heading caps at 58px and the supporting line uses the full column with a 12px gap. The later direction acceptance above supersedes the earlier illustration and hierarchy review status. The page and reusable template remain unapproved.
+
+Local refinement checks in Chrome passed at 320, 390, 768, 1024, 1119, 1120, 1280 and 1440px. All three menu descriptions had a 16px gap. Desktop first rows aligned after reserving two line heights. The supporting sentence had a 12px gap and wrapped only at 320 and 390 in this sample. Navigation, branding, hardening and mocked homepage and service submissions passed. See tests/.out/hero-refined-<width>.png and directory-<width>.png. The earlier t10 baseline failure remains open.
+
+The client brief ends at the capability tags requirement in section 10. The homepage card keeps its approved name, copy and capabilities. Only its heading links to the page. The earlier single-page descriptions below are historical. See PROJECT_CONTEXT.md for the build and PLACEHOLDERS.md for release gates. Do not release the service page until the owner approves it and the applicable gates are resolved.
+
+Local Chrome checks on service-pages-foundation. The service suite passed at 320, 390, 768, 1024, 1119, 1120 and 1440px with mocked submissions. Checked mobile menu scrolling at 390 by 550, the service overview return, local CTA targets, responsive table, FAQ and failure retention. Reviewed desktop and mobile screenshots. Navigation, brand (18 widths), keyboard (103), icons (41), hardening, contact, mocked homepage Blueprint forms, jsapp (390), and t6app (375 and 1440) passed. Spacing tightens between 1120 and 1200px to retain the 198px logo. Services t10 passed 354 checks and failed one at 1440 by 900. The section extends 16px beyond the available 827px while the CTA ends at 825px. Same measurement on f1ac0de. Keep this baseline issue separate from the service release. No physical devices, production deployment, live delivery, full Lighthouse or screen reader checks for this revision.
+
 ## Current status | Production readiness | 2026-12-23
 
 **Web3Forms approved, 2026-12-23 [owner].** The owner approved the Web3Forms implementation after testing a live enquiry on the successfully deployed Render site. The client confirmed receipt at connect@uaegrowthagency.com. The submitted form was not identified, so neither Hero nor Section 14 has individual live verification. The old hardcoded key was removed. Both forms use WEB3FORMS_ACCESS_KEY through the established local .env and Render environment configuration. See PROJECT_CONTEXT.md section 7 for the build workflow. The browser identifier remains public. Earlier test records describe their original scope.
@@ -32,7 +58,7 @@ On client-contact-refinements from 5c639f4, Chrome at 12 widths verified 85 edit
 
 **Navigation and Portfolio, 2026-12-23.** The client cancelled the three internal case studies and approved external Portfolio navigation. The team implemented and locally tested the revision on `navigation-portfolio-refactor` from `99eefc0`. The owner approved it on 2026-12-23 after a visual and functional review of the local preview. Production deployment of this revision is unconfirmed. Section 11 was removed. The diagnostic now leads directly into Industries with the existing hairline divider. Keep subsequent section numbers stable.
 
-Approach (#growth-model), Services (#services), Expertise (#differentiation), Industries (#industries), Process (#process), then Portfolio with a decorative external arrow. Contact us remains a separate action. Both menu layouts share the same markup. Native fragment navigation preserves history, respects reduced motion and offsets the sticky header including its border. Targets accept focus without adding Tab stops. Portfolio stays muted, disabled and outside the Tab order until the client supplies the external URL. See PLACEHOLDERS.md for activation. Do not create internal portfolio or case study pages.
+Approach (#growth-model), Services (disclosure with #services overview), Expertise (#differentiation), Industries (#industries), Process (#process), then Portfolio with a decorative external arrow. Contact us remains a separate action. Both menu layouts share the same markup. Native fragment navigation preserves history, respects reduced motion and offsets the sticky header including its border. Targets accept focus without adding Tab stops. Portfolio stays muted, disabled and outside the Tab order until the client supplies the external URL. See PLACEHOLDERS.md for activation. Do not create internal portfolio or case study pages.
 
 **Owner approval, 2026-12-23.** The owner approved the desktop and mobile labels, order, appearance and spacing, the Portfolio arrow and unavailable state, smooth internal scrolling, sticky-header clearance, mobile menu closure and the appearance of Contact us. The review also confirmed complete removal of the homepage case study section, the Growth Diagnostic to Industries transition and preservation of the existing design. No further design or functional changes were requested.
 
@@ -88,11 +114,11 @@ A tag on a heading or table introduction covers everything under it unless a lin
 
 ## 1. Project
 
-**What it is** [spec]: a single-page marketing site for UAE Growth Agency, a growth partner for UAE businesses (strategy, marketing, design, technology). It is a visual redesign of an older dark, one-file site kept at `reference/uae-growth-agency-cro.html`.
+**What it is** [spec]: a static marketing site for UAE Growth Agency, a growth partner for UAE businesses (strategy, marketing, design, technology). It is a visual redesign of an older dark, one-file site kept at `reference/uae-growth-agency-cro.html`.
 
 **Goal of the page** [spec]: get a visitor to submit the "UAE Growth Blueprint" form (there are two: hero and final) or tap WhatsApp.
 
-**Stack** [code]: static HTML, CSS and vanilla JavaScript. No framework, one configuration generation step, no runtime dependency. Forms post from the browser to Web3Forms.
+**Stack** [code]: static HTML, CSS and vanilla JavaScript. No framework, one build command for configuration and nested pages, no runtime dependency. Forms post from the browser to Web3Forms.
 
 **Deploy** [code]: `render.yaml` declares a Render static site named `uae-growth-agency` with `buildCommand: node build-config.mjs` and `staticPublishPath: ./public`. Only `public/` is served. If the service was made in the Render dashboard instead, its publish directory must be set to `public`. The owner confirmed production deployment. The exact deployed revision remains unchecked.
 
@@ -842,7 +868,7 @@ See PLACEHOLDERS.md for activation. Use ?dev to inspect the Portfolio marker. Me
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
-| `public/index.html:98` | Disabled Portfolio item | Client external URL and verification | Open |
+| `public/index.html:152` | Disabled Portfolio item | Client external URL and verification | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
 | `WEB3FORMS_ACCESS_KEY` | Local and Render setup established | Verify provider restrictions, CAPTCHA policy and spam filtering | Open |
 | Web3Forms | Intended recipient and production receipt confirmed | Source form unspecified | Approved at integration level |

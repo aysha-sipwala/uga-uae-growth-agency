@@ -10,4 +10,6 @@ writeFileSync(output, 'window.WEB3FORMS_ACCESS_KEY = ' + JSON.stringify(valid ? 
 if (!valid) {
   console.error('Missing or invalid WEB3FORMS_ACCESS_KEY. Expected a UUID.');
   process.exitCode = 1;
+} else {
+  await import('./build-pages.mjs');
 }

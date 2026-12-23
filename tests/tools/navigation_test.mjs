@@ -15,12 +15,12 @@ try {
     const open = async () => { if (width<1120) await p.click('.nav__toggle'); };
     await open();
     const menu = await p.evaluate(() => {
-      const items = [...document.querySelectorAll('#site-menu > :not(.nav__phone)')];
+      const items = [...document.querySelectorAll('#site-menu > :not(.nav__phone, .directory)')];
       const last = items.at(-1);
       return {
         labels:items.map(e=>e.textContent.trim()),
-        ids:items.slice(0,-1).map(a=>a.hash.slice(1)),
-        positions:items.slice(0,-1).map(a=>document.querySelector(a.hash).offsetTop),
+        ids:items.slice(0,-1).map(a=>a.hash ? a.hash.slice(1) : 'services'),
+        positions:items.slice(0,-1).map(a=>document.querySelector(a.hash || "#services").offsetTop),
         visible:items.every(e=>e.offsetWidth && e.getBoundingClientRect().right<=innerWidth),
         disabled:last.matches('span[role="link"][aria-disabled="true"]:not([href])') && last.tabIndex<0 && !!last.querySelector('svg[aria-hidden="true"]'),
         broken:[...document.querySelectorAll('a[href^="#"],use[href^="#"]')].filter(a=>!document.getElementById(a.getAttribute('href').slice(1))).length,
@@ -41,6 +41,7 @@ try {
       if (i) await open();
       if (i===1) await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
       const link = '#site-menu a[href="#'+id+'"]';
+      if (id==='services') await p.click('.directory-toggle');
       await p.focus(link);
       if (!i) await p.evaluate(() => {
         window.intermediateScroll = false;

@@ -10,6 +10,8 @@ Maintain the approved site and its regression tests. Use [HANDOFF.md](HANDOFF.md
 
 - Preserve the owner-approved desktop and mobile navigation, including the disabled Portfolio item and external arrow. Keep Portfolio unavailable until the client supplies the URL. Follow PLACEHOLDERS.md for activation. The former internal case study milestone is cancelled.
 
+- Treat client-content/ as local read-only reference material. Keep it outside Git and public/. Implement only authorised services. Preserve the supplied wording and separate publishing conditions from approvals.
+
 ## Protect the working tree and private information
 
 - Check `git branch -vv` and status first. Preserve existing work. Start implementation on a separate branch from current master using the owner's branch name when supplied. Never recreate `color-theme-test`.
