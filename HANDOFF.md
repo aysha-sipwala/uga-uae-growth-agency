@@ -2,11 +2,13 @@
 
 ## Current status | Production readiness | 2026-12-23
 
+**Web3Forms configuration, 2026-12-23.** Branch web3forms-env-config starts at 8c246e2, the merged enquiry revision. The owner corrected the recipient and created the associated provider form. See PROJECT_CONTEXT.md section 7 for local and Render setup. The generated browser identifier is public. The old identifier was removed from current source and the reference copy. Actual inbox receipt for both forms is pending. Earlier pre-merge records below describe the preceding branch.
+
 **Section 14 enquiry, 2026-12-23.** Master 8da8f2f is the approved frozen baseline including typography and contacts. Only the final form and supporting logic changed on blueprint-form-refinement. The owner visually approved the five required fields, service catalogue and responsive layout on 2026-12-23, including retention of the current validation and submission behaviour. The refinement is uncommitted and unmerged. Visual approval establishes neither functional test results nor live delivery. The five required fields are Full name (name), Company name (company_name), Corporate email (email), Service required (service) and Project details (project_details). First four in pairs from 27rem of usable card width, stacked below. Four-row resizable textarea spans the full card content width. Preserve the primary button, or, Calendly and confidentiality text.
 
 Grow, Design and Build choices in order: Growth strategy, SEO & AI search, Paid media, Lead generation, CRO, CRM & automation, Brand strategy, Website design, UI/UX design, Conversion design, Web development, Ecommerce, Custom web apps, Mobile apps, AI & automation, Other. IT consulting and agency partnerships are unconfirmed and omitted. Use a disabled empty prompt and validate against the original enabled options. Trim required values, reject blanks and malformed email, allow public domains, focus the first invalid field and associate the live error. The final POST replaces business, contact, phone and growth_priority with company_name, email, service and project_details alongside name and existing safe metadata. The hero keeps its original fields and validation. Preserve the request lock, 15-second abort, retention, origin-only page_url, no referrer and JS-disabled safeguards.
 
-No CAPTCHA, widgets or extra scripts. The final form uses the [documented Web3Forms honeypot](https://docs.web3forms.com/getting-started/customizations/spam-protection/spam-protection). The hidden botcheck checkbox is excluded from keyboard and screen readers with autocomplete off. Omit when unchecked and forward on when checked. Web3Forms marks this method deprecated. It is a limited signal, with no assurance of spam rejection. Revisit CAPTCHA only with approval if spam warrants it. Verify existing account enforcement privately before live testing. Escalate any CAPTCHA requirement without disabling it. Configuration, owner, recipient, anti-spam enforcement and delivery to connect@uaegrowthagency.com remain unverified. No live enquiries or bookings.
+No CAPTCHA or booking widget. The final form uses the [documented Web3Forms honeypot](https://docs.web3forms.com/getting-started/customizations/spam-protection/spam-protection). The hidden botcheck checkbox is excluded from keyboard and screen readers with autocomplete off. Omit when unchecked and forward on when checked. Web3Forms marks this method deprecated. It is a limited signal, with no assurance of spam rejection. Revisit CAPTCHA only with approval if spam warrants it. Verify existing account enforcement privately before live testing. Escalate any CAPTCHA requirement without disabling it. Production configuration, anti-spam enforcement and delivery to connect@uaegrowthagency.com remain unverified. No live enquiries or bookings.
 
 **Local pre-merge verification, 2026-12-23.** Chrome passed blueprint_forms_test with mocked requests, enquiry_test and contact_test at 12 widths each, blueprint_layout_test at 16 widths with normal and blocked fonts, kb2 (103 checks) and hardening_test (50 checks including targeted axe checks). Rebuilt two-card fixtures passed in rt_dump at 390px (jsapp 32), 375px (t6app 54 and ioapp 9) and 1440px (t6app 45). These focused checks exclude real delivery, booking, deployment and full release benchmarking.
 
@@ -20,7 +22,7 @@ On client-contact-refinements from 5c639f4, Chrome at 12 widths verified 85 edit
 
 **Client contact refinements** on `client-contact-refinements` from master and origin/master at `df413b2`. See section 7. Local only.
 
-**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. Lead recipient unconfirmed. Web3Forms account ownership, configuration and domain rules unverified. Actual delivery untested. Both forms share one key. Verify the key's mailbox with the client and reconcile the separate admin setting privately before authorised live tests of both forms. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
+**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Confirm delivery from each form by inbox receipt. Domain controls and provider routing remain unverified. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
 
 **Calendly and footer, 2026-12-23.** Approved in 5c639f4. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Slots, booking completion, notifications and deployed links remain unverified. No booking made.
 
@@ -82,9 +84,9 @@ A tag on a heading or table introduction covers everything under it unless a lin
 
 **Goal of the page** [spec]: get a visitor to submit the "UAE Growth Blueprint" form (there are two: hero and final) or tap WhatsApp.
 
-**Stack** [code]: static HTML, CSS and vanilla JavaScript. No framework, no build step, no runtime dependency. Forms post from the browser to Web3Forms.
+**Stack** [code]: static HTML, CSS and vanilla JavaScript. No framework, one configuration generation step, no runtime dependency. Forms post from the browser to Web3Forms.
 
-**Deploy** [code]: `render.yaml` declares a Render static site named `uae-growth-agency` with `buildCommand: echo "static site, no build step"` and `staticPublishPath: ./public`. Only `public/` is served. If the service was made in the Render dashboard instead, its publish directory must be set to `public`. Whether a Render service exists, which branch it tracks and what is live: [unverified].
+**Deploy** [code]: `render.yaml` declares a Render static site named `uae-growth-agency` with `buildCommand: node build-config.mjs` and `staticPublishPath: ./public`. Only `public/` is served. If the service was made in the Render dashboard instead, its publish directory must be set to `public`. Whether a Render service exists, which branch it tracks and what is live: [unverified].
 
 **File layout** [git, `git ls-files`]:
 
@@ -326,7 +328,7 @@ These are the owner's rules, written as instructions to you. [owner]
 
 **Privacy**
 
-- Never print or copy the Web3Forms access key or the admin email. They are in `public/js/main.js` (and the original in `reference/` may hold them too), so do not dump those files into a report or log.
+- Never print or copy the Web3Forms access key or the admin email. The generated configuration and main script contain these values, so do not dump those files into a report or log.
 - Never put the owner's name, email or project details into a request to an outside service.
 
 **Records**
@@ -585,6 +587,7 @@ The hardening register supersedes the previous comments and token list at 87f1ef
 ```bash
 # Git Bash on Windows; any shell on Linux or macOS
 cd tests && npm ci && cd ..          # puppeteer-core 26.1.0, lighthouse 13.8.0
+node --env-file=.env build-config.mjs
 python -m http.server 5703 --bind 127.0.0.1 --directory public    # separate terminal
 ```
 
@@ -835,7 +838,7 @@ These describe pre-hardening runners. See section 7 for the updated checks.
 | `public/index.html:1223` | Same, fintech | Same | Open |
 | `public/index.html:1258` | Same, hospitality tech | Same | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
-| `public/js/main.js:693` | Web3Forms access key (configured, do not print) | Confirm ownership and restrict to the domain | To confirm |
-| `public/js/main.js:697` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
+| `WEB3FORMS_ACCESS_KEY` | Generated browser configuration | Verify Render setting and domain controls | To confirm |
+| `public/js/main.js` | Intended recipient corrected | Confirm both inbox deliveries | To confirm |
 
 4 open, 2 integration confirmations and 1 business commitment to confirm. The owner must verify the one-business-day turnaround in Section 14 and the shared success message.

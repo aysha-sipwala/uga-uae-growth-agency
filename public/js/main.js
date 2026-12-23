@@ -688,18 +688,14 @@
 // Client-side delivery via Web3Forms
 // ==========================================
 const EMAIL_CONFIG = {
-  // Web3Forms (get a free access key from https://web3forms.com)
-  // CONFIRM: this key is live. Needed from client: confirm it belongs to their Web3Forms account and is restricted to their domain.
-  web3forms_access_key: "bb11275d-c9c4-46dd-a3a3-340f71c1b7e9",
-
-  // Admin recipient email (for alerts)
-  // CONFIRM: is this mailbox real and monitored? Needed from client: the address that should receive lead alerts.
-  admin_email: "admin@uaegrowthagency.com"
+  // Generated before serving. Both forms fail closed without a valid key.
+  web3forms_access_key: window.WEB3FORMS_ACCESS_KEY,
+  admin_email: "connect@uaegrowthagency.com"
 };
 
 // A successful API response confirms acceptance, not inbox delivery.
 async function sendAdminEmailNotification(payload, signal) {
-  if (!EMAIL_CONFIG.web3forms_access_key || EMAIL_CONFIG.web3forms_access_key === "YOUR_WEB3FORMS_ACCESS_KEY") {
+  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(EMAIL_CONFIG.web3forms_access_key)) {
     return false;
   }
   const formData = new FormData();

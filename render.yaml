@@ -7,5 +7,8 @@ services:
   - type: web
     name: uae-growth-agency
     runtime: static
-    buildCommand: echo "static site, no build step"
+    buildCommand: node build-config.mjs
+    envVars:
+      - key: WEB3FORMS_ACCESS_KEY
+        sync: false
     staticPublishPath: ./public

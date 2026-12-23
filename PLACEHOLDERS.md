@@ -12,13 +12,13 @@ The open table separates missing content from integration checks and resolved hi
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
 - Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. Lead recipient unconfirmed. Web3Forms account ownership, configuration and domain rules unverified. Actual delivery untested. Both forms share one key. Verify the key's mailbox with the client and reconcile the separate admin setting privately before authorised live tests of both forms. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
+**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Confirm delivery from each form by inbox receipt. Domain controls and provider routing remain unverified. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
 
 **Calendly and footer, 2026-12-23.** Approved in 5c639f4. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Slots, booking completion, notifications and deployed links remain unverified. No booking made.
 
 **M8, approved design decision.** Keep WhatsApp fixed and visible across all sections and open navigation. This supersedes historical automatic concealment for Section 08, diagnostic, industries, process and forms. Only the mobile Blueprint bar yields near forms. Separate overlap risk remains as content moves behind the link. Short dropdowns reserve space and overlapping keyboard-focused main controls scroll clear with owner approval. Check touch and virtual keyboards on real devices before release.
 
-Last updated 2026-12-23 on `blueprint-form-refinement` (uncommitted, based on `8da8f2f`). Four open placeholders, two integration confirmations and one business commitment.
+Last updated 2026-12-23 on `web3forms-env-config` (based on `8c246e2`). Four open placeholders, two integration confirmations and one business commitment.
 
 ## Open placeholders (4)
 
@@ -33,8 +33,8 @@ Last updated 2026-12-23 on `blueprint-form-refinement` (uncommitted, based on `8
 
 | Done | File and line | What it is | Needed from |
 |---|---|---|---|
-| [ ] | `public/js/main.js:693` | Web3Forms access key. Carried over from the original. Currently the only working delivery route for leads. | Client: confirm it is theirs, and restrict it to the live domain in the Web3Forms dashboard |
-| [ ] | `public/js/main.js:697` | `admin_email` is configured in the browser script. Carried over from the original. | Client: confirm this mailbox exists and is monitored |
+| [ ] | `WEB3FORMS_ACCESS_KEY` | Owner created the form. Local and Render build workflow in PROJECT_CONTEXT.md | Owner to set Render variable and verify domain restrictions |
+| [ ] | `public/js/main.js` | Intended recipient corrected to the official business mailbox | Owner to confirm inbox receipt for both forms |
 
 ## Not placeholders, kept for context
 
@@ -63,4 +63,4 @@ H1 is resolved in local source. The owner confirmed the +91 destination for both
 
 ### Section 14 visually approved 2026-12-23, delivery pending
 
-The approved final form requires full name, company, corporate email, an approved service and project details. The disabled service prompt is intentional. See project_spec.md for exact choices. The hidden Web3Forms botcheck checkbox is a deprecated signal. No CAPTCHA was added. Verify account ownership, provider CAPTCHA policy, routing, real spam filtering and authorised delivery to connect@uaegrowthagency.com independently. Request approval if CAPTCHA is enforced or actual spam warrants reconsideration. Existing settings unchanged. No live submission. Case links remain deferred.
+The approved final form requires full name, company, corporate email, an approved service and project details. The disabled service prompt is intentional. See project_spec.md for exact choices. The hidden Web3Forms botcheck checkbox is a deprecated signal. No CAPTCHA was added. Verify account ownership, provider CAPTCHA policy, routing, real spam filtering and authorised delivery to connect@uaegrowthagency.com independently. Request approval if CAPTCHA is enforced or actual spam warrants reconsideration. No live submission. Case links remain deferred.

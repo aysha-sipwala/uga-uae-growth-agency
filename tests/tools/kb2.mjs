@@ -12,7 +12,7 @@ async function open(w,h,mock){
   await page.setRequestInterception(true);
   page.on('request',rq=>{
     const u=rq.url();
-    if(u.includes('web3forms')){
+    if(u === 'https://api.web3forms.com/submit'){
       reqs.push({url:u,method:rq.method(),body:rq.postData()||''});
       const m=page.__mock||{status:200,body:{success:true}};
       if(m.abort) return rq.abort('failed');

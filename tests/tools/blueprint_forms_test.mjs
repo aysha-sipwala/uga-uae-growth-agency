@@ -27,7 +27,7 @@ try {
     window.fetch = async (url, options) => {
       const {body, method, referrerPolicy, signal} = options;
       const fields = Object.fromEntries(body);
-      const configured = !!fields.access_key && !!fields.to_email;
+      const configured = !!fields.access_key && fields.access_key === window.WEB3FORMS_ACCESS_KEY && !!fields.to_email;
       delete fields.access_key;
       delete fields.to_email;
       const call = {url, fields, configured, method, referrerPolicy};

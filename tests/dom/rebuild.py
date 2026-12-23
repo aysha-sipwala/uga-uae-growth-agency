@@ -26,6 +26,7 @@ BLK = ("<style>@font-face{font-family:'Urbanist';font-weight:700;src:local('zz-n
 src = (SITE / 'index.html').read_text(encoding='utf-8')
 one_card = 'id="hero-form"' not in src
 src = (src.replace('href="css/styles.css"', 'href="%scss/styles.css"' % R)
+          .replace('src="js/web3forms-config.js"', 'src="%sjs/web3forms-config.js"' % R)
           .replace('src="js/main.js"', 'src="%sjs/main.js"' % R)
           .replace('src="assets/', 'src="%sassets/' % R))
 

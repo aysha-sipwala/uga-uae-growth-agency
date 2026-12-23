@@ -31,6 +31,8 @@ Environment variables (all optional):
 
 ## Run
 
+From the repository root, run `node --env-file=.env build-config.mjs` before serving or rebuilding fixtures. See PROJECT_CONTEXT.md for setup. Both forms must send the generated key. The mock records only the comparison result and strips the key and recipient.
+
 1. Serve the site (a separate terminal), from the repo root:
    `python -m http.server 5703 --bind 127.0.0.1 --directory public`
    To test a different checkout, serve its `public/` and pass the same folder as `SITE_DIR`.
