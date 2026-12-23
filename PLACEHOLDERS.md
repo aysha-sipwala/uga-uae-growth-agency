@@ -12,22 +12,29 @@ The open table separates missing content from integration checks and resolved hi
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
 - Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Live receipt is confirmed for an unspecified form. Domain restrictions and spam controls remain open. The owner manually verified the telephone, WhatsApp and Calendly integrations. This confirmation covers only the owner's manual tests. The visual freeze remains in force. Keep all three case study placeholders open until each case study is implemented and approved. Domain and share metadata remain open.
+**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Live receipt is confirmed for an unspecified form. Domain restrictions and spam controls remain open. The owner manually verified the telephone, WhatsApp and Calendly integrations. This confirmation covers only the owner's manual tests. The visual freeze remains in force. The external Portfolio URL replaces the former three case destinations. Domain and share metadata remain open.
 
 **Calendly and footer, 2026-12-23.** Approved in 5c639f4. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Calendly slot availability, completed bookings and notifications were not separately confirmed.
 
 **M8, approved design decision.** Keep WhatsApp fixed and visible across all sections and open navigation. This supersedes historical automatic concealment for Section 08, diagnostic, industries, process and forms. Only the mobile Blueprint bar yields near forms. Separate overlap risk remains as content moves behind the link. Short dropdowns reserve space and overlapping keyboard-focused main controls scroll clear with owner approval. Check touch and virtual keyboards on real devices before release.
 
-Updated 2026-12-23 on master at `6ea6e53`. Four open placeholders and one unconfirmed business commitment. Provider controls and form-specific evidence are tracked separately.
+Updated 2026-12-23 on `navigation-portfolio-refactor`, based on `99eefc0`. Two open placeholders and one unconfirmed business commitment. Provider controls and form-specific evidence are tracked separately.
 
-## Open placeholders (4)
+## Open placeholders (2)
 
 | Done | File and line | What it is | Needed from |
 |---|---|---|---|
-| [ ] | `public/index.html:1184` | "Read the case study" link, insurtech. Points at `#blueprint`, no case study page exists. | Client: case study URL or page, or approval to remove the link |
-| [ ] | `public/index.html:1223` | "Read the case study" link, fintech. Same. | Client: same |
-| [ ] | `public/index.html:1258` | "Read the case study" link, hospitality tech. Same. | Client: same |
+| [ ] | `public/index.html:98` | Portfolio disabled in the shared menu | Client to supply the external HTTPS URL |
 | [ ] | `public/index.html:17` | Open Graph and canonical: `og:url`, `og:image` and `<link rel="canonical">` are deliberately not in the page yet (comment only, no tag), so no invented URL or image can ship. Other Open Graph tags (type, site name, locale, title, description) are in. | Client: the live domain, and a 1200x630 share image |
+
+## Activate Portfolio only after receiving the client URL
+
+The client cancelled internal Insurtech, Fintech and Hospitality Technology pages. The original material remains in Git at `99eefc0:public/index.html`. The owner approved the locally tested navigation and temporarily disabled Portfolio item on 2026-12-23. The external destination remains unavailable and unverified.
+
+1. Verify the supplied HTTPS destination. In public/index.html change the shared #site-menu span.nav__portfolio to an anchor with the same class, text and decorative SVG. Set href to that exact URL, target="_blank" and rel="noopener noreferrer". Change the closing tag to </a>.
+2. Remove role, aria-disabled, data-placeholder and its placeholder comment. The existing menu link styles and click handler apply automatically. No configuration or JavaScript change is needed.
+3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
+4. Mark resolved only after verification. Update the handoff, spec and line references.
 
 ## Remaining integration checks
 
@@ -46,11 +53,11 @@ Updated 2026-12-23 on master at `6ea6e53`. Four open placeholders and one unconf
 - [x] The owner approved the Web3Forms implementation after testing a live enquiry on the successfully deployed Render site. The client confirmed receipt at connect@uaegrowthagency.com. The submitted form was not identified, so neither Hero nor Section 14 has individual live verification. The old hardcoded key was removed. Both forms use WEB3FORMS_ACCESS_KEY through the established local .env and Render environment configuration.
 - [x] H1 resolved. The owner manually verified telephone and WhatsApp using the approved destinations.
 
-- [x] public/index.html:98 shared desktop and mobile menu displays "Contact us" and links to tel:+917859951965.
-- [x] public/index.html:1445 and 1519 Calendly replaces the former final telephone action and adds a footer link. Line 1518 links to the official mailbox.
-- [x] public/index.html:1527 floating button links to https://wa.me/917859951965 with unchanged encoded message.
+- [x] public/index.html:99 shared desktop and mobile menu displays "Contact us" and links to tel:+917859951965.
+- [x] public/index.html:1323 and 1397 Calendly replaces the former final telephone action and adds a footer link. Line 1396 links to the official mailbox.
+- [x] public/index.html:1405 floating button links to https://wa.me/917859951965 with unchanged encoded message.
 
-- [x] Header logo at public/index.html:87-88 and footer replacement at 1512-1513. See project_spec.md for sizing and verification.
+- [x] Header logo at public/index.html:87-88 and footer replacement at 1390-1391. See project_spec.md for sizing and verification.
 - [x] Favicon and touch icons at public/index.html:18-21. Four local PNG resources verified. Live favicon requests still need checking.
 
 - Unsplash case study photos: removed in Ticket 5 and replaced by inline SVG diagrams that use only words from each case's copy. No external image requests remain in sections 10 to 12. The new Section 12 photographs are locally hosted.
@@ -63,4 +70,4 @@ Updated 2026-12-23 on master at `6ea6e53`. Four open placeholders and one unconf
 
 ### Section 14 visually approved 2026-12-23, individual live result unspecified
 
-The approved final form requires full name, company, corporate email, an approved service and project details. The disabled service prompt is intentional. See project_spec.md for exact choices. The hidden Web3Forms botcheck checkbox is a deprecated signal. No CAPTCHA was added. Provider checks remain open above. Request approval if CAPTCHA is enforced or actual spam warrants reconsideration. Case links remain open pending implementation and approval.
+The approved final form requires full name, company, corporate email, an approved service and project details. The disabled service prompt is intentional. See project_spec.md for exact choices. The hidden Web3Forms botcheck checkbox is a deprecated signal. No CAPTCHA was added. Provider checks remain open above. Request approval if CAPTCHA is enforced or actual spam warrants reconsideration.

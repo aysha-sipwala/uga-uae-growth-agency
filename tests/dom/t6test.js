@@ -115,7 +115,7 @@ window.addEventListener('load', async function () {
   ok('radius only 0 or 6px', [].slice.call(rad).every(function (r) { return r === '0px' || r === '6px'; }), [].slice.call(rad).join());
   ok('no horizontal overflow', document.documentElement.scrollWidth <= innerWidth, document.documentElement.scrollWidth + '/' + innerWidth);
   ok('no eyebrow / arrow / chips / grad / thin leftovers anywhere in the document', !/eyebrow|&rarr;|→|class="[^"]*\b(chips|grad|thin|center|measure|cta-band|process-card|bento|ind-card)\b/.test(document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g, '')));
-  ok('only three case links remain marked', $$('[data-placeholder]').length === 3 && $$('.case__link[data-placeholder]').length === 3, $$('[data-placeholder]').length);
+  ok('only Portfolio awaits a URL', $$('[data-placeholder]').length === 1 && !!$('#site-menu .nav__portfolio[data-placeholder]'));
   ok('no duplicate ids', (function () { var ids = $$('[id]').map(function (e) { return e.id; }); return ids.length === new Set(ids).size; })());
 
   var pre = document.createElement('pre'); pre.id = 'jsresult'; pre.textContent = R.join('\n'); document.body.appendChild(pre);

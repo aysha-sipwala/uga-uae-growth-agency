@@ -46,9 +46,9 @@ async function snap(p) {
 }
 // jumped past
 {
-  const p = await open(1440, 900, { hash: '#cases' }); await sleep(3000);
+  const p = await open(1440, 900, { hash: '#industries' }); await sleep(3000);
   const s = await snap(p);
-  ok(s.map(x => x.tc).join() === FINAL.join() && s.every(x => !x.hasCount), 'landing below the row (#cases): finals shown, never stuck at 0', s.map(x => x.vis));
+  ok(s.map(x => x.tc).join() === FINAL.join() && s.every(x => !x.hasCount), 'landing below the row (#industries): finals shown, never stuck at 0', s.map(x => x.vis));
   await p.close();
 }
 for (const [W, H] of [[1440, 560], [1024, 560], [768, 700], [390, 700]]) {

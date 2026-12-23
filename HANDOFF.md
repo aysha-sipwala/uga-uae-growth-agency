@@ -22,7 +22,7 @@ On client-contact-refinements from 5c639f4, Chrome at 12 widths verified 85 edit
 
 **Client contact refinements** on `client-contact-refinements` from master and origin/master at `df413b2`. See section 7. Local only.
 
-**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Live receipt is confirmed for an unspecified form. Domain restrictions and spam controls remain open. The owner manually verified the telephone, WhatsApp and Calendly integrations. This confirmation covers only the owner's manual tests. The visual freeze remains in force. Keep all three case study placeholders open until each case study is implemented and approved. Domain and share metadata remain open.
+**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Live receipt is confirmed for an unspecified form. Domain restrictions and spam controls remain open. The owner manually verified the telephone, WhatsApp and Calendly integrations. This confirmation covers only the owner's manual tests. The visual freeze remains in force. The external Portfolio URL replaces the former three case destinations. Domain and share metadata remain open.
 
 **Calendly and footer, 2026-12-23.** Approved in 5c639f4. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Calendly slot availability, completed bookings and notifications were not separately confirmed.
 
@@ -30,7 +30,15 @@ On client-contact-refinements from 5c639f4, Chrome at 12 widths verified 85 edit
 
 **Final visual approval and design freeze [owner].** The owner officially approved the entire website at `17a32c4`. This covers the navigation, Sections 01 through 15 including 04b, all redesigns, footer, floating controls and responsive layouts. It includes the final bilingual header and footer logos, sizing, spacing, favicon artwork and Apple touch variant. No visual review remains open. Do not redesign or change any approved visual detail without explicit owner approval. Preserve the documented exceptions and accepted behaviours, including the Section 15 and footer scroll overlaps and 320px wrap.
 
-**Next development milestone: case study implementation.** The next three case studies are Insurtech, Fintech and Hospitality Technology. Implementation has not started. Keep each placeholder open until the corresponding case study is implemented and approved. The visual freeze and remaining production checks still apply. Use the latest verified master for each separately authorised implementation branch. See section 3 for Git evidence, section 4 for working rules, section 7 for priorities and audit history, and section 10 for the four placeholders and confirmations. Visual approval does not establish live deployment, working lead delivery or launch clearance.
+**Navigation and Portfolio, 2026-12-23.** The client cancelled the three internal case studies and approved external Portfolio navigation. The team implemented and locally tested the revision on `navigation-portfolio-refactor` from `99eefc0`. The owner approved it on 2026-12-23 after a visual and functional review of the local preview. Production deployment of this revision is unconfirmed. Section 11 was removed. The diagnostic now leads directly into Industries with the existing hairline divider. Keep subsequent section numbers stable.
+
+Approach (#growth-model), Services (#services), Expertise (#differentiation), Industries (#industries), Process (#process), then Portfolio with a decorative external arrow. Contact us remains a separate action. Both menu layouts share the same markup. Native fragment navigation preserves history, respects reduced motion and offsets the sticky header including its border. Targets accept focus without adding Tab stops. Portfolio stays muted, disabled and outside the Tab order until the client supplies the external URL. See PLACEHOLDERS.md for activation. Do not create internal portfolio or case study pages.
+
+**Owner approval, 2026-12-23.** The owner approved the desktop and mobile labels, order, appearance and spacing, the Portfolio arrow and unavailable state, smooth internal scrolling, sticky-header clearance, mobile menu closure and the appearance of Contact us. The review also confirmed complete removal of the homepage case study section, the Growth Diagnostic to Industries transition and preservation of the existing design. No further design or functional changes were requested.
+
+**Local Chrome verification.** navigation_test passed at 320, 390, 768, 1119, 1120 and 1440px, including intermediate scroll positions, reduced motion, focus, history, anchor clearance and the 10 to 12 transition. Reviewed local screenshots. Passed hardening, contact, heading, typography, t16, kb2 (103), mocked Blueprint forms, t5app (29 mobile and 28 desktop) and t6app (54 mobile and 45 desktop). Checked generated configuration in memory. No live submission, external Portfolio navigation, physical device test or deployment.
+
+The original Insurtech, Fintech and Hospitality Technology text, diagrams and metrics are preserved in `99eefc0:public/index.html` under `#cases`. This supersedes earlier case requirements. The retired fragment has no replacement destination.
 
 The owner has approved branding and the contact label. Previous pending reviews are superseded.
 
@@ -204,7 +212,7 @@ Numbers match the `<!-- NN. -->` comments in `index.html` [code]. The CSS file n
 | 08 | UAE differentiation | `differentiation` | Two columns, six factors, skyline, navy panel | `9097fde` |
 | 09 | Why UAE Growth Agency | `why-us` | Three inputs, circular hub, three outcomes and closing statement. Section 02 alone carries the five statistics. | `620ebd2` |
 | 10 | Growth diagnostic | `picker` | Ten numbered challenges and a live recommendation panel | `eb756c7` |
-| 11 | Selected work | `cases` | One large and two small cases | `eff47f8` (heading) |
+| 11 | Retired | Former `cases` | Removed by client request, numbering reserved | Owner approved locally on 2026-12-23 |
 | 12 | Industries | `industries` | User-controlled photographic showcase with segmented index, approved | `f092973` |
 | 13 | Process | `process` | Approved growth staircase | `8d019bc` |
 | 14 | Growth Blueprint | `#final-form` (on the form; the section has no id) | Navy split and white panel with five mandatory fields, visually approved 2026-12-23 | Working tree on `8da8f2f` |
@@ -232,7 +240,7 @@ Local Chrome contact_test passed 1920, 1440, 1366, 1280, 1024, 768, 440, 390, 36
 
 ## 3. Repository baseline
 
-Local master and origin/master point to `6ea6e53`, merging Web3Forms configuration from `cef9fb8` after the enquiry refinement at `8c246e2`. No remote refresh. The following snapshots are historical.
+Earlier baseline before `99eefc0` was `6ea6e53`, merging Web3Forms configuration from `cef9fb8` after the enquiry refinement at `8c246e2`. No remote refresh. The following snapshots are historical.
 
 **Hardening baseline.** The working tree was clean on master at `42c323a`, matching the local origin/master tracking ref. The contact branch was already integrated. Remote status was not refreshed for this task. Older Git snapshots follow.
 
@@ -398,7 +406,7 @@ Contrast rules [spec]: never amber text on white, paper or alabaster; amber fill
 | 06 | Navy open card, 3px amber glow on the open drawing's points, six wireframe illustrations, six equal cards, uppercase kicker, 16px radius, hover layout shift accepted |
 | 07 | Cards instead of rows, navy selected selector, identical card grid with amber hover border, two-colour icons in a grey box (including a spark on SEO & AI search), 10px radius |
 | 08 | Uppercase for the kicker and the panel's first line (tracked 0.08em), navy panel, decorative numbers 01 to 06, tighter section padding, 15px descriptions, a second skyline, rounded panel and icon boxes, more than two or three amber things on screen |
-| 05, 07, 09, 11, 13 | Lead directly under the heading, flush left, in place of the asymmetric split |
+| 05, 07, 09, 13 | Lead directly under the heading, flush left, in place of the asymmetric split |
 | 09, phone links, WhatsApp | Icons allowed despite the original "no icons" rule |
 | 15 | Two columns instead of the only centred section; navy card with a list and a button; "Grow." in `--amber-text` on paper; faint decorative diagonal lines in the card and a thin ring around each check mark (approved 2026-12-22) |
 | 14 | A further navy surface with a split layout and white panel; uppercase tracked kicker in `--amber` on navy; amber icons; a one-time 480ms reveal (approved 2026-12-22) |
@@ -415,7 +423,7 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 - Form handler: only a confirmed Web3Forms success shows the success message. EmailJS stays removed.
 - Use the owner-supplied +91 number in section 10 for phone and WhatsApp. Do not fail a task over open placeholders.
 - Use the supplied dark and light brand artwork as specified above.
-- Case study links keep their text, have no arrow and stay marked placeholders.
+- Portfolio stays muted, disabled and outside the Tab order until the client supplies the external URL. See PLACEHOLDERS.md for activation. Do not create internal portfolio or case study pages.
 - No `og:url`, `og:image` or canonical tag until there is a domain and an image. The long meta description stays.
 - Diagnostic: ten original challenges and service mappings, one pressed button, the same Blueprint CTA and reassurance. The owner approved the navy recommendation panel, numbering, scan icon, checks and limited motion in Section 10.
 - `tabindex="0"` stays on the services tab panels.
@@ -425,7 +433,7 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 - Keyboard test: at most 3 upward jumps in desktop tab order, plus one narrow exemption for two "more capabilities" buttons. Not 4.
 - Section 07: the three capabilities shown first (SEO & AI search: Technical SEO, Local SEO, AI search visibility; CRO: Website analysis, Forms optimization, Continuous A/B testing; AI & automation: AI assistants, Customer automation, Workflow automation; other cards: the first three in the list); "Show fewer" on open cards; icon on top at 720px high or less, with scrolling to the button accepted; the button cut off at 1024 x 768 accepted; the other items recorded as approved in spec row 07.
 - Section 08: six factors (no "Rapid business growth"), no closing block, exact copy as in spec row 08.
-- Heading stack on sections 05, 07, 09, 11 and 13.
+- Heading stack on sections 05, 07, 09 and 13.
 - Section 15 and the footer are approved (2026-12-22), including the thin ring around the check marks and the footer without the double rule. Accepted behaviour, no change: while the page scrolls, the fixed mobile bar and the WhatsApp button pass over the card and the footer text (as over every section; at rest nothing overlaps); and the footer location line wraps at 320px with the middot ending a line.
 - Preserve the Section 14 split and hero panel's 6px backdrop blur approved 2026-12-22. The December 23 enquiry approval above supersedes the original final fields. Keep both approved Calendly links.
 
@@ -488,7 +496,7 @@ These recommendations preserve the detailed findings below. They do not authoris
 2. **High | Release verification.** Recheck H3 on physical devices after owner review. The original defect is resolved locally.
 
 3. **High | Hosting.** Production deployment is confirmed by the owner. Check live domain, deployed revision, public-only publish root, HTTPS, response headers, compression, caching and live image and favicon requests.
-4. **Medium | Content and metadata.** Secure three case destinations or owner decisions on the links. Supply canonical and Open Graph URLs and the 1200 x 630 share image. See section 10.
+4. **Medium | Content and metadata.** Obtain and verify the external Portfolio URL. Supply canonical and Open Graph URLs and the 1200 x 630 share image. See section 10.
 5. **Medium | Accessibility and release QA.** Verify the local fixes with real phones, changing browser heights, orientation, Safari, Firefox, screen readers and voice control. Repeat regression, overflow, CLS and production performance checks before launch.
 6. **Low | Follow-up.** Obtain the hero source page, clarify Arabic requirements and review production performance before optimising. Preserve historical measurements below.
 
@@ -520,7 +528,7 @@ Historical audit of 2026-12-21: no critical application defect was confirmed and
 - Confirmed: section 07 fit varies sharply with height at 1024px wide. Button clearance measured -164px at 650, -46px at 768, +16px at 852 and -139px at 900. At 1280px wide it measured -1px at 780 and 0px at 781. See earlier measurements below.
 - Confirmed: WhatsApp can cover section 08 description text at 390 x 844 and 1024 x 650, and number 06 at 1366 x 768 and 1536 x 864. Overlap depends on scroll position. Check clearance throughout scrolling.
 - Confirmed and accepted: journey interaction shifts measured 0.1285 at 1152px, 0.1242 at 1440px and 0.0397 at 2560px. See section 8 for separate load measurements.
-- Three case links return to the hero. Obtain destinations or approval for another treatment. Complete canonical and social metadata once assets are supplied.
+- The former case links have been retired. Complete canonical and social metadata once assets are supplied.
 - Unverified: test real iOS and Android devices, orientation changes, moving browser toolbars, sticky cards, Safari, Firefox and assistive technology.
 
 **Low**
@@ -606,7 +614,7 @@ node tests/tools/staircase_test.mjs # Process geometry, copy, motion, hover and 
 node tests/tools/industries_test.mjs # Section 12 navigation, gestures, responsive photos and fallback
 node tests/tools/diagnostic_test.mjs # section 10 mappings, focus, CTA, touch and reduced motion
 node tests/tools/ecosystem_test.mjs  # section 09 geometry, motion and controls
-node tests/tools/heading_test.mjs    # lead under heading, sections 05, 07, 09, 11, 13
+node tests/tools/heading_test.mjs    # lead under heading, sections 05, 07, 09, 13
 node tests/tools/blueprint_forms_test.mjs   # section 14 and hero forms, mocked network
 node tests/tools/blueprint_layout_test.mjs  # section 14 layout at 12 widths, anchors, motion
 
@@ -830,15 +838,13 @@ These describe pre-hardening runners. See section 7 for the updated checks.
 
 ## 10. Placeholders
 
-[code: line numbers re-checked against `contact-details` on 2026-12-22]. The same list is maintained in `PLACEHOLDERS.md`. Add `?dev` to see the three case links outlined. Metadata is comment-only. H1 resolved locally at index.html lines 98 and 1527 with the former final phone replaced by Calendly at 1445. See section 7.
+See PLACEHOLDERS.md for activation. Use ?dev to inspect the Portfolio marker. Metadata remains comment-only.
 
 | File and line | What it is | Needed | Status |
 |---|---|---|---|
-| `public/index.html:1184` | "Read the case study", insurtech, points at `#blueprint` | Case study page, or approval to remove | Open |
-| `public/index.html:1223` | Same, fintech | Same | Open |
-| `public/index.html:1258` | Same, hospitality tech | Same | Open |
+| `public/index.html:98` | Disabled Portfolio item | Client external URL and verification | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
 | `WEB3FORMS_ACCESS_KEY` | Local and Render setup established | Verify provider restrictions, CAPTCHA policy and spam filtering | Open |
 | Web3Forms | Intended recipient and production receipt confirmed | Source form unspecified | Approved at integration level |
 
-Four content placeholders and the one-business-day commitment remain open. Track provider controls and individual form evidence separately in PLACEHOLDERS.md.
+Two placeholders and the one-business-day commitment remain open. Track provider controls and individual form evidence separately in PLACEHOLDERS.md.

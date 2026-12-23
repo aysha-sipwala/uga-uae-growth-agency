@@ -78,7 +78,7 @@ try {
     await settle();
     await p.$eval('#services', e=>e.scrollIntoView({behavior:'instant'}));
     await settle();
-    assert(Math.abs(await p.$eval('#services',e=>e.getBoundingClientRect().top)-72)<=1, 'services anchor '+width);
+    assert(Math.abs(await p.$eval('#services',e=>e.getBoundingClientRect().top-document.querySelector('.nav').getBoundingClientRect().bottom))<=1, 'services anchor '+width);
     const gap = await p.$eval('.services__cta .btn', e=>innerHeight-e.getBoundingClientRect().bottom);
     console.log('M7',width,height,gap);
     if (width===1440 || height===900 || height===780 || height===721) await shot('services-'+width+'-'+height);
@@ -120,11 +120,11 @@ try {
     await settle();
     check('footer link '+width,await p.$eval('.wa',e=>getComputedStyle(e).visibility==='visible'));
   }
-  await p.goto(BASE+'?dev#cases',{waitUntil:'networkidle0'});
+  await p.goto(BASE+'?dev',{waitUntil:'networkidle0'});
   for(const width of [320,390,768,900,1024]) {
     await p.setViewport({width,height:850});
-    await p.$eval('.case__link',e=>e.scrollIntoView({block:'center',behavior:'instant'}));
-    const bad=await p.$$eval('.case__link',els=>els.filter(e=>e.getBoundingClientRect().right>innerWidth||e.scrollWidth>e.clientWidth+1).length);
+    if(!await p.$eval('#site-menu',e=>e.classList.contains('is-open'))) await p.click('.nav__toggle');
+    const bad=await p.$$eval('.nav__portfolio[data-placeholder]',els=>els.length!==1 || els.filter(e=>e.getBoundingClientRect().right>innerWidth||e.scrollWidth>e.clientWidth+1).length);
     check('dev '+width,!bad,bad);
     if(width===320)await shot('dev');
   }

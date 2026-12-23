@@ -39,7 +39,7 @@ try {
     const data=await page.evaluate(()=>{
       const editorial='.hero__intro,.hero__supporting,.pitch,.pain__lede,.pain__card p,.pain__list p,.gap__lead,'+
         '.intro-stack p,.stage__body>p,.core__lead,.journey__desc,.services__intro p,.svc__desc,.diff__lead,'+
-        '.diff__row p,.case__dl dd,.case__out,.lead,.ind__slide p,.step p,.cta__lead,.cta__list p,.finale__desc';
+        '.diff__row p,.lead,.ind__slide p,.step p,.cta__lead,.cta__list p,.finale__desc';
       const sections=[...document.querySelectorAll('main section,footer')];
       const rows=[];
       const name=e=>e.classList[0]||e.localName;
@@ -58,7 +58,7 @@ try {
     if(phase==='after'){
       const compact=width>=1024 && (height<900 || (width<=1365 && height<=1088));
       const copy=data.rows.filter(r=>r.body);
-      assert(copy.length>=60 && data.sections.length===17);
+      assert(copy.length>=60 && data.sections.length===16);
       assert.equal(data.overflow,0);
       assert(data.cls<0.001);
       const lead=copy.find(r=>r.key.endsWith('/lead'));
