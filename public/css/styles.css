@@ -4825,10 +4825,31 @@ select:focus-visible {
 }
 
 .footer__where a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  vertical-align: top;
   color: inherit;
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.footer__where a svg {
+  flex: none;
+}
+
+.footer__where a:hover,
+.footer__where a:focus-visible {
+  color: var(--amber);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer__where a {
+    transition: color 200ms ease;
+  }
 }
 
 .footer__legal {

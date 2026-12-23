@@ -25,6 +25,7 @@ try {
   const shot = name => page.screenshot({ path: path.join(folder, name + '.png') });
   for (const [width,height] of [[1920,1080],[1440,900],[1366,768],[1280,800],[1024,768],
     [768,900],[440,860],[390,844],[360,640],[320,568]]) {
+    await page.mouse.move(0,0);
     await page.setViewport({ width,height });
     await page.goto(BASE, { waitUntil: 'networkidle2' });
     await page.evaluate(() => document.fonts.ready);
@@ -100,12 +101,43 @@ try {
         r.height>0 && getComputedStyle(email).visibility==='visible' &&
         email.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)) };
     });
+    const link = 'footer a[href^="mailto:"]';
+    const checkMail = async active => page.$eval(link, (a,highlight) => {
+      const svg = a.querySelector('svg'), icon = svg.getBoundingClientRect();
+      const label = a.querySelector('span').getBoundingClientRect();
+      const css = getComputedStyle(a);
+      const expected = highlight ? 'rgb(252, 163, 17)' : getComputedStyle(a.parentElement).color;
+      return svg.getAttribute('aria-hidden') === 'true' && icon.width === 18 && icon.height === 18 &&
+        Math.abs(icon.top+9-label.top-label.height/2) < 1 && label.left-icon.right === 8 &&
+        css.color === expected && getComputedStyle(svg).stroke === expected &&
+        document.documentElement.scrollWidth <= innerWidth &&
+        (matchMedia('(prefers-reduced-motion: reduce)').matches ? css.transitionProperty !== 'color' :
+          css.transitionProperty === 'color' && css.transitionDuration === '0.2s');
+    },active);
+    assert(await checkMail(false),width+' default');
+    const before = await (await page.$(link)).boundingBox();
+    for (const part of ['svg','span']) {
+      await page.hover(link+' '+part);
+      await new Promise(done => setTimeout(done,270));
+      assert(await checkMail(true),width+' hover '+part);
+      assert.deepEqual(await (await page.$(link)).boundingBox(),before);
+      if (width === 1440 && part === 'span') await shot('footer-hover-1440');
+      await page.mouse.move(0,0);
+      await new Promise(done => setTimeout(done,260));
+    }
+    await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
     await page.focus('footer .logo');
     for (const selector of ['footer a[href^="mailto:"]','.wa']) {
       await page.keyboard.press('Tab');
+      if (selector === link) {
+        await settle();
+        assert(await checkMail(true),width+' reduced focus');
+      }
       assert(await page.evaluate(s => document.activeElement.matches(s+':focus-visible') &&
         getComputedStyle(document.activeElement).outlineStyle !== 'none',selector),width+' focus '+selector);
     }
+    await page.emulateMediaFeatures([]);
+    result.shifts = await page.evaluate(() => window.shifts);
     console.log(width,JSON.stringify(result));
     assert(result.email && result.shifts < 0.001 && !result.misses.length);
   }
