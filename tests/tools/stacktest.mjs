@@ -182,7 +182,7 @@ for (const W of [1440, 1024, 768, 390]) {
   });
   const oldT = Math.min(30, Math.max(24, W * 0.022)); ok(d.title >= oldT * 1.25 && d.title > d.sum * 1.4, `${tag} title ${d.title.toFixed(1)}px (was ${oldT.toFixed(1)}px): the hero of the card, weight ${d.titleW}`);
   ok(d.num > d.title && +d.numW === 700 && +d.titleW === 700, `${tag} numeral ${d.num.toFixed(1)}px is larger than the title and both are Oswald Bold (weight ${d.numW} and ${d.titleW})`);
-  ok(d.sum >= 19 && d.sum <= 22.5 && d.desc >= 19 && d.desc <= 21.5 && d.sumLH >= 1.45 && d.descLH >= 1.5, `${tag} summary ${d.sum.toFixed(1)}px and description ${d.desc.toFixed(1)}px (were 17px), line heights ${d.sumLH.toFixed(2)} and ${d.descLH.toFixed(2)}`);
+  ok(d.sum >= 19 && d.sum <= 22.5 && d.desc === (W >= 768 ? 18 : 16) && d.sumLH >= 1.45 && Math.abs(d.descLH - 1.6) < 0.01, `${tag} summary ${d.sum.toFixed(1)}px and description ${d.desc.toFixed(1)}px, line heights ${d.sumLH.toFixed(2)} and ${d.descLH.toFixed(2)}`);
   ok(d.tags >= (W >= 768 ? 14 : 13) && d.tagsLH >= 1.8 && d.sepMargin >= 0.7, `${tag} tag list ${d.tags.toFixed(1)}px (was 14px), line height ${d.tagsLH.toFixed(2)}, separators with ${d.sepMargin.toFixed(2)}em either side`);
   const exp = W >= 1076 ? [56, 56] : W >= 768 ? [38, 57] : [24, 28];
   ok(d.pad.every(v => v >= exp[0] - 1 && v <= exp[1] + 1) && d.pad.every(v => v === d.pad[0]), `${tag} inner padding ${d.pad[0]}px on all sides (asked: ${W >= 768 ? '40 to 56' : '24 to 28'})`);

@@ -120,3 +120,11 @@ run reports a real count (see the notes in each commit message), never `PASS 0 F
 - The diagnostic suite starts a new document per width and waits for the picker anchor. Keep its focus and hit-testing assertions.
 - The hardening test resolves the existing axe-core installed via the test dependency tree. No site script or network request loads it. Only use a local site.
 - The real-time runner rejects zero assertions, page errors and failed checks. For direct checks use generated t6app.html at 375, 783 or 1440 and ioapp.html at 375 or 1440. The old iframe wrappers report through #o, not #jsresult.
+
+## Typography and wrapping
+
+Serve public and run `node tests/tools/typography_test.mjs before` on the baseline with the same runner, then `node tests/tools/typography_test.mjs after` on the proposal. The first argument names the capture directory. Only after asserts the new scale. Local Chrome records computed text metrics at 12 widths, checks font, weight, spacing, line height, text bounds, document overflow, CLS and the single-line Industries lead from 1024px. It captures reduced-motion full pages and each section at 1440, 1024 and 390 in ignored tests/.out/type. Each section capture shows a single interaction state. Run journey_test, stacktest, diagnostic_test and industries_test for alternate states. Run hardening_test for all M7 viewport heights.
+
+Updated heading_test from fixed 16px, journey_test from 20px intro and 15-16px copy, pain_test from 17px/1.65 and stacktest from 19-21.5px descriptions to the shared 16/18px scale. Services keeps compact type where required by M7. Journey measure still equals 33em. Existing heading, clearance and geometry checks remain.
+
+Known baseline results reconfirmed against 5c639f4. Use tabapp at 768px or wider on a hover device. Its hover prerequisite fails at 375. At 375 t5app reports a 10.7px diagram label and the Sections 10-12 shadow check. Keep these separate from the editorial copy pass. blueprint_test is the historical single-form branch suite. Use blueprint_forms_test and blueprint_layout_test for the current two forms.

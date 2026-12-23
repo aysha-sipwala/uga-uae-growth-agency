@@ -139,8 +139,7 @@
   --text-h1: clamp(2.25rem, 4.2vw, 3.5rem);
   --text-h2: clamp(1.75rem, 3vw, 2.625rem);
   --text-h3: 1.25rem;
-  --text-body: 1.0625rem;
-  --text-lede: 1.25rem;
+  --text-body: 1rem;
   --text-small: 0.9375rem;
   --text-stat: 2.25rem;
   --text-statement: clamp(2rem, 3.9vw, 3.25rem);
@@ -187,7 +186,6 @@
   --step-num: clamp(2.75rem, 4.4vw, 4rem);                  /* the 01 to 06 numeral, Urbanist Bold */
   --step-title: clamp(1.875rem, 3.1vw, 2.75rem);            /* the card's headline */
   --step-summary: clamp(1.1875rem, 1.5vw, 1.3125rem);    /* one-line summary, 19 to 21px */
-  --step-desc: clamp(1.1875rem, 1.35vw, 1.25rem);        /* description, 19 to 20px */
   --step-label: 0.9375rem;                                  /* Attention, Credibility ... */
   --step-tags: clamp(0.875rem, 1.05vw, 1rem);               /* tag list, 14px phones, about 15px desktop */
 
@@ -224,7 +222,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--text-body);
+  font-size: 1.0625rem; /* Preserve inherited UI metrics outside editorial copy. */
   font-weight: var(--wt-body);
   font-synthesis: none;
   line-height: 1.65;
@@ -302,6 +300,21 @@ h4 {
 p {
   margin: 0 0 1em;
   max-width: var(--measure);
+}
+
+/* Editorial copy only. Compact UI, captions and display text keep their own scale. */
+@media (min-width: 48rem) {
+  :root { --text-body: 1.125rem; }
+}
+
+.hero__intro, .hero__supporting, .formcard .pitch,
+.pain__lede, .pain__card p, .pain__list p, .gap__lead,
+.intro-stack p, .stage__body > p, .core__lead, .journey__desc,
+.services__intro p, .svc__desc, .diff__lead, .diff__row p,
+.case__dl dd, .case__out, .lead, .ind__slide p,
+.step p, .cta__lead, .cta__list p, .finale__desc {
+  font: var(--wt-body) var(--text-body)/1.6 var(--font-body);
+  text-wrap: pretty;
 }
 
 p:last-child {
@@ -556,8 +569,6 @@ small {
 
 .formcard .pitch {
   margin: var(--space-2) 0 var(--space-5);
-  font-size: 0.9375rem;
-  font-weight: var(--wt-ui);
   color: var(--fg-muted);
 }
 
@@ -963,8 +974,6 @@ select:focus-visible {
 
 .hero__intro {
   margin: var(--space-5) 0 var(--space-3);
-  font-size: var(--text-lede);
-  line-height: 1.5;
 }
 
 .hero__supporting {
@@ -1285,19 +1294,15 @@ select:focus-visible {
 .services__intro p {
   max-width: none;                /* one line where the window is wide enough */
   margin: 10px 0 0;
-  font-size: 1rem;
-  line-height: 1.5;
   color: var(--fg-muted);
   text-wrap: pretty;
 }
 
 .lead {
-  max-width: 44rem;
+  max-width: none;
   margin: var(--space-5) 0 0;
-  font-size: var(--text-lede);
-  line-height: 1.5;
   color: var(--fg-muted);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /* --------------------------------------------------------------------------
@@ -1347,8 +1352,6 @@ select:focus-visible {
 .pain__lede {
   max-width: 33em;
   margin: 0;
-  font-size: var(--text-lede);
-  line-height: 1.55;
 }
 
 .pain__cards {
@@ -1575,8 +1578,6 @@ select:focus-visible {
 .pain__list p {
   grid-column: 1 / -1;
   max-width: none;     /* the global --measure cap is off here: the text uses the full block width */
-  font-size: var(--text-body);
-  line-height: 1.65;
   color: var(--fg-muted);
   text-wrap: pretty;   /* no one-word last lines in the six pain paragraphs; the rest of the page is untouched */
 }
@@ -1699,8 +1700,6 @@ select:focus-visible {
 .gap__lead {
   max-width: 28em;
   margin-bottom: var(--space-5);
-  font-size: var(--text-lede);
-  line-height: 1.55;
 }
 
 .gap__link {
@@ -2100,8 +2099,6 @@ select:focus-visible {
 
 .stage__body>p {
   margin: 0;
-  font-size: var(--step-desc);
-  line-height: 1.55;
   color: var(--fg-muted);
 }
 
@@ -2147,8 +2144,6 @@ select:focus-visible {
 
 .core__lead {
   margin: 0;   /* under the heading, flush with it; the line length is the global p cap, var(--measure) */
-  font-size: var(--text-lede);
-  line-height: 1.5;
 }
 
 .journey__kicker {
@@ -2306,8 +2301,6 @@ select:focus-visible {
 
 .journey__desc {
   margin: var(--space-4) 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.5;
 }
 
 .journey__tags {
@@ -2504,7 +2497,6 @@ select:focus-visible {
 
   .journey__desc {
     margin-top: var(--space-3);
-    font-size: clamp(0.9375rem, 1.1vw, 1rem);
   }
 
   .journey__tags {
@@ -3039,8 +3031,6 @@ select:focus-visible {
 .svc__desc {
   min-height: 3em;
   margin: 4px 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.5;
   color: var(--fg-muted);
 }
 
@@ -3153,6 +3143,14 @@ select:focus-visible {
   .services__cta {
     margin-top: 12px;
   }
+}
+
+/* Preserve M7 in the three-column explorer. The compact type keeps the
+   action below the last row inside the viewport, including short windows. */
+@media (min-width: 64rem) and (max-width: 85.3125rem) and (max-height: 68rem),
+       (min-width: 64rem) and (max-height: 56.1875rem) {
+  .services__intro p { font-size: 1rem; line-height: 1.5; }
+  .svc__desc { font-size: var(--text-small); line-height: 1.5; }
 }
 
 /* Short desktop windows: tighter spacing first ... */
@@ -3437,8 +3435,6 @@ select:focus-visible {
 
 .diff__lead {
   margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.55;
   color: var(--fg-muted);
 }
 
@@ -3501,8 +3497,8 @@ select:focus-visible {
 }
 
 .diff__panel-text {
+  line-height: 1.5; /* Compact callout inside the 760px two-column composition. */
   margin: var(--space-2) 0 0;
-  line-height: 1.5;
   color: var(--white);
 }
 
@@ -3551,8 +3547,6 @@ select:focus-visible {
 
 .diff__row p {
   margin: 2px 0 0;
-  font-size: 0.9375rem;
-  line-height: 1.5;
   color: var(--fg-muted);
 }
 
@@ -3962,11 +3956,12 @@ select:focus-visible {
   outline-offset: 4px;
 }
 
+/* Echo of the selected control. Match the choices and keep the CTA stationary. */
 .pout__summary p {
-  margin: var(--space-2) 0 0;
-  color: var(--on-navy-muted);
   font-size: 1rem;
   line-height: 1.5;
+  margin: var(--space-2) 0 0;
+  color: var(--on-navy-muted);
 }
 
 .pout__k {
@@ -4327,8 +4322,6 @@ select:focus-visible {
 .is-ready .ind__slide p {
   max-width: 33em;
   color: inherit;
-  font-size: 1rem;
-  line-height: 1.5;
   text-wrap: pretty;
 }
 
@@ -4399,7 +4392,6 @@ select:focus-visible {
   }
   .ind__copy { max-width: 60%; }
   .is-ready .ind__slide h3 { font-size: clamp(2.75rem, 4.6vw, 4rem); }
-  .is-ready .ind__slide p { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
 }
 
 @media (min-width: 64rem) {
@@ -4459,8 +4451,6 @@ select:focus-visible {
 .step p {
   margin: var(--space-2) 0 0;
   color: var(--fg-muted);
-  font-size: 1rem;
-  line-height: 1.5;
 }
 
 .step:last-child {
@@ -4541,8 +4531,6 @@ select:focus-visible {
 
 .cta__lead {
   margin: var(--space-5) 0 0;
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  line-height: 1.6;
   color: var(--fg-muted);
 }
 
@@ -4594,7 +4582,6 @@ select:focus-visible {
 }
 
 .cta .formcard h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
-.cta .pitch { font-size: 1rem; }
 .cta .field, .cta .select { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .cta :is(input, select) { min-width: 0; min-height: 50px; background-color: var(--white); }
 .cta :is(input, select):focus-visible { outline: 2px solid var(--navy); box-shadow: none; }
@@ -4758,8 +4745,6 @@ select:focus-visible {
 .finale__desc {
   max-width: var(--measure);
   margin: var(--space-5) 0 0;
-  font-size: var(--text-lede);
-  line-height: 1.5;
   color: var(--fg-muted);
 }
 

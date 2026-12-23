@@ -42,7 +42,7 @@ for (const W of [2560, 1440, 1152, 1024, 768, 390, 320]) {
   await wait(300);
   const al = await p.evaluate(() => { const r = e => e.getBoundingClientRect(), k = r(document.querySelector('.journey__kicker')), h = r(document.querySelector('#core-message h2')), l = document.querySelector('.core__lead'), lr = r(l), ul = r(document.querySelector('.journey')); return { k: k.left, h: h.left, l: lr.left, w: lr.width, fs: getComputedStyle(l).fontSize, mw: parseFloat(getComputedStyle(l).maxWidth), top: lr.top - h.bottom, ulL: ul.left, belowH: lr.top >= h.bottom - 1 }; });
   ok(Math.abs(al.l - al.h) < 0.5 && Math.abs(al.l - al.k) < 0.5 && Math.abs(al.l - al.ulL) < 0.5 && al.belowH, `@${W} the lead sits under the heading, left edge flush with the eyebrow, heading and accordion (${al.l.toFixed(1)}px)`, al);
-  ok(al.w <= 660.5 && al.mw === 660 && al.fs === '20px', `@${W} lead keeps the normal line length (max ${al.mw}px = --measure at 20px, width ${Math.round(al.w)}px) and its size (${al.fs})`, al);
+  ok(al.w <= al.mw + 0.5 && al.mw === 33 * (W >= 768 ? 18 : 16) && al.fs === (W >= 768 ? '18px' : '16px'), `@${W} lead keeps the normal line length (max ${al.mw}px = --measure at body size, width ${Math.round(al.w)}px) and its size (${al.fs})`, al);
   const clsLoad = await p.evaluate(() => window.__cls); ok(clsLoad === 0, `@${W} CLS ${clsLoad} over load and a full-page scroll`);
   if (W === 1440) {
     ok(d.kick[0] === 'The connected growth journey' && d.kick[1] === 'uppercase', 'eyebrow text is "The connected growth journey" (uppercase in CSS)', d.kick);
@@ -71,7 +71,7 @@ for (const W of [2560, 1440, 1152, 1024, 768, 390, 320]) {
     ok(d.cards.slice(1).every(c => c.bw === '1px') && d.cards.every(c => c.r.b - c.r.t > 0), `@${W} closed cards have a 1px border`);
     if (W === 1440 || W === 2560) {
       ok(parseFloat(d.cards[0].title2) >= 30 && parseFloat(d.cards[0].title2) <= 36 && d.cards.slice(1).every(c => parseFloat(c.title2) >= 18 && parseFloat(c.title2) <= 20), `@${W} open title 30 to 36px (${d.cards[0].title2}), closed titles 18 to 20px (${d.cards[1].title2})`);
-      ok(parseFloat(d.cards[0].desc2) >= 15 && parseFloat(d.cards[0].desc2) <= 16 && parseFloat(d.cards[0].tag2) >= 12 && parseFloat(d.cards[0].tag2) <= 13, `@${W} description 15 to 16px (${d.cards[0].desc2}), tags 12 to 13px (${d.cards[0].tag2})`);
+      ok(parseFloat(d.cards[0].desc2) === (W >= 768 ? 18 : 16) && parseFloat(d.cards[0].tag2) >= 12 && parseFloat(d.cards[0].tag2) <= 13, `@${W} responsive description (${d.cards[0].desc2}), tags 12 to 13px (${d.cards[0].tag2})`);
     }
     ok(d.cards.slice(1).every(c => c.vis === 'hidden') && d.cards[0].vis === 'visible', `@${W} closed cards' text is hidden from view and assistive tech (visibility), the open card's is shown`);
     ok(d.cards[0].tagBorder.startsWith('rgba(255, 255, 255') && cr([255, 255, 255], [20, 33, 61]) > 15, `@${W} service tags are outlined (white 45% border), white on navy ${cr([255, 255, 255], [20, 33, 61]).toFixed(2)}:1`, d.cards[0].tagBorder);

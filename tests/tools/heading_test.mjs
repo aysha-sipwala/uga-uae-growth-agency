@@ -28,8 +28,9 @@ for (const [W, H] of [[1920, 950], [1440, 865], [1366, 641], [1280, 720], [1024,
   }), Object.keys(LEADS));
   for (const g of got) {
     ok(g.tag === 'P' && g.text === LEADS[g.id], `@${W}x${H} #${g.id} the lead follows the heading, copy unchanged`, g.text.slice(0, 40));
-    ok(g.dx === 0 && (g.align === 'start' || g.align === 'left') && g.gap >= 8 && g.gap <= 12 && g.size === '16px' && g.out === 0,
-      `@${W}x${H} #${g.id} flush left, ${g.gap}px under the heading, 16px, inside the window`, [g.dx, g.gap, g.size, g.align, g.out]);
+    const compact = g.id === 'services' && W >= 1024 && (H < 900 || (W <= 1365 && H <= 1088));
+    ok(g.dx === 0 && (g.align === 'start' || g.align === 'left') && g.gap >= 8 && g.gap <= 12 && g.size === (W >= 768 && !compact ? '18px' : '16px') && g.out === 0,
+      `@${W}x${H} #${g.id} flush left, ${g.gap}px under the heading, ${g.size}, inside the window`, [g.dx, g.gap, g.size, g.align, g.out]);
     ok(g.cr >= 4.5, `@${W}x${H} #${g.id} lead contrast ${g.cr}:1`);
   }
   await p.close();
