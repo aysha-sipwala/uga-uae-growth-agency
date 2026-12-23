@@ -228,7 +228,7 @@ The existing JS must keep working. Keep these hooks exactly:
 
 ### Known issues: flag these in your plan, do not silently fix
 
-1. H1 resolved locally on contact-details. Show "Contact us" beside the existing phone icon in both menus. Use "Contact us by phone at UAE Growth Agency" as the accessible name so it includes the visible label. Keep the business number only in telephone and WhatsApp destinations, never in visible copy, tooltips or accessible names. Customer input hints are unaffected. Keep tel:+917859951965 on both the menu and final "Talk to a growth specialist" links. The customer's +971 format hint stays unchanged.
+1. H1 merged into master at 42c323a. Live routing is unverified. Show "Contact us" beside the existing phone icon in both menus. Use "Contact us by phone at UAE Growth Agency" as the accessible name so it includes the visible label. Keep the business number only in telephone and WhatsApp destinations, never in visible copy, tooltips or accessible names. Customer input hints are unaffected. Keep tel:+917859951965 on both the menu and final "Talk to a growth specialist" links. The customer's +971 format hint stays unchanged.
 2. Official WhatsApp destination https://wa.me/917859951965 with the original encoded text. The owner explicitly supplied the +91 number for both channels. No footer contact links. Live deployment, call routing and WhatsApp availability remain unverified.
 3. Resolved. Failure preserves entered values and shows an error.
 4. Resolved. Check HTTP status and explicit success before resetting. Live delivery still needs recipient verification.
@@ -262,7 +262,7 @@ All seven JPGs were supplied by the owner in `public/images/industries/`. Origin
   /assets/   (logo, any svg)
   ```
   Keep the form and email JS in `js/main.js` unchanged in behavior.
-- CSS: use custom properties for every color, font and spacing value. No hard-coded hex values outside `:root`. Known departures in the current code are listed in HANDOFF.md section 7 and are not approved exceptions. Mind specificity: avoid generic selectors like `.section` and `.cta` colliding with each other, especially for padding and margins between sections.
+- CSS: use custom properties for every color, font and spacing value. No hard-coded hex values outside `:root`. The hardening branch consolidates the existing translucent values in :root without changing their colour. Mind specificity: avoid generic selectors like `.section` and `.cta` colliding with each other, especially for padding and margins between sections.
 - Semantic HTML: one `h1`, ordered headings, `header`, `main`, `section`, `footer`, `nav` with `aria-label`.
 - Accessibility: visible keyboard focus (2px amber outline with navy offset ring where needed), tap targets at least 44px, labels on all inputs, contrast per section 3.
 - Responsive: design **mobile first**. Test at 360, 768, 1024, 1440 widths. No horizontal scroll at any width.
@@ -330,3 +330,15 @@ Owner approved the overall branding at `7327c53`. The owner approved and froze t
 Favicon refinement. The visible mark spans about 837 x 843 of 1254 square pixels at alpha >= 8. Centred Lanczos sampling boxes from original favicon.png are (169,161,1089,1081) for browser PNGs and (119,111,1139,1131) for Apple, excluding only alpha 0 or 1 out of 255. Approximate coverage by height before raster rounding went from 67% to 92% and 83% respectively. Extra Apple margin protects the corners. Four files total 29,218 bytes, previously 21,796. See tests/.out/brand/favicon-comparison.png for native sizes.
 
 Local Chrome with public/ as the static root. Run node tests/tools/brand_test.mjs with the site served. All 18 refinement widths from 320 to 1920 passed, including both sides of the header breakpoints. Verified keyboard focus, home links, sticky positioning, menu open and Escape, image proportions and four decoded PNG responses (HTTP 200). No observed layout shift, broken images or console errors. Previews in tests/.out/brand/. Live Render, browser tab artwork, physical devices and Apple home screen remain unverified.
+
+## Technical hardening from 42c323a
+
+The owner approved the Contact us label and froze the site. These targeted rules supersede older notes on the same subjects. No redesign is authorised. Keep the short-window exceptions, ledger overrun, journey hover shift, end-of-page scroll overlaps and 320px footer wrap.
+
+- H3. The navigation remains a disclosure. Close the menu as focus enters another control outside the menu and toggle. Do not capture Tab or redirect normal forward or reverse navigation. Escape restores toggle focus.
+- M5. Each service tab uses its two visible spans in order for aria-labelledby, with whitespace between the spans. Do not repeat its subtitle as a second accessible description.
+- M4. The six UAE factor numbers are decorative and redundant. Render data-number through .diff__num::before inside the aria-hidden span. Keep the existing pale colour only for decoration. Each factor must remain understandable through its heading and description alone.
+- M7. The owner authorised compact spacing at affected desktop sizes. The added rules beside .services__cta adjust gaps and padding, including capability tags, at 1024-1239px wide for heights 721-847 and 881-960px, with extra compression up to 1099px wide on short windows. Retain intermediate spacing through 1056px high up to 1050px wide. At 1240-1365px wide allow for the transitions at 761-766 and 780-784px high. Preserve the original 1024 x 768 layout and all heights through 720px. Preserve type, icon placement, copy and native scrolling. Measure the collapsed explorer at the section anchor. Expanded capabilities can require scrolling.
+- M8. The owner authorised the existing clearance pattern for the UAE factors. Track intersections with .diff__text and .diff__num. Hide the floating WhatsApp link on collision unless it already has focus. Return it when clear. No new end-of-page suppression.
+- The owner approved naming existing alpha values. Hero overlays use --midnight-24, -52, -60, -64 and -76. Journey art uses --white-90, --white-45 and --amber-55. Suffixes denote opacity percentages. The hero fallback uses --midnight. No new hue or opacity.
+- Developer-only case labels must wrap inside the available width. The four outstanding items and three confirmations in PLACEHOLDERS.md remain open. See HANDOFF.md section 7 for evidence and limits.

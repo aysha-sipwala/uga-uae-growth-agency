@@ -1,8 +1,6 @@
 /* UAE Growth Agency: page behaviour.
-   Tabs and the diagnostic use the original service data. The form handler
-   keeps the original validation, payload and loading state; since Ticket 2 it reports
-   real success or failure (a failed send or success:false shows an error, never a
-   success message). EmailJS was removed. */
+   Both forms validate contact formats and send origin-only page metadata.
+   Success requires HTTP and API acceptance. Delivery is verified separately. */
 
 // Dev-only placeholder flag. Add ?dev to the URL to outline every [data-placeholder].
 (function () {
@@ -34,6 +32,10 @@
   });
   menu.addEventListener('click', function (e) {
     if (e.target.closest('a')) setOpen(false);
+  });
+  // This is a disclosure, not a modal. Keep natural Tab order in both directions.
+  document.addEventListener('focusin', function (e) {
+    if (isOpen() && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && isOpen()) setOpen(false, toggle);
@@ -407,7 +409,11 @@
   });
   entrance.observe(box);
 
-  // Keep the floating link clear of the diagnostic only while their bounds overlap.
+})();
+
+// Shared fixed-link clearance for the UAE factors and diagnostic.
+(function () {
+  if (!window.IntersectionObserver) return;
   var wa = document.getElementById('whatsapp-btn');
   if (!wa) return;
   var overlap;
@@ -415,10 +421,24 @@
     if (overlap) overlap.disconnect();
     var r = wa.getBoundingClientRect();
     var margins = [-r.top, r.right - innerWidth, r.bottom - innerHeight, -r.left];
+    var diagnostic = document.querySelector('#picker .wrap');
+    var hits = new Set();
     overlap = new IntersectionObserver(function (entries) {
-      wa.classList.toggle('over-diagnostic', entries[0].isIntersecting);
+      entries.forEach(function (entry) {
+        if (entry.target === diagnostic) {
+          wa.classList.toggle('over-diagnostic', entry.isIntersecting);
+        } else if (entry.isIntersecting) {
+          hits.add(entry.target);
+        } else {
+          hits.delete(entry.target);
+        }
+      });
+      wa.classList.toggle('over-differentiation', hits.size > 0);
     }, { rootMargin: margins.map(function (n) { return Math.ceil(n) + 'px'; }).join(' ') });
-    overlap.observe(document.querySelector('#picker .wrap'));
+    if (diagnostic) overlap.observe(diagnostic);
+    document.querySelectorAll('#differentiation .diff__text, #differentiation .diff__num').forEach(function (item) {
+      overlap.observe(item);
+    });
   }
   observeOverlap();
   window.addEventListener('resize', observeOverlap);

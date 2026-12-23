@@ -21,6 +21,16 @@ try {
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // A hash-only goto from #blueprint can reuse the document during smooth scrolling.
+  // Start each independent viewport on a fresh document with settled font metrics.
+  async function loadPicker() {
+    await page.goto('about:blank');
+    await page.goto(BASE + '#picker', { waitUntil: 'networkidle0' });
+    await page.evaluate(() => document.fonts.ready);
+    // Wait for the initial anchor scroll before testing individual choices.
+    await page.waitForFunction(() => Math.abs(document.querySelector('#picker').getBoundingClientRect().top -
+      document.querySelector('.nav').offsetHeight) <= 2);
+  }
   const button = i => '.pbtn:nth-child(' + (i + 1) + ')';
   const forms = () => page.evaluate(() => [...document.forms].map(f => [...new FormData(f)]));
   const visibleFocus = async selector => {
@@ -28,12 +38,19 @@ try {
       const el = document.querySelector(s), r = el.getBoundingClientRect();
       return document.activeElement === el && r.top > document.querySelector('.nav').getBoundingClientRect().bottom &&
         r.bottom < innerHeight && el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
-    }, { timeout: 3500 }, selector);
+    }, { timeout: 3500 }, selector).catch(async err => {
+      console.error('Focus timeout', selector, await page.evaluate(s => {
+        const el=document.querySelector(s), r=el.getBoundingClientRect();
+        return [innerWidth, document.activeElement.className, r.top, r.bottom, scrollY,
+          document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.className];
+      }, selector));
+      throw err;
+    });
   };
 
   for (const width of [320, 360, 390, 768, 899, 900, 1024, 1280, 1440, 1920]) {
     await page.setViewport({ width, height: width === 320 ? 568 : 852 });
-    await page.goto(BASE + '#picker', { waitUntil: 'networkidle0' });
+    await loadPicker();
     const before = await forms();
     const positions = [], categories = new Set();
     for (let i = 0; i < original.length; i++) {
@@ -76,6 +93,7 @@ try {
     assert.ok(spread < 1, 'CTA shifted at ' + width);
     console.log(width, '10 mappings, keyboard, category, focus, CTA spread', spread);
     await page.$eval('.pout a', a => a.click());
+    await page.waitForFunction(() => location.hash === '#blueprint' && document.querySelector('#blueprint').getBoundingClientRect().top <= 74);
     assert.equal(new URL(page.url()).hash, '#blueprint');
     assert.deepEqual(await forms(), before);
     assert.equal(await page.$eval('.pbtn[aria-pressed=true]', e => e.textContent), original[9][0]);
@@ -84,7 +102,7 @@ try {
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   for (const width of [360, 768, 1024]) {
     await page.setViewport({ width, height: 844, isMobile: true, hasTouch: true });
-    await page.goto(BASE + '#picker', { waitUntil: 'networkidle0' });
+    await loadPicker();
     for (const i of [1, 5, 9]) {
       const sel = button(i);
       await page.$eval(sel, e => e.scrollIntoView({ block: 'center', behavior: 'instant' }));

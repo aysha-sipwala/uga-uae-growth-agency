@@ -1,12 +1,14 @@
 # Handoff: UAE Growth Agency website
 
-## Current status | Production readiness | 2026-12-22
+## Current status | Production readiness | 2026-12-23
+
+**Local hardening branch.** Start with the current register in section 7. The approved baseline is master `42c323a`, including the Contact us label. The owner authorised compact service spacing, temporary WhatsApp clearance and exact-value token extraction for this task only. All other visual freeze decisions stand. Implementation on `production-hardening` awaits owner review and merge. No live deployment verified.
 
 **Final visual approval and design freeze [owner].** The owner officially approved the entire website at `17a32c4`. This covers the navigation, Sections 01 through 15 including 04b, all redesigns, footer, floating controls and responsive layouts. It includes the final bilingual header and footer logos, sizing, spacing, favicon artwork and Apple touch variant. No visual review remains open. Do not redesign or change any approved visual detail without explicit owner approval. Preserve the documented exceptions and accepted behaviours, including the Section 15 and footer scroll overlaps and 320px wrap.
 
 **Next phase.** Visual redesign is complete. Work now focuses on production readiness. Use the latest verified master for each separately authorised implementation branch. See section 3 for Git evidence, section 4 for working rules, section 7 for priorities and audit history, and section 10 for the four placeholders and confirmations. Visual approval does not establish live deployment, working lead delivery or launch clearance.
 
-The pending refinement review in `project_spec.md` predates this approval and is superseded. That file and `PLACEHOLDERS.md` were left unchanged in this documentation-only update.
+The owner has approved branding and the contact label. Previous pending reviews are superseded.
 
 ### Approved branding and earlier verification
 
@@ -197,7 +199,7 @@ You cannot read these notes. They are listed so that the owner knows what was ch
 
 ## 3. Repository baseline
 
-**Contact update.** Local branch `contact-details` started clean from master `9d416c1`, matching the local origin/master tracking ref. Branding is already merged. H1 is implemented locally and awaits owner merge and push. The snapshots below predate this work.
+**Hardening baseline.** The working tree was clean on master at `42c323a`, matching the local origin/master tracking ref. The contact branch was already integrated. Remote status was not refreshed for this task. Older Git snapshots follow.
 
 **Verified before this documentation commit, 2026-12-22 [git].** Clean working tree on `master`. HEAD, local master, origin/master and live GitHub master matched `17a32c4014f7d286e81de159a8c646afd0ee87e6` (zero ahead and behind). This is the approved website baseline. GitHub HEAD points to master. Verified via status, branch listings, commit history, revision counts and `git ls-remote --symref origin HEAD "refs/heads/*"`.
 
@@ -392,11 +394,48 @@ The section 06 navy open card and the section 08 panel are further exceptions to
 - Section 15 and the footer are approved (2026-12-22), including the thin ring around the check marks and the footer without the double rule. Accepted behaviour, no change: while the page scrolls, the fixed mobile bar and the WhatsApp button pass over the card and the footer text (as over every section; at rest nothing overlaps); and the footer location line wraps at 320px with the middot ending a line.
 - Section 14 as built on master (`87f1eff`), approved 2026-12-22, and the hero panel's 6px backdrop blur, approved to keep on the same date.
 
-## 7. Open items
+## 7. Consolidated audit register and open items
+
+### Technical hardening | 2026-12-23
+
+This register supersedes earlier status descriptions. Baseline is 42c323a. Evidence is local Windows headless Chrome unless marked historical. Local verification does not establish deployment, assistive technology support or delivery. See section 10 for owner inputs.
+
+| ID | Original issue and cause | Change and evidence | Status and remaining limits |
+|---|---|---|---|
+| H1 | Three placeholder destinations could lose enquiries | Both tel links and the floating link use the owner number. Contact us label merged in 42c323a | Resolved in source. Pending production verification of routing and account availability |
+| H2 | Default GET could put personal details in URLs | 87f1eff added POST and disabled unwired submissions. Mocked JS-off and URL tests passed again | Resolved and verified locally. JS required |
+| H3 | Tab moved behind the open disclosure because only clicks, Escape and resizing closed it | Close on focus entering another control outside menu and toggle. Tab and Shift+Tab retain natural order. Escape restores the toggle. Reproduced open state in both directions at 320, 390, 768 and 1024. All four passed after the change | Resolved and verified locally. Real devices and screen readers pending |
+| M1 | Invalid contacts passed weak format checks | Shared validators in 87f1eff. Both mocked forms passed validation and error focus | Resolved and verified locally. Format cannot verify ownership |
+| M2 | A pending submission could stall or duplicate | Per-form lock and 15-second abort. Both timeout, edit retention and retry controls passed | Resolved and verified locally. A timeout does not prove non-delivery |
+| M3 | Full URL metadata could disclose parameters | Origin only and no referrer. Mock transport checks passed | Resolved and verified locally. No campaign attribution |
+| M4 | Six pale decorative text nodes flagged at 1.25:1 despite aria-hidden | Move numbers into CSS generated decoration on the same hidden spans. All six still render in order. Factor titles and descriptions carry all meaning. Six contrast violations became zero in scoped axe | Resolved and verified locally as decoration. Colour and contrast unchanged. Never use these digits to convey information |
+| M5 | aria-labelledby omitted the visible service subtitle, which was description only | Reference both visible spans in order with whitespace. Three name mismatches became zero. Chrome accessibility tree matched all three combined labels | Resolved and verified locally. Voice-control checks pending |
+| M6 | Narrow diagnostic scrolled the focused choice away | eb756c7 focuses result category and supports Escape return. Ten mappings at ten widths passed | Resolved and verified locally. See timing notes below |
+| M7 | Height breakpoints restored roomy spacing before wrapped rows fit | Owner-approved compact gaps and padding. CTA clearance at 1024 x 900 changed from -138.27 to +40.48px and at 1280 x 780 from -0.14 to +7.86px at the section anchor. 355 service assertions passed. An additional iframe sweep checked 1,049 combinations, widths 1024 to 1440 by 4 and heights 721, 761, 767, 768, 780, 785, 848, 881, 961, 1057 excluding 1024 x 768. No negative gaps in that sample | Resolved and verified locally for sampled collapsed desktop layouts. Accepted scrolling through 720px high and at 1024 x 768 remains. Expanded panels can scroll |
+| M8 | Section 08 was missing from the fixed-link collision observer | Track the set of intersecting factor text blocks and numbers. The unfocused link yields on overlap. Baseline collisions at 390, 1024, 1366 and 1536 cleared. Already-focused link remains visible and yields on blur. Footer visibility passed | Resolved and verified locally. Preserve accepted end-of-page overlaps |
+
+### Harness and maintenance findings
+
+- **Keyboard BODY flag, resolved locally.** The old walk counted the unfocused document fallback as a control. Exempt only non-focusable, unfocused BODY between the final WhatsApp link and the returning skip link. Assert wrap and actual menu reachability, removing an unconditional pass. Baseline 100 passes and one flag, now 103 passes and zero flags.
+- **Diagnostic timeout, resolved in local repeats.** The 3.5s focus probe timed out across viewport changes. Hash navigation could reuse a scrolling document. A fresh document alone also timed out. Wait for fonts and anchor arrival before interacting. Keep focus, hit-testing and touch assertions. Three completed runs passed 100 keyboard mappings each and touch, reduced motion and WhatsApp checks at 360, 768 and 1024. This is test isolation, not a production picker change.
+- **Virtual time, partially resolved.** The old 375px virtual wrapper still produced two false failures. Virtual picker colours also failed twice in one batch. The active batch runs tab, picker and CTA rendering checks in real time. Real-time t6app passed 45, 45 and 54 at 1440, 783 and 375. Stub observers passed 9 mobile and 7 desktop. The six-width overflow wrapper emits measurements rather than PASS lines. Require six offenders=0 rows. Real-time runner rejects missing results, page errors and zero assertions. Historical batch wrappers can still ignore child exit status. Inspect individual results.
+- **Developer labels, resolved locally.** After removing contact placeholders, the remaining no-wrap case flags overflowed at ten widths from 320 to 356. Limit and wrap the dev-only links and labels. Zero problems in 562 reduced-motion and developer samples. The earlier 149 figure is historical.
+- **Tokens and comments, resolved locally.** Replace the duplicated midnight fallback and eight literal alpha values with existing midnight and owner-approved opacity tokens. Values are unchanged. Updated stale approval, contact, kicker and validation comments. The unused tint-panel token remains for compatibility.
+- **Hero attribution, pending business information.** Commit aec138b records Unsplash, redacted signs and removed metadata. The original photo page URL was not recoverable from the project history or supplied files. Obtain the exact page from the client. Do not infer it from the skyline.
+
+### Local regression evidence
+
+Serve public and follow tests/README.md. Run `node tests/tools/hardening_test.mjs` for assertions. The optional --baseline flag records known failures on an old served revision. Ignored comparisons are in tests/.out/hardening/ with before- and after- prefixes. Earlier logs include investigation failures. Use the verified runs for current status.
+
+- Hardening suite passed 50 reported checks plus direct assertions. Scoped axe checked colour contrast and label content in Sections 07 and 08 only. Section 08 diff_test passed 128 checks. Pixel comparison at 1024, 1366 and 1536 isolated the Section 08 change to the floating link rectangle.
+- Services t10 passed 355 checks after settling the pointer and correcting padding at 1280 x 780. First run under load had two transient disclosure geometry failures at 1920 x 950. A separate anchor probe initially measured mid-resize at 1440. Wait for settled layout and require anchor alignment. Normal-motion hover switched all three panels at 1024 and 1440.
+- Branding, keyboard, menu, logo proportions, icons, sticky positioning and resource checks passed across 18 branding widths. Both 561-width font sweeps reported zero overflow groups. A separate normal-motion scroll sample across six sections recorded summed shifts of 0 at 390 and 1024 and 0.000021 at 1440. These samples are not full-page Lighthouse or production metrics.
+- Real-time tabapp passed 36 checks and t5app passed 37. jsapp passed 32 mobile checks. Both forms passed mocked routing, validation, failure, retention, duplicate, timeout and no-JS checks. No live submissions or contact actions. Windows emitted intermittent process-cleanup warnings for already-exited browser children. No browser errors in the hardening checks.
+- **Accepted limitations.** Preserve Section 03 ledger overrun, Section 06 interaction shifts, approved Section 07 scrolling, Section 15 and footer scroll overlaps and the 320px footer wrap.
 
 ### H1 contact verification on contact-details
 
-The owner approved contact functionality at `0f6ddd8` and requested the label policy below. Label placement awaits visual approval. H1 remains resolved locally. Production, account and routing checks remain open.
+The owner approved contact functionality at `0f6ddd8` and requested the label policy below. Label placement approved and merged. H1 remains resolved in source. Production, account and routing checks remain open.
 
 The production tree has exactly two telephone links and one WhatsApp destination in index.html. No footer contact link. Both telephone links target `tel:+917859951965`. Show "Contact us" beside the existing phone icon in both menus. Use "Contact us by phone at UAE Growth Agency" as the accessible name so it includes the visible label. Keep the business number only in telephone and WhatsApp destinations, never in visible copy, tooltips or accessible names. Customer input hints are unaffected. Preserve the final CTA wording. The floating link uses https://wa.me/917859951965 with byte-identical encoded message. The +971 hero hint is customer input guidance. Never treat it as a business number.
 
@@ -404,18 +443,19 @@ Label refinement checks in local Chrome. An initial probe followed the logo to #
 
 Earlier local Chrome tests at `0f6ddd8`. Rebuilt active DOM harness. t6app at 1440, 783 and 375 passed 45, 45 and 54 checks. Expectations changed from placeholder links to exact official destinations and encoded text, six DOM markers to three case links, plus a shared menu check. ioapp passed 7 desktop and 9 mobile checks (use ioapp.html at 375 for real time, ioh375.html gave no result with rt_dump). brand_test passed 18 widths, 320 to 1920, zero observed shift, no horizontal page overflow or console errors. Eleven targeted widths confirmed phone and visible WhatsApp focus, including after leaving form clearance. No live contact attempted.
 
-At 1120px the new label wraps as before (49.5px high), with 24px before the CTA. The phone remains visible at 1120 and 1279 despite the CSS comment about hiding it. The more specific .nav__menu a display rule wins. Preserve the frozen layout. This observation and targeted focus checks do not resolve the separate mobile menu focus-exit defect.
+At 1120px the new label wraps as before (49.5px high), with 24px before the CTA. The phone remains visible at 1120 and 1279 despite the CSS comment about hiding it. The more specific .nav__menu a display rule wins. Preserve the frozen layout. H3 separately covers focus exit.
 
 ### Production readiness in priority order
 
 These recommendations preserve the detailed findings below. They do not authorise implementation. No new browser audit or deployment was performed for the freeze.
 
-1. **High | Lead capture and customer contact.** H1 is locally resolved. Verify both channels after deployment with permission. Confirm the one-business-day commitment, Web3Forms ownership, live-domain restriction, monitored recipient, routing and spam handling. With permission test both forms on the intended domain and confirm receipt with the recipient. Mock success alone cannot close this.
-2. **High | Keyboard navigation.** Resolve mobile menu focus leaving the open dropdown and becoming obscured. Recheck Tab, Shift+Tab, Escape, focus visibility and sticky clearance. Distinguish this defect from the known kb2 BODY flag.
+1. **High | Lead capture and customer contact.** H1 is merged. Verify both channels after deployment with permission. Confirm the one-business-day commitment, Web3Forms ownership, live-domain restriction, monitored recipient, routing and spam handling. With permission test both forms on the intended domain and confirm receipt with the recipient. Mock success alone cannot close this.
+2. **High | Release verification.** Recheck H3 on physical devices after owner review. The original defect is resolved locally.
+
 3. **High | Hosting.** Confirm live domain, Render service, master revision, public-only publish root, HTTPS, response headers, compression and caching. Check live image and favicon requests. Verify the actual deployment independently of GitHub.
 4. **Medium | Content and metadata.** Secure three case destinations or owner decisions on the links. Supply canonical and Open Graph URLs and the 1200 x 630 share image. See section 10.
-5. **Medium | Accessibility and release QA.** Review service tab names and CTA clearance, decorative number contrast and Section 08 WhatsApp collisions. Retain accepted exceptions. Test real phones, changing browser heights, orientation, Safari, Firefox, screen readers and voice control. Recheck diagnostic focus and intermittent timing. Run regression, overflow, CLS and production performance checks before launch.
-6. **Low | Follow-up.** Recheck developer labels after branding, harness timing and false passes, CSS and documentation discrepancies, photo provenance, Arabic requirements and measured performance opportunities. Keep the issue details below until independently verified.
+5. **Medium | Accessibility and release QA.** Verify the local fixes with real phones, changing browser heights, orientation, Safari, Firefox, screen readers and voice control. Repeat regression, overflow, CLS and production performance checks before launch.
+6. **Low | Follow-up.** Obtain the hero source page, clarify Arabic requirements and review production performance before optimising. Preserve historical measurements below.
 
 **Already resolved in master.** H2 and M1 to M3 at `87f1eff` cover GET exposure, contact validation, submission handling and URL minimisation. M6 at `eb756c7` addresses diagnostic focus. Preserve regression coverage. The logo and favicon placeholders are closed. The following dated measurements remain historical evidence.
 
@@ -423,7 +463,9 @@ These recommendations preserve the detailed findings below. They do not authoris
 
 Preserve the current visuals, including the section 08 numbers, colours, radii, icons, skyline, breakpoints and spacing, the 16px leads in 05, 09, 11 and 13, and the compact 14px/12px selector gap in 07. Earlier pending visual choices in the spec and history are superseded. Obtain explicit direction before changing the design. Technical recommendations below are findings only. Client confirmations remain separate.
 
-### Technical audit and launch checklist [test, code, 2026-12-21]
+### Historical technical audit and launch checklist [test, code, 2026-12-21]
+
+For current status use the hardening register above.
 
 Historical audit of 2026-12-21: no critical application defect was confirmed and no fixes were applied. Local checks used the two-form implementation at `8913890`, identical to the site on master at `2ecb0dd`. Sections 09, 10, 12, 13 and 14 changed afterwards; their own notes are further down. Priorities describe the audit, not authorisation to change frozen visuals.
 
@@ -480,17 +522,9 @@ Checked against the code [code]. The code is right.
 - Section 5 allows numbers only on process and growth model: sections 03, 04, 06 and 08 also have approved numbers.
 - Row 04 says `--navy-raised` both awaits approval and was approved. It was approved.
 
-### Mismatches found on 2026-12-22 in code comments and documents, not yet fixed
+### Earlier documentation discrepancies
 
-Found while checking the documents against master `87f1eff`. The documentation commit fixed the spec, HANDOFF.md and PLACEHOLDERS.md only. The items below need a code or test-document change and need the owner's go-ahead [code].
-
-- `public/css/styles.css:88`: the comment on `--navy-raised` still says it needs approval. It was approved on 2026-12-18.
-- `public/css/styles.css:1100`: a fallback `#0B1220` sits outside `:root` (a color-mix override follows at 1102). Raw `rgba()` values sit outside `:root` at lines 1033, 1065, 1100, 2190 (a local `--art-ink`), 2305 and 2558. The spec rule is no hard-coded colours outside `:root`. These are findings, not approved exceptions.
-- `public/css/styles.css:1287`, `1311` and `2115`: comments use the word "eyebrow". The page test (`tests/dom/t6test.js:108`) checks the document only, so nothing catches it.
-- `public/js/main.js:1-5`: the header comment says the handler keeps the original validation and payload. Validation and `page_url` changed in `87f1eff`.
-- `tests/README.md` (not changed by the documentation commit) does not list `blueprint_forms_test`, `blueprint_layout_test`, `diagnostic_test`, `ecosystem_test`, `industries_test` or `staircase_test`, and lists `cls5.mjs` under the retired hero-consolidate-form branch although it is used generally.
-- `--tint-panel` is defined (`styles.css:97`) and never used.
-- The generated pages `tests/dom/*app.html` are older than the files in `public/`; run `python tests/dom/rebuild.py` before any dom suite.
+The hardening register supersedes the previous comments and token list at 87f1eff. Tests README now includes the current component suites. Always rebuild generated DOM pages after edits or switching branches.
 
 ### Not verified
 
@@ -731,7 +765,9 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 
 ## 9. Flaky tests and traps
 
-### Known flaky or standing failures
+### Historical flaky or standing failures
+
+These describe pre-hardening runners. See section 7 for the updated checks.
 
 - `kb2`: one standing failure, "every tab stop shows a focus ring ... BODY". The tab walk passes through `<body>`. Not a defect.
 - `t6h375`: 2 to 4 failures, varying from run to run (measured 2026-12-22), because the real IntersectionObserver does not fire in virtual time. `ioh375` covers the same logic.
@@ -766,7 +802,7 @@ Lighthouse (performance, accessibility, best practices, SEO): desktop 100, 97, 1
 | `public/index.html:1223` | Same, fintech | Same | Open |
 | `public/index.html:1258` | Same, hospitality tech | Same | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
-| `public/js/main.js:711` | Web3Forms access key (live, do not print) | Confirm ownership and restrict to the domain | To confirm |
-| `public/js/main.js:715` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
+| `public/js/main.js:731` | Web3Forms access key (configured, do not print) | Confirm ownership and restrict to the domain | To confirm |
+| `public/js/main.js:735` | Admin email for lead alerts (do not print) | Confirm the mailbox exists and is monitored | To confirm |
 
 4 open, 2 integration confirmations and 1 business commitment to confirm. The owner must verify the one-business-day turnaround in Section 14 and the shared success message.

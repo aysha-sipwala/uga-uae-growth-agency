@@ -50,7 +50,7 @@ These run inside copies of the real page. **The `*app.html` pages are generated 
 
 ```
 python tests/dom/rebuild.py        # builds jsapp, tabapp, t5app, t6app, ioapp, ov5 .html
-bash tests/dom/t15_dump.sh         # runs them all (headless Edge, 15 s virtual time each)
+bash tests/dom/t15_dump.sh         # real Chrome for tabapp, t5app and t6app, dump-dom for the others
 ```
 
 The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783.html`,
@@ -60,6 +60,11 @@ The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783
 
 | Suite | Covers | Applies to |
 |---|---|---|
+| `tools/hardening_test.mjs` | Menu exit and Escape, service CTA clearance, axe contrast and names, accessibility tree, WhatsApp and dev flags. Screenshots in .out/hardening. Run normally for assertions. --baseline records prior failures only on a served old revision. | production-hardening |
+| `tools/blueprint_forms_test.mjs`, `tools/blueprint_layout_test.mjs` | Two forms with mocked transport, layout, focus and motion | current |
+| `tools/diagnostic_test.mjs`, `tools/ecosystem_test.mjs`, `tools/industries_test.mjs`, `tools/staircase_test.mjs` | Component interaction, geometry, motion and responsive checks | current |
+| `tools/brand_test.mjs`, `tools/diff_test.mjs`, `tools/heading_test.mjs` | Logo and navigation, UAE factors, heading layout | current |
+| `tools/cls5.mjs` | Full-scroll CLS over five widths, three runs each | current |
 | `tools/t16.mjs` | Count-up numbers in the stats row (the Trusted-by marquee and chip checks went with the strip) | Ticket 16 and later |
 | `tools/t16_rm.mjs` | Horizontal-overflow sweep (every 4px, 320 to 1440, reduced motion and `?dev`; it also checked the static trusted-by row until the strip was removed) | Ticket 16 and later |
 | `tools/t14c_ovf.mjs` | The 2px overflow sweep (every 2px, 320 to 1440), loaded and with fonts blocked | all |
@@ -73,7 +78,7 @@ The hand-written frames (`jsharness.html`, `ioh375.html`, `t6h375.html`, `t6h783
 | `tools/gap_test.mjs` | Section 04 (the growth gap) and 04b (navy band): copy, links, layouts, contrast, hover | growth-gap and later |
 | `tools/journey_test.mjs` | Section 06 (six-stage expanding accordion): copy, 45/11 geometry, hover intent, keep-last-open, keyboard, focus ring, one animating card, reduced motion, vertical below 72rem, CLS | journey-accordion and later |
 | `tools/blueprint_test.mjs` | Blueprint CTAs: target, focus, smooth or instant scroll | hero-consolidate-form |
-| `tools/bg_test.mjs`, `hero_contrast.mjs`, `cls5.mjs` | Hero background rules, text contrast across the animation, CLS at 5 widths | hero-consolidate-form |
+| `tools/bg_test.mjs`, `hero_contrast.mjs` | Hero background rules, text contrast across the animation | hero-consolidate-form |
 | `tools/t15_lh.sh <port> <label>` | Lighthouse: 1 desktop and 3 mobile runs, summary with CLS, LCP, TBT | all |
 | `tools/lcpel.mjs <label>` | Which element was the LCP, from those Lighthouse runs | all |
 | `tools/rt_dump.mjs <page.html> <width>` | Runs a built `dom/*app.html` page in real Chrome (real time) | all |
@@ -110,6 +115,7 @@ run reports a real count (see the notes in each commit message), never `PASS 0 F
   confirm in real Chrome with `node tests/tools/rt_dump.mjs t5app.html 1440` before calling it a defect.
 - `t6h375` reports a few IntersectionObserver-only failures (the real observer does not fire in the
   virtual-time run); `ioh375` covers the same logic with the stub.
-- `kb2` has one standing flag, "every tab stop shows a focus ring ... BODY" (the walk wraps through
-  `<body>`; not a defect).
-- With `?dev`, the nav dev tags overflow at about 149 widths in `t16_rm`; this also happens on master.
+- kb2 checks the complete focus cycle. Only an unfocused, non-tabbable BODY between the last WhatsApp link and the returning skip link is a browser boundary.
+- The diagnostic suite starts a new document per width and waits for the picker anchor. Keep its focus and hit-testing assertions.
+- The hardening test resolves the existing axe-core installed via the test dependency tree. No site script or network request loads it. Only use a local site.
+- The real-time runner rejects zero assertions, page errors and failed checks. For direct checks use generated t6app.html at 375, 783 or 1440 and ioapp.html at 375 or 1440. The old iframe wrappers report through #o, not #jsresult.

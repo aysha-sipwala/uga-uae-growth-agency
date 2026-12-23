@@ -21,11 +21,12 @@ const R=[];const ok=(c,m,d)=>R.push((c?'PASS ':'FAIL ')+m+(d!==undefined?'  ['+(
 }
 
 // [width, window height, must fit under the nav]
-const sizes=[[1920,950,1],[1920,1080,1],[1920,870,1],[1440,865,1],[1280,865,1],[1440,881,1],[1280,881,1],[1536,737,1],[1366,721,1],[1280,721,1],[1536,745,1],[1536,864,1],[1440,780,1],[1440,900,1],[1366,650,0],[1366,768,1],[1280,800,1],[1280,720,0],[1024,768,0],[768,1024,0],[390,844,0],[320,700,0]];
+const sizes=[[1024,721,1],[1024,900,1],[1280,780,1],[1920,950,1],[1920,1080,1],[1920,870,1],[1440,865,1],[1280,865,1],[1440,881,1],[1280,881,1],[1536,737,1],[1366,721,1],[1280,721,1],[1536,745,1],[1536,864,1],[1440,780,1],[1440,900,1],[1366,650,0],[1366,768,1],[1280,800,1],[1280,720,0],[1024,768,0],[768,1024,0],[390,844,0],[320,700,0]];
 for(const [W,H,fit] of sizes){
   const p=await b.newPage();await p.setViewport({width:W,height:H});await p.goto(BASE,{waitUntil:'networkidle0'});
   await p.addStyleTag({content:'html{scroll-behavior:auto !important} #services *{transition:none !important}'});
   await p.evaluate('document.fonts.ready');
+  await p.mouse.move(1,1);
   const seen=[];
   for(const tab of ['grow','design','build']){
     await p.evaluate(t=>document.getElementById('tab-'+t).click(),tab);await sleep(60);
@@ -70,7 +71,7 @@ for(const [W,H,fit] of sizes){
     const h=await p.evaluate(()=>{const R=s=>document.querySelector(s).getBoundingClientRect(),a=R('#services h2'),t=R('.services__intro p'),n=R('#services .tabs-nav'),cs=getComputedStyle(document.querySelector('.services__intro p'));
       return {g1:Math.round(t.top-a.bottom),g2:Math.round(n.top-t.bottom),font:cs.fontSize,color:cs.color,lines:Math.round(t.height/parseFloat(cs.lineHeight)),left:[a.left,t.left,n.left].map(Math.round)}});
     // gap above the selectors: 24, 20 under 780px high, 14 or 12 (under 1366 wide) from 721 to 760
-    const gap=W<1024||H>779?24:H>=721&&H<=760?(W<1366?12:14):20;
+    const gap=W===1024&&H===900?20:W<1024||H>779?24:H>=721&&H<=760?(W<1366?12:14):20;
     ok(new Set(h.left).size===1&&h.g1>=8&&h.g1<=12&&h.g2===gap&&h.font==='16px'&&h.color!=='rgb(20, 33, 61)'&&(W<1024||h.lines===1),`@${W}x${H} description under the heading, flush left, ${h.g1}px below it, ${h.g2}px above the selectors, 16px grey, ${h.lines} line(s)`,h);
   }
   if(W===1440&&H===900){
@@ -108,3 +109,4 @@ for(const [W,H,fit] of sizes){
   await p.close();
 }
 await b.close();console.log(R.join('\n'));const f=R.filter(x=>x.startsWith('FAIL')).length;console.log(`${R.length-f} pass, ${f} fail`);
+if (f) process.exitCode=1;

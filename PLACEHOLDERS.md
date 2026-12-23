@@ -13,7 +13,7 @@ Each item is marked four ways: an HTML or JS comment `PLACEHOLDER:` next to it, 
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
 - Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-Last updated 2026-12-22 on `contact-details`. Four open placeholders, two integration confirmations and one business commitment.
+Last updated 2026-12-22 on `production-hardening` (script line references refreshed). Four open placeholders, two integration confirmations and one business commitment.
 
 ## Open placeholders (4)
 
@@ -28,8 +28,8 @@ Last updated 2026-12-22 on `contact-details`. Four open placeholders, two integr
 
 | Done | File and line | What it is | Needed from |
 |---|---|---|---|
-| [ ] | `public/js/main.js:711` | Web3Forms access key. Carried over from the original. Currently the only working delivery route for leads. | Client: confirm it is theirs, and restrict it to the live domain in the Web3Forms dashboard |
-| [ ] | `public/js/main.js:715` | `admin_email` is configured in the browser script. Carried over from the original. | Client: confirm this mailbox exists and is monitored |
+| [ ] | `public/js/main.js:731` | Web3Forms access key. Carried over from the original. Currently the only working delivery route for leads. | Client: confirm it is theirs, and restrict it to the live domain in the Web3Forms dashboard |
+| [ ] | `public/js/main.js:735` | `admin_email` is configured in the browser script. Carried over from the original. | Client: confirm this mailbox exists and is monitored |
 
 ## Not placeholders, kept for context
 

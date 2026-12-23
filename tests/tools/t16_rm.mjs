@@ -8,3 +8,4 @@ for (const mode of ['reduce','dev']) { const p=await b.newPage(); if(mode==='red
  await p.close(); }
 console.log('horizontal-overflow sweep (reduced motion and ?dev), every 4px 320 to 1440:',n,'widths, problems:',bad);
 await b.close();
+if (bad) process.exitCode = 1;

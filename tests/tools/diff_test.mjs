@@ -25,7 +25,7 @@ const COPY={kicker:'The UAE advantage',h2:'Growth in the UAE requires more than 
   ok(!/Rapid business growth|We build around|generic agency playbook/.test(html),'the seventh factor and the closing block are gone');
   ok(!/eyebrow/i.test(html),'the page never uses the word the leftover checks reject');
   ok(/<ul class="diff__list" role="list">/.test(sec)&&!/<ol/.test(sec),'the factors are an unordered list');
-  ok((sec.match(/<span class="diff__num" aria-hidden="true">0[1-6]<\/span>/g)||[]).length===6,'six numbers, 01 to 06, hidden from assistive technology');
+  ok((sec.match(/<span class="diff__num" aria-hidden="true" data-number="0[1-6]"><\/span>/g)||[]).length===6,'six numbers, 01 to 06, hidden from assistive technology');
 }
 
 // [width, window height, two columns, must fit under the nav, expected height on a taller window]
@@ -55,6 +55,7 @@ for(const [W,H,two,fit,range] of sizes){
         ['panel first line (amber)',C(q('.diff__panel-kicker')).color,C(q('.diff__panel')).backgroundColor,4.5],['panel text',C(q('.diff__panel-text')).color,C(q('.diff__panel')).backgroundColor,4.5],
         ['icon outline',C(q('svg.svc-icon')).stroke,C(q('.diff__icon')).backgroundColor,3]],
       num:C(q('.diff__num')).color,
+      numbers:Q('.diff__num').map(e=>getComputedStyle(e,'::before').content),
       align:(()=>{const k=['.diff__kicker','h2','.diff__lead','.diff__art svg','.diff__panel'].map(x=>r(q(x))),rows=Q('.diff__row');
         // a row reaches as far as its icon box or its text, whichever is taller
         const ends=li=>['.diff__icon','.diff__text'].map(x=>r(li.querySelector(x))),top=Math.min(...ends(rows[0]).map(x=>x.top)),bot=Math.max(...ends(rows[5]).map(x=>x.bottom));
@@ -62,6 +63,7 @@ for(const [W,H,two,fit,range] of sizes){
   });
   const tag=`@${W}x${H}`;
   ok(JSON.stringify(d.copy)===JSON.stringify(COPY)&&JSON.stringify(d.rows)===JSON.stringify(ROWS),`${tag} kicker, heading, lead, six factors and panel exactly as supplied`,d.rows.length);
+  ok(d.numbers.every((n,i)=>n===JSON.stringify('0'+(i+1))) && d.numbers.length===6,tag+' six rendered decorative numbers',d.numbers);
   ok(JSON.stringify(d.order)===JSON.stringify(['diff__kicker','diff__title','diff__lead','diff__art','diff__panel']),`${tag} left column order`,d.order);
   if(two){const share=d.iw/(d.iw+d.lw);ok(!d.stacked&&d.gap>=47.9&&d.gap<=64.1&&share>0.39&&share<0.41,`${tag} two columns, ${Math.round(share*100)} to ${Math.round((1-share)*100)}, ${Math.round(d.gap)}px gap`);}
   else ok(d.stacked&&Math.abs(d.iw-d.lw)<1,`${tag} stacked: left column above the rows`,[Math.round(d.iw),Math.round(d.lw)]);

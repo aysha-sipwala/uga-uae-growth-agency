@@ -17,6 +17,7 @@ for(const mode of ['loaded','blocked']){
   // group consecutive widths by sw>cw
   let cur=null;const groups=[];
   for(const r of rows){const bad=r.sw>r.cw||r.clip.length;if(bad){if(!cur){cur={from:r.W,to:r.W,max:r.sw-r.cw,off:new Set(),clip:new Set()};groups.push(cur)}cur.to=r.W;cur.max=Math.max(cur.max,r.sw-r.cw);r.off.forEach(o=>cur.off.add(o[0]+'+'+o[1]));r.clip.forEach(c=>cur.clip.add(c))}else cur=null}
+  if (groups.length) process.exitCode = 1;
   console.log('widths checked',rows.length,'| groups with page overflow or clipped heading/button text:',groups.length);
   for(const g of groups)console.log(` ${g.from}-${g.to}px: page ${g.max}px too wide | ${[...g.off].slice(0,5).join(', ')} | clipped: ${[...g.clip].slice(0,4).join(', ')}`);
   await p.close();

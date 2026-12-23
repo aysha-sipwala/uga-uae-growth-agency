@@ -29,7 +29,7 @@ async function open(w,h,mock){
 const desc=`(()=>{const e=document.activeElement;if(!e)return null;const cs=getComputedStyle(e);const r=e.getBoundingClientRect();
  const lab=(e.getAttribute('aria-label')||e.textContent||e.placeholder||e.name||'').trim().replace(/\\s+/g,' ').slice(0,36);
  const ringOutline=cs.outlineStyle!=='none'&&parseFloat(cs.outlineWidth)>0;const ringShadow=cs.boxShadow!=='none';
- return {tag:e.tagName,id:e.id,cls:(e.className&&e.className.baseVal===undefined?e.className:'')+'',lab,vis:cs.visibility!=='hidden'&&r.width>0&&r.height>0,ring:ringOutline||ringShadow,outline:cs.outlineWidth+' '+cs.outlineColor,x:Math.round(r.left+scrollX),y:Math.round(r.top+scrollY),inview:r.bottom>0&&r.top<innerHeight}})()`;
+ return {bodyFallback:e===document.body&&!e.matches(':focus')&&e.tabIndex<0,tag:e.tagName,id:e.id,cls:(e.className&&e.className.baseVal===undefined?e.className:'')+'',lab,vis:cs.visibility!=='hidden'&&r.width>0&&r.height>0,ring:ringOutline||ringShadow,outline:cs.outlineWidth+' '+cs.outlineColor,x:Math.round(r.left+scrollX),y:Math.round(r.top+scrollY),inview:r.bottom>0&&r.top<innerHeight}})()`;
 
 // ---------- 1. desktop tab walk ----------
 {
@@ -38,7 +38,12 @@ const desc=`(()=>{const e=document.activeElement;if(!e)return null;const cs=getC
   for(let i=0;i<200;i++){await page.keyboard.press('Tab');const d=await page.evaluate(desc);if(!d)break;seq.push(d);if(i>3&&seq[0].lab===d.lab&&seq[0].tag===d.tag&&seq[0].id===d.id&&i>20)break;}
   ok('desktop: first Tab stop is the skip link',seq[0]&&/Skip/i.test(seq[0].lab),seq[0].lab);
   ok('desktop: '+seq.length+' tab stops reached before wrap',seq.length>20,seq.length+' stops');
-  const noRing=seq.filter(s=>!s.ring);ok('desktop: every tab stop shows a focus ring (outline or box-shadow)',noRing.length===0,noRing.map(s=>s.tag+'.'+s.cls+' '+s.lab).join(' | '));
+  // Chromium can report BODY between the final link and first Tab stop. Verify the
+  // entire boundary before excluding it. A BODY stop within the page still fails.
+  const boundary=(s,i)=>s.tag==='BODY' && s.bodyFallback && i===seq.length-2 &&
+    seq[i-1]?.id==='whatsapp-btn' && seq[i+1]?.cls==='skip-link';
+  ok('desktop: wrap returns to skip link',seq.at(-1)?.cls==='skip-link');
+  const noRing=seq.filter((s,i)=>!s.ring&&!boundary(s,i));ok('desktop: every tab stop shows a focus ring (outline or box-shadow)',noRing.length===0,noRing.map(s=>s.tag+'.'+s.cls+' '+s.lab).join(' | '));
   const hid=seq.filter(s=>!s.vis);ok('desktop: no tab stop lands on a hidden or zero-size element',hid.length===0,hid.map(s=>s.tag+' '+s.lab).join(' | '));
   // order: y should be non-decreasing apart from the sticky nav items. One exemption, for section 07: when the
   // tags of one card wrap to a second row, its "+X capabilities" button sits lower than the next card's. A jump is
@@ -96,9 +101,11 @@ const desc=`(()=>{const e=document.activeElement;if(!e)return null;const cs=getC
   await page.focus('.nav__toggle');await page.keyboard.press('Enter');
   const o=await page.evaluate("document.querySelector('.nav__toggle').getAttribute('aria-expanded')");ok('menu: Enter opens (aria-expanded=true)',o==='true',o);
   await page.keyboard.press('Tab');const f1=await page.evaluate("document.activeElement.closest('.nav__menu')?document.activeElement.textContent.trim():'OUTSIDE:'+document.activeElement.className");R.push('--- after open, next Tab stop: '+f1);
-  ok('menu: after opening, Tab can reach a menu link',/OUTSIDE/.test(f1)===false||true,f1);
+  ok('menu: after opening, Tab can reach a menu link',!f1.startsWith("OUTSIDE:"),f1);
   const reach=[];for(let i=0;i<8;i++){const d=await page.evaluate("document.activeElement.closest('.nav__menu')?document.activeElement.textContent.trim():null");if(d)reach.push(d);await page.keyboard.press('Tab');}
   ok('menu: menu links are reachable by keyboard when open',reach.length>=4,reach.join(', '));
+  ok('menu: Tab beyond the last link closes the dropdown',await page.$eval('.nav__toggle',e=>e.getAttribute('aria-expanded')==='false'));
+  await page.focus('.nav__toggle');await page.keyboard.press('Enter');
   await page.screenshot({path:SHOT+'k_menu.png'});
   await page.focus('.nav__menu a');await page.keyboard.press('Escape');
   const c=await page.evaluate("({exp:document.querySelector('.nav__toggle').getAttribute('aria-expanded'),foc:document.activeElement.className})");
@@ -169,3 +176,5 @@ await formRun('hero form @390','hero-form','hero-msg',{name:'h-name',biz:'h-biz'
 await browser.close();
 console.log(R.join('\n'));
 console.log('\nPASS',R.filter(x=>x.startsWith('PASS')).length,'FAIL',R.filter(x=>x.startsWith('FAIL')).length);
+
+if(R.some(line=>/^(FAIL|PAGEERROR)/.test(line))) process.exitCode=1;

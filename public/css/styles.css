@@ -80,12 +80,22 @@
   --navy: #14213D;
   --midnight: #0B1220;    /* Deep Midnight: the brand black (approved addition), used for the hero photo overlay and the hero's dark areas */
   --navy-muted: #5A6477;
+  /* Existing hero and journey colours, suffix = opacity percent. */
+  --midnight-60: rgba(11, 18, 32, 0.6);
+  --midnight-76: rgba(11, 18, 32, 0.76);
+  --midnight-24: rgba(11, 18, 32, 0.24);
+  --midnight-52: rgba(11, 18, 32, 0.52);
+  --midnight-64: rgba(11, 18, 32, 0.64);
+  --white-90: rgba(255, 255, 255, 0.9);
+  --white-45: rgba(255, 255, 255, 0.45);
+  --amber-55: rgba(252, 163, 17, 0.55);
+
   --hairline: rgba(20, 33, 61, 0.14);
   --amber: #FCA311;
   --amber-deep: #E3930F;
   --amber-text: #9F6302;    /* amber hue darkened for text and icons on --paper and --white: 4.52:1 on paper, 4.93:1 on white (approved addition) */
   --on-navy-muted: rgba(255, 255, 255, 0.72);
-  --navy-raised: color-mix(in srgb, var(--white) 7%, var(--navy));   /* derived tint, not a new hue: a box a little lighter than the navy it sits on (section 04b nodes). Needs the user's approval. */
+  --navy-raised: color-mix(in srgb, var(--white) 7%, var(--navy));   /* derived tint, not a new hue: a box a little lighter than the navy it sits on (section 04b nodes). Approved for the section 04b nodes. */
   --on-navy-soft: #E0E5EE;    /* approved addition (2026-12-18): body text on a navy block that needs a little more than --on-navy-muted; 12.64:1 on navy. Section 03 ledger hover only. */
 
   /* Derived additions (approved): input borders need 3:1 non-text contrast,
@@ -915,7 +925,7 @@ select:focus-visible {
   }
 }
 
-/* 70rem to 80rem: not enough room for the phone number inline */
+/* Legacy phone rule. The more specific .nav__menu a keeps Contact us visible. */
 @media (min-width: 70rem) and (max-width: 79.9375rem) {
   .nav__phone {
     display: none;
@@ -1026,7 +1036,7 @@ select:focus-visible {
 .hero__supporting {
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-ui);
-  background: rgba(11, 18, 32, 0.6);   /* --midnight at 60% (written as rgba so its computed colour stays plain rgb for the page checks) */
+  background: var(--midnight-60);   /* --midnight at 60% (written as rgba so its computed colour stays plain rgb for the page checks) */
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: var(--white);
@@ -1058,7 +1068,7 @@ select:focus-visible {
 
   .hero__photo::after {
     background:
-      linear-gradient(90deg, rgba(11, 18, 32, 0.76) 0%, rgba(11, 18, 32, 0.6) 45%, rgba(11, 18, 32, 0.24) 100%);
+      linear-gradient(90deg, var(--midnight-76) 0%, var(--midnight-60) 45%, var(--midnight-24) 100%);
     background:
       linear-gradient(90deg, color-mix(in srgb, var(--midnight) 76%, transparent) 0%, color-mix(in srgb, var(--midnight) 60%, transparent) 45%, color-mix(in srgb, var(--midnight) 24%, transparent) 100%);
   }
@@ -1093,7 +1103,7 @@ select:focus-visible {
 
   .hero__photo::after {
     background:
-      linear-gradient(180deg, rgba(11, 18, 32, 0.52) 0%, rgba(11, 18, 32, 0.64) 55%, #0B1220 100%);
+      linear-gradient(180deg, var(--midnight-52) 0%, var(--midnight-64) 55%, var(--midnight) 100%);
     background:
       linear-gradient(180deg, color-mix(in srgb, var(--midnight) 52%, transparent) 0%, color-mix(in srgb, var(--midnight) 64%, transparent) 55%, var(--midnight) 100%);
   }
@@ -1280,7 +1290,7 @@ select:focus-visible {
 /* --------------------------------------------------------------------------
    11. Section 03, UAE market. One rounded paper card (the same recipe as the growth
        step cards and the services menu: paper, 1px --hairline, --radius-panel,
-       --step-pad). Inside: eyebrow, headline, intro, four small white cards in a
+       --step-pad). Inside: kicker, headline, intro, four small white cards in a
        2 x 2 grid (one column below 48rem) and a full-width amber panel. The cards are
        not links. Then a two-column ledger of six pains separated by hairlines.
    -------------------------------------------------------------------------- */
@@ -1304,8 +1314,8 @@ select:focus-visible {
   }
 }
 
-/* Eyebrow: sentence case in the HTML, uppercase here. Same small-label recipe as the hub
-   descriptions (0.08em tracking). --amber-text is 4.52:1 on the paper card. */
+/* Kicker: sentence case in the HTML, uppercase here. Uses 0.08em tracking.
+   --amber-text is 4.52:1 on the paper card. */
 .pain__kicker {
   margin: 0 0 var(--space-3);
   color: var(--amber-text);
@@ -2108,7 +2118,7 @@ select:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   14. Section 06, core message. Paper. Eyebrow, a very large left-aligned statement, the
+   14. Section 06, core message. Paper. Kicker, a very large left-aligned statement, the
        lead, then the six-stage journey as an expanding accordion and a progress line.
    -------------------------------------------------------------------------- */
 .core__statement {
@@ -2183,7 +2193,7 @@ select:focus-visible {
 }
 
 .journey__card.is-active {
-  --art-ink: rgba(255, 255, 255, 0.9);
+  --art-ink: var(--white-90);
   --art-accent: var(--amber);
   --card-bg: var(--navy);
   border-color: var(--navy);
@@ -2298,7 +2308,7 @@ select:focus-visible {
 
 .journey__tags li {
   padding: 0.25rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--white-45);
   border-radius: 999px;
   font-size: 0.8125rem;
   font-weight: var(--wt-ui);
@@ -2551,7 +2561,7 @@ select:focus-visible {
 }
 
 .is-active .journey__art .a:is(.pt, .pr, .end, .ripple) {
-  filter: drop-shadow(0 0 3px rgba(252, 163, 17, 0.55));
+  filter: drop-shadow(0 0 3px var(--amber-55));
 }
 
 .journey__art .cur {
@@ -3229,6 +3239,61 @@ select:focus-visible {
   }
 }
 
+/* Narrow desktop cards can wrap a third tag line. Use compact spacing only
+   where the standard row heights push the CTA under the viewport. Preserve
+   the accepted 1024 x 768 and <=720px scrolling layouts. */
+@media (min-width: 64rem) and (max-width: 77.4375rem) and (min-height: 45.0625rem) and (max-height: 52.9375rem) and (not ((width: 1024px) and (height: 768px))) {
+  .services {
+    --section-pad: 6px;
+    --svc-gap: 10px;
+  }
+  .tabs-menu { margin-top: 12px; }
+  .tab-btn { padding-block: 4px; }
+  .svc { padding: 10px; }
+  .svc h4 { margin-top: 6px; }
+  .svc__desc { margin-top: 2px; }
+  .svc__items { margin-top: 6px; gap: 4px; }
+  .svc__items li:not(.svc__toggle) { padding-inline: 5px; }
+  .services__cta { margin-top: 6px; }
+}
+
+@media (min-width: 64rem) and (max-width: 68.6875rem) and (min-height: 45.0625rem) and (max-height: 47.5rem) {
+  .svc { padding-block: 6px; }
+  .svc__items li:not(.svc__toggle) { padding-block: 1px; }
+  .svc__items { gap: 3px; margin-top: 4px; }
+  .svc h4 { margin-top: 4px; }
+  .svc-list { row-gap: 6px; }
+  .tab-panels { margin-top: 6px; }
+}
+
+@media (min-width: 64rem) and (max-width: 68.6875rem) and (min-height: 47.5625rem) and (max-height: 48.6875rem) and (not ((width: 1024px) and (height: 768px))) {
+  .svc { padding-block: 8px; }
+}
+
+/* The full-size icons and type return at 881px. Retain intermediate padding
+   until the taller rows also fit, especially at the three-column boundary. */
+@media (min-width: 64rem) and (max-width: 77.4375rem) and (min-height: 55.0625rem) and (max-height: 60rem),
+       (min-width: 64rem) and (max-width: 65.625rem) and (min-height: 60.0625rem) and (max-height: 66rem) {
+  .services {
+    --section-pad: 12px;
+    --svc-gap: 12px;
+  }
+  .tabs-menu { margin-top: 20px; }
+  .tab-btn { padding-block: 6px; }
+  .svc { padding: 14px 12px; }
+  .svc h4, .svc__items { margin-top: 8px; }
+}
+
+/* Leave clearance at the two transitions back to roomier spacing. */
+@media (min-width: 77.5rem) and (max-width: 85.3125rem) and (min-height: 47.5625rem) and (max-height: 47.875rem) {
+  .services__cta { margin-top: 8px; }
+}
+
+@media (min-width: 77.5rem) and (max-width: 85.3125rem) and (min-height: 48.75rem) and (max-height: 49rem) {
+  .services { --section-pad: 8px; }
+  .services__cta { margin-top: 8px; }
+}
+
 @media (max-width: 47.9375rem) {
   .services {
     --svc-icon-box: 44px;
@@ -3476,6 +3541,11 @@ select:focus-visible {
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--fg-muted);
+}
+
+/* Decoration only. The factor heading and description carry the meaning. */
+.diff__num::before {
+  content: attr(data-number);
 }
 
 .diff__num {
@@ -3924,6 +3994,7 @@ select:focus-visible {
 
 .pout .btn { width: 100%; scroll-margin-block: var(--space-5); }
 .pout .reassure { color: var(--on-navy-muted); margin-top: var(--space-3); line-height: 1.45; }
+.wa.over-differentiation:not(:focus),
 .wa.over-diagnostic:not(:focus) { visibility: hidden; }
 
 @media (max-width: 23rem) {
@@ -4888,7 +4959,14 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
+.is-dev .case__link {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
 .is-dev [data-placeholder]::after {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   content: "placeholder: " attr(data-placeholder);
   display: inline-block;
   margin-inline-start: 0.5em;
@@ -4900,7 +4978,7 @@ select:focus-visible {
   font-weight: var(--wt-ui);
   line-height: 1.4;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: normal;
   vertical-align: middle;
 }
 
