@@ -12,13 +12,13 @@ The open table separates missing content from integration checks and resolved hi
 - Keep this file updated at the end of every ticket (add new items, tick resolved ones, fix line numbers).
 - Ticket 7 (QA) listed every unchecked item below. The user chose not to fail the ticket for them; the list is the client checklist.
 
-**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Confirm delivery from each form by inbox receipt. Domain controls and provider routing remain unverified. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
+**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Live receipt is confirmed for an unspecified form. Domain restrictions and spam controls remain open. The owner manually verified the telephone, WhatsApp and Calendly integrations. This confirmation covers only the owner's manual tests. The visual freeze remains in force. Keep all three case study placeholders open until each case study is implemented and approved. Domain and share metadata remain open.
 
-**Calendly and footer, 2026-12-23.** Approved in 5c639f4. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Slots, booking completion, notifications and deployed links remain unverified. No booking made.
+**Calendly and footer, 2026-12-23.** Approved in 5c639f4. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Calendly slot availability, completed bookings and notifications were not separately confirmed.
 
 **M8, approved design decision.** Keep WhatsApp fixed and visible across all sections and open navigation. This supersedes historical automatic concealment for Section 08, diagnostic, industries, process and forms. Only the mobile Blueprint bar yields near forms. Separate overlap risk remains as content moves behind the link. Short dropdowns reserve space and overlapping keyboard-focused main controls scroll clear with owner approval. Check touch and virtual keyboards on real devices before release.
 
-Last updated 2026-12-23 on `web3forms-env-config` (based on `8c246e2`). Four open placeholders, two integration confirmations and one business commitment.
+Updated 2026-12-23 on master at `6ea6e53`. Four open placeholders and one unconfirmed business commitment. Provider controls and form-specific evidence are tracked separately.
 
 ## Open placeholders (4)
 
@@ -29,12 +29,12 @@ Last updated 2026-12-23 on `web3forms-env-config` (based on `8c246e2`). Four ope
 | [ ] | `public/index.html:1258` | "Read the case study" link, hospitality tech. Same. | Client: same |
 | [ ] | `public/index.html:17` | Open Graph and canonical: `og:url`, `og:image` and `<link rel="canonical">` are deliberately not in the page yet (comment only, no tag), so no invented URL or image can ship. Other Open Graph tags (type, site name, locale, title, description) are in. | Client: the live domain, and a 1200x630 share image |
 
-## Needs confirmation (may already be real, not a stand-in)
+## Remaining integration checks
 
 | Done | File and line | What it is | Needed from |
 |---|---|---|---|
-| [ ] | `WEB3FORMS_ACCESS_KEY` | Owner created the form. Local and Render build workflow in PROJECT_CONTEXT.md | Owner to set Render variable and verify domain restrictions |
-| [ ] | `public/js/main.js` | Intended recipient corrected to the official business mailbox | Owner to confirm inbox receipt for both forms |
+| [ ] | Web3Forms dashboard | Account ownership, domain restrictions, spam filtering and CAPTCHA enforcement | Owner to verify provider settings |
+| [ ] | Hero and Section 14 | No individual form identified in the live confirmation | Record separate results only when explicitly confirmed |
 
 ## Not placeholders, kept for context
 
@@ -43,24 +43,24 @@ Last updated 2026-12-23 on `web3forms-env-config` (based on `8c246e2`). Four ope
 - Footer uses the approved light variant on navy.
 
 ## Resolved
-
-H1 is resolved in local source. The owner confirmed the +91 destination for both channels. Verify deployment, telephone routing and WhatsApp account availability separately. No call or message was made.
+- [x] The owner approved the Web3Forms implementation after testing a live enquiry on the successfully deployed Render site. The client confirmed receipt at connect@uaegrowthagency.com. The submitted form was not identified, so neither Hero nor Section 14 has individual live verification. The old hardcoded key was removed. Both forms use WEB3FORMS_ACCESS_KEY through the established local .env and Render environment configuration.
+- [x] H1 resolved. The owner manually verified telephone and WhatsApp using the approved destinations.
 
 - [x] public/index.html:98 shared desktop and mobile menu displays "Contact us" and links to tel:+917859951965.
 - [x] public/index.html:1445 and 1519 Calendly replaces the former final telephone action and adds a footer link. Line 1518 links to the official mailbox.
 - [x] public/index.html:1527 floating button links to https://wa.me/917859951965 with unchanged encoded message.
 
 - [x] Header logo at public/index.html:87-88 and footer replacement at 1512-1513. See project_spec.md for sizing and verification.
-- [x] Favicon and touch icons at public/index.html:18-21. Four local PNG resources verified. Deployment pending.
+- [x] Favicon and touch icons at public/index.html:18-21. Four local PNG resources verified. Live favicon requests still need checking.
 
 - Unsplash case study photos: removed in Ticket 5 and replaced by inline SVG diagrams that use only words from each case's copy. No external image requests remain in sections 10 to 12. The new Section 12 photographs are locally hosted.
 - EmailJS keys: no longer a placeholder. EmailJS and its script were removed in Ticket 2 (client approved).
 
 ## Business commitment awaiting owner confirmation
 
-- [ ] Confirm the existing one-business-day turnaround in the Section 14 reassurance and both success messages. The statement remains unchanged. Section 14 was approved on 2026-12-22, but no document records a separate confirmation of this commitment. Mock tests do not verify delivery. Arrange an authorised test and recipient confirmation before launch.
+- [ ] Confirm the existing one-business-day turnaround in the Section 14 reassurance and both success messages. The statement remains unchanged. Section 14 was approved on 2026-12-22, but no document records a separate confirmation of this commitment. Inbox receipt alone does not confirm the response time.
 
 
-### Section 14 visually approved 2026-12-23, delivery pending
+### Section 14 visually approved 2026-12-23, individual live result unspecified
 
-The approved final form requires full name, company, corporate email, an approved service and project details. The disabled service prompt is intentional. See project_spec.md for exact choices. The hidden Web3Forms botcheck checkbox is a deprecated signal. No CAPTCHA was added. Verify account ownership, provider CAPTCHA policy, routing, real spam filtering and authorised delivery to connect@uaegrowthagency.com independently. Request approval if CAPTCHA is enforced or actual spam warrants reconsideration. No live submission. Case links remain deferred.
+The approved final form requires full name, company, corporate email, an approved service and project details. The disabled service prompt is intentional. See project_spec.md for exact choices. The hidden Web3Forms botcheck checkbox is a deprecated signal. No CAPTCHA was added. Provider checks remain open above. Request approval if CAPTCHA is enforced or actual spam warrants reconsideration. Case links remain open pending implementation and approval.

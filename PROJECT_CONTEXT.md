@@ -2,9 +2,9 @@
 
 Updated 2026-12-23. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rules, [HANDOFF.md](HANDOFF.md) for history and evidence, [project_spec.md](project_spec.md) for approved requirements and [PLACEHOLDERS.md](PLACEHOLDERS.md) for client inputs.
 
-## 1. Configuration branch
+## 1. Approved production integration
 
-The approved Section 14 refinement merged at `8c246e2`. The current `web3forms-env-config` branch starts there. The configuration work is local. Deployment and inbox delivery remain unverified.
+The Section 14 refinement merged at `8c246e2` and Web3Forms configuration at `6ea6e53`. The owner approved the Web3Forms implementation after testing a live enquiry on the successfully deployed Render site. The client confirmed receipt at connect@uaegrowthagency.com. The submitted form was not identified, so neither Hero nor Section 14 has individual live verification. The old hardcoded key was removed. Both forms use WEB3FORMS_ACCESS_KEY through the established local .env and Render environment configuration.
 
 ## 2. What it does
 
@@ -12,7 +12,7 @@ A one-page marketing site for UAE Growth Agency (strategy, marketing, design, te
 
 ## 3. Stack
 
-Plain HTML, CSS, vanilla JS. No framework, one configuration generation step, no runtime dependencies, no backend. Fonts are self-hosted: Urbanist 700, Open Sans 400 and 500 ([public/fonts/](public/fonts/)). Icons are Phosphor (MIT), inline sprite of 42 symbols. Leads go from the browser to Web3Forms. Deploy target is a Render static site ([render.yaml](render.yaml): publish `./public`, build command is an `echo`). Tests only: `puppeteer-core` 26.1.0, `lighthouse` 13.8.0 ([tests/package.json](tests/package.json)); `axe-core` is used by the hardening test but is not a direct dependency (guess: it arrives through lighthouse). Developed on Windows 10 with Node 26.13.1 and Python 3.12.10 only.
+Plain HTML, CSS, vanilla JS. No framework, one configuration generation step, no runtime dependencies, no backend. Fonts are self-hosted: Urbanist 700, Open Sans 400 and 500 ([public/fonts/](public/fonts/)). Icons are Phosphor (MIT), inline sprite of 42 symbols. Leads go from the browser to Web3Forms. Deploy target is a Render static site ([render.yaml](render.yaml): publish `./public`, build command `node build-config.mjs`). Tests only: `puppeteer-core` 26.1.0, `lighthouse` 13.8.0 ([tests/package.json](tests/package.json)); `axe-core` is used by the hardening test but is not a direct dependency (guess: it arrives through lighthouse). Developed on Windows 10 with Node 26.13.1 and Python 3.12.10 only.
 
 ## 4. Folders
 
@@ -34,7 +34,7 @@ Plain HTML, CSS, vanilla JS. No framework, one configuration generation step, no
 
 - **Forms** in `public/js/main.js`. Both POST forms require JS. The hero requires name, business and a phone or email. Validate each supplied contact. Section 14 requires full name, company name, corporate email (syntax only), service from the original 16 enabled options and project details. The earlier combined contact and priority controls are superseded. See spec section 8 for exact payloads, service order and the approved 27rem container layout.
 - **Submission**. Trim values, focus the first invalid field and associate error text. Lock each form independently. Send FormData to Web3Forms with origin-only page URL and no referrer. Abort after 15 seconds without retry. Preserve failures and edits in flight. Reset an unchanged form only on HTTP success and JSON success true. Provider acceptance cannot establish inbox delivery.
-- **Contacts**. One shared navigation telephone link, footer email and two external Calendly links (footer and final card). WhatsApp stays visible across sections and open navigation. Keyboard focus can trigger clearance scrolling. Only the mobile Blueprint bar yields near form cards.
+- **Contacts**. The owner manually verified the telephone, WhatsApp and Calendly integrations. This confirmation covers only the owner's manual tests. Calendly slot availability, completed bookings and notifications were not separately confirmed. One shared navigation telephone link, footer email and two external Calendly links (footer and final card). WhatsApp stays visible across sections and open navigation. Keyboard focus can trigger clearance scrolling. Only the mobile Blueprint bar yields near form cards.
 
 - **Enhancements** (each guarded, page readable without JS): nav disclosure menu below 70rem; section 06 expanding accordion; section 07 service tabs with hover intent; section 09 hub drawing; section 10 diagnostic (`#pbtns` buttons fill `#levers`, nothing is sent to the form); section 12 industry showcase (photos are loaded by JS from `data-photo`, so with no JS the seven articles show no photos); section 13 staircase; section 14 one-time reveal; trust-band count-up; footer year.
 - **Data**: nothing stored. No cookies, localStorage, database, API routes or models.
@@ -50,7 +50,7 @@ node tests/tools/<suite>.mjs         # one suite; prints PASS/FAIL lines
 bash tests/dom/t15_dump.sh           # dom suites
 node tests/tools/rt_dump.mjs t6app.html 375    # real-time run of a built dom page
 ```
-Build: generate browser configuration as described below. Deploy: Render reads `render.yaml`; whether the service exists or what is live is unverified. Do not run `tests/run17a.sh` or `run17b.sh` (they `rm -f` their own marker file; the owner's rule is to ask first).
+Build: generate browser configuration as described below. Deploy: Render deployment confirmed by the owner. See `render.yaml` for the static site settings. Do not run `tests/run17a.sh` or `run17b.sh` (they `rm -f` their own marker file; the owner's rule is to ask first).
 
 ## 7. Environment variables
 
@@ -73,6 +73,6 @@ Tests only: `SITE_DIR`, `PORT` (default 5703), `BASE_URL`, `CHROME_PATH`, `EDGE_
 
 Run `blueprint_forms_test`, `enquiry_test`, `blueprint_layout_test`, `contact_test`, `kb2` and `hardening_test` individually from tests/tools using the command above. The historical run17a runner omits newer suites. Rebuild the two-card fixtures and check jsapp at 390, t6app at 375 and 1440 and ioapp at 375 using rt_dump. See tests/README.md for other suites and timing caveats.
 
-The final form alone forwards botcheck when checked. This deprecated signal offers no assurance of filtering. No CAPTCHA was added. Confirm domain rules, routing, spam policy and authorised delivery for both forms. Confirm the one-business-day promise. Three deferred case links still lead to #blueprint. Domain and share metadata await client input.
+The final form alone forwards botcheck when checked. This deprecated signal offers no assurance of filtering. No CAPTCHA was added. Confirm domain rules, spam filtering and CAPTCHA policy. Track form-specific receipt separately. Confirm the one-business-day promise. The Insurtech, Fintech and Hospitality Technology links still lead to #blueprint. Each placeholder stays open until implementation and approval. Domain and share metadata await client input.
 
-Verify Render deployment, HTTPS, headers, real contact routing, booking, mobile keyboards and WhatsApp overlap, assistive technology, browser coverage and release performance separately. Historical measurements and older one-card test variants in HANDOFF.md do not establish current results.
+Verify the deployed revision, HTTPS, headers, mobile keyboards and WhatsApp overlap, assistive technology, browser coverage and release performance separately. Historical measurements and older one-card test variants in HANDOFF.md do not establish current results.

@@ -2,13 +2,13 @@
 
 ## Current status | Production readiness | 2026-12-23
 
-**Web3Forms configuration, 2026-12-23.** Branch web3forms-env-config starts at 8c246e2, the merged enquiry revision. The owner corrected the recipient and created the associated provider form. See PROJECT_CONTEXT.md section 7 for local and Render setup. The generated browser identifier is public. The old identifier was removed from current source and the reference copy. Actual inbox receipt for both forms is pending. Earlier pre-merge records below describe the preceding branch.
+**Web3Forms approved, 2026-12-23 [owner].** The owner approved the Web3Forms implementation after testing a live enquiry on the successfully deployed Render site. The client confirmed receipt at connect@uaegrowthagency.com. The submitted form was not identified, so neither Hero nor Section 14 has individual live verification. The old hardcoded key was removed. Both forms use WEB3FORMS_ACCESS_KEY through the established local .env and Render environment configuration. See PROJECT_CONTEXT.md section 7 for the build workflow. The browser identifier remains public. Earlier test records describe their original scope.
 
-**Section 14 enquiry, 2026-12-23.** Master 8da8f2f is the approved frozen baseline including typography and contacts. Only the final form and supporting logic changed on blueprint-form-refinement. The owner visually approved the five required fields, service catalogue and responsive layout on 2026-12-23, including retention of the current validation and submission behaviour. The refinement is uncommitted and unmerged. Visual approval establishes neither functional test results nor live delivery. The five required fields are Full name (name), Company name (company_name), Corporate email (email), Service required (service) and Project details (project_details). First four in pairs from 27rem of usable card width, stacked below. Four-row resizable textarea spans the full card content width. Preserve the primary button, or, Calendly and confidentiality text.
+**Section 14 enquiry, 2026-12-23.** Master 8da8f2f is the approved frozen baseline including typography and contacts. Only the final form and supporting logic changed on blueprint-form-refinement. The owner visually approved the five required fields, service catalogue and responsive layout on 2026-12-23, including retention of the current validation and submission behaviour. The refinement subsequently merged at `8c246e2`. Visual approval establishes neither functional test results nor live delivery. The five required fields are Full name (name), Company name (company_name), Corporate email (email), Service required (service) and Project details (project_details). First four in pairs from 27rem of usable card width, stacked below. Four-row resizable textarea spans the full card content width. Preserve the primary button, or, Calendly and confidentiality text.
 
 Grow, Design and Build choices in order: Growth strategy, SEO & AI search, Paid media, Lead generation, CRO, CRM & automation, Brand strategy, Website design, UI/UX design, Conversion design, Web development, Ecommerce, Custom web apps, Mobile apps, AI & automation, Other. IT consulting and agency partnerships are unconfirmed and omitted. Use a disabled empty prompt and validate against the original enabled options. Trim required values, reject blanks and malformed email, allow public domains, focus the first invalid field and associate the live error. The final POST replaces business, contact, phone and growth_priority with company_name, email, service and project_details alongside name and existing safe metadata. The hero keeps its original fields and validation. Preserve the request lock, 15-second abort, retention, origin-only page_url, no referrer and JS-disabled safeguards.
 
-No CAPTCHA or booking widget. The final form uses the [documented Web3Forms honeypot](https://docs.web3forms.com/getting-started/customizations/spam-protection/spam-protection). The hidden botcheck checkbox is excluded from keyboard and screen readers with autocomplete off. Omit when unchecked and forward on when checked. Web3Forms marks this method deprecated. It is a limited signal, with no assurance of spam rejection. Revisit CAPTCHA only with approval if spam warrants it. Verify existing account enforcement privately before live testing. Escalate any CAPTCHA requirement without disabling it. Production configuration, anti-spam enforcement and delivery to connect@uaegrowthagency.com remain unverified. No live enquiries or bookings.
+No CAPTCHA or booking widget. The final form uses the [documented Web3Forms honeypot](https://docs.web3forms.com/getting-started/customizations/spam-protection/spam-protection). The hidden botcheck checkbox is excluded from keyboard and screen readers with autocomplete off. Omit when unchecked and forward on when checked. Web3Forms marks this method deprecated. It is a limited signal, with no assurance of spam rejection. Revisit CAPTCHA only with approval if spam warrants it. Verify existing account enforcement privately before live testing. Escalate any CAPTCHA requirement without disabling it. Spam controls and CAPTCHA enforcement remain unverified. The later live enquiry confirmation does not cover bookings.
 
 **Local pre-merge verification, 2026-12-23.** Chrome passed blueprint_forms_test with mocked requests, enquiry_test and contact_test at 12 widths each, blueprint_layout_test at 16 widths with normal and blocked fonts, kb2 (103 checks) and hardening_test (50 checks including targeted axe checks). Rebuilt two-card fixtures passed in rt_dump at 390px (jsapp 32), 375px (t6app 54 and ioapp 9) and 1440px (t6app 45). These focused checks exclude real delivery, booking, deployment and full release benchmarking.
 
@@ -22,15 +22,15 @@ On client-contact-refinements from 5c639f4, Chrome at 12 widths verified 85 edit
 
 **Client contact refinements** on `client-contact-refinements` from master and origin/master at `df413b2`. See section 7. Local only.
 
-**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Confirm delivery from each form by inbox receipt. Domain controls and provider routing remain unverified. Verify deployed links and routing separately. The visual freeze remains in force. Defer all case study work until client input. Domain and share metadata remain open.
+**Client contacts, 2026-12-23.** Official address connect@uaegrowthagency.com implemented locally as Email us in the footer. Keep Contact us and the business digits hidden in visible copy. The owner corrected the intended lead recipient to the official footer mailbox and created a Web3Forms form for it. Both forms use WEB3FORMS_ACCESS_KEY. Live receipt is confirmed for an unspecified form. Domain restrictions and spam controls remain open. The owner manually verified the telephone, WhatsApp and Calendly integrations. This confirmation covers only the owner's manual tests. The visual freeze remains in force. Keep all three case study placeholders open until each case study is implemented and approved. Domain and share metadata remain open.
 
-**Calendly and footer, 2026-12-23.** Approved in 5c639f4. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Slots, booking completion, notifications and deployed links remain unverified. No booking made.
+**Calendly and footer, 2026-12-23.** Approved in 5c639f4. The footer groups logo, services/location and Get in touch, stacking in that order on mobile before copyright. Email us and Let's talk use matched icons and amber hover/focus. The logo mark is the foreground path from the official calendly.com header, served locally from public/assets/icons/calendly.svg with a CSS mask. Both Let's talk and Book a Free Growth Call open https://calendly.com/connect-uaegrowthagency/30min in a new tab with noopener noreferrer. No widget or form submission. The final form keeps the primary amber submit, then or, the outlined secondary pill with arrow and the existing confidentiality statement. No duration or additional copy. Only the shared navigation retains a telephone link. The public event returned HTTP 200 with Strategy & Consultation Call - Pallav Mehta metadata. Calendly slot availability, completed bookings and notifications were not separately confirmed.
 
 **M8, approved design decision.** Keep WhatsApp fixed and visible across all sections and open navigation. This supersedes historical automatic concealment for Section 08, diagnostic, industries, process and forms. Only the mobile Blueprint bar yields near forms. Separate overlap risk remains as content moves behind the link. Short dropdowns reserve space and overlapping keyboard-focused main controls scroll clear with owner approval. Check touch and virtual keyboards on real devices before release.
 
 **Final visual approval and design freeze [owner].** The owner officially approved the entire website at `17a32c4`. This covers the navigation, Sections 01 through 15 including 04b, all redesigns, footer, floating controls and responsive layouts. It includes the final bilingual header and footer logos, sizing, spacing, favicon artwork and Apple touch variant. No visual review remains open. Do not redesign or change any approved visual detail without explicit owner approval. Preserve the documented exceptions and accepted behaviours, including the Section 15 and footer scroll overlaps and 320px wrap.
 
-**Next phase.** Visual redesign is complete. Work now focuses on production readiness. Use the latest verified master for each separately authorised implementation branch. See section 3 for Git evidence, section 4 for working rules, section 7 for priorities and audit history, and section 10 for the four placeholders and confirmations. Visual approval does not establish live deployment, working lead delivery or launch clearance.
+**Next development milestone: case study implementation.** The next three case studies are Insurtech, Fintech and Hospitality Technology. Implementation has not started. Keep each placeholder open until the corresponding case study is implemented and approved. The visual freeze and remaining production checks still apply. Use the latest verified master for each separately authorised implementation branch. See section 3 for Git evidence, section 4 for working rules, section 7 for priorities and audit history, and section 10 for the four placeholders and confirmations. Visual approval does not establish live deployment, working lead delivery or launch clearance.
 
 The owner has approved branding and the contact label. Previous pending reviews are superseded.
 
@@ -86,7 +86,7 @@ A tag on a heading or table introduction covers everything under it unless a lin
 
 **Stack** [code]: static HTML, CSS and vanilla JavaScript. No framework, one configuration generation step, no runtime dependency. Forms post from the browser to Web3Forms.
 
-**Deploy** [code]: `render.yaml` declares a Render static site named `uae-growth-agency` with `buildCommand: node build-config.mjs` and `staticPublishPath: ./public`. Only `public/` is served. If the service was made in the Render dashboard instead, its publish directory must be set to `public`. Whether a Render service exists, which branch it tracks and what is live: [unverified].
+**Deploy** [code]: `render.yaml` declares a Render static site named `uae-growth-agency` with `buildCommand: node build-config.mjs` and `staticPublishPath: ./public`. Only `public/` is served. If the service was made in the Render dashboard instead, its publish directory must be set to `public`. The owner confirmed production deployment. The exact deployed revision remains unchecked.
 
 **File layout** [git, `git ls-files`]:
 
@@ -232,7 +232,7 @@ Local Chrome contact_test passed 1920, 1440, 1366, 1280, 1024, 768, 440, 390, 36
 
 ## 3. Repository baseline
 
-On 2026-12-23, blueprint-form-refinement, master and the local origin/master ref point to 8da8f2f. The form refinement and documentation are working-tree changes. No remote refresh. The following snapshots are historical.
+Local master and origin/master point to `6ea6e53`, merging Web3Forms configuration from `cef9fb8` after the enquiry refinement at `8c246e2`. No remote refresh. The following snapshots are historical.
 
 **Hardening baseline.** The working tree was clean on master at `42c323a`, matching the local origin/master tracking ref. The contact branch was already integrated. Remote status was not refreshed for this task. Older Git snapshots follow.
 
@@ -437,7 +437,7 @@ This register supersedes earlier status descriptions. Contact baseline is df413b
 
 | ID | Original issue and cause | Change and evidence | Status and remaining limits |
 |---|---|---|---|
-| H1 | Three placeholder destinations could lose enquiries | The menu and floating link use the owner number. Contact us label merged in 42c323a | Resolved in source. Pending production verification of routing and account availability |
+| H1 | Three placeholder destinations could lose enquiries | The menu and floating link use the owner number. Contact us label merged in 42c323a | Owner manually verified telephone and WhatsApp |
 | H2 | Default GET could put personal details in URLs | 87f1eff added POST and disabled unwired submissions. Mocked JS-off and URL tests passed again | Resolved and verified locally. JS required |
 | H3 | Tab moved behind the open disclosure because only clicks, Escape and resizing closed it | Close on focus entering another control outside menu and toggle. Tab and Shift+Tab retain natural order. Escape restores the toggle. Reproduced open state in both directions at 320, 390, 768 and 1024. All four passed after the change | Resolved and verified locally. Real devices and screen readers pending |
 | M1 | Invalid contacts passed weak format checks | Shared validators in 87f1eff. Both mocked forms passed validation and error focus | Resolved and verified locally. Format cannot verify ownership |
@@ -470,7 +470,7 @@ Serve public and follow tests/README.md. Run `node tests/tools/hardening_test.mj
 
 ### H1 contact verification on contact-details
 
-The owner approved contact functionality at `0f6ddd8` and requested the label policy below. Label placement approved and merged. H1 remains resolved in source. Production, account and routing checks remain open.
+The owner approved contact functionality at `0f6ddd8` and requested the label policy below. Label placement approved and merged. The owner subsequently verified telephone and WhatsApp manually.
 
 The production tree has one telephone link and one WhatsApp destination in index.html. The menu targets `tel:+917859951965`. Show "Contact us" beside the existing phone icon in both menus. Use "Contact us by phone at UAE Growth Agency" as the accessible name so it includes the visible label. Keep the business number only in telephone and WhatsApp destinations, never in visible copy, tooltips or accessible names. Customer input hints are unaffected. Preserve the final CTA wording. The floating link uses https://wa.me/917859951965 with byte-identical encoded message. The +971 hero hint is customer input guidance. Never treat it as a business number.
 
@@ -484,10 +484,10 @@ At 1120px the new label wraps as before (49.5px high), with 24px before the CTA.
 
 These recommendations preserve the detailed findings below. They do not authorise implementation. No new browser audit or deployment was performed for the freeze.
 
-1. **High | Lead capture and customer contact.** H1 is merged. Verify both channels after deployment with permission. Confirm the one-business-day commitment, Web3Forms ownership, live-domain restriction, monitored recipient, routing and spam handling. With permission test both forms on the intended domain and confirm receipt with the recipient. Mock success alone cannot close this.
+1. **High | Lead capture and customer contact.** Live receipt is confirmed at integration level. Record form-specific results only when identified. Verify ongoing mailbox monitoring, account ownership, domain restrictions, spam filtering and CAPTCHA policy. Confirm the one-business-day commitment.
 2. **High | Release verification.** Recheck H3 on physical devices after owner review. The original defect is resolved locally.
 
-3. **High | Hosting.** Confirm live domain, Render service, master revision, public-only publish root, HTTPS, response headers, compression and caching. Check live image and favicon requests. Verify the actual deployment independently of GitHub.
+3. **High | Hosting.** Production deployment is confirmed by the owner. Check live domain, deployed revision, public-only publish root, HTTPS, response headers, compression, caching and live image and favicon requests.
 4. **Medium | Content and metadata.** Secure three case destinations or owner decisions on the links. Supply canonical and Open Graph URLs and the 1200 x 630 share image. See section 10.
 5. **Medium | Accessibility and release QA.** Verify the local fixes with real phones, changing browser heights, orientation, Safari, Firefox, screen readers and voice control. Repeat regression, overflow, CLS and production performance checks before launch.
 6. **Low | Follow-up.** Obtain the hero source page, clarify Arabic requirements and review production performance before optimising. Preserve historical measurements below.
@@ -509,8 +509,8 @@ Historical audit of 2026-12-21: no critical application defect was confirmed and
 - H1 [high, resolved locally]. Both telephone links and WhatsApp previously used stand-ins and could lose enquiries. The owner supplied +91 78599 51965 for all three. See section 10 for evidence and remaining live checks.
 - H2 resolved on master in `87f1eff`. Mocked and intercepted tests verified POST markup, disabled JS fallback, and no navigation or form data in URLs on Enter or click for both forms.
 - Confirmed: keyboard focus leaves the mobile menu while it remains open. The next hero button was fully covered at 320 x 568 and partly covered at 768 and 1024px. Review focus exit and Escape handling and add regression coverage.
-- Unverified: check Web3Forms ownership, key validity, domain restrictions, mailbox monitoring, routing and spam filtering. Obtain permission for a controlled real delivery test. Existing form tests mock the network.
-- Unverified: check the live Render service, branch, deployed revision, domain, headers and public-only publishing. Confirm production compression and caching. Git synchronisation alone cannot establish live status.
+- Historical pre-deployment checks for recipient and delivery are superseded by the owner confirmation above. Provider controls remain open.
+- Unverified: check the Render branch, deployed revision, domain, headers and public-only publishing. Confirm production compression and caching. Git synchronisation alone cannot establish live status.
 
 **Medium**
 
@@ -564,8 +564,8 @@ The hardening register supersedes the previous comments and token list at 87f1ef
 ### Not verified
 
 - Real phones, touch hardware, Safari, Firefox and screen readers. Testing used headless Chrome and Edge on Windows with emulated sizes and Chrome touch emulation.
-- A real form submission: tests mock the network. Whether the Web3Forms key is valid and whether the admin mailbox exists.
-- The Render deployment and what is live.
+- Individual Hero and Section 14 delivery evidence. The confirmed live submission did not identify its source form.
+- Exact deployed revision and hosting controls beyond the confirmed deployment.
 - Linux and macOS.
 - Section 08 against its mockup, which was never received.
 - Section 05 stacking in mobile browsers whose window height changes as the toolbar moves.
@@ -838,7 +838,7 @@ These describe pre-hardening runners. See section 7 for the updated checks.
 | `public/index.html:1223` | Same, fintech | Same | Open |
 | `public/index.html:1258` | Same, hospitality tech | Same | Open |
 | `public/index.html:17` | Comment only: `og:url`, `og:image`, canonical | Live domain and a 1200 x 630 image | Open |
-| `WEB3FORMS_ACCESS_KEY` | Generated browser configuration | Verify Render setting and domain controls | To confirm |
-| `public/js/main.js` | Intended recipient corrected | Confirm both inbox deliveries | To confirm |
+| `WEB3FORMS_ACCESS_KEY` | Local and Render setup established | Verify provider restrictions, CAPTCHA policy and spam filtering | Open |
+| Web3Forms | Intended recipient and production receipt confirmed | Source form unspecified | Approved at integration level |
 
-4 open, 2 integration confirmations and 1 business commitment to confirm. The owner must verify the one-business-day turnaround in Section 14 and the shared success message.
+Four content placeholders and the one-business-day commitment remain open. Track provider controls and individual form evidence separately in PLACEHOLDERS.md.
