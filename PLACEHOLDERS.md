@@ -38,18 +38,32 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 
 ## Growth Strategy publishing gates (separate from homepage placeholders)
 
-- [x] Owner visually approved the refined hero and Overview including comparison card layout, styling and spacing. Both are frozen.
+- [x] Owner approved the previous hero and the Overview including comparison card layout, styling and spacing. Preserve the approved design baseline.
+- [x] Owner approved the revised hero including content, illustration, typography, proportions, spacing and CTA. Both the revised hero and reconfirmed Overview are frozen.
 - [x] Owner visually approved the assessment layout and proportions. Keep the normal appearance frozen.
 - [x] Assessment hover colours approved.
-- [x] Owner visually approved both campaign comparison cards.
-- [ ] Review the Commercial Insight Panel and complete Investment Decisions section, then complete page and template review. Release approval remains separate. This page is local only.
-- [ ] Confirm the advertised free review and the one-business-day response.
-- [ ] Agree who prepares both illustrative comparisons and which research belongs in the paid scope. No figures represent client results or guaranteed returns.
+- [x] Earlier campaign card design approved. The revised decision memo supersedes that example.
+- [x] Owner approved the Commercial Insight Panel design.
+- [x] Owner approved and froze Investment Decisions including the revised Commercial Insight Panel and CTA.
+- [x] Owner approved Market Entry Pathways. Keep all sections through Market Entry frozen.
+- [x] Owner visually approved the entire current Growth Strategy page on 24 December 2026. Preserve the desktop and mobile design until explicitly authorised to change it.
+- [ ] Block publication while content is mixed. Review the template and release separately.
+- [x] Owner approved and froze the revised Assessment Framework including Panel 03 and hover.
+- [x] Owner approved and froze Budget Meeting Deliverables and the Leadership Decision Dashboard.
+- [x] Strategy Implementation approved and frozen including Delivery estimates.
+- [x] FAQ panel approved and frozen including the separate scope and fee for UGA delivery and conditional timing.
+- [ ] Confirm the scope of specialist assessments and separate estimates before publication.
+- [x] Owner approved and froze the final Growth Blueprint including the Option A consultation layout and form.
+- [ ] Review SEO and Open Graph descriptions separately.
+- [x] Local Blueprint intake, service attribution, alternative links and mocked submission states verified. Live service receipt remains open.
+- [ ] Verify service attribution, intake and confirmation on a real phone. Check the revised WhatsApp message and Calendly event intake before launch. The /#final-form fallback requires manual service selection.
+- [ ] Confirm the revised free review scope and operational turnaround. The service offer and success message no longer state one business day. Confirm alignment with the FAQ opportunity and the homepage fallback before release.
+- [ ] Resolve the earlier comparison responsibility question and agree who prepares the crew memo and which research belongs in the paid scope. No figures represent client results or guaranteed returns.
 - [ ] Confirm the production origin before adding the absolute canonical and og:url for /services/growth-strategy/.
-- [ ] Decide whether to retain the provisional #hospitality example and where its summary should go. The supplied /#cases was retired. Do not assume Portfolio is its replacement.
+- [ ] Confirm public permission for the acquisition-only hospitality example. The revision drops the retired /#cases link. Reconcile the disabled summary separately without assuming Portfolio as a replacement.
 - [ ] Confirm service-specific live routing separately when authorised. Previous integration evidence applies to the earlier site.
 
-The 14 inactive directory entries are future scope. In the service fragment, data-related records the intended destinations for brand positioning, lead generation, organic search, conversion optimisation, CRM follow-ups and paid advertising. Convert only when their pages are approved and available.
+The 14 inactive directory entries are future scope. In the service fragment, data-related records the intended destinations for brand positioning, lead generation, organic search, conversion optimisation, CRM follow-ups and paid campaign management (/services/performance-marketing/). Convert only when their pages are approved and available.
 
 ## Remaining integration checks
 
@@ -80,7 +94,7 @@ The 14 inactive directory entries are future scope. In the service fragment, dat
 
 ## Business commitment awaiting owner confirmation
 
-- [ ] Confirm the existing one-business-day turnaround in the Section 14 reassurance and both success messages. The statement remains unchanged. Section 14 was approved on 2026-12-22, but no document records a separate confirmation of this commitment. Inbox receipt alone does not confirm the response time.
+- [ ] Confirm the existing one-business-day turnaround in the Section 14 reassurance and both homepage success messages. The statement remains unchanged. Section 14 was approved on 2026-12-22, but no document records a separate confirmation of this commitment. Inbox receipt alone does not confirm the response time.
 
 
 ### Section 14 visually approved 2026-12-23, individual live result unspecified

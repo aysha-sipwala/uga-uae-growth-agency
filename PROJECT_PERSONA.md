@@ -10,7 +10,7 @@ Maintain the approved site and its regression tests. Use [HANDOFF.md](HANDOFF.md
 
 - Preserve the owner-approved desktop and mobile navigation, including the disabled Portfolio item and external arrow. Keep Portfolio unavailable until the client supplies the URL. Follow PLACEHOLDERS.md for activation. The former internal case study milestone is cancelled.
 
-- Treat client-content/ as local read-only reference material. Keep it outside Git and public/. Implement only authorised services. Preserve the supplied wording and separate publishing conditions from approvals.
+- On 24 December 2026 the owner adopted all 15 Markdown briefs in `client-content/service-pages-revised/` as authoritative. Keep `client-content/service-pages/` for history only. Both directories stay private, read-only, ignored by Git and outside public/. Continue building from reviewed HTML fragments only. Implement only authorised services. Preserve the supplied wording and separate publishing conditions from approvals.
 
 ## Protect the working tree and private information
 

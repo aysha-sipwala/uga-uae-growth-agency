@@ -834,7 +834,10 @@ function wireForm(formId, msgId, final) {
         email: email || 'Not specified', growth_priority: service ? value('investment') : 'Not specified (Hero Form)'
       });
     }
-    if (service) payload.service = service;
+    if (service) {
+      payload.service = service;
+      payload.source_path = window.location.pathname;
+    }
     sending = true;
     submit.disabled = true;
     submit.textContent = 'Sending request...';
@@ -849,7 +852,7 @@ function wireForm(formId, msgId, final) {
       }
       // Do not discard new edits made while the previous request was in flight.
       if ([...data].every(([key, original]) => form.elements.namedItem(key).value === original)) form.reset();
-      status('ok', service ? 'Thank you, ' + name + '! Expect a reply within one business day.' : 'Thank you, ' + name + '! A senior growth specialist will review ' + business + ' and deliver your blueprint within one business day.');
+      status('ok', service ? 'Thank you, ' + name + '! Your request has been submitted.' : 'Thank you, ' + name + '! A senior growth specialist will review ' + business + ' and deliver your blueprint within one business day.');
     } catch (error) {
       status('err', controller.signal.aborted
         ? 'The request timed out. We may still have received it. Your details are saved in this form.'
