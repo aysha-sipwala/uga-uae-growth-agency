@@ -36,6 +36,17 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## SEO and AI search freeze and publication checks
+
+- [x] Owner visually approved all 12 sections including the Section 05 spacing refinement. Design and implementation frozen. Both primary CTAs now reach Section 12.
+- [ ] Obtain separate release approval after completing publication checks. Keep the preview private.
+- [ ] Insurance example remains unpublished. Obtain and record written permission for the exact figures, period and context before changing the default exclusion. Follow HANDOFF.md. Calculator engagement cannot establish channel, lead, conversion or revenue attribution.
+- [ ] Obtain fluent Arabic review of the supplied terminology, direction and line breaks. The bilingual journey is illustrative.
+- [ ] Confirm production origin before adding absolute canonical and og:url for /services/seo/. Verify preview noindex stays out of the authorised release.
+- [ ] Verify live SEO receipt, source and confirmation separately with authorisation. Check Calendly topic Public search visibility review, campaign seo and intake question Which URL, service, language and area should we check? Verify the supplied WhatsApp prefill and homepage fallback. Manual selection of SEO & AI search is required. No source is transferred to the homepage.
+- [ ] Approve production routing and homepage directory activation separately. Keep the incoming Growth Strategy reference deferred until explicitly authorised. Activate website development, ecommerce development, lead generation, conversion rate optimisation and CRM references only as each destination becomes available.
+- [ ] Verify physical mobile devices, Safari, Firefox, screen-reader interaction, focus clearance and the shared floating-control landmark issue. Existing site-wide commercial, security, domain and release checks remain open.
+
 ## Growth Strategy publishing gates (separate from homepage placeholders)
 
 - [x] Owner approved the previous hero and the Overview including comparison card layout, styling and spacing. Preserve the approved design baseline.
