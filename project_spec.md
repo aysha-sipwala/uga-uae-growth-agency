@@ -6,7 +6,23 @@ Read this whole file before writing any code. Follow it exactly. If something he
 
 ## Service extension (Growth Strategy design approved and frozen)
 
+**Editorial width for future service pages.** Standalone conclusions and insight panels that span the container should use the available text width after padding, borders and icons. Apply reading-width limits where they help inside editorial columns. Let text wrap naturally. Leave frozen pages unchanged.
+
 Service pages foundation, local review on `service-pages-foundation` from `f1ac0de`. The approved homepage navigation remains the baseline. Services now opens a shared disclosure. Only Growth strategy is linked at `/services/growth-strategy/`. The other 14 entries display their supplied names without active URLs. Local only. The owner visually approved the entire current Growth Strategy page on 24 December 2026. Freeze its desktop and mobile design, including the existing Hospitality Example, FAQ accordion and final Blueprint. Require explicit owner approval before changing the design. Reusable template and publication approval remain separate.
+
+**Performance Marketing, all eleven sections visually approved and frozen.** Preserve UGA-03-Performance-Marketing-Final.md as the private editorial source. The owner approved the implemented desktop and mobile layouts, illustrations, motion, interactions, accessibility and form behaviour. The freeze includes desktop centring and tighter internal spacing in Sections 02, 03 and 06, full-width conclusions in Sections 04 to 06, and the Section 09 call panel using the available width beside its icon. Preserve natural wrapping. Publication requires separate approval.
+
+1. Two Claims, One Customer. Retain the four-second sequence and hypothetical SVG description. Remove only the visible standalone disclaimer. Both review CTAs reach #get-your-uae-growth-blueprint.
+2. Campaign Decision Centre. Keep initially selected, then Change or Pause. Illustrative evidence only.
+3. Advertising Channel Explorer. Google Ads initially, then Meta Ads or LinkedIn Ads. Three distinct journeys.
+4. Acquisition Economics Studio. Illustrative AED 5,000 contribution times 40% gives AED 2,000 acquisition allowance. Subtract AED 500 non-media cost with a zero floor for AED 1,500 media allowance. Multiply by the 20% close rate for AED 300 per qualified enquiry. No total test budget. Four independent pre-launch checks.
+5. Commercial Value Comparison. Illustrative workshop and corporate training table. No client claims.
+6. The Anatomy of a Relevant Ad. Three annotations on a fictional ad and two retargeting destinations.
+7. UAE Campaign Operations Centre. Sharjah initially with Tuesday available. Preserve capacity across Dubai switches. English initially with an RTL Arabic alternative.
+8. Paid Media Intelligence Dashboard. Spend initially, followed by Enquiries, Sales and Decisions. Each shows verification methods and outcomes without live metrics.
+9. Three Dimensions of Campaign Investment (Option C). Three columns with amber Management converge on a single commercial proposal. In Preparing for your call, the heading and paragraph fill the remaining width beside the calculator icon.
+10. Premium Accordion Panel. Five native FAQs initially closed with one expanded at a time.
+11. Premium Consultation and Blueprint. Paid media service form, optional campaign question and supplied contact links. Keep the shared validation, origin-only URL, service path, duplicate lock and 15-second timeout.
 
 **SEO and AI search, owner-approved and frozen.** Visual approval covers the final design and implementation of all 12 sections. Publication requires separate approval and the checks in PLACEHOLDERS.md. Keep UGA-02-SEO-and-AI-Search-Final.md authoritative. Preserve the supplied title, description, breadcrumb, one H1 and both search visibility CTAs leading to #get-your-uae-growth-blueprint. Keep the private review notes out of the page.
 

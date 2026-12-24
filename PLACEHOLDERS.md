@@ -36,6 +36,15 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## Performance Marketing freeze and publication checks
+
+- [x] All eleven designs approved and implemented locally. Section 11 receives both CTAs. The standalone Hero caption was removed as requested.
+- [x] Owner visually approved and froze all eleven sections, including the browser interactions, responsive layouts, Sections 02 to 06 and Section 09 refinements.
+- [ ] Obtain separate publication authorisation. Confirm illustrative campaign assumptions, free-review limits, account access and analytics/tag approval responsibilities.
+- [ ] Obtain fluent Arabic review of terminology, RTL direction and continuity. Verify on physical mobile devices, Safari, Firefox and with screen readers. Retain sitewide accessibility and release checks.
+- [ ] Authorise and confirm real Paid media delivery and recipient, source attribution and mobile confirmation. Verify the WhatsApp destination and prefill, Calendly performance-marketing campaign, Ad spend and measurement discussion topic and intake question. Homepage fallback requires manual Paid media selection.
+- [ ] Confirm production canonical origin and og:url. Obtain independent route, directory and incoming-link approval before changing the builder guard. Keep SEO inactive. Verify the local Growth Strategy destination on production. Convert data-related spans for landing-page-design, lead-generation, crm-automation and conversion-rate-optimisation only after each route is approved, live and tested. Never deploy the preview.
+
 ## SEO and AI search freeze and publication checks
 
 - [x] Owner visually approved all 12 sections including the Section 05 spacing refinement. Design and implementation frozen. Both primary CTAs now reach Section 12.

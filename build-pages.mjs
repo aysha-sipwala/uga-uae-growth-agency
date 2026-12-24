@@ -1,6 +1,6 @@
 // The homepage owns the shared shell, sprite and directory. Generate nested
 // pages from reviewed fragments so links and content work before JS starts.
-import { cpSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const home = read('public/index.html');
@@ -19,26 +19,37 @@ const directory = home.slice(at('<div id="directory"'), at('<div class="director
 const entries = [...directory.matchAll(/<a\b[^>]*\bhref="(\/services\/([a-z0-9-]+)\/)"/g)];
 if (!entries.length) throw new Error('No active service pages found in the directory');
 // A local review build never writes to the deployment directory or enables a menu item.
-const preview = process.argv.includes('--preview-seo');
-const output = new URL(preview ? 'tests/.out/seo-preview/' : 'public/', import.meta.url);
+const modes = process.argv.slice(2).filter(arg => arg.startsWith('--preview'));
+if (modes.length > 1 || modes.some(arg => !['--preview-seo', '--preview-performance-marketing'].includes(arg))) {
+  throw new Error('Choose exactly one supported preview mode');
+}
+const preview = modes[0]?.slice('--preview-'.length);
+const output = new URL(preview ? 'tests/.out/' + preview + '-preview/' : 'public/', import.meta.url);
+if (entries.some(([, , slug]) => slug === 'performance-marketing') ||
+    existsSync(new URL('public/services/performance-marketing/index.html', import.meta.url))) {
+  throw new Error('Performance Marketing is preview-only. Check directory links and stale production output.');
+}
 if (preview) {
-  for (const asset of ['index.html', 'css', 'assets', 'fonts', 'images', 'img', 'js/main.js', 'js/seo.js']) {
+  const assets = ['index.html', 'css/styles.css', 'css/service.css', 'assets', 'fonts', 'images', 'img', 'js/main.js'];
+  if (preview === 'seo') assets.push('css/seo.css', 'js/seo.js');
+  else assets.push('css/performance-marketing.css', 'js/performance-marketing.js');
+  for (const asset of assets) {
     cpSync(new URL('public/' + asset, import.meta.url), new URL(asset, output), { recursive: true });
   }
   // No provider credentials or live submissions in the review copy.
   writeFileSync(new URL('js/web3forms-config.js', output), '');
-  entries.push([null, '/services/seo/', 'seo']);
+  entries.push([null, '/services/' + preview + '/', preview]);
 }
 for (const entry of entries) {
   const [, path, slug] = entry;
   const source = read('pages/' + slug + '.html');
   const [head, fragment] = source.split('<!-- CONTENT -->');
   if (!fragment) throw new Error('Missing page content for ' + slug);
-  const metadata = preview && slug === 'seo'
+  const metadata = preview === slug
     ? head + '<meta name="robots" content="noindex, nofollow">\n' : head;
   // No publication permission. Keep the private example outside the deployed tree.
   const content = fragment.replace('<!-- SEO_PROJECT_PREVIEW -->', () =>
-    preview && slug === 'seo' ? read('pages/seo-insight.html') : ''
+    preview === 'seo' && slug === 'seo' ? read('pages/seo-insight.html') : ''
   );
   const header = shell
     .replace('class="logo" href="#top"', 'class="logo" href="/"')
