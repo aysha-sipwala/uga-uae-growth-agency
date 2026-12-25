@@ -4,7 +4,31 @@
 
 **Performance Marketing approved and frozen.** The owner visually approved the complete implementation on service-pages-foundation, based on 47f482c. The freeze covers all eleven sections listed in project_spec.md, the revised Hero without a separate caption, the SVG description, client copy, original illustrations, calculators, dashboards, animations, controls, enquiry behaviour, accessibility treatments and responsive layouts. It includes both spacing reviews below. Obtain explicit approval before changing any frozen implementation. Publication remains unauthorised.
 
-**Checkpoint handoff.** The owner will stage and commit the four updated Markdown files, build-pages.mjs, pages/performance-marketing.html, public/css/performance-marketing.css, public/js/performance-marketing.js and the two Performance Marketing suites under tests/tools. Exclude editor settings, private documents, credentials and generated outputs. Service 04, Lead Generation, is the next milestone after the manual checkpoint and separate authorisation. No work on it has started.
+**Owner checkpoint.** Performance Marketing was committed and frozen at 608e96e25a28d829636d269bed178457fdad638b on service-pages-foundation. Leave merging to the owner after all 25 services are approved.
+
+**Service 04 final freeze, 2026-12-25.** The owner gave final visual approval to all ten Lead Generation sections, including the restored Section 05 Before/After interaction and the corrected Section 06 wording, "Agreed advertisements or pages". Technical verification is complete. The implementation is officially frozen. The owner's manual Git checkpoint is pending. Production publication remains unauthorised.
+
+- Section 05 reuses native radio controls. Before is the default. Selecting After switches both the landing page and handover to one commercial cleaning request. Both examples remain visible without JS. Inspect `tests/.out/lead-generation-page/{1440,390}-{before,after,delivery}.png`.
+- Section 06 step 03 now reads "Agreed advertisements or pages". Tests compare the exact label and the untouched explanatory paragraph against line 121.
+- The expanded page suite checks coordinated content, inactive states, stable dimensions, keyboard focus, mouse, emulated touch, reduced motion, no-script access, non-submitting examples and both CTA destinations. Initial checks caught inherited transitions. Scoped styling eliminates the delay.
+- Latest verification passed 10/10 Chrome regression suites and 14/14 responsive widths. Axe retained only the shared region findings for .wa__text and mobile .sticky. Calculator, report, FAQ, mocked form and build isolation checks passed. Protected fingerprints matched. Preview returned HTTP 200 with noindex, nofollow and empty provider configuration. Live delivery, physical devices, other browsers, manual assistive technology and publication remain pending. See PLACEHOLDERS.md.
+
+**Final website-wide hardening audit.** Retain both intermittent findings. The SEO page form clearance and navigation menu geometry checks initially failed. Both passed on unchanged isolated reruns. Their exact causes remain unconfirmed. Recheck both during the audit.
+
+**Next service.** After the owner's manual checkpoint, proceed to Service 05, Conversion Rate Optimisation. All ten section designs are approved and implementation is pending. For all 15 services use the actual Growth Strategy FAQ and final consultation UI as the reference going forward. Preserve service-specific content and behaviour. Any retrofit to approved pages requires separate authorisation. See project_spec.md.
+
+**Future service workflow.** Read the complete authoritative brief. Explore and approve each section design, then approve the complete composition. Implement in one consolidated Codex session. Conduct the owner browser review and one consolidated refinement pass where needed. Run final regression and freeze after approval. Leave the manual Git checkpoint to the owner.
+
+```sh
+node build-pages.mjs --preview-lead-generation
+python -m http.server 8003 --bind 127.0.0.1 --directory tests/.out/lead-generation-preview
+```
+
+Open http://localhost:8003/services/lead-generation/ and run `node tests/tools/lead_generation_hero_test.mjs` in another terminal. Also run `node tests/tools/lead_generation_page_test.mjs`. Screenshots are under tests/.out/lead-generation-hero/ and tests/.out/lead-generation-page/.
+
+**Complete page checks, 2026-12-25.** All ten Chrome suites passed locally (the nine below plus Lead Generation page). All fourteen widths passed. Initial checks exposed reset contrast and radio styling issues, a resize transition and a short-screen clearance failure. Corrected the controls and CTA text, waited for stable viewport geometry and checked all widths again. Full-page axe retained only the shared region findings on .wa__text and mobile .sticky. Covered reduced motion, no JS, the calculator, report, selections, FAQ, mocked form states and isolated production fixture. Require physical devices, Safari, Firefox, manual assistive technology and separately authorised live contact tests. Leave ports 8000 through 8002 unchanged.
+
+**Local evidence, 2026-12-24.** All nine suites passed, including both SEO and both Performance Marketing suites, service, navigation, Blueprint forms, hardening and Lead Generation Hero. Hardening missed mobile menu focus once and passed unchanged in isolation. Hero checks covered 14 widths from 320 to 1920, copy, layout, motion, keyboard focus, no JS, isolation and axe (zero scoped violations). Document scans retained shared region findings on .wa__text and on mobile .sticky. No live delivery or manual accessibility certification.
 
 **Performance Marketing Section 09 follow-up.** The owner separately authorised widening the Preparing for your call panel text. Its flex child now fills the space beside the calculator icon and only that paragraph drops the shared 33em cap. At 1440/1920px the paragraph grew from 594px to 1208/1216px and wrapped from three lines to two. Panel height fell from about 178px to 149px. All 14 widths were measured without horizontal overflow. See tests/.out/pm-call-width/ for the captures. The owner approved this follow-up as part of the freeze. Publication gates remain open.
 

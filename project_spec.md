@@ -10,6 +10,44 @@ Read this whole file before writing any code. Follow it exactly. If something he
 
 Service pages foundation, local review on `service-pages-foundation` from `f1ac0de`. The approved homepage navigation remains the baseline. Services now opens a shared disclosure. Only Growth strategy is linked at `/services/growth-strategy/`. The other 14 entries display their supplied names without active URLs. Local only. The owner visually approved the entire current Growth Strategy page on 24 December 2026. Freeze its desktop and mobile design, including the existing Hospitality Example, FAQ accordion and final Blueprint. Require explicit owner approval before changing the design. Reusable template and publication approval remain separate.
 
+### Standard final sections for all 15 services
+
+The owner designated the actual Growth Strategy implementation in `pages/growth-strategy.html` and `public/css/service.css` as the definitive UI reference. Reuse its markup, typography, spacing, borders, responsive layout and accessibility for future services. Preserve each revised brief's copy, field requirements, service attribution, originating path and contact destinations.
+
+**FAQ.** Use the light-grey outer section, amber eyebrow, left-aligned heading and one full-width accordion. The expanded question and answer share a navy background. Collapsed rows are white. Preserve amber numbering, circular plus/minus controls and keyboard access.
+
+**Growth Blueprint.** Use the full-width navy section with two desktop columns. Keep the left consultation content, "What you'll get" and "Prefer to talk it through?" blocks, outlined Calendly button, amber WhatsApp link and full-form alternative. Where applicable use the white enquiry panel with the same field styling and amber submit button.
+
+Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
+
+### Service 05, Conversion Rate Optimisation
+
+This is the next implementation task after the Lead Generation manual checkpoint. The owner approved all ten section designs in planning. Implementation remains pending. Follow the consolidated workflow in HANDOFF.md, including composition review before implementation.
+
+### Service 04, Lead Generation
+
+Use the private revised brief `client-content/service-pages-revised/UGA-04-Lead-Generation-Final.md`. Preserve lines 2 to 18 for metadata, Grow, search focus (Lead generation Dubai), offer and breadcrumb. The intended route and canonical path are `/services/lead-generation/`. Keep production origin and social URLs pending.
+
+01. The owner approved Option A, Enquiry Intelligence. Preserve lines 58 to 66 verbatim. Use equal, vertically centred tracks from 960px, then stack copy, CTA and diagram on smaller screens. Use the available width beside the information icon for the scope paragraph below both tracks. Keep the exclusions visible.
+
+The original SVG separates this repair request into existing account service. Only the same buyer's email and WhatsApp about one project merge into one potential opportunity requiring qualification. Another brief may count again (line 157). Retain the illustrative caption, text alternative and visible branches. The one-time CSS emphasis ends after 2.55 seconds. Reduced motion shows the complete static diagram. Verify legibility down to 320px without JS.
+
+The owner gave final visual approval to all ten Lead Generation sections, including the restored Section 05 Before/After interaction and the corrected Section 06 wording, "Agreed advertisements or pages". Technical verification is complete. The implementation is officially frozen. The owner's manual Git checkpoint is pending. Production publication remains unauthorised. Keep the background sequence navy, white, light grey, white, light grey, white, navy, light grey, white, navy.
+
+- 02 Interactive Qualification Explorer. Five radio choices default to Current status (04). Show all records without scripting.
+- 03 B2B Decision Network. The three buying roles converge on one shared project. Different projects remain distinct.
+- 04 Four Routes, Four Responsibilities. Show both table values on each of four cards at all times.
+- 05 Lead Quality Transformation Studio. Default to Before. Native radio selection switches both the illustrative landing page and enquiry handover together. Contrast generic cleaning questions and separate records with business eligibility, relevant location details and linked records for the same request. Keep the examples non-submitting. Show both examples without JavaScript. Repeat the Hero assessment CTA.
+- 06 Pre-launch Delivery Blueprint. Four timeline steps and three possible causes of missing phone data. The third step reads "Agreed advertisements or pages" in line with the revised brief, line 121.
+- 07 Lead Economics Studio. Subtract included costs from acquisition allowance with a zero floor. Multiply by conversion, then acceptance without intermediate rounding. AED 2,000 less 400 at 25% and 40% gives AED 1,600, 400 and 160. Reset restores these illustrative inputs. Allow 0 to 10,000,000 AED and 0 to 100 percent with two decimals. Invalid fields suppress results. Keep separate written terms for pay per appointment.
+- 08 Weekly Lead Report & Decision Desk. Of 120 illustrative enquiries, remove 15 repeats, 9 supplier pitches and 6 invalid records. Of 90 genuine opportunities, 72 reached include 48 accepted and 24 others. The remaining 18 await contact. Cumulative counts by original cohort are 48 accepted, 40 spoken to, 26 booked, 18 quoted and 8 won (16.7% of accepted). Wins may come later. Default to Awaiting contact, with Diary full and Outside coverage as alternatives.
+- 09 Premium Accordion Panel. Five native disclosures, initially the first open. Allow one or none.
+- 10 Premium Consultation & Blueprint. Both local CTAs reach the short shared form. Preserve the service, source, privacy instruction and alternatives in PLACEHOLDERS.md.
+
+Defer related links until authorised. Lines 94, 109, 111, 113 and 131 reference search visibility (/services/seo/), brand positioning (/services/brand-strategy/), lead generation landing page (/services/landing-page-design/), CRM automation (/services/crm-automation/) and paid campaign performance (/services/performance-marketing/).
+
+### Performance Marketing
+
 **Performance Marketing, all eleven sections visually approved and frozen.** Preserve UGA-03-Performance-Marketing-Final.md as the private editorial source. The owner approved the implemented desktop and mobile layouts, illustrations, motion, interactions, accessibility and form behaviour. The freeze includes desktop centring and tighter internal spacing in Sections 02, 03 and 06, full-width conclusions in Sections 04 to 06, and the Section 09 call panel using the available width beside its icon. Preserve natural wrapping. Publication requires separate approval.
 
 1. Two Claims, One Customer. Retain the four-second sequence and hypothetical SVG description. Remove only the visible standalone disclaimer. Both review CTAs reach #get-your-uae-growth-blueprint.

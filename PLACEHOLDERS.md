@@ -36,6 +36,22 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## Lead Generation preview and publication checks
+
+- [x] Hero visually approved. All designs and composition approved. Section 10 replaces the temporary anchor.
+- [x] Owner visually approved the complete ten-section implementation.
+- [x] Owner authorised restoration of coordinated Section 05 examples and the Section 06 "or" wording. Both are implemented locally.
+- [x] Final owner review approved the restored Section 05 Before/After interaction and corrected Section 06 wording. All ten sections are technically verified and officially frozen.
+- [ ] Owner to create the manual Git checkpoint. Production publication remains unauthorised.
+- [ ] Confirm service areas, language handling, Calendly campaign and intake, WhatsApp prefill and live delivery to the intended recipient. Local form evidence is mocked only.
+- [ ] Check physical devices, Safari, Firefox and manual assistive technology. Retain Web3Forms ownership, spam, CAPTCHA, domain, Portfolio, Hospitality and insurance permission checks and explicit production authorisation.
+- [ ] Follow revised brief lines 19 to 36 and 167 to 171. Submit service `Lead generation` and path `/services/lead-generation/`. Require name, business or website and either phone/WhatsApp or work email. Optional prompt and booking intake question: "What do you sell, where can you deliver it and why does sales reject enquiries?". Exclude customer names and contact details from the assessment description. Offer and booking topic: Lead quality assessment. Submit label: "Get my free lead quality assessment".
+- [ ] Preserve fallback `/#final-form` with service and source where supported. Keep alternatives available on failure. Verify mobile service selection, submission, confirmation and actual inbox delivery separately before launch.
+  - Calendly `https://calendly.com/connect-uaegrowthagency/30min?utm_source=uga&utm_medium=website&utm_campaign=lead-generation`
+  - WhatsApp `https://wa.me/917859951965?text=Hi%20UAE%20Growth%20Agency%2C%20I%E2%80%99d%20like%20a%20lead%20quality%20assessment.%20The%20most%20common%20reason%20we%20reject%20an%20enquiry%20is%20`
+- [ ] Confirm campaign inclusions, sales responsibilities and written commercial terms. The cleaning example is illustrative. Keep attraction, qualification, follow-up, confirmed appointments and wins distinct. Exclude lists, outbound calls and diary management. No volume, appointment or sales guarantees or unconditional per-lead or per-appointment billing. Separate campaign management, ad spend and additional forms or follow-up work.
+- [ ] Obtain production route, navigation and related link approval. Confirm production canonical, social metadata and project-wide launch checks before removing preview restrictions.
+
 ## Performance Marketing freeze and publication checks
 
 - [x] All eleven designs approved and implemented locally. Section 11 receives both CTAs. The standalone Hero caption was removed as requested.
