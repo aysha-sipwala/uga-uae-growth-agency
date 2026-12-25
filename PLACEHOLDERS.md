@@ -36,10 +36,21 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## Brand Strategy, Service 07
+
+- [x] All nine designs and rendered sections approved without a refinement round. Final technical verification complete (18/18 suites, 14/14 widths). Brand Strategy is officially frozen in the isolated preview on port 8006. Grow 6/6, Design 1/4 and Build 0/5 are frozen, for 7/15 overall. Service 08, Website Design, is next and has not started.
+- [ ] Owner to checkpoint Brand Strategy and the outstanding CRM documentation together. Keep production disabled pending separate authorisation.
+- [ ] Confirm the illustrative occupied hotel presentation and obtain fluent Arabic editorial approval.
+- [ ] Verify the existing 30-minute Calendly event, Brand positioning review topic, brand-strategy campaign attribution, visitor confirmation and notifications. Recommended intake question “Are you launching or repositioning? What does the business say today, and who needs to understand it?”
+- [ ] Verify the WhatsApp number and complete encoded prefill including the trailing space. Test manual Brand strategy selection, delivery, inbox receipt and confirmation on the homepage, including mobile. The /#final-form alternative supports manual selection. Automatic selection, originating service attribution and service-specific guidance remain deferred.
+- [ ] Keep Growth Strategy linked. Activate deferred /services/website-design/, /services/performance-marketing/ and /services/landing-page-design/ references only after destination approval. Confirm production domain, canonical and social metadata, sitemap, structured data, incoming links and navigation.
+- [ ] Retain separate Portfolio URL, case-study permissions, Web3Forms ownership, spam prevention, CAPTCHA and domain restrictions. Complete device, Safari, Firefox, manual screen-reader, shared accessibility and site-wide hardening checks before publication authorisation.
+
 ## CRM & Automation preview and publication checks
 
-- [x] Owner approved 14/14 design units. Implemented locally for review. Five services remain frozen.
-- [ ] Complete owner visual review, remaining verification, final acceptance and separately authorised freeze and checkpoint.
+- [x] Owner visually approved the complete CRM implementation. All 14 design units and 11 main sections are officially frozen. All six Grow pages are frozen (6 of 15 at the CRM milestone, 40%).
+- [x] Final verification passed 16/16 suites and 14/14 CRM widths. See HANDOFF.md for Hero, Lighthouse, accessibility, protected-file and isolation results.
+- [ ] Include final CRM verification documentation following local checkpoint b3b5628 in the Brand Strategy checkpoint. Production release remains unauthorised.
 - [ ] Verify the existing 30-minute Calendly event, Sales process assessment topic, CRM campaign attribution, visitor confirmation, notifications and intake question: “Which CRM do you use, how many people need access and where does follow-up stall?” Campaign tags only identify the source. Verify the WhatsApp destination and CRM prefill on devices.
 - [ ] Test manual CRM & automation selection, submission, mobile confirmation and actual inbox delivery via /#final-form. Automatic selection, originating /services/crm-automation/ attribution and CRM-specific project guidance remain deferred website-wide work. Preserve provider spam, domain and submission safeguards.
 - [ ] Confirm commercial and measurement scope, subscriptions, capabilities, messaging connections and charges, number portability and message history limits, integration permissions, user roles, record access, migration responsibility and sample verification. Confirm training ownership, delivery, languages and support windows in UAE time. Obtain fluent Arabic review.
@@ -48,7 +59,7 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 
 ## Conversion Rate Optimisation preview and publication checks
 
-- [x] Owner visually approved and froze all ten sections including CRO-01 decision card alignment, CRO-02 Experiment Decision Framework and CRO-03 Section 08 workflow restructuring. Five of 15 services are frozen.
+- [x] Owner visually approved and froze all ten sections including CRO-01 decision card alignment, CRO-02 Experiment Decision Framework and CRO-03 Section 08 workflow restructuring. CRO was the fifth frozen service.
 - [x] All 12 suites passed through CRO-02. Both CRO suites passed 14/14 widths after CRO-03 including the unchanged page rerun. Protected fingerprints matched. Production publication remains unauthorised.
 - [ ] Investigate the intermittent 960px Hero reduced-motion assertion during website-wide hardening. The dedicated Hero suite passed. The cause remains unconfirmed. Preserve the shared accessibility findings in HANDOFF.md.
 - [ ] Confirm commercial scope, measurement access and consent, redacted evidence, baseline quality, eligible traffic, event accuracy, assignment and allocation, minimum meaningful change, business cycles, delayed outcomes, stopping rules and booking conflict safeguards. Publish no uplift without verified sample, baseline, dates and permission.

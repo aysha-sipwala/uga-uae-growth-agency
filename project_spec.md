@@ -20,9 +20,25 @@ The owner designated the actual Growth Strategy implementation in `pages/growth-
 
 Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
 
+### Service 07, Brand Strategy (Design)
+
+All nine designs below were approved before implementation. The owner approved all nine rendered sections without a refinement round. Final technical verification is complete and the isolated implementation is officially frozen. Preserve the listed order, backgrounds, content, interactions, responsive layouts and consultation paths. Preview on port 8006. Manual checkpoint pending. Production activation prohibited. Grow 6/6, Design 1/4 and Build 0/5 are frozen, for 7/15 overall. Service 08, Website Design, is next and has not started. Preserve UGA-07-Brand-Strategy-Final.md as the copy authority. The recurring occupied Dubai hotel is illustrative. No real client outcome is claimed.
+
+1. C, Buyer Perspective Studio, navy. Buyer selected initially. Company and Buyer coordinate the four-floor hotel, access route and supporting message.
+2. B, Annotated Proposal Studio, light grey. Compare both drafts. Select Buyer, Lead with, Show or Avoid directly or with bounded controls.
+3. A, Three Strategic Pathways, white. Static positioning review, market launch and architecture cards.
+4. B, The Buyer's Shortlist, light grey. Three illustrative suppliers switch together from claims to supporting evidence.
+5. C, Insight Validation Studio, white. Delivery consistency and buyer relevance start unchecked. Four simulated decisions preserve the distinction between hypothesis and evidence.
+6. C, Global-to-Local Brand Framework, navy. Simultaneous English and RTL Arabic examples, global constraints and language approval.
+7. A, Brand Strategy Deliverables Collection, white. Focused brief and worked example, four possible additions, application and sign-off.
+8. Original Growth Strategy FAQ, light grey. Five native grouped disclosures, first open, all can close.
+9. C, Three Contact Pathways, navy. Approved Growth Strategy closing variation with Calendly dominant, WhatsApp and homepage Blueprint in one white panel. No local form or booking embed.
+
+Intended path and canonical path `/services/brand-strategy/`. Breadcrumb Home / Services / Brand strategy. Title “Brand Strategy Agency in Dubai | UAE Growth Agency”. Description “Launching or repositioning a brand in the UAE? Review your positioning, customer research and sales messaging. Bring one proposal to a free call.” Keep production metadata and activation pending. See HANDOFF.md for verification and preview commands.
+
 ### Service 06, CRM & Automation (Grow)
 
-Owner-approved design choices cover 14/14 units in 11 main sections. Implementation is isolated, pending visual review and final acceptance. The revised private UGA-06-CRM-and-Automation-Final.md governs all editorial text, metadata, table cells and destinations. Keep simulations fictional and local. No CRM access, data collection, provider SDK, sending or cost calculation.
+The owner visually approved the complete implementation of 14/14 units in 11 main sections. Officially frozen after 16/16 passing suites and 14/14 CRM widths. At the CRM milestone, Grow 6/6 was frozen and the total was 6/15 (40%). Local implementation checkpoint b3b5628 is complete. The CRM verification records await the same manual documentation checkpoint as Brand Strategy. Keep the route isolated until separate publication approval. The revised private UGA-06-CRM-and-Automation-Final.md governs all editorial text, metadata, table cells and destinations. Keep simulations fictional and local. No CRM access, data collection, provider SDK, sending or cost calculation.
 
 1. C, The CRM Connectivity Engine. Preserve the consultation Hero and direct booking CTA. Four channel nodes surround a shared customer record. One entrance sequence, with a static fallback.
 2. A, The Sales Handover Explorer. Four checkpoints from origin to action, with Record selected initially.
@@ -40,11 +56,11 @@ Owner-approved design choices cover 14/14 units in 11 main sections. Implementat
 10. The Premium Accordion Panel. Original Growth Strategy FAQ structure and styling with centred CRM heading. Five native grouped disclosures, first initially open and collapsible.
 11. A, The Premium Consultation Suite. Growth Strategy closing layout with three preparation choices in place of a local form. Both primary anchors book the assessment directly. Service-specific WhatsApp and homepage alternatives remain available without preparation.
 
-Use the existing shared type, colours and container. Preserve mobile stacking, keyboard and no-script access, one-time entrances, reduced motion and text equivalents. See HANDOFF.md for preview and verification, PLACEHOLDERS.md for external checks.
+Follow the consolidated service workflow in HANDOFF.md. Growth Strategy remains the original FAQ and Blueprint visual reference across all 15 pages. The approved CRM consultation adapts that layout to direct booking without a local form. Use the existing shared type, colours and container. Preserve mobile stacking, keyboard and no-script access, one-time entrances, reduced motion and text equivalents. See HANDOFF.md for preview and verification, PLACEHOLDERS.md for external checks.
 
 ### Service 05, Conversion Rate Optimisation
 
-The owner visually approved and froze all ten sections and CRO-01 through CRO-03. Preserve the complete implementation based on the private revised UGA-05-Conversion-Rate-Optimisation-Final.md. Five of 15 services are frozen. See HANDOFF.md for the 12-suite result through CRO-02, both final CRO suites at 14 widths and the unresolved intermittent 960px reduced-motion finding. Production publication remains unauthorised. Grow service, canonical path /services/conversion-rate-optimisation/. Keep the production origin pending.
+The owner visually approved and froze all ten sections and CRO-01 through CRO-03. Preserve the complete implementation based on the private revised UGA-05-Conversion-Rate-Optimisation-Final.md. CRO was the fifth frozen service. See HANDOFF.md for the 12-suite result through CRO-02, both final CRO suites at 14 widths and the unresolved intermittent 960px reduced-motion finding. Production publication remains unauthorised. Grow service, canonical path /services/conversion-rate-optimisation/. Keep the production origin pending.
 
 1. The Interrupted Customer Journey (navy). A single four-stage sequence ends with two possible explanations. Keep the static fallback.
 2. Beyond the Conversion Count (white). Contrast form submissions with attended viewings, checking unsuitable enquiries.
