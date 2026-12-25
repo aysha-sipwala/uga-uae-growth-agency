@@ -2,6 +2,27 @@
 
 ## Service pages
 
+### Service 06: CRM & Automation
+
+CRM design: Owner-approved — 14/14 design units
+CRM implementation: Implemented in isolated preview — awaiting owner visual review and final acceptance
+
+Base 80b1073 on service-pages-foundation. Five of 15 frozen (33.3%), Grow 5 of 6. No freeze, production activation or final commit. Review the complete page, collect refinements and obtain explicit approval before finalisation. See project_spec.md for all approved options and PLACEHOLDERS.md for release dependencies.
+
+```powershell
+node build-pages.mjs --preview-crm-automation
+python -m http.server 8005 --bind 127.0.0.1 --directory tests/.out/crm-automation-preview
+```
+
+Open http://localhost:8005/services/crm-automation/. Reuse the server if running. The source is pages/crm-automation.html with public/css/crm-automation.css and public/js/crm-automation.js. The explicit build-pages.mjs branch uses empty provider configuration and noindex, nofollow. On this route only, inherited #blueprint buttons use /#final-form. Booking goes directly to Calendly. No CRM form or new provider connection. Private briefs and restricted SEO content stay excluded.
+
+Run node tests/tools/crm_automation_hero_test.mjs and node tests/tools/crm_automation_page_test.mjs against that server. Evidence in tests/.out/crm-automation/ includes full-1440.png, full-390.png, width-section screenshots, arabic-escalated.png, gate-open.png, reconciled.png, booking-suppressed.png and onsite.png.
+
+- Chrome Hero and full page passed at 1920, 1440, 1280, 1024, 961, 960, 959, 768, 767, 441, 440, 390, 375 and 320px. The Hero run covered one-time animation, no script, isolation, stale output and conflicting flags. The latest page run (page8.log) followed final status wrapping, mobile selector and FAQ alignment changes. It checked all 11 headings, 35 paragraphs including FAQ answers, 4 modules, 12 cells, 4 ordered steps, 8 references, 6 routing cases, 8 evidence combinations, state independence, geometry, CTA clearance, reduced motion, keyboard, emulated touch, no script and intercepted contact clicks. No real submissions. Axe retained only shared region findings on .wa__text and mobile .sticky.
+- Prior probes found checkbox appearance, table contrast, reduced-motion visibility transitions and interactive wrapping shifts. Scoped fixes restored checkmarks and label contrast, disabled reduced-motion transitions and reserved space for variable results. The first Hero harness timed out awaiting browser frames with scripts disabled. The revised harness waits for page load in that mode. Page assertions were corrected for rendered case and hidden controls.
+- All 12 existing service and shared regression suites plus brand and contact passed. Protected fingerprints matched for frozen services, homepage, shared assets, earlier previews, client files and editor settings. Historical SEO clearance, navigation geometry, Blueprint context and CRO 960px findings remain open for hardening.
+- Lighthouse before the last wrapping and presentation changes (lh-final-*.json): desktop 100/100/100/63, mobile median 97/100/100/63 for performance, accessibility, best practices and SEO. Desktop LCP 0.51s, mobile median 2.12s. CLS and TBT zero. Only weighted SEO failure was intentional noindex. An automatic approval review usage limit prevented an additional Hero and Lighthouse run after the last changes. Repeat these before freeze.
+
 **Performance Marketing approved and frozen.** The owner visually approved the complete implementation on service-pages-foundation, based on 47f482c. The freeze covers all eleven sections listed in project_spec.md, the revised Hero without a separate caption, the SVG description, client copy, original illustrations, calculators, dashboards, animations, controls, enquiry behaviour, accessibility treatments and responsive layouts. It includes both spacing reviews below. Obtain explicit approval before changing any frozen implementation. Publication remains unauthorised.
 
 **Owner checkpoint.** Performance Marketing was committed and frozen at 608e96e25a28d829636d269bed178457fdad638b on service-pages-foundation. Leave merging to the owner after all 25 services are approved.
@@ -15,7 +36,7 @@
 
 **Final website-wide hardening audit.** Retain both intermittent findings. The SEO page form clearance and navigation menu geometry checks initially failed. Both passed on unchanged isolated reruns. Their exact causes remain unconfirmed. Recheck both during the audit.
 
-**Service 05, 2026-12-25. Conversion Rate Optimisation approved and frozen.** The owner visually approved all ten sections and all three final refinements on service-pages-foundation from 2fe41cc. Preserve the complete design, content, responsive behaviour, interactions and integrations. Further changes require explicit authorisation. Five of 15 services are frozen. Service 06, CRM & Automation, awaits owner instructions. CRO remains preview-only. Live delivery and publication are outstanding.
+**Service 05, 2026-12-25. Conversion Rate Optimisation approved and frozen.** The owner visually approved all ten sections and all three final refinements on service-pages-foundation from 2fe41cc. Preserve the complete design, content, responsive behaviour, interactions and integrations. Further changes require explicit authorisation. Five of 15 services are frozen. Service 06 preview status is recorded above. CRO remains preview-only. Live delivery and publication are outstanding.
 
 - CRO-01 aligned the two Section 06 decision cards with matching responsive padding, 16px radii and separate labels with 10px below them.
 - CRO-02 replaced the empty experiment record with the static Experiment Decision Framework. Record, Evaluate and Decide converge on Evidence before release. All five evidence requirements and the proposed-test qualification remain intact.

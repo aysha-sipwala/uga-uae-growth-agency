@@ -36,6 +36,16 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## CRM & Automation preview and publication checks
+
+- [x] Owner approved 14/14 design units. Implemented locally for review. Five services remain frozen.
+- [ ] Complete owner visual review, remaining verification, final acceptance and separately authorised freeze and checkpoint.
+- [ ] Verify the existing 30-minute Calendly event, Sales process assessment topic, CRM campaign attribution, visitor confirmation, notifications and intake question: “Which CRM do you use, how many people need access and where does follow-up stall?” Campaign tags only identify the source. Verify the WhatsApp destination and CRM prefill on devices.
+- [ ] Test manual CRM & automation selection, submission, mobile confirmation and actual inbox delivery via /#final-form. Automatic selection, originating /services/crm-automation/ attribution and CRM-specific project guidance remain deferred website-wide work. Preserve provider spam, domain and submission safeguards.
+- [ ] Confirm commercial and measurement scope, subscriptions, capabilities, messaging connections and charges, number portability and message history limits, integration permissions, user roles, record access, migration responsibility and sample verification. Confirm training ownership, delivery, languages and support windows in UAE time. Obtain fluent Arabic review.
+- [ ] Verify physical devices, Safari, Firefox and assistive technology. Retain all shared accessibility and intermittent hardening findings.
+- [ ] Obtain separate approval for navigation, route, canonical origin, social metadata, indexing and sitemap. Keep ai-automation, lead-generation, custom-software-development and performance-marketing references deferred. Leave existing reciprocal links inactive.
+
 ## Conversion Rate Optimisation preview and publication checks
 
 - [x] Owner visually approved and froze all ten sections including CRO-01 decision card alignment, CRO-02 Experiment Decision Framework and CRO-03 Section 08 workflow restructuring. Five of 15 services are frozen.

@@ -20,6 +20,28 @@ The owner designated the actual Growth Strategy implementation in `pages/growth-
 
 Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
 
+### Service 06, CRM & Automation (Grow)
+
+Owner-approved design choices cover 14/14 units in 11 main sections. Implementation is isolated, pending visual review and final acceptance. The revised private UGA-06-CRM-and-Automation-Final.md governs all editorial text, metadata, table cells and destinations. Keep simulations fictional and local. No CRM access, data collection, provider SDK, sending or cost calculation.
+
+1. C, The CRM Connectivity Engine. Preserve the consultation Hero and direct booking CTA. Four channel nodes surround a shared customer record. One entrance sequence, with a static fallback.
+2. A, The Sales Handover Explorer. Four checkpoints from origin to action, with Record selected initially.
+3. B, The Commercial Decision Balance. Improve setup or change platform. The pivot illustrates a perspective, never a price or financial recommendation.
+4. A, The Intelligent Routing Studio. Cross English or Arabic with available, unavailable or elapsed acceptance. Retain purchase history and a separate leasing opportunity. A receipt leaves the human reply open. Escalation alone leaves ownership unresolved. Preserve four ordered steps.
+5. One implementation services section with the following four H3 modules.
+   - 05A. B, The Platform Comparison Gallery. Three equal profiles in one semantic table with platform and column headers.
+   - 05B. A, The Evidence-Based Pipeline. Only the copy starts checked. Require copy, conversation and next action to progress. Reverse and reset locally.
+   - 05C. A, The Data Migration Workbench. Four selectable field pairs. A shared telephone number alone cannot establish identity.
+   - 05D. B, The Before & After Reconciliation. Compare an incorrect merge with a corrected two-deal sample and four checks against immutable originals.
+6. A, The Intelligent Automation Control Centre. Four scenarios and an independent staff review. A confirmed meeting suppresses further booking invitations only.
+7. A, The Sales Management Command Centre. Four exception categories and three independent fictional baseline definitions. No performance claims.
+8. A, The Implementation & Adoption Journey. Ascending path becomes vertical on mobile. Retain four milestones, independent pilot and handover checks and online or on-site selection. UAE time, support window and languages require agreement.
+9. A, The Commercial Scope Blueprint. Four native proposal disclosures and independent sample campaign-source check. No binding price or offer.
+10. The Premium Accordion Panel. Original Growth Strategy FAQ structure and styling with centred CRM heading. Five native grouped disclosures, first initially open and collapsible.
+11. A, The Premium Consultation Suite. Growth Strategy closing layout with three preparation choices in place of a local form. Both primary anchors book the assessment directly. Service-specific WhatsApp and homepage alternatives remain available without preparation.
+
+Use the existing shared type, colours and container. Preserve mobile stacking, keyboard and no-script access, one-time entrances, reduced motion and text equivalents. See HANDOFF.md for preview and verification, PLACEHOLDERS.md for external checks.
+
 ### Service 05, Conversion Rate Optimisation
 
 The owner visually approved and froze all ten sections and CRO-01 through CRO-03. Preserve the complete implementation based on the private revised UGA-05-Conversion-Rate-Optimisation-Final.md. Five of 15 services are frozen. See HANDOFF.md for the 12-suite result through CRO-02, both final CRO suites at 14 widths and the unresolved intermittent 960px reduced-motion finding. Production publication remains unauthorised. Grow service, canonical path /services/conversion-rate-optimisation/. Keep the production origin pending.
