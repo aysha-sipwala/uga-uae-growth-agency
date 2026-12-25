@@ -6,7 +6,7 @@
 
 **Owner checkpoint.** Performance Marketing was committed and frozen at 608e96e25a28d829636d269bed178457fdad638b on service-pages-foundation. Leave merging to the owner after all 25 services are approved.
 
-**Service 04 final freeze, 2026-12-25.** The owner gave final visual approval to all ten Lead Generation sections, including the restored Section 05 Before/After interaction and the corrected Section 06 wording, "Agreed advertisements or pages". Technical verification is complete. The implementation is officially frozen. The owner's manual Git checkpoint is pending. Production publication remains unauthorised.
+**Service 04 final freeze, 2026-12-25.** The owner gave final visual approval to all ten Lead Generation sections, including the restored Section 05 Before/After interaction and the corrected Section 06 wording, "Agreed advertisements or pages". Technical verification is complete. The implementation is officially frozen. The owner committed the freeze locally at 2fe41ccb0311972dd3362b5181a307cdc826470c. Production publication remains unauthorised.
 
 - Section 05 reuses native radio controls. Before is the default. Selecting After switches both the landing page and handover to one commercial cleaning request. Both examples remain visible without JS. Inspect `tests/.out/lead-generation-page/{1440,390}-{before,after,delivery}.png`.
 - Section 06 step 03 now reads "Agreed advertisements or pages". Tests compare the exact label and the untouched explanatory paragraph against line 121.
@@ -15,7 +15,31 @@
 
 **Final website-wide hardening audit.** Retain both intermittent findings. The SEO page form clearance and navigation menu geometry checks initially failed. Both passed on unchanged isolated reruns. Their exact causes remain unconfirmed. Recheck both during the audit.
 
-**Next service.** After the owner's manual checkpoint, proceed to Service 05, Conversion Rate Optimisation. All ten section designs are approved and implementation is pending. For all 15 services use the actual Growth Strategy FAQ and final consultation UI as the reference going forward. Preserve service-specific content and behaviour. Any retrofit to approved pages requires separate authorisation. See project_spec.md.
+**Service 05, 2026-12-25. Conversion Rate Optimisation approved and frozen.** The owner visually approved all ten sections and all three final refinements on service-pages-foundation from 2fe41cc. Preserve the complete design, content, responsive behaviour, interactions and integrations. Further changes require explicit authorisation. Five of 15 services are frozen. Service 06, CRM & Automation, awaits owner instructions. CRO remains preview-only. Live delivery and publication are outstanding.
+
+- CRO-01 aligned the two Section 06 decision cards with matching responsive padding, 16px radii and separate labels with 10px below them.
+- CRO-02 replaced the empty experiment record with the static Experiment Decision Framework. Record, Evaluate and Decide converge on Evidence before release. All five evidence requirements and the proposed-test qualification remain intact.
+- CRO-03 removed the Section 08 .cr-two.cr-balanced wrapper. It centred the introduction beside a taller diagram in both source and preview. The full-width introduction now follows the heading, then the full-width workflow branches from audit to client or agency delivery and converges on verification. The two supporting cards and three detailed scenarios remain intact.
+- Chrome measured the heading-to-paragraph gap dropping from 222.5 to 23.1px at 1920 and 1440, 189.0 to 16.9px at 1024 and 238.8 to 15.4px at 768. At 1440 the introduction and figure each widened from 644 to 1312px. See delivery-{1920,1440,1024,768,390,320}.png in the screenshot directory below.
+
+**Final verification.** The 12-suite run through CRO-02 passed. After CRO-03, both targeted CRO suites passed at all 14 widths listed below. The dedicated Hero suite passed directly. The initial page run at 960px reported four Hero animations under reduced motion where zero were expected. The unchanged full-page rerun passed. The exact cause remains unconfirmed. Retain this finding alongside SEO, navigation and Blueprint forms for website-wide hardening. See tests/.out/cro03-hero.log, cro03-page.log and cro03-retry-page.log. No executable files changed after the successful rerun.
+
+The tests check framework content and geometry, Section 08 ordering, width, spacing and mobile stacking, both interactive workspaces, Growth Strategy reference styles and mocked forms. Axe retained only the shared region findings for .wa__text and mobile .sticky. Protected-file fingerprints matched for the homepage, frozen services, shared assets and previous previews. The isolated preview returned HTTP 200. Production activation remains blocked. See PLACEHOLDERS.md for separate publication requirements.
+
+```sh
+node build-pages.mjs --preview-conversion-rate-optimisation
+python -m http.server 8004 --bind 127.0.0.1 --directory tests/.out/conversion-rate-optimisation-preview
+```
+
+Open http://localhost:8004/services/conversion-rate-optimisation/. Run `node tests/tools/conversion_rate_optimisation_hero_test.mjs` and `node tests/tools/conversion_rate_optimisation_page_test.mjs` in another terminal. Screenshots are in tests/.out/conversion-rate-optimisation-page/. Review both Hero interpretations, five diagnostic scenarios, planning assumptions, the proposed booking example and bilingual verification example. The local build uses an empty provider configuration and noindex, nofollow. Directory activation or stale production output blocks the build.
+
+**Earlier CRO-01 verification.** All 12 Chrome suites passed on the first run. The prior SEO, navigation and Blueprint form findings did not recur. Their causes remain unconfirmed for the final hardening audit. Both CRO suites passed at 1920, 1440, 1280, 1024, 961, 960, 959, 768, 767, 441, 440, 390, 375 and 320px. The page suite now measures the decision cards against the brief and checks typography, wrapping, padding, radii, alignment, clipping, equal desktop geometry and natural stacked heights. At 1440px both are 644px wide with 32px insets. See decision-{1440,1024,768,390,320}.png and {1920,1440,390,320}.png in the screenshot directory above.
+
+Hero axe passed. Only the known shared region findings remain on the page (.wa__text and mobile .sticky). Growth Strategy FAQ and Blueprint reference styles, interactions, calculator boundaries, mocked submissions and fixed control clearance passed. The closing contact sentence remains split into the three original link labels and destinations in the Blueprint layout with CRO selection guidance. Protected files matched the baseline. At CRO-01 only Section 06 CSS changed in the rendered implementation. The isolated preview returned 200 with empty provider configuration and indexing disabled. Production exclusion, conflicting modes and stale route checks passed. Keep all publication gates open.
+
+**Initial CRO evidence.** All 12 Chrome suites passed, including an unchanged isolated rerun of blueprint_forms after a destroyed browser execution context during validation. Cause unconfirmed. Prior SEO and navigation issues did not recur. CRO covered 14 widths from 320 to 1920, mouse, keyboard, emulated touch, reduced motion, no JS, reference styles and mocked form outcomes. Screenshot review prompted scoped icon and label contrast fixes. Full-page axe retained shared region findings for .wa__text and mobile .sticky. Protected file and previous preview fingerprints matched. See PLACEHOLDERS.md for outstanding checks.
+
+**Global reference.** For all 15 services use the actual Growth Strategy FAQ and final consultation UI as the reference going forward. Preserve service-specific content and behaviour. Any retrofit to approved pages requires separate authorisation. See project_spec.md.
 
 **Future service workflow.** Read the complete authoritative brief. Explore and approve each section design, then approve the complete composition. Implement in one consolidated Codex session. Conduct the owner browser review and one consolidated refinement pass where needed. Run final regression and freeze after approval. Leave the manual Git checkpoint to the owner.
 

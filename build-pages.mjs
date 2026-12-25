@@ -20,7 +20,7 @@ const entries = [...directory.matchAll(/<a\b[^>]*\bhref="(\/services\/([a-z0-9-]
 if (!entries.length) throw new Error('No active service pages found in the directory');
 // A local review build never writes to the deployment directory or enables a menu item.
 const modes = process.argv.slice(2).filter(arg => arg.startsWith('--preview'));
-if (modes.length > 1 || modes.some(arg => !['--preview-seo', '--preview-performance-marketing', '--preview-lead-generation'].includes(arg))) {
+if (modes.length > 1 || modes.some(arg => !['--preview-seo', '--preview-performance-marketing', '--preview-lead-generation', '--preview-conversion-rate-optimisation'].includes(arg))) {
   throw new Error('Choose exactly one supported preview mode');
 }
 const preview = modes[0]?.slice('--preview-'.length);
@@ -33,10 +33,15 @@ if (entries.some(([, , slug]) => slug === 'lead-generation') ||
     existsSync(new URL('public/services/lead-generation/', import.meta.url))) {
   throw new Error('Lead Generation is preview-only. Check directory links and stale production output.');
 }
+if (entries.some(([, , slug]) => slug === 'conversion-rate-optimisation') ||
+    existsSync(new URL('public/services/conversion-rate-optimisation/', import.meta.url))) {
+  throw new Error('CRO is preview-only. Check directory links and stale production output.');
+}
 if (preview) {
   const assets = ['index.html', 'css/styles.css', 'css/service.css', 'assets', 'fonts', 'images', 'img', 'js/main.js'];
   if (preview === 'seo') assets.push('css/seo.css', 'js/seo.js');
   else if (preview === 'lead-generation') assets.push('css/lead-generation.css', 'js/lead-generation.js');
+  else if (preview === 'conversion-rate-optimisation') assets.push('css/conversion-rate-optimisation.css', 'js/conversion-rate-optimisation.js');
   else assets.push('css/performance-marketing.css', 'js/performance-marketing.js');
   for (const asset of assets) {
     cpSync(new URL('public/' + asset, import.meta.url), new URL(asset, output), { recursive: true });
