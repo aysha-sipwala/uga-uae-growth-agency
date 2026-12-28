@@ -2,11 +2,31 @@
 
 ## Service pages
 
+### Service 08: Website Design (WD-02)
+
+Website Design — Officially frozen. The owner approved all ten implemented sections in the local browser. No refinement round was required. Technical verification is complete. Production publication is not authorised. The manual Git checkpoint is pending. Grow 6/6, Design 2/4 and Build 0/5 are frozen, for 8/15 overall.
+
+WD-02 confirmed the WD-01 source and test versions predate the final screenshots and Lighthouse reports. The source fragment and scoped assets match the served preview on port 8007. Rechecked 53 text blocks, 12 scope cells, ten link occurrences, all 20 section screenshots for presence, four Lighthouse reports, production isolation and file hygiene. Reused the final WD-01 browser results below (20/20 suites ultimately passed, 14/14 widths). No implementation changes or live provider checks. The combined SHA-256 for HTML, CSS, JS, both tests and builder matched before and after documentation edits at 4c2895aa69ddb7fd08afe7bf7e3c379a03351ccc78e13dc5384487245c3ff787.
+
+The approved illustration shows a seated dinner for 80 guests and theatre seating for 96 (six rows of 16). Earlier planning discussed 80 theatre seats. These fictional examples imply no verified capacity, booking availability or completed client work.
+
+```powershell
+node build-pages.mjs --preview-website-design
+python -m http.server 8007 --bind 127.0.0.1 --directory tests/.out/website-design-preview
+```
+
+Review http://localhost:8007/services/website-design/. build-pages.mjs combines pages/website-design.html with the shared shell. The page loads public/css/website-design.css and public/js/website-design.js. Run node tests/tools/website_design_hero_test.mjs and node tests/tools/website_design_page_test.mjs with the server running. Retain tests/.out/website-design/ for section shots, full-1440.png, full-390.png, Hero states, lab comparisons, RTL examples, Lighthouse JSON and regression logs.
+
+- Both WD suites passed after corrections. Verified 53 authoritative non-table text blocks, 12 table cells, ten link occurrences and the original FAQ geometry. All 14 established widths passed from 320 to 1920px, including breakpoint neighbours. Keyboard, touch, reduced motion, no-script examples, state independence, RTL isolation and CTA clearance passed. Axe reported only the shared .wa__text and mobile .sticky region findings. Fixed a transient selection border, low-contrast captions and a selector hiding decorative room images in visible panes. Corrected the section-count test selector.
+- All 18 earlier suites ultimately passed. Initial SEO page run reported four console errors. A retry was interrupted. Unchanged resumed SEO suite exited 0 with a local server shutdown exception after completion. A local connection abort was logged during the shared checks. Contact exited 0. Keep these findings for hardening. The causes remain unconfirmed. No changes to historical tests.
+- Lighthouse desktop / median of three mobile runs. Performance 100/93, accessibility 100/100, best practices 100/100, SEO 63/63 (intentional noindex). FCP and LCP 0.57s/2.59s, Speed Index 0.70s/2.59s, TBT 0ms/0ms, CLS 0/0.0005. Mobile performance 93, 93, 95.
+- HTML, CSS and JS matched the served preview. Empty provider config, noindex and nofollow. Captured normal builder writes included Growth Strategy alone. Six previous flags remained available. Production directory, canonical, sitemap, navigation and structured data remain inactive for Website Design. Protected source and earlier preview SHA-256 matched before and after at dd1a1e0387a044f40ec51272c576f474b47f8868dae4576283246757e9233f7c. No live contacts tested.
+
 ### Service 07: Brand Strategy
 
 Service 07 — Brand Strategy is officially frozen as an isolated implementation. The owner approved all nine designs in advance and all nine rendered sections in the browser (“approved! IT IS PERFECT”). No refinement round was required. Final technical verification is complete. Preserve the section order, backgrounds, content, responsive layouts, four interactions, original Growth Strategy FAQ and consultation-first Three Contact Pathways. Production activation remains prohibited.
 
-Grow 6/6, Design 1/4 and Build 0/5 are frozen, for 7/15 overall. Service 08, Website Design, is next and has not started. The owner’s manual checkpoint is pending. Include the previously uncommitted CRM freeze evidence in these same four documents. CRM implementation was committed at b3b5628.
+At the Brand Strategy checkpoint, Grow 6/6, Design 1/4 and Build 0/5 were frozen, for 7/15 overall. Brand Strategy and CRM freeze documentation were committed at f5249cc. CRM implementation was committed at b3b5628.
 
 The freeze review matched the source fragment and scoped assets to the tested preview, rechecked 58 text blocks and eight destinations, and confirmed the retained test files and four Lighthouse reports. The evidence below remains applicable without a repeat matrix. Combined SHA-256 for the Brand Strategy fragment, CSS, JS, both suites and builder before and after documentation updates was 4d699b9ad3fbc42a99ce06dc57acf24ab5d7135e8210cd04eb4532a744f1ff09.
 
@@ -25,7 +45,7 @@ Open http://localhost:8006/services/brand-strategy/. Reuse the server if running
 ### Service 06: CRM & Automation
 
 CRM design and rendered implementation: owner visually approved all 14 units across 11 main sections.
-Service 06 — CRM & Automation: officially frozen. Preserve all approved content, visual treatments, interactions and conversion paths. Local implementation checkpoint b3b5628 is complete. The CRM verification records await the same manual documentation checkpoint as Brand Strategy.
+Service 06 — CRM & Automation: officially frozen. Preserve all approved content, visual treatments, interactions and conversion paths. Local implementation checkpoint b3b5628 is complete. The CRM verification records were included in f5249cc.
 
 Base 80b1073 on service-pages-foundation. All six Grow pages are frozen (6/6), bringing the total at the CRM milestone to 6/15 (40%). Production publication remains unauthorised. See project_spec.md for all approved options and PLACEHOLDERS.md for release dependencies.
 

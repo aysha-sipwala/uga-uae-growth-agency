@@ -20,9 +20,30 @@ The owner designated the actual Growth Strategy implementation in `pages/growth-
 
 Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
 
+### Service 08, Website Design (Design)
+
+WD-01 uses client-content/service-pages-revised/UGA-08-Website-Design-Final.md. Website Design — Officially frozen. The owner approved all ten implemented sections in the local browser. No refinement round was required. Technical verification is complete. Production publication is not authorised. The manual Git checkpoint is pending. Grow 6/6, Design 2/4 and Build 0/5 are frozen, for 8/15 overall.
+
+WD-02 locks every section below in the approved order, including background sequence, typography, layouts, original illustrations, interactions, responsive treatment and consultation-first contact paths. The approved illustration shows a seated dinner for 80 guests and theatre seating for 96 (six rows of 16). Earlier planning discussed 80 theatre seats. These fictional examples imply no verified capacity, booking availability or completed client work. The Abu Dhabi venue, prices, identifiers and dates remain illustrative.
+
+1. C, Buyer Experience Studio, navy. Suitability selected first. Three questions highlight the capacity, seating plan and enquiry cards.
+2. B, Responsive Venue Experience Studio, light grey. Desktop, seated dinner and 20 January 2027 initially. Preserve arrangement and date across mobile and confirmation. Invalidate old simulations on edits. Reset to defaults. Availability requires a venue reply.
+3. C, Redesign Scope Blueprint, white. Fit, experience and enquiry guide the initial scope.
+4. A, Website Architecture Collection, light grey. Corporate, service and lead generation examples.
+5. B, Responsive Testing Lab, navy. Date keyboard first, then telephone correction, chat clearance and laptop comparison. Before and corrected illustrations only.
+6. C, Design Blueprint & Approval Gateway, white. Review, templates, approval, separate build quote, handover and conditional test enquiry.
+7. B, Bilingual Experience Studio, light grey. English and Arabic with RTL and isolated codes, numbers and prices. Keep room and date independent of section 02. Translation-pending contact example only.
+8. A, Website Design Scope Blueprint, white. Five versus twenty pages, five exact scope questions and separate fee categories.
+9. Original Growth Strategy FAQ, light grey. Five grouped native disclosures with the first open.
+10. Premium Website Review Consultation, navy. Consultation first, using the Brand Strategy closing architecture. No local submission form or booking embed.
+
+Title “Website Design Agency in Dubai | UAE Growth Agency”. Breadcrumb Home / Services / Website design. Intended path /services/website-design/. Both “Book a free website review” links use `https://calendly.com/connect-uaegrowthagency/30min?utm_source=uga&utm_medium=website&utm_campaign=website-design`. The 30-minute topic is Website page review. Intake and optional project prompt “Which page do you send to prospects and what do you still have to explain?”
+
+“Share the page on WhatsApp” uses `https://wa.me/917859951965?text=Hi%20UAE%20Growth%20Agency%2C%20Can%20we%20review%20our%20website%20design%3F%20The%20page%20sales%20shares%20is%20`. The alternative /#final-form requires manual Website design selection. Preserve full name, company name, corporate email, service and project details and “Get my UAE Growth Blueprint”.
+
 ### Service 07, Brand Strategy (Design)
 
-All nine designs below were approved before implementation. The owner approved all nine rendered sections without a refinement round. Final technical verification is complete and the isolated implementation is officially frozen. Preserve the listed order, backgrounds, content, interactions, responsive layouts and consultation paths. Preview on port 8006. Manual checkpoint pending. Production activation prohibited. Grow 6/6, Design 1/4 and Build 0/5 are frozen, for 7/15 overall. Service 08, Website Design, is next and has not started. Preserve UGA-07-Brand-Strategy-Final.md as the copy authority. The recurring occupied Dubai hotel is illustrative. No real client outcome is claimed.
+All nine designs below were approved before implementation. The owner approved all nine rendered sections without a refinement round. Final technical verification is complete and the isolated implementation is officially frozen. Preserve the listed order, backgrounds, content, interactions, responsive layouts and consultation paths. Preview on port 8006. Committed at f5249cc. Production activation prohibited. At the Brand Strategy checkpoint, Grow 6/6, Design 1/4 and Build 0/5 were frozen, for 7/15 overall. Preserve UGA-07-Brand-Strategy-Final.md as the copy authority. The recurring occupied Dubai hotel is illustrative. No real client outcome is claimed.
 
 1. C, Buyer Perspective Studio, navy. Buyer selected initially. Company and Buyer coordinate the four-floor hotel, access route and supporting message.
 2. B, Annotated Proposal Studio, light grey. Compare both drafts. Select Buyer, Lead with, Show or Avoid directly or with bounded controls.
@@ -38,7 +59,7 @@ Intended path and canonical path `/services/brand-strategy/`. Breadcrumb Home / 
 
 ### Service 06, CRM & Automation (Grow)
 
-The owner visually approved the complete implementation of 14/14 units in 11 main sections. Officially frozen after 16/16 passing suites and 14/14 CRM widths. At the CRM milestone, Grow 6/6 was frozen and the total was 6/15 (40%). Local implementation checkpoint b3b5628 is complete. The CRM verification records await the same manual documentation checkpoint as Brand Strategy. Keep the route isolated until separate publication approval. The revised private UGA-06-CRM-and-Automation-Final.md governs all editorial text, metadata, table cells and destinations. Keep simulations fictional and local. No CRM access, data collection, provider SDK, sending or cost calculation.
+The owner visually approved the complete implementation of 14/14 units in 11 main sections. Officially frozen after 16/16 passing suites and 14/14 CRM widths. At the CRM milestone, Grow 6/6 was frozen and the total was 6/15 (40%). Local implementation checkpoint b3b5628 is complete. The CRM verification records were included in f5249cc. Keep the route isolated until separate publication approval. The revised private UGA-06-CRM-and-Automation-Final.md governs all editorial text, metadata, table cells and destinations. Keep simulations fictional and local. No CRM access, data collection, provider SDK, sending or cost calculation.
 
 1. C, The CRM Connectivity Engine. Preserve the consultation Hero and direct booking CTA. Four channel nodes surround a shared customer record. One entrance sequence, with a static fallback.
 2. A, The Sales Handover Explorer. Four checkpoints from origin to action, with Record selected initially.
