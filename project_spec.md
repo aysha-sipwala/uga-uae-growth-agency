@@ -20,6 +20,20 @@ The owner designated the actual Growth Strategy implementation in `pages/growth-
 
 Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
 
+### Service 11, Website Development (Build)
+
+**Owner-approved and frozen — WD-02R**. Protect all ten sections and eleven approved design units, including the H3 calculator subsection, original FAQ and static preparation panel. Preview only. Both dedicated suites passed after refinement across all 14 widths with no new axe violations. Shared landmark findings remain open. See HANDOFF.md for the approval register and evidence.
+
+Use `client-content/service-pages-revised/UGA-11-Website-Development-Final.md` for metadata and copy. Preserve one H1, nine H2s, four H3s, 28 paragraphs including emphasis and answers, two 15-cell tables and three native FAQ pairs. Retain the two exact Calendly links with website-development attribution, the unfinished WhatsApp platform prompt and “or” before the manual `/#final-form` reference. No local form.
+
+**Service 11 review refinements (WD-01 and WD-02, implemented, verified and owner-approved).** Give the platform row headers 24% of the table with a 9.5em control minimum above the stacked breakpoint. Use full-width, centred controls with the existing type, padding and 46px minimum height. Keep selected controls amber and the others white. Limit the shared visual gap to the lower edge of #platforms and upper edge of the adjacent #publishing, each using `clamp(20px,3.125vw,38px)`. Preserve all other section spacing.
+
+Keep the Enterprise Engineering Studio in `pages/website-development.html` with scoped `.we` styles and vanilla JS. Use the unit order in HANDOFF.md. Only `--preview-website-development` may inject the nonpublic `pages/website-development-insight.html` at DEVELOPMENT_INSIGHT for this slug. Emit under `tests/.out/website-development-preview/` with noindex, nofollow and empty provider configuration. Reject stale production output, active directory entries and conflicting or unknown preview modes. Exclude private documents, unrelated scripts, canonicals, schema and sitemap changes.
+
+Keep demonstration state in memory. Validate draft fields, replace outdated memberships and compare destination snapshots. Preserve original acquisition and deduplicate retries. Require evidence for bookings, calculator return paths, language and service destinations and sales receipt. Invalidate affected evidence after edits or repairs. Separate staging and public checks, authorisation and record-safe rollback. Scope changes recalculate build, migration and integration work without pricing. Preserve native FAQ behaviour and static consultation preparation.
+
+Use responsive columns with readable stacked tables on small screens, keyboard focus, touch controls, announced results, Arabic language and direction attributes, one-time motion and immediate reduced-motion and script-free content. Run `node tests/tools/website_development_hero_test.mjs` and `node tests/tools/website_development_page_test.mjs` against port 8010 with the revised source available. Cover all fourteen widths from 320 through 1920, content, failure and recovery, isolation, axe and fallback. Retain the existing service and shared regressions.
+
 ### Service 10, Conversion Design (Design)
 
 **Owner-approved and frozen — CD-01R**. The owner completed desktop and mobile browser review and approved the entire implementation, including all five refinements. Production publication remains unauthorised.

@@ -36,6 +36,16 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## Website Development, Service 11
+
+**Owner-approved and frozen — WD-02R**. Approval covers implementation only. No production publication is authorised. All simulations use fictional evidence. The following remain open.
+
+- Obtain written insurance calculator publication permission and review historical suitability before any use outside the dedicated local preview. Review Arabic with a fluent reader and establish actual bilingual mapping, legacy links and migration requirements.
+- Confirm scope, licences, support terms, integration owners and release responsibilities. Verify the Calendly topic, intake question, booking and notifications, WhatsApp number and prefilled message, homepage Web development receipt and mobile confirmation. Preserve provider safeguards and outstanding spam, CAPTCHA and domain controls.
+- Homepage selection remains manual. Defer service preselection, intake guidance and source attribution. Keep website design, CRM integration, customer portal, ecommerce build and SEO team inactive until their destinations are authorised.
+- Complete physical-device, Safari, Firefox and manual screen-reader checks. Retain shared landmark findings and all historical intermittent checks for hardening, including the CRO colour comparison recorded in HANDOFF.md.
+- Require separate owner publication authority for the production route, navigation, final metadata, indexing, canonical, structured data and sitemap. Keep preview safeguards in place.
+
 ## Conversion Design, Service 10
 
 **Owner-approved and frozen — CD-01R**. The owner completed desktop and mobile browser review and approved the entire implementation, including all five refinements. Production publication remains unauthorised.

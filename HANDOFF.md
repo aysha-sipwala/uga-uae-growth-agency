@@ -2,9 +2,57 @@
 
 ## Service pages
 
+### Service 11, Website Development (Build)
+
+**Owner-approved and frozen — WD-02R**. The owner approved the entire Enterprise Engineering Studio implementation, including WD-01 and WD-02. Production publication remains unauthorised.
+
+**Progress** 11 of 15 service pages owner-approved and frozen (73.3%). Grow 6/6, Design 4/4, Build 1/5. Ecommerce Development, Custom Software Development, Mobile App Development and AI and Automation remain. These figures track implementation only.
+
+From the repository root run `node build-pages.mjs --preview-website-development` followed by `python -m http.server 8010 --bind 127.0.0.1 --directory tests/.out/website-development-preview`. Open http://localhost:8010/services/website-development/. Use only the loopback preview for the restricted example.
+
+**WD-01 platform alignment.** Implemented, verified and owner-approved. Automatic column sizing and character wrapping split WordPress. At 1440px the first column grew from 112.3 to 172.7px. WordPress, React or Next.js and Headless CMS measured 92.3 × 62px and Webflow 84.9 × 46px before the change. All four now measure 152.7 × 46px. WordPress went from two lines to one. All labels fit one line across 14 widths. Typography, table content, behaviour and the 60/40 desktop split are preserved.
+
+**WD-02 section spacing.** Implemented, verified and owner-approved. Only the adjoining padding of 03 and 04 changed. Measured gaps in pixels fell from 152 to 76 at 1920, 144 to 76 at 1440, 128 to 76 at 1280, 102.4 to 64 at 1024, 80 to 48 at 768 and 80 to 40 at 390 and 320. See `tests/.out/website-development/refinements/` for before.json, after.json and paired captures at 1920, 1440, 960, 768, 390 and 320.
+
+Seven owner-approved architecture decisions
+
+1. Lead with direct Calendly booking. Retain WhatsApp and the homepage Blueprint with no local enquiry form.
+2. Keep the homepage form frozen. Visitors select Web development manually. Defer automatic selection, intake guidance and attribution.
+3. Preserve ten sections and eleven units from `client-content/service-pages-revised/UGA-11-Website-Development-Final.md`. Section 05B remains an H3 within 05.
+4. Use only the dedicated noindex preview on port 8010 with an empty provider configuration. Inject `pages/website-development-insight.html` only there. Historical insurance work is separate from proposed calculator checks. Permission remains outstanding.
+5. Keep all five contextual references inactive.
+6. Preserve static HTML, scoped CSS, vanilla JavaScript and inline SVG without new dependencies.
+7. Continue on `service-pages-foundation` and protect the homepage and ten earlier frozen services.
+
+Approved units and implemented behaviour
+
+- 01 Website Engineering Studio highlights content, engineering and delivery.
+- 02 Development Pathway Explorer compares new sites, CMS rebuilds and extensions.
+- 03 Platform Architecture Comparison steps through four publishing models and integrated or separate CMS delivery.
+- 04 Connected Publishing Studio filters projects and compares revisions at three destinations after publishing.
+- 05A Business Integration Engine matches contacts, retries failed mappings and distinguishes requests from reservations.
+- 05B Integration Reliability Lab tests the guide, calculator and return path by device, including recovery.
+- 06 Bilingual Migration Control Centre traces old links and checks language and service parity.
+- 07 Release Assurance Command Centre blocks missing sales receipts, requires an explicit decision and protects new records on rollback.
+- 08 Development Scope Studio compares presets, initial work, ongoing components and support boundaries.
+- 09 Original Premium Accordion Panel uses the shared service FAQ.
+- 10 Premium Technical Consultation Suite pairs contact choices with static preparation guidance.
+
+Verification and release notes
+
+At implementation, all 26 suites passed after one unchanged CRO page rerun. Its opening run compared amber with light grey on a closing control. Cause unconfirmed. Keep earlier intermittent findings for hardening. Both new suites passed at 14 widths. During development the reduced-motion assertion counted negligible shared transitions and was corrected to check durations over 1 ms. Local text contrast and entrance opacity were corrected. An initial mobile Lighthouse run reported local resource refusals. Final browser checks had no console errors. Axe still reports shared .wa__text at all widths and .sticky below 768. No new page violations.
+
+After WD-01 and WD-02, both dedicated suites passed with keyboard, touch, reduced motion, fallback, clean console, preserved content and isolation. No overflow or new axe findings at 1920, 1440, 1280, 1024, 961, 960, 959, 768, 767, 441, 440, 390, 375 and 320px. Finalisation verified retained evidence without repeating the full suite or audits.
+
+Implementation-stage local Lighthouse (performance, accessibility, best practices, SEO) scored 100/100/100/63 desktop and 97/100/100/63 mobile median. Mobile performance was 96, 97 and 97. FCP and LCP were each 0.47s desktop and 2.16s mobile median. TBT and CLS were zero. Noindex is intentional. These lab results do not establish production field performance. Evidence is under `tests/.out/website-development/`.
+
+Protected SHA-256 matched the original baseline `48251146667d96a8b30ac5fbeeef51627330a75b77eb7cbdc372e4124ac26491`. Approved implementation SHA-256 is `3a13a37c99f3d5c3adb209f4ad46ec89e377bc63b0829f363a6e82a46bedb2ea`. Sort the seven repository-relative paths lexically using forward slashes. Feed each UTF-8 path, one NUL byte and the binary SHA-256 digest of its raw working-tree bytes into a single SHA-256. Include build-pages.mjs, both Website Development fragments, the service stylesheet and script and both dedicated test modules.
+
+The owner authorised one local eleven-file checkpoint from `0b5e271` excluding editor settings, private content, credentials and generated evidence. See PLACEHOLDERS.md for outstanding permissions, external contact checks, device testing, commercial terms and separate production authorisation.
+
 ### Service 10, Conversion Design (CD-01R)
 
-**Owner-approved and frozen — CD-01R**. The owner completed desktop and mobile browser review and approved the entire implementation, including all five refinements. Production publication remains unauthorised. Baseline 827aec9 includes the UI/UX Design checkpoint. Service 11, Website Development, is next and awaits owner instructions. See project_spec.md for the complete design, source and contact contract and PLACEHOLDERS.md for release dependencies.
+**Owner-approved and frozen — CD-01R**. The owner completed desktop and mobile browser review and approved the entire implementation, including all five refinements. Production publication remains unauthorised. Baseline 827aec9 includes the UI/UX Design checkpoint. See project_spec.md for the complete design, source and contact contract and PLACEHOLDERS.md for release dependencies.
 
 #### CD-01R owner-requested refinement
 
