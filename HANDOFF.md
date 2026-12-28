@@ -2,6 +2,53 @@
 
 ## Service pages
 
+### Service 12, Ecommerce Development (Build)
+
+**Owner-approved and frozen — EC-02**. The owner reviewed the complete Commerce Operations Studio in the isolated browser preview and accepted all twelve units across ten main editorial sections, all seven architecture decisions, the responsive compositions, background transitions, rendered spacing refinements and illustrative operating assumptions. No further design round is required. Keep the implementation protected. Production publication remains unauthorised.
+
+**Progress** 12 of 15 services frozen (80%). Grow 6/6, Design 4/4, Build 2/5. Custom Software Development, Mobile App Development and AI and Automation remain. This measures implementation approval only.
+
+Run `node build-pages.mjs --preview-ecommerce-development` then `python -m http.server 8011 --bind 127.0.0.1 --directory tests/.out/ecommerce-development-preview`. Open http://localhost:8011/services/ecommerce-development/. Keep the existing Website Development preview separate.
+
+Owner-approved architecture decisions EC-A1 through EC-A7
+
+1. EC-A1 uses two direct Calendly links, the exact WhatsApp prompt and homepage Blueprint. No local form, real purchases, integrations or analytics.
+2. EC-A2 keeps manual Ecommerce selection on the frozen homepage. Defer automatic selection, service guidance and origin attribution.
+3. EC-A3 preserves ten sections, twelve units and both nested H3 subsections.
+4. EC-A4 uses port 8011, an allowlisted build, noindex/nofollow and an empty provider script. Production activation and stale output are guarded.
+5. EC-A5 keeps five references inactive. Fictional stock flow needs no historical fragment.
+6. EC-A6 uses scoped CSS, inline SVG and independent local vanilla JS demonstrations with explicit actions, deterministic reset and one-time motion.
+7. EC-A7 retains the foundation branch and eleven frozen pages. Ten files comprise the Ecommerce HTML, CSS, JS, hero and page tests, builder and four project documents. Exclude editor settings, credentials, client files and generated evidence from any later checkpoint.
+
+All twelve units below are owner-approved and frozen under EC-02. Units 01 through 08 comprise ten independent simulations, including nested H3 units 02B and 04B.
+
+- 01 Commerce Operations Engine contrasts cached display with a fresh stock decision.
+- 02A Shared Inventory Control Centre separates physical units, reservations and sales.
+- 02B Order Lifecycle Command Centre follows six paths with staff, customer and inspection decisions.
+- 03 Commerce Platform Comparison Studio traces nine proposed checks across platforms and difficult orders.
+- 04A UAE Shopping Experience Lab preserves variants and delivery choices in English and Arabic.
+- 04B Payment & Fulfilment Command Centre separates payment, delivery, money collection and settlement.
+- 05 Checkout Reliability Lab handles duplicate taps, delayed confirmations, declines and line refunds.
+- 06 Commerce Migration Workbench keeps the export separate from later events and requires reconciliation.
+- 07 Merchant Operations Workspace uses five illustrative staff roles and four handover exercises.
+- 08 Commerce Intelligence Dashboard compares order IDs, eligible cohorts and an independent contribution model.
+- 09 Original Premium Accordion Panel retains the original Growth Strategy FAQ architecture, five native single-open disclosures and six answer paragraphs.
+- 10 Premium Ecommerce Consultation Suite retains consultation-first routing, optional static preparation and the static order diagram.
+
+EC-02 final verification
+
+Both unchanged Ecommerce suites passed again. See `tests/.out/ecommerce-development/ec02-hero.log` and `ec02-page.log`. All fourteen widths passed. Individual browser actions changed only their intended simulation and the Arabic storefront mirrored its columns. The editorial inventory, metadata, conversion destinations, disabled references and isolated preview were rechecked. No implementation changes, staging or commit were part of EC-02.
+
+The six-file SHA-256 was `704dd1d592697ed2b552107798c44ab15be81f9228a7bf987212b6c6033a1c8c` before and after verification. Hash the five Ecommerce implementation and test files plus build-pages.mjs using the sorted path, NUL and raw digest method below. Both original EC-01 manifests and the private source matched the current tree. The 26 other suite results and Lighthouse measurements below are retained EC-01 evidence.
+
+EC-01 implementation evidence
+
+All 26 existing suites and both dedicated suites passed. The first browser probe found mismatched table IDs and preparation label contrast. Both were corrected. The new page suite first checked the prepaid refund decision at event five. The corrected test verifies captured payment on return at five and the separate fee and refund review at six. The next run exposed negative zero on a zero-cost deduction. Currency formatting now shows zero. Both suites passed again after compacting tablet storefront and operational layouts.
+
+All 14 widths passed with English and RTL states, active exceptions and no page overflow. Keyboard, touch, script-free content, reduced motion, console and builder checks passed. Axe reported the inherited .wa__text landmark issue and .sticky below 768px. No new page findings. Screenshots and logs are indexed in `tests/.out/ecommerce-development/evidence.json`. See responsive.json, ec-hero.log, ec-page.log and results.txt in the same directory. Local Lighthouse performance, accessibility, best practices and SEO were 100/100/100/63 on desktop and 96/100/100/63 mobile median. Mobile performance was 95, 96 and 96. Reports are lh-desktop.json and lh-m1.json through lh-m3.json. The crawlability deduction is intentional. Field performance remains unverified.
+
+Protected manifests in `tests/.out/ecommerce-development/before.json` and `after.json` match across 785 files. SHA-256 of sorted UTF-8 relative paths with forward slashes, NUL and binary SHA-256 raw file digests is `c57f70348e2180b820f0d7055816042f3ac8efb6d89cc61dcd3d58271bccdc43`. The unchanged client source SHA-256 is `2f85715f539cad236ad9a1e29af77a1e02cde684a9cee5cf385306feb62f3d39`. Builder changes are reviewed separately. Keep shared landmark and historical intermittent findings open for hardening. See PLACEHOLDERS.md for external verification.
+
 ### Service 11, Website Development (Build)
 
 **Owner-approved and frozen — WD-02R**. The owner approved the entire Enterprise Engineering Studio implementation, including WD-01 and WD-02. Production publication remains unauthorised.

@@ -36,6 +36,17 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## Ecommerce Development, Service 12
+
+**Owner-approved and frozen — EC-02**. The owner accepted the rendered implementation, refinements and illustrative assumptions. Merchant integrations remain unverified.
+
+- Obtain separate owner publication authority. Keep routing, navigation, production metadata, canonical, indexing and sitemap activation pending.
+- Keep trade ordering portal, SEO team, shopping campaigns or other paid media, checkout conversion and mobile app inactive until their routes are approved.
+- Verify the Calendly destination, 30-minute Ecommerce order and checkout review topic, intake question, visitor confirmation, booking and notifications. The campaign identifies the source only. Verify WhatsApp destination and unfinished product prompt.
+- Confirm manual Ecommerce selection, submitted enquiry, inbox receipt and mobile confirmation. Defer automatic preselection, service-specific guidance and originating service attribution. Preserve provider safeguards and review spam, CAPTCHA and domain controls.
+- Verify merchant account methods, onboarding ownership, authorised test access, gateway, courier and inventory compatibility. Confirm reservations, expiry, refunds, substitutions, inspection, delivery areas and fees, installation, COD collection and settlement, migration, cutover, commercial scope and maintenance terms.
+- Require fluent Arabic review, physical devices, Safari, Firefox, manual screen-reader checks and website-wide hardening. Retain shared landmark findings and all historical intermittent regression findings.
+
 ## Website Development, Service 11
 
 **Owner-approved and frozen — WD-02R**. Approval covers implementation only. No production publication is authorised. All simulations use fictional evidence. The following remain open.

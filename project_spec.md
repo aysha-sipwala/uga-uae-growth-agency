@@ -20,6 +20,18 @@ The owner designated the actual Growth Strategy implementation in `pages/growth-
 
 Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
 
+### Service 12, Ecommerce Development (Build)
+
+**Owner-approved and frozen — EC-02**. Preserve the approved ten-section, twelve-unit implementation and seven architecture decisions, including the responsive layouts, background transitions, spacing and original Growth Strategy FAQ. Use the read-only `client-content/service-pages-revised/UGA-12-Ecommerce-Development-Final.md` for copy and metadata. Keep its editorial fields private. The Ecommerce fragment preserves one H1, nine H2s, seven H3s including 02B and 04B, 29 prose paragraphs including six FAQ answer paragraphs, one bold label, four ordered steps, five FAQ pairs and two tables (five header and seventeen body cells). Nine editorial links represent eight destinations, including five deferred spans, two identical Calendly links, one WhatsApp link with its final encoded space and the manual Blueprint alternative. Keep both exception paragraphs below the order list.
+
+Retain EC-A1 through EC-A7 and the twelve-unit register in HANDOFF.md. Only `--preview-ecommerce-development` may add the local route. Keep the service directory inactive, the provider empty and all historical fragments excluded. Preserve the original FAQ and non-interactive closing diagram. The dedicated Puppeteer suites are `tests/tools/ecommerce_development_hero_test.mjs` and `tests/tools/ecommerce_development_page_test.mjs`. Both suites passed unchanged at EC-02.
+
+Guard transitions independently of display controls. Only unreserved stock can be sold. Hold paid allocations, release expired or failed unpaid holds once, and distinguish customer choice from staff resolution. Inspection precedes resale. Keep payment and courier evidence separate, including COD discrepancies. Preserve order and attempt identity through delayed confirmations and retries. Use integer fils for money. Separate transfer events from the original export. Enforce illustrative permissions in handlers. Invalidate dependent checks on edits. Reconcile purchases by order ID before cohort comparison. Use eligible checkout starts as denominators. Keep commercial assumptions independent. The same margin calculation feeds the waterfall and accessible figures. Default contribution is AED 55,700 at baseline and AED 38,600 under the sample promotion. This excludes VAT, gateway fees, ads, overheads and unmodelled expenses.
+
+The accepted examples use an opening cache of four units, an unresolved AED 120 COD difference, a 1200px sample catalogue width check and a fictional staff permission matrix. The model assumes delivery of all non-cancelled shipments, full merchandise refunds and recovery at original cost. Keep these examples distinct from verified merchant policies or performance.
+
+Support the fourteen established widths, native keyboard and touch controls, status announcements, Arabic direction and isolated model identifiers, reduced motion and script-free editorial content. Refer to the retained responsive report and simulation captures for the tested states.
+
 ### Service 11, Website Development (Build)
 
 **Owner-approved and frozen — WD-02R**. Protect all ten sections and eleven approved design units, including the H3 calculator subsection, original FAQ and static preparation panel. Preview only. Both dedicated suites passed after refinement across all 14 widths with no new axe violations. Shared landmark findings remain open. See HANDOFF.md for the approval register and evidence.

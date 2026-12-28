@@ -1,0 +1,254 @@
+<title>Ecommerce Website Development in Dubai | UAE Growth Agency</title>
+<meta name="description" content="Build or migrate a Shopify, WooCommerce or custom store. Review checkout, payments, inventory and delivery with a UAE ecommerce development team.">
+<link rel="stylesheet" href="/css/ecommerce-development.css">
+<script defer src="/js/ecommerce-development.js"></script>
+<!-- CONTENT -->
+<div class="service-page ec">
+<section id="ec-engine" class="consult-hero section--paper"><div class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#services">Services</a> / <span aria-current="page">Ecommerce development</span></nav>
+<div class="consult-split"><div><div class="comparison-label">Ecommerce development</div><h1>Ecommerce website development in Dubai and the UAE</h1>
+<p>A shopper has paid for the last item in your Dubai showroom. Can the website still sell it?</p>
+<p>UAE Growth Agency builds Shopify, WooCommerce and custom stores around how your team takes orders, manages inventory and fulfils deliveries. We can also investigate a checkout or stock problem on the store you already run.</p>
+<a class="btn btn--primary" target="_blank" rel="noopener noreferrer" href="https://calendly.com/connect-uaegrowthagency/30min?utm_source=uga&amp;utm_medium=website&amp;utm_campaign=ecommerce-development">Book a free ecommerce review</a></div>
+<div class="ec-night ec-blueprint" data-sequence="engine">
+<div class="ec-tag">Illustrative stock flow · CH-104</div>
+<div class="ec-pair ec-nodes"><div><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 20V42H41V20M3 16L9 6H39L45 16Q45 23 38 21L34 18Q28 25 24 18Q18 25 14 18Q6 25 3 16ZM15 42V28H26V42M32 28H36V33H32Z"/></svg>Dubai showroom <b id="ec-show">1 unit</b></div><div><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 15H40L43 42H5ZM17 21V12A7 7 0 0 1 31 12V21"/></svg>Online store <b id="ec-online">1 unit</b></div></div>
+<div class="ec-wire"><svg aria-hidden="true" viewBox="0 0 300 26" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M75 0V12H225V0M150 12V26"/></svg></div>
+<div class="ec-core"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M11 26V12Q11 6 17 6H31Q37 6 37 12V26M12 32V24Q12 19 7 19Q3 19 3 24V32Q3 37 9 37H39Q45 37 45 32V24Q45 19 41 19Q36 19 36 24V32M12 27H36M10 37V43M38 37V43"/></svg><div>Stock system · Lounge chair<b id="ec-truth">1 available · 1 on hand</b></div></div>
+<div class="ec-wire"><svg aria-hidden="true" viewBox="0 0 300 26" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M150 0V26M50 26V12H250V26"/></svg></div>
+<div class="ec-trio ec-nodes"><div>Checkout<b id="ec-checkout">No hold</b></div><div>Payment<b>None</b></div><div>Fulfilment<b>Idle</b></div></div>
+<div class="ec-foot">
+<div class="ec-tabs" role="group" aria-label="Online display" id="ec-mode"><button type="button" aria-pressed="true">Stale display</button><button type="button" aria-pressed="false">Updated display</button></div>
+<div class="ec-actions"><button type="button" id="ec-sell">Sell last item</button><button type="button" id="ec-check">Check reservation</button><button type="button" id="ec-heroReset">Reset</button></div><div class="ec-msg" id="ec-heroMsg" role="status" aria-atomic="true"></div>
+<noscript>A stale store can still show the last chair after a counter sale. Only a fresh stock check can establish availability.</noscript></div>
+</div></div></div></section>
+
+<section class="ec-section"><div class="wrap">
+<div id="ec-stock" class="ec-stack">
+<div class="comparison-label">Shared inventory</div><h2>When the showroom and the website sell the same stock</h2><p>The answer depends on where the final stock count lives and when the store reserves an item. A website showing the last update from yesterday can still take payment for something a salesperson has just sold.</p>
+<div data-sequence="stock" class="ec-stock">
+<div class="ec-pane ec-channel"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 20V42H41V20M3 16L9 6H39L45 16Q45 23 38 21L34 18Q28 25 24 18Q18 25 14 18Q6 25 3 16ZM15 42V28H26V42M32 28H36V33H32Z"/></svg><div class="ec-tag">Dubai showroom</div><b>Point of sale</b><small>Only unreserved stock can be sold.</small><div class="ec-actions"><button type="button" id="ec-pos">Showroom POS sale</button></div></div>
+<div class="ec-night ec-centre"><div class="ec-tag">Illustrative · Dubai / CH-104</div><strong>Authoritative stock</strong>
+<div id="ec-balance" class="ec-output ec-trio">4 on hand · 0 reserved · 4 available</div><div id="ec-units" class="ec-output ec-units">Four available chairs</div>
+<small>Available = on hand − reserved</small></div>
+<div class="ec-pane ec-channel"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 15H40L43 42H5ZM17 21V12A7 7 0 0 1 31 12V21"/></svg><div class="ec-tag">Online store</div><b id="ec-cached">4 displayed</b>
+<div class="ec-tabs" role="group" aria-label="Storefront quantity" id="ec-sync"><button type="button" aria-pressed="true">Cached</button><button type="button" aria-pressed="false">Connected</button></div><div class="ec-actions"><button type="button" id="ec-hold">Online reservation</button></div></div>
+<div class="ec-feedback"><div class="ec-msg" id="ec-stockMsg" role="status" aria-atomic="true"></div><button type="button" id="ec-stockReset">Reset</button></div>
+</div></div>
+<div id="ec-life" class="ec-stack">
+<h3>A sample order trace for a Dubai retailer</h3>
+<div class="ec-grid ec-40"><ol><li>A shopper selects a product for collection. The store checks the chosen branch against the stock system.</li>
+<li>The checkout asks to reserve the item. If the counter sale has already used the last unit, the shopper can try another branch before paying.</li>
+<li>If payment succeeds, the order retains the reservation and the branch receives a picking request. A staff member confirms collection only when the item is ready.</li>
+<li>If payment fails or the hold expires, the system releases the reservation under the store’s rules.</li></ol>
+<div class="ec-night" data-sequence="life">
+<div class="ec-tag">Illustrative order · DXB-1042 / CH-104</div>
+<label>Order scenario<select id="ec-case"><option>Successful collection</option><option>Branch unavailable</option><option>Failed payment</option><option>Expired unpaid reservation</option><option>Paid fulfilment exception</option><option>Returned item</option></select></label>
+<div id="ec-trail" class="ec-output ec-trace">Reserve → Pay → Pick → Collect</div>
+<div class="ec-msg" id="ec-lifeMsg" role="status" aria-atomic="true"></div><div id="ec-states" class="ec-output ec-pair">Dubai · 1 available · Payment not started</div>
+<div class="ec-actions"><button type="button" id="ec-step">Next event</button><button type="button" id="ec-alt">Select Abu Dhabi</button><button type="button" id="ec-sub">Approve substitute</button><button type="button" id="ec-refund">Request refund</button><button type="button" id="ec-inspect">Clear for resale</button><button type="button" id="ec-lifeReset">Reset</button></div>
+</div></div>
+<p><strong>What if the customer has already paid?</strong> Flag the order for a member of staff. Check whether another branch can fulfil it and offer the customer a choice between an acceptable alternative and a refund under the store’s policy. A substitution needs the customer’s approval.</p>
+<p>If a returned item needs inspection, keep it out of available stock until someone clears it for resale.</p></div></div></section>
+
+<section id="ec-platform" class="ec-section section--paper"><div class="wrap ec-stack">
+<div class="comparison-label">Platform comparison</div><h2>Choose a platform by putting an order through it</h2><p>Bring a product that’s difficult to sell online. It might come in several sizes, require installation or have different prices for trade buyers.</p>
+<div class="ec-grid ec-60"><div class="ec-pane"><table id="ec-platforms"><thead><tr><th scope="col">Platform</th><th scope="col">A good starting point when</th><th scope="col">Check before committing</th></tr></thead>
+<tbody><tr><td data-label="Platform"><button type="button" aria-pressed="true">Shopify</button><noscript>Shopify</noscript></td><td data-label="A good starting point when">Your team wants a hosted storefront and one place to manage the catalogue</td><td data-label="Check before committing">Whether stock locations, promotions and trade pricing need extra apps or a different plan</td></tr>
+<tr><td data-label="Platform"><button type="button" aria-pressed="false">WooCommerce</button><noscript>WooCommerce</noscript></td><td data-label="A good starting point when">You already publish in WordPress and want to add online sales</td><td data-label="Check before committing">Extension compatibility, hosting, maintenance and checkout performance</td></tr>
+<tr><td data-label="Platform"><button type="button" aria-pressed="false">Custom ecommerce</button><noscript>Custom ecommerce</noscript></td><td data-label="A good starting point when">Orders depend on contract prices, several approvals or complex fulfilment</td><td data-label="Check before committing">Whether a smaller integration or a <span data-related="/services/custom-software-development/">trade ordering portal</span> would cover the gap</td></tr></tbody></table></div>
+<div class="ec-night" data-sequence="platform">
+<div class="ec-product"><svg class="ec-scene" viewBox="0 0 360 258" aria-hidden="true">
+<path fill="#efe6da" d="M0 0H360V258H0z"/><path fill="#d7c3aa" d="M0 178H360V258H0z"/>
+<path fill="#fff9ee" d="M24 156V76a49 49 0 0 1 98 0v80z"/><path fill="#d1b292" d="M73 26h3v130h-3zM24 90h98v3H24z"/>
+<path fill="#f8efdf" d="M121 156L257 258H130L24 156z" opacity=".45"/>
+<path stroke="#453934" stroke-width="2" d="M204 0V50"/><path fill="#9c6641" d="M164 69Q204 19 244 69z"/>
+<path fill="#bba286" d="M247 33h81v94h-81z"/><path fill="#f8f0db" d="M251 37h73v86h-73z"/>
+<circle cx="281" cy="71" r="21" fill="#c97a4b"/><path d="M260 115L302 66L315 115Z" fill="#606e63"/>
+<ellipse cx="185" cy="218" rx="154" ry="26" fill="#eee4d2"/>
+<g fill="#5f554a" stroke="#5f554a" stroke-width="5"><path d="M114 210v-87q22-11 44 0v87M219 210v-87q22-11 44 0v87" fill="none"/><rect x="113" y="119" width="46" height="25" rx="8"/><rect x="218" y="119" width="46" height="25" rx="8"/></g>
+<g class="ec-wood" fill="currentColor"><path d="M68 159h18l-7 67H65zM274 159h18l3 67h-14zM98 149h14v58H98zM248 149h14v58h-14z"/>
+<path d="M82 140h196l31 20v9H51v-9z"/><path fill="#fff" opacity=".26" d="M82 140h196l31 20H51Z"/>
+<path opacity=".4" stroke="#492a19" d="M51 160h258M64 154h233M74 147h211"/></g>
+<path d="M181 129q-10-25-31-35m32 35q1-27 18-43" stroke="#425a47" stroke-width="2" fill="none"/>
+<path fill="#637557" d="M162 103q-25-4-21-22q20 0 21 22M190 104q0-25 22-31q-1 22-22 31"/>
+<path fill="#f9f6e9" d="M173 118h17v8q19 25-8 25t-9-25z"/></svg><div><div class="ec-tag">Illustrative · DT-208</div><strong>Modular dining table</strong></div></div>
+<div class="ec-stack"><label>Platform<select id="ec-system"><option>Shopify</option><option>WooCommerce</option><option>Custom ecommerce</option></select></label><label>Order requirement<select id="ec-need"><option>Multiple product variants</option><option>Installation required</option><option>Trade pricing</option></select></label></div>
+<div id="ec-tasks" class="ec-output ">Check the selected order against catalogue, stock and checkout requirements.</div>
+<div class="ec-actions"><button type="button" id="ec-trace">Trace order requirements</button><button type="button" id="ec-platformReset">Reset</button></div><div class="ec-msg" id="ec-platformMsg" role="status" aria-atomic="true"></div>
+</div></div>
+<p>Before choosing a platform, compare the cost of building and maintaining that difficult order on each option. Include any work that would still need someone in the warehouse or accounts team.</p></div></section>
+
+<section class="ec-section"><div class="wrap">
+<div id="ec-shopping" class="ec-grid ec-35"><div class="ec-stack">
+<div class="comparison-label">Shopping experience</div><h2>What UAE shoppers need to know before paying</h2><p>A shopper ordering furniture in Abu Dhabi may be happy with the product and price but unable to accept a weekday delivery. Finding that out after payment creates work for the customer and your team.</p>
+<p>We plan where to show delivery areas, charges and available slots. If installation is optional, the shopper should see the cost and availability before placing the order.</p>
+<p>For bilingual stores, we check the path from the product description through variant selection, address entry and order confirmation. We look closely at mixed Arabic and English product names, model numbers and prices in AED.</p></div>
+<div class="ec-pane ec-shop" data-sequence="shopping">
+<div class="ec-tabs" role="group" aria-label="Store language" id="ec-lang"><button type="button" aria-pressed="true">English</button><button type="button" aria-pressed="false">العربية</button></div>
+<div id="ec-store" class="ec-pair" lang="en" dir="ltr">
+<div class="ec-stack"><div class="ec-sceneBox"><svg class="ec-scene" viewBox="0 0 360 258" aria-hidden="true">
+<path fill="#efe6da" d="M0 0H360V258H0z"/><path fill="#d7c3aa" d="M0 178H360V258H0z"/>
+<path fill="#fff9ee" d="M24 156V76a49 49 0 0 1 98 0v80z"/><path fill="#d1b292" d="M73 26h3v130h-3zM24 90h98v3H24z"/>
+<path fill="#f8efdf" d="M121 156L257 258H130L24 156z" opacity=".45"/>
+<path stroke="#453934" stroke-width="2" d="M204 0V50"/><path fill="#9c6641" d="M164 69Q204 19 244 69z"/>
+<path fill="#bba286" d="M247 33h81v94h-81z"/><path fill="#f8f0db" d="M251 37h73v86h-73z"/>
+<circle cx="281" cy="71" r="21" fill="#c97a4b"/><path d="M260 115L302 66L315 115Z" fill="#606e63"/>
+<ellipse cx="185" cy="218" rx="154" ry="26" fill="#eee4d2"/>
+<g fill="#5f554a" stroke="#5f554a" stroke-width="5"><path d="M114 210v-87q22-11 44 0v87M219 210v-87q22-11 44 0v87" fill="none"/><rect x="113" y="119" width="46" height="25" rx="8"/><rect x="218" y="119" width="46" height="25" rx="8"/></g>
+<g class="ec-wood" fill="currentColor"><path d="M68 159h18l-7 67H65zM274 159h18l3 67h-14zM98 149h14v58H98zM248 149h14v58h-14z"/>
+<path d="M82 140h196l31 20v9H51v-9z"/><path fill="#fff" opacity=".26" d="M82 140h196l31 20H51Z"/>
+<path opacity=".4" stroke="#492a19" d="M51 160h258M64 154h233M74 147h211"/></g>
+<path d="M181 129q-10-25-31-35m32 35q1-27 18-43" stroke="#425a47" stroke-width="2" fill="none"/>
+<path fill="#637557" d="M162 103q-25-4-21-22q20 0 21 22M190 104q0-25 22-31q-1 22-22 31"/>
+<path fill="#f9f6e9" d="M173 118h17v8q19 25-8 25t-9-25z"/></svg></div>
+<div id="ec-productInfo"><strong>Oak &amp; Form · DT-208</strong>Illustrative modular dining table</div>
+<div id="ec-variants" class="ec-stack"><label>Size<select id="ec-size"><option>160 cm</option><option>200 cm</option></select></label><label>Finish<select id="ec-finish"><option>Natural oak</option><option>Dark walnut</option></select></label></div></div>
+<div class="ec-stack"><div id="ec-delivery" class="ec-stack">
+<label>Delivery area<select id="ec-area"><option>Dubai</option><option>Abu Dhabi</option><option>Other area</option></select></label><label>Sample address<select id="ec-address"><option>Building 12, Apartment 304</option><option>Building 8, Apartment 102</option></select></label>
+<label>Delivery<select id="ec-slot"><option>Weekday</option><option>Saturday</option><option>Sunday</option></select></label><label>Installation<select id="ec-install"><option>No</option><option>Yes</option></select></label></div>
+<div class="ec-stack" id="ec-summary"><div id="ec-total" class="ec-output ">Dubai · AED 1,800 + AED 80 delivery</div>
+<div class="ec-actions"><button type="button" id="ec-review">Review order</button><button type="button" id="ec-shopReset">Reset</button></div><div class="ec-msg" id="ec-shopMsg" role="status" aria-atomic="true"></div></div></div></div></div></div>
+
+<div id="ec-shipping" class="ec-grid ec-60 ec-reverse">
+<div class="ec-stack"><h3>Payment and courier integration in the UAE</h3><p>For an AED card order going from Dubai to Abu Dhabi, the payment gateway confirms payment while the courier confirms collection and delivery. A successful charge should never mark the parcel as delivered.</p>
+<p>If the merchant offers cash on delivery, the order needs a separate payment status until the courier reports collection of the money. Check how refused orders, delivery fees and returned stock will be reconciled.</p>
+<p>Gateway onboarding depends on the merchant’s account and provider. Before development, the scope should identify who submits the application, which payment methods the account supports and who supplies test access.</p></div>
+<div class="ec-night" data-sequence="shipping">
+<div><div class="ec-tag">Illustrative · UGA-1048 / DT-208</div><strong>Dubai → Abu Dhabi</strong>
+<small>Modular dining table · AED 1,800 + AED 120 delivery = AED 1,920</small></div>
+<div class="ec-routing ec-blueprint">
+<b><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 20V42H41V20M3 16L9 6H39L45 16Q45 23 38 21L34 18Q28 25 24 18Q18 25 14 18Q6 25 3 16ZM15 42V28H26V42M32 28H36V33H32Z"/></svg>Ecommerce store</b><div class="ec-wire"><svg aria-hidden="true" viewBox="0 0 300 26" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M75 0V12H225V0M150 12V26"/></svg></div>
+<div class="ec-pair ec-nodes"><div id="ec-gateway">Payment gateway</div><div id="ec-courier">Courier system</div></div>
+<div class="ec-wire"><svg aria-hidden="true" viewBox="0 0 300 26" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M75 0V14H50V26M75 14H150V26M225 0V14H250V26M225 14H150"/></svg></div>
+<div class="ec-trio ec-nodes"><div>Accounts</div><div>Customer support</div><div>Warehouse</div></div></div>
+<div class="ec-stack">
+<div class="ec-tabs" role="group" aria-label="Payment method" id="ec-payType"><button type="button" aria-pressed="true">Card</button><button type="button" aria-pressed="false">Cash on delivery</button></div><label>Scenario<select id="ec-journey"><option>Successful payment</option><option>Delayed confirmation</option><option>Refused prepaid delivery</option></select></label>
+<div id="ec-log" class="ec-output ec-trace">Payment and courier events require separate evidence.</div><div id="ec-dispatch" class="ec-output ec-pair">No courier collection yet.</div>
+<div class="ec-actions"><button type="button" id="ec-next">Next event</button><button type="button" id="ec-shipReset">Reset</button></div><div class="ec-msg" id="ec-shipMsg" role="status" aria-atomic="true"></div>
+<div class="ec-plan"><div class="ec-tag">Merchant onboarding · planning only</div>
+<label><input type="checkbox">Identify the application owner</label><label><input type="checkbox">Verify supported account methods</label><label><input type="checkbox">Identify the test access provider</label>
+<div id="ec-planning" class="ec-output ">Check merchant capability separately.</div></div></div>
+</div></div></div></section>
+
+<section id="ec-lab" class="ec-section section--paper"><div class="wrap ec-stack">
+<div class="comparison-label">Checkout reliability</div><h2>Checkout scenarios to test before launch</h2>
+<div class="ec-stack" data-sequence="lab">
+<div class="ec-pane"><table id="ec-cases"><thead><tr><th scope="col">What happens</th><th scope="col">What the store needs to do</th></tr></thead>
+<tbody><tr><td data-label="What happens"><button type="button" aria-pressed="true">A customer taps Pay twice</button><noscript>A customer taps Pay twice</noscript></td><td data-label="What the store needs to do">Avoid creating a duplicate order</td></tr>
+<tr><td data-label="What happens"><button type="button" aria-pressed="false">Payment confirmation is delayed</button><noscript>Payment confirmation is delayed</noscript></td><td data-label="What the store needs to do">Show a clear status and let staff check the transaction</td></tr>
+<tr><td data-label="What happens"><button type="button" aria-pressed="false">A card is declined</button><noscript>A card is declined</noscript></td><td data-label="What the store needs to do">Keep the basket available for another attempt</td></tr>
+<tr><td data-label="What happens"><button type="button" aria-pressed="false">One item is returned</button><noscript>One item is returned</noscript></td><td data-label="What the store needs to do">Record the partial refund and adjust stock where appropriate</td></tr></tbody></table></div>
+<div class="ec-night ec-grid ec-40">
+<div class="ec-pane ec-stack" id="ec-basket"><div class="ec-tag">Illustrative checkout · C-26</div>
+<strong>Oak &amp; Form</strong>
+<div class="ec-line"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M11 26V12Q11 6 17 6H31Q37 6 37 12V26M12 32V24Q12 19 7 19Q3 19 3 24V32Q3 37 9 37H39Q45 37 45 32V24Q45 19 41 19Q36 19 36 24V32M12 27H36M10 37V43M38 37V43"/></svg><div>CH-104 · Sand × 2<small>AED 450 each</small></div></div>
+<div class="ec-line"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 14L24 4L43 14V35L24 45L5 35ZM5 14L24 24L43 14M24 24V45M15 9L34 19V26"/></svg><div>DT-208 · Oak 160 cm × 1<small>AED 1,800</small></div></div>
+<strong>AED 2,700</strong>
+<div id="ec-returns"><label>Return line<select id="ec-line"><option>L1 · Chairs</option><option>L2 · Table</option></select></label><label>Quantity<select id="ec-qty"><option>1</option><option>2</option></select></label></div>
+<div id="ec-buyer" class="ec-output ">Basket ready</div></div>
+<div class="ec-stack"><div class="ec-tag">Transaction inspector</div>
+<div id="ec-tx" class="ec-output ec-pair">One basket · one logical checkout</div>
+<div class="ec-stack" id="ec-events"><div id="ec-history" class="ec-output ec-trace">Awaiting test</div>
+<div class="ec-actions"><button type="button" id="ec-pay">Tap Pay twice</button><button type="button" id="ec-expire">Expire hold</button><button type="button" id="ec-staff">Check transaction</button><button type="button" id="ec-retry">Retry</button><button type="button" id="ec-confirm">Confirm payment</button><button type="button" id="ec-approve">Approve refund</button><button type="button" id="ec-complete">Complete refund</button><button type="button" id="ec-restock">Clear inspection</button><button type="button" id="ec-labReset">Reset</button></div>
+<div class="ec-msg" id="ec-labMsg" role="status" aria-atomic="true"></div></div></div></div></div>
+<p>We use test transactions to check the agreed scenarios with the people who handle orders and customer support.</p></div></section>
+
+<section id="ec-move" class="ec-section"><div class="wrap ec-grid ec-35">
+<div class="ec-stack"><div class="comparison-label">Store migration</div><h2>Migrating an existing online store</h2><p>We begin with a sample of products, orders and customer records. We check image quality, variant relationships, product codes and any data that needs a different format on the new platform.</p>
+<p>The <span data-related="/services/seo/">SEO team</span> reviews your existing category and product URLs. A discontinued product with a close replacement may have a useful destination. An obsolete collection may need a different decision.</p>
+<p>Orders placed after the first export need their own transfer plan. Reconcile the order totals and current stock against the old system before retiring it.</p></div>
+<div class="ec-night" data-sequence="move">
+<div class="ec-tag">Illustrative migration · Oak & Form</div>
+<div class="ec-bridge"><div id="ec-old" class="ec-output ">Existing store</div><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17H43L34 8M3 31H43L34 22"/></svg><div id="ec-new" class="ec-output ">New store</div></div>
+<div id="ec-snapshot" class="ec-output ">Initial sample · products, variants, images, customer IDs and orders.</div>
+<div class="ec-stack"><div class="ec-actions"><button type="button" id="ec-order">New order</button><button type="button" id="ec-cancel">Cancellation</button><button type="button" id="ec-credit">Refund</button><button type="button" id="ec-adjust">Stock adjustment</button><button type="button" id="ec-transfer">Transfer activity</button></div>
+<div id="ec-ledger" class="ec-output ">Subsequent activity needs a separate transfer.</div>
+</div>
+<div class="ec-stack" id="ec-decisions"><div class="ec-actions"><button type="button" id="ec-catalogue">Check catalogue</button></div>
+<div id="ec-quality" class="ec-output ">Check product codes, images and variant links.</div>
+<label>/chairs/104<select id="ec-url0"><option>Choose a decision</option><option>Map to replacement CH-104</option><option>Retire obsolete collection</option><option>Keep the care guide</option></select></label><label>/collections/summer-2019<select id="ec-url1"><option>Choose a decision</option><option>Map to replacement CH-104</option><option>Retire obsolete collection</option><option>Keep the care guide</option></select></label><label>/care/oak<select id="ec-url2"><option>Choose a decision</option><option>Map to replacement CH-104</option><option>Retire obsolete collection</option><option>Keep the care guide</option></select></label>
+<div class="ec-actions"><button type="button" id="ec-reconcile">Reconcile stores</button><button type="button" id="ec-cutover">Review cutover</button><button type="button" id="ec-moveReset">Reset</button></div>
+<div id="ec-match" class="ec-output ">No review yet</div><div class="ec-msg" id="ec-moveMsg" role="status" aria-atomic="true"></div></div></div></div></section>
+
+<section id="ec-team" class="ec-section section--paper"><div class="wrap ec-grid ec-65 ec-reverse">
+<div class="ec-stack"><div class="comparison-label">Merchant operations</div><h2>What your team gets at handover</h2><p>Handover covers the store settings, connected systems and tasks each staff role can perform.</p>
+<p>We ask someone on your team to add a product, schedule a promotion and refund one line of a test order. That exercise shows whether staff can handle the situations they’ll face once customers are paying.</p>
+<p>If UGA is also managing <span data-related="/services/performance-marketing/">shopping campaigns or other paid media</span>, we check that the advertised item opens on the right variant and that completed test orders reach the reporting setup.</p></div>
+<div class="ec-pane ec-admin" data-sequence="team">
+<div class="ec-night"><div class="ec-tag">Oak & Form</div><small>Illustrative staff access</small>
+<div class="ec-tabs" role="group" aria-label="Merchant exercise" id="ec-exercise"><button type="button" aria-pressed="true">Product</button><button type="button" aria-pressed="false">Promotion</button><button type="button" aria-pressed="false">Refund</button><button type="button" aria-pressed="false">Reporting</button></div>
+<div id="ec-progress" class="ec-output ">Four handover exercises</div></div>
+<div class="ec-stack">
+<label>Staff role<select id="ec-role"><option>Catalogue editor</option><option>Merchandising</option><option>Customer support</option><option>Refund approver</option><option>Administrator</option></select></label>
+<details><summary>Example permissions</summary>
+<div id="ec-matrix" class="ec-output ">Editors save products. Support requests refunds. Approvers authorise them.</div></details>
+<div id="ec-work">
+<div class="ec-stack"><div class="ec-tag">Product draft</div>
+<label>Product name<input type="text" id="ec-name" value="Lounge chair"></label><label>Variant code<input type="text" id="ec-sku" value="CH-104-S"></label><label>Parent product<select id="ec-parent"><option>CH-104</option><option>DT-208</option></select></label>
+<div class="ec-actions"><button type="button" id="ec-save">Save draft</button></div></div>
+<div class="ec-stack" hidden><div class="ec-tag">Promotion · DT-208 / AED 1,800</div>
+<div class="ec-pair"><label>Start<input type="date" id="ec-start" value="2027-02-01"></label><label>End<input type="date" id="ec-end" value="2027-02-07"></label></div>
+<label>Discount %<input type="number" id="ec-discount" value="15"></label><div id="ec-price" class="ec-output "></div><div class="ec-actions"><button type="button" id="ec-schedule">Schedule promotion</button></div></div>
+<div class="ec-stack" hidden><div class="ec-tag">Order M-21 · Returned line</div>
+<label>Returned product<select id="ec-returnLine"><option>L1 · CH-104 × 2 · AED 450 each</option><option>L2 · DT-208 × 1 · AED 1,800</option></select></label><div id="ec-refundState" class="ec-output "></div>
+<div class="ec-actions"><button type="button" id="ec-ask">Request refund</button><button type="button" id="ec-authorise">Approve</button><button type="button" id="ec-issue">Confirm refund</button></div></div>
+<div class="ec-stack" hidden><div class="ec-tag">Advertised · DT-208 / 160 cm</div>
+<label>Landing variant<select id="ec-landing"><option>DT-208 / 200 cm</option><option>DT-208 / 160 cm</option></select></label>
+<div class="ec-actions"><button type="button" id="ec-verifyAd">Verify variant</button><button type="button" id="ec-fixAd">Correct variant</button></div>
+<label>Test order M-24<select id="ec-purchase"><option>Incomplete</option><option>Completed</option></select></label>
+<div class="ec-actions"><button type="button" id="ec-receipt">Record receipt</button><button type="button" id="ec-audit">Verify reporting</button></div><div id="ec-proof" class="ec-output "></div></div></div>
+<div class="ec-msg" id="ec-teamMsg" role="status" aria-atomic="true"></div><button type="button" id="ec-teamReset">Reset exercises</button></div>
+</div></div></section>
+
+<section id="ec-data" class="ec-section"><div class="wrap ec-stack">
+<div class="comparison-label">Commerce intelligence</div><h2>What do we measure once the store opens?</h2><p>The first question is whether customers can place orders and staff can fulfil them. We monitor the agreed purchase steps and investigate any gaps between recorded purchases and actual orders.</p>
+<p>Once there’s a reliable baseline, we can review <span data-related="/services/conversion-rate-optimisation/">checkout conversion</span> by device, payment method or delivery area. We look at returns and cancellations alongside order volume. A promotion can lift sales while leaving less margin after delivery.</p>
+<div class="ec-night" data-sequence="data">
+<div class="ec-tag">Illustrative data · independent measurement and commercial examples</div>
+<div id="ec-metrics" class="ec-output ec-metrics">100 orders · 101 purchase receipts · Check individual records.</div>
+<div class="ec-tabs" role="group" aria-label="Analysis" id="ec-module"><button type="button" aria-pressed="true">Measurement integrity</button><button type="button" aria-pressed="false">Checkout conversion</button><button type="button" aria-pressed="false">Commercial outcomes</button></div>
+<div id="ec-analysis">
+<div class="ec-grid ec-60">
+<div class="ec-stack"><div class="ec-tag">Order and receipt ledgers</div><div id="ec-bars" class="ec-output ">Duplicate and missing receipts can offset each other.</div>
+<details><summary>Compare order IDs and receipts</summary><div id="ec-records" class="ec-output "></div></details></div>
+<div class="ec-stack"><label>Measurement example<select id="ec-dataset"><option>Excess receipts</option><option>Equal totals</option></select></label>
+<div id="ec-exceptions" class="ec-output "></div><div class="ec-actions"><button type="button" id="ec-dedup">Remove duplicates</button><button type="button" id="ec-recover">Restore missing</button><button type="button" id="ec-baseline">Review baseline</button><button type="button" id="ec-measureReset">Reset ledger</button></div></div></div>
+<div class="ec-grid ec-60" hidden><div id="ec-cohorts" class="ec-output "></div>
+<div class="ec-stack"><label>Eligible checkout cohort<select id="ec-dimension"><option>Device</option><option>Payment method</option><option>Delivery area</option></select></label>
+<small>Only eligible starts with a known value for the chosen dimension enter each comparison. Check availability and journey friction as hypotheses. Differences alone cannot establish cause.</small></div></div>
+<div class="ec-grid ec-60" hidden>
+<div class="ec-stack"><div class="ec-tag">Contribution waterfall · AED</div><div id="ec-chart" class="ec-output "></div><div id="ec-values" class="ec-output "></div></div>
+<div class="ec-stack"><label>Promotion<select id="ec-promo"><option>Enabled</option><option>Disabled</option></select></label>
+<div class="ec-pair"><label>Discount %<input type="number" id="ec-rate" value="15"></label><label>Delivery AED<input type="number" id="ec-cost" value="120"></label></div>
+<div class="ec-pair"><label>Cancellations<input type="number" id="ec-cancelled" value="5"></label><label>Returns<input type="number" id="ec-returned" value="5"></label></div>
+<div id="ec-funnel" class="ec-output "></div><button type="button" id="ec-dataReset">Reset assumptions</button>
+<small>Independent period model. Promotion assumes 120 placed orders versus 100 at baseline. All shipments delivered. Full merchandise refunds and recovery at original cost. AED 1,800 list, AED 1,050 retained unit cost and AED 80 per return. Excludes VAT, gateway fees, advertising, fixed overheads and other unmodelled expenses.</small></div></div></div>
+<div class="ec-msg" id="ec-dataMsg" role="status" aria-atomic="true"></div></div></div></section>
+
+<section id="faqs" class="service-faq section--paper"><div class="wrap">
+<div class="comparison-label">Frequently asked questions</div><h2>Questions about ecommerce development</h2>
+<div class="faq-panel">
+<details name="service-faq" open><summary><h3><span class="faq-number" aria-hidden="true">01</span><span>How much does an ecommerce website cost in Dubai?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>A store with a small catalogue and one stock location has a different scope from a multi-warehouse operation. We quote for design, development, integrations and migration. Platform subscriptions, paid apps and provider fees appear separately.</p>
+<p>When comparing proposals, add the expected platform, extension, gateway and maintenance costs over the same trading period. Show usage-based charges separately so a change in order volume is easy to model.</p></details>
+<details name="service-faq"><summary><h3><span class="faq-number" aria-hidden="true">02</span><span>Can you work with our existing payment provider?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>We check the provider’s support for the chosen platform, the merchant account and the payment flows you need. We confirm any limits before recommending a switch.</p></details>
+<details name="service-faq"><summary><h3><span class="faq-number" aria-hidden="true">03</span><span>Do we need a shopping app too?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>Start with the tasks customers repeat. If frequent buyers need quick reordering or features that depend on the device, we can assess a <span data-related="/services/mobile-app-development/">mobile app</span>. Occasional shoppers may be well served by a mobile website.</p></details>
+<details name="service-faq"><summary><h3><span class="faq-number" aria-hidden="true">04</span><span>Can we move our store without pausing orders?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>We plan the switch around your trading hours and test how to transfer orders placed during migration. If a short checkout pause is necessary, we agree on timing and customer communication with you in advance.</p></details>
+<details name="service-faq"><summary><h3><span class="faq-number" aria-hidden="true">05</span><span>Can our staff manage products and promotions?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>Yes, with appropriate permissions. The person who creates a promotion can have different access from the person who approves a refund.</p></details>
+</div></div></section>
+
+<section id="ec-call" class="ec-section section--navy"><div class="wrap">
+<div class="consult-split" data-sequence="call"><div>
+<div class="comparison-label">Your next step</div><h2>Bring one difficult order to the review</h2><p>It could be an item sold by several branches or a product that needs installation. On the free 30-minute call we’ll follow its path from product page to fulfilment and flag the first dependency to check. For a new store, a description of the order is enough.</p>
+<div class="ec-links"><a class="btn btn--primary" target="_blank" rel="noopener noreferrer" href="https://calendly.com/connect-uaegrowthagency/30min?utm_source=uga&amp;utm_medium=website&amp;utm_campaign=ecommerce-development">Book a free ecommerce review</a>
+<a class="btn ec-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/917859951965?text=Hi%20UAE%20Growth%20Agency%2C%20I%E2%80%99d%20like%20to%20discuss%20our%20ecommerce%20checkout%20and%20fulfilment.%20The%20product%20or%20order%20is%20">Send the product link on WhatsApp</a> or <a class="ec-reference" href="/#final-form">request an Ecommerce Blueprint</a>.</div></div>
+<div class="ec-pane"><div class="comparison-label">Prepare for your review</div>
+<strong>One order. A clearer starting point.</strong>
+<div class="ec-points">
+<div class="ec-line"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 14L24 4L43 14V35L24 45L5 35ZM5 14L24 24L43 14M24 24V45M15 9L34 19V26"/></svg><div><b>The product or order</b><small>A product link, difficult order or description of what you want to sell.</small></div></div>
+<div class="ec-line"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 6H43V31H5ZM24 31V41M13 41H35M12 14H27M12 21H20"/></svg><div><b>Your current commerce setup</b><small>Your platform, stock system or planned sales channels.</small></div></div>
+<div class="ec-line"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 15H40L43 42H5ZM17 21V12A7 7 0 0 1 31 12V21"/></svg><div><b>The operational challenge</b><small>A checkout, inventory, delivery or installation dependency.</small></div></div>
+</div>
+<div class="ec-map"><small>First dependency to check</small>
+<div><b>Product</b><b>Stock</b><b>Checkout</b><b>Fulfilment</b></div></div></div></div></div></section>
+</div>

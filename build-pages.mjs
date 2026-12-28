@@ -20,7 +20,7 @@ const entries = [...directory.matchAll(/<a\b[^>]*\bhref="(\/services\/([a-z0-9-]
 if (!entries.length) throw new Error('No active service pages found in the directory');
 // A local review build never writes to the deployment directory or enables a menu item.
 const modes = process.argv.slice(2).filter(arg => arg.startsWith('--preview'));
-if (modes.length > 1 || modes.some(arg => !['--preview-seo', '--preview-performance-marketing', '--preview-lead-generation', '--preview-conversion-rate-optimisation', '--preview-crm-automation', '--preview-brand-strategy', '--preview-website-design', '--preview-ui-ux-design', '--preview-landing-page-design', '--preview-website-development'].includes(arg))) {
+if (modes.length > 1 || modes.some(arg => !['--preview-seo', '--preview-performance-marketing', '--preview-lead-generation', '--preview-conversion-rate-optimisation', '--preview-crm-automation', '--preview-brand-strategy', '--preview-website-design', '--preview-ui-ux-design', '--preview-landing-page-design', '--preview-website-development', '--preview-ecommerce-development'].includes(arg))) {
   throw new Error('Choose exactly one supported preview mode');
 }
 const preview = modes[0]?.slice('--preview-'.length);
@@ -61,6 +61,10 @@ if (entries.some(([, , slug]) => slug === 'website-development') ||
     existsSync(new URL('public/services/website-development/', import.meta.url))) {
   throw new Error('Website Development is preview-only. Check directory links and stale production output.');
 }
+if (entries.some(([, , slug]) => slug === 'ecommerce-development') ||
+    existsSync(new URL('public/services/ecommerce-development/', import.meta.url))) {
+  throw new Error('Ecommerce Development is preview-only. Check directory links and stale production output.');
+}
 if (preview) {
   const assets = ['index.html', 'css/styles.css', 'css/service.css', 'assets', 'fonts', 'images', 'img', 'js/main.js'];
   if (preview === 'seo') assets.push('css/seo.css', 'js/seo.js');
@@ -70,6 +74,7 @@ if (preview) {
   else if (preview === 'brand-strategy') assets.push('css/brand-strategy.css', 'js/brand-strategy.js');
   else if (preview === 'website-design') assets.push('css/website-design.css', 'js/website-design.js');
   else if (preview === 'landing-page-design') assets.push('css/landing-page-design.css', 'js/landing-page-design.js');
+  else if (preview === 'ecommerce-development') assets.push('css/ecommerce-development.css', 'js/ecommerce-development.js');
   else if (preview === 'website-development') assets.push('css/website-development.css', 'js/website-development.js');
   else if (preview === 'ui-ux-design') assets.push('css/ui-ux-design.css', 'js/ui-ux-design.js');
   else assets.push('css/performance-marketing.css', 'js/performance-marketing.js');
@@ -100,7 +105,7 @@ for (const entry of entries) {
   const html = (start + metadata + assets +
     '<link rel="stylesheet" href="/css/styles.css">\n<link rel="stylesheet" href="/css/service.css">\n</head>\n' +
     header + content + '</main>\n' + footer.replace('href="#top"', 'href="/"'))
-    .replaceAll('href="#blueprint"', 'href="' + (['crm-automation', 'brand-strategy', 'website-design', 'ui-ux-design', 'landing-page-design', 'website-development'].includes(slug) ? '/#final-form' : review) + '"')
+    .replaceAll('href="#blueprint"', 'href="' + (['crm-automation', 'brand-strategy', 'website-design', 'ui-ux-design', 'landing-page-design', 'website-development', 'ecommerce-development'].includes(slug) ? '/#final-form' : review) + '"')
     .replace(/(src|href)="(assets|fonts|js)\//g, '$1="/$2/');
   const dir = new URL(path.slice(1), output);
   mkdirSync(dir, {recursive:true});
