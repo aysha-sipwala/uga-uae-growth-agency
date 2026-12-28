@@ -36,10 +36,24 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## UI/UX Design, Service 09
+
+UIUX-02, 2026-12-28. The owner visually approved all ten implemented sections and the complete composition in the local browser. No refinement round was required. UI/UX Design is officially frozen locally. The manual Git checkpoint is pending. Production publication remains unauthorised.
+
+- [ ] Owner to create the local Service 09 checkpoint after reviewing the ten intended files.
+- [ ] During moderated testing, verify pasting DXB-417 into a support message and confirming the time. The studio provides copy feedback and prompts. Participant comprehension remains unverified.
+
+- [ ] Obtain fluent Arabic review and verify RTL, mixed-direction references and copying on real devices. Check Safari, Firefox and manual screen-reader use.
+- [ ] Confirm research recruitment scope and suitability and permission for the historical financial services example. Keep prototypes illustrative. Do not imply measured uplift or completed usability research.
+- [ ] Verify Calendly topic “Product usability review”, intake “Which task is difficult, who performs it and on what device?”, campaign attribution, booking confirmation and notifications. Verify the live WhatsApp recipient and prefill.
+- [ ] Check homepage UI/UX design selection, actual delivery and mobile confirmation. Automatic preselection and source attribution remain open. Retain Web3Forms ownership, spam protection, CAPTCHA and domain restrictions.
+- [ ] Obtain separate publication authority before enabling navigation, four contextual links, canonical, social metadata, sitemap and structured data. Retain Portfolio destination, Hospitality and insurance permissions, shared accessibility issues and intermittent regression investigations.
+
 ## Website Design, Service 08
 
 - [x] WD-02 owner browser approval and technical verification complete. All ten sections officially frozen without a refinement round. Grow 6/6, Design 2/4 and Build 0/5 are frozen, for 8/15 overall.
-- [ ] Owner to create the manual Git checkpoint. Keep production disabled until separately authorised.
+- [x] Local checkpoint fb082f3 recorded.
+- [ ] Keep production disabled until separately authorised.
 - [ ] Obtain fluent Arabic review and approve the illustrative venue. A replacement real project needs permission and a verified UGA design role. Confirm development and language scope.
 - [ ] Verify Calendly topic, intake, attribution, confirmations and notifications. Check live WhatsApp destination and complete prefill. Verify homepage Website design selection, mobile confirmation and inbox receipt. Preselection, originating service path and contextual project guidance remain separate homepage work.
 - [ ] Confirm canonical and social metadata, sitemap, structured data, incoming links, navigation and explicit publication permission. Keep /services/ references deferred for landing-page-design, website-development, crm-automation, brand-strategy, conversion-rate-optimisation and seo until independently active.

@@ -2,9 +2,44 @@
 
 ## Service pages
 
+### Service 09, UI/UX Design (UIUX-01)
+
+UIUX-02, 2026-12-28. The owner visually approved all ten implemented sections and the complete composition in the local browser. No refinement round was required. UI/UX Design is officially frozen locally. The manual Git checkpoint is pending. Production publication remains unauthorised. Nine of 15 services are implemented and frozen (Grow 6/6, Design 3/4, Build 0/5). Eight services are committed. Service 10, Conversion Design, is next and has not started.
+
+The owner confirmed "I LIKE THE DESIGN, APPROVE". The freeze covers the ten sections listed in project_spec.md, their background sequence, all three studios and the fictional DXB-417 record and alternatives. The historical financial services case remains separate.
+
+UIUX-02 rechecked the retained 20 existing suite results including both CRO failures and the unchanged passing retry. Both UI/UX suites passed again at 14 widths with screenshot writes suppressed to preserve the original evidence. This supports 22/22 final passes. Rechecked four FAQ pairs, metadata, breadcrumb, offer, links, content, keyboard, touch emulation, reduced motion, script fallback and axe. The shared region findings persist. Reviewed representative retained screenshots and all four local Lighthouse reports. All three mobile performance runs scored 97. See UIUX-01 below for metrics, corrections and unresolved history.
+
+Section 01 starts with User perspective. The three choices switch explanations with exactly one highlight. Section 05 preserves the original until success, disables repeat confirmation during the 1.4-second local simulation, and supports optional holds, explicit expiry, failure, unavailable-slot exclusion, recovery, direct success, keeping the original and reset during pending. Verified prices, three synchronised records and comprehension feedback.
+
+Section 07 lets visitors switch English LTR and Arabic RTL, compare defect and corrected states, and copy DXB-417 with success feedback or a manual selection fallback. Re-selecting English and Corrected restores the initial view. Language and condition update the illustrative research criteria. The support-message paste and time confirmation are a moderated participant exercise. The page displays dates and times and does not collect messages, grade answers or record participant outcomes. UIUX-01 specified clear bilingual presentation for date comprehension. The interactive comprehension question belongs to Section 05.
+
+The served preview HTML, CSS, script and empty provider configuration matched disk (HTTP 200). Builder checks intercepted writes for production and the seven earlier previews. No production changes or live provider actions. Publication dependencies remain in PLACEHOLDERS.md.
+
+Before and after UIUX-02 the SHA-256 of the approved implementation was c169ae4481509f796922ea3d5c79777d8eb8f098ba638cd60f1fbea481272aa3. Hash each UTF-8 relative path followed by its raw file bytes in order, using forward slashes and one continuous digest. Use build-pages.mjs, pages/ui-ux-design.html, public/css/ui-ux-design.css, public/js/ui-ux-design.js, tests/tools/ui_ux_design_hero_test.mjs and tests/tools/ui_ux_design_page_test.mjs. The separate protected-file digest matched the UIUX-01 baseline below.
+
+#### UIUX-01 implementation evidence
+
+The owner approved the ten section designs and composition before implementation. See project_spec.md for the approved order and PLACEHOLDERS.md for release dependencies.
+
+From the repository root run
+
+```text
+node build-pages.mjs --preview-ui-ux-design
+python -m http.server 8008 --bind 127.0.0.1 --directory tests/.out/ui-ux-design-preview
+```
+
+Open http://localhost:8008/services/ui-ux-design/. The builder isolates pages/ui-ux-design.html and public/css/ui-ux-design.css plus public/js/ui-ux-design.js from normal page generation. The preview has empty provider configuration, noindex, nofollow and no canonical or structured data. Production output retains only Growth Strategy under services. Seven previous preview modes and normal output passed isolation checks.
+
+Run node tests/tools/ui_ux_design_hero_test.mjs and node tests/tools/ui_ux_design_page_test.mjs against this server. Evidence lives in tests/.out/ui-ux-design/. Checked 50 text blocks, ten authoritative table cells, eight link occurrences and 14 widths from 320 to 1920. Reviewed desktop and mobile sections and studio states. Split tall captures to avoid Chrome repeating content. Removed a transient overlap between Hero highlights and corrected lab label contrast during testing. Keyboard, touch emulation, reduced motion, script fallback, simulated clipboard success and denial, failed and successful replacement, reset and expiry passed. No provider actions. Shared axe region findings remain for .wa__text and mobile .sticky.
+
+All 22 suites passed on final runs. These comprise both UI/UX suites, the seven earlier Hero/page pairs from SEO through Website Design, service, navigation, blueprint_forms, hardening, brand and contact. CRO page failed twice at the 390px closing button comparison (amber versus grey in Growth Strategy). A separate probe found both enabled and amber. The isolated unchanged rerun passed. Cause unconfirmed. Retain this alongside earlier intermittent findings for hardening. Protected baseline SHA-256 matched 212eb570eb26d21d7892436430ed88edf757fd4558e975c0f35aa33139589e21.
+
+Local Lighthouse performance, accessibility, best practices and SEO were 100/100/100/63 desktop and 97/100/100/63 mobile (three-run medians). FCP/LCP/Speed Index in ms were 507/507/524 desktop and 2123/2123/2123 mobile. Both summaries had zero TBT and CLS. Individual mobile runs included 38.5 ms TBT and 0.0289 CLS. Intentional noindex failed crawlability.
+
 ### Service 08: Website Design (WD-02)
 
-Website Design — Officially frozen. The owner approved all ten implemented sections in the local browser. No refinement round was required. Technical verification is complete. Production publication is not authorised. The manual Git checkpoint is pending. Grow 6/6, Design 2/4 and Build 0/5 are frozen, for 8/15 overall.
+Website Design — Officially frozen. The owner approved all ten implemented sections in the local browser. No refinement round was required. Technical verification is complete. Production publication is not authorised. The local checkpoint is fb082f3. Grow 6/6, Design 2/4 and Build 0/5 are frozen, for 8/15 overall.
 
 WD-02 confirmed the WD-01 source and test versions predate the final screenshots and Lighthouse reports. The source fragment and scoped assets match the served preview on port 8007. Rechecked 53 text blocks, 12 scope cells, ten link occurrences, all 20 section screenshots for presence, four Lighthouse reports, production isolation and file hygiene. Reused the final WD-01 browser results below (20/20 suites ultimately passed, 14/14 widths). No implementation changes or live provider checks. The combined SHA-256 for HTML, CSS, JS, both tests and builder matched before and after documentation edits at 4c2895aa69ddb7fd08afe7bf7e3c379a03351ccc78e13dc5384487245c3ff787.
 

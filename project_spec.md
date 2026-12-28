@@ -20,9 +20,38 @@ The owner designated the actual Growth Strategy implementation in `pages/growth-
 
 Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
 
+### Service 09, UI/UX Design (Design)
+
+UIUX-02, 2026-12-28. The owner visually approved all ten implemented sections and the complete composition in the local browser. No refinement round was required. UI/UX Design is officially frozen locally. The manual Git checkpoint is pending. Production publication remains unauthorised.
+
+The freeze covers every row below, the background sequence, all three studios and the standardised fictional appointment including alternatives. Preserve the UIUX-01 implementation and dedicated tests. Changes require separate owner approval.
+
+Section 07 lets visitors switch English LTR and Arabic RTL, compare defect and corrected states, and copy DXB-417 with success feedback or a manual selection fallback. Re-selecting English and Corrected restores the initial view. Language and condition update the illustrative research criteria. The support-message paste and time confirmation are a moderated participant exercise. The page displays dates and times and does not collect messages, grade answers or record participant outcomes. UIUX-01 specified clear bilingual presentation for date comprehension. The interactive comprehension question belongs to Section 05.
+
+Use the revised UGA-09-UI-UX-Design-Final.md. Preserve Home / Services / UI/UX design, the title "UI/UX Design Agency in Dubai for Apps & SaaS | UGA" and the supplied description. Reserve /services/ui-ux-design/ for eventual publication. The local preview uses noindex, nofollow.
+
+| Section | Approved design | Outer background |
+|---|---|---|
+| 01 | Product Design Intelligence Studio | Navy |
+| 02 | Product Problem-to-Research Matrix | Light grey |
+| 03 | Editorial Case Study & Decision Blueprint | White |
+| 04 | Product Design Deliverables Gallery | Light grey |
+| 05 | Product Rescheduling Intelligence Lab | Navy |
+| 06 | UX Research Evidence Studio | White |
+| 07 | Bilingual Task Validation Studio | Light grey |
+| 08 | Engineering Handover & Acceptance Blueprint | White |
+| 09 | Original Growth Strategy FAQ | Light grey |
+| 10 | Premium Usability Consultation | Navy |
+
+Only 01, 05 and 07 are interactive studios. Keep 02, 03, 04, 06 and 08 editorial, 09 consistent with Growth Strategy (four FAQs, first open) and 10 a consultation with ordinary links. Keep the historical financial services account-type decision separate from the fictional appointment. Label reconstructions and research examples as illustrative.
+
+Use DXB-417, Wednesday 20 January 2027, 10:00 AM UAE time, Dubai service centre, AED 150 throughout. Compare user, design and engineering perspectives. Offer Thursday 21 January at 2:30 PM (AED 170) or 4:00 PM (AED 150) and Friday 22 January at 11:00 AM (AED 150). Only successful replacement changes the confirmed booking. Simulate optional holds, explicit expiry, pending confirmation, loss of availability and retry locally. In the bilingual check, show reversed groups only as a labelled visual defect. Preserve DXB-417 for copying and manual selection in English and Arabic. No live booking or research data.
+
+Use “Book a free usability review” for both Calendly links with uga / website / ui-ux-design attribution. Keep the exact encoded WhatsApp prefill including its final space. The standalone Blueprint link begins with a capital R and uses /#final-form with manual service selection. Keep Website Design, Mobile App Development, Custom Software Development and CRO contextual references inactive.
+
 ### Service 08, Website Design (Design)
 
-WD-01 uses client-content/service-pages-revised/UGA-08-Website-Design-Final.md. Website Design — Officially frozen. The owner approved all ten implemented sections in the local browser. No refinement round was required. Technical verification is complete. Production publication is not authorised. The manual Git checkpoint is pending. Grow 6/6, Design 2/4 and Build 0/5 are frozen, for 8/15 overall.
+WD-01 uses client-content/service-pages-revised/UGA-08-Website-Design-Final.md. Website Design — Officially frozen. The owner approved all ten implemented sections in the local browser. No refinement round was required. Technical verification is complete. Production publication is not authorised. The local checkpoint is fb082f3. Grow 6/6, Design 2/4 and Build 0/5 are frozen, for 8/15 overall.
 
 WD-02 locks every section below in the approved order, including background sequence, typography, layouts, original illustrations, interactions, responsive treatment and consultation-first contact paths. The approved illustration shows a seated dinner for 80 guests and theatre seating for 96 (six rows of 16). Earlier planning discussed 80 theatre seats. These fictional examples imply no verified capacity, booking availability or completed client work. The Abu Dhabi venue, prices, identifiers and dates remain illustrative.
 
