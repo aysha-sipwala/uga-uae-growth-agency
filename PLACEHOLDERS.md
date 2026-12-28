@@ -36,11 +36,26 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## Conversion Design, Service 10
+
+**Owner-approved and frozen — CD-01R**. The owner completed desktop and mobile browser review and approved the entire implementation, including all five refinements. Production publication remains unauthorised.
+
+- [x] Owner browser approval of all ten sections and the CD-01R refinements recorded. Local implementation freeze complete.
+- [ ] Confirm actual bilingual staffing separately from the simulated technical readiness check. DEMO-104 is illustrative only. No real reservation, staffing or message delivery has been verified.
+
+- [ ] Confirm campaign suitability, offer terms, exclusions, service areas and access criteria before replacing any example with a real offer.
+- [ ] Review Arabic fluency, mixed-direction rendering on physical devices and receiving-team language capability.
+- [ ] Agree hosting, subscriptions, post-launch changes and responsibility for CRM, booking and analytics. Obtain permission for an actual test request and team read-back of service, location and campaign source.
+- [ ] Verify Calendly topic, duration, intake, attribution, confirmations and notifications. Verify live WhatsApp recipient and exact prefill including the trailing space.
+- [ ] Verify homepage Conversion design selection, actual delivery and mobile confirmation. Automatic preselection, source attribution and service-specific guidance remain open.
+- [ ] Obtain publication authority before enabling deferred references, production navigation, canonical, social metadata, sitemap or structured data.
+- [ ] Retain Portfolio destination, Hospitality and insurance permissions, Web3Forms ownership, spam protection, CAPTCHA and domain restrictions. Check physical devices, Safari, Firefox, manual screen readers, shared landmark findings and historical intermittent tests.
+
 ## UI/UX Design, Service 09
 
-UIUX-02, 2026-12-28. The owner visually approved all ten implemented sections and the complete composition in the local browser. No refinement round was required. UI/UX Design is officially frozen locally. The manual Git checkpoint is pending. Production publication remains unauthorised.
+UIUX-02, 2026-12-28. The owner visually approved all ten implemented sections and the complete composition in the local browser. No refinement round was required. UI/UX Design is officially frozen locally and committed at 827aec9. Production publication remains unauthorised.
 
-- [ ] Owner to create the local Service 09 checkpoint after reviewing the ten intended files.
+- [x] Service 09 checkpoint 827aec9 confirmed.
 - [ ] During moderated testing, verify pasting DXB-417 into a support message and confirming the time. The studio provides copy feedback and prompts. Participant comprehension remains unverified.
 
 - [ ] Obtain fluent Arabic review and verify RTL, mixed-direction references and copying on real devices. Check Safari, Firefox and manual screen-reader use.

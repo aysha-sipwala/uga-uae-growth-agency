@@ -20,9 +20,48 @@ The owner designated the actual Growth Strategy implementation in `pages/growth-
 
 Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
 
+### Service 10, Conversion Design (Design)
+
+**Owner-approved and frozen — CD-01R**. The owner completed desktop and mobile browser review and approved the entire implementation, including all five refinements. Production publication remains unauthorised.
+
+The freeze protects every section below, authoritative content, layout, typography, illustrations, animation, responsive composition, interactions, conversion destinations and service-specific implementation. Changes require a new explicit owner request. Keep the existing isolated builder flag --preview-landing-page-design and tests/.out/landing-page-design-preview/ output. Retain the three qualification scenarios, all four readiness checks, RTL behaviour, reset and result invalidation. The independent reservation example cannot increase the Section 04 appointment count.
+
+**CD-01R refinement.** Preserve the approved typography, backgrounds and top-aligned alternating layouts. In 02 and 05 reduce the space taken by the visual examples and their internal padding. Keep 05 static with an inline SVG play symbol. In 03 align the tenant and owner comparisons and the investment card headings, paragraphs and property and enquiry rows. In 07 align outer panels, phone fields and receiving records on desktop. Stacked cards use their own content heights.
+
+Section 06 retains qualification scenarios. Separate callback details (community, access, preferred date and number) from inspection details (measurements, electrical/HVAC and materials/finishes). Put the bilingual paragraph above the full-width navy lab. Default to Arabic, corrected, Business Bay and a bilingual team. Support English, incomplete context, JLT and English-only staffing independently. Any change to these four inputs clears the check. Readiness requires destination language, campaign identification, transfer of language preference and ability to reply. The incomplete English contact page can match English while still losing campaign and language context. Reset restores the lab defaults independently of qualification. This is a local illustration with no external message.
+
+Show the Business Bay request and fictional reservation together. The request retains 20 January 2027 as a preference only. The separate DEMO-104 example is 20 January 2027 at 11:30 AM UAE time with management instructions. Close with customer and team responsibilities for enquiries, bookings and WhatsApp. These examples do not change Section 04.
+
+Use client-content/service-pages-revised/UGA-10-Landing-Page-Design-Final.md. Retain its title, description and Home / Services / Landing page design breadcrumb. The intended canonical path is /services/landing-page-design/. Preview uses noindex, nofollow.
+
+| Section | Approved composition | Background |
+|---|---|---|
+| 01 | Campaign Promise Intelligence Studio | Navy |
+| 02 | Design-to-Launch Delivery Blueprint | Light grey |
+| 03 | Campaign Destination Decision Blueprint | White |
+| 04 | Campaign Landing Page Experience Lab | Navy |
+| 05 | Campaign Context & Continuity Gallery | Light grey |
+| 06 | Customer Action & Handover Studio | White |
+| 07 | Campaign Launch Assurance Centre | Light grey |
+| 08 | Campaign Outcome Economics Studio | White with navy calculator |
+| 09 | Original Growth Strategy FAQ | Light grey |
+| 10 | Premium Landing Page Consultation | Navy |
+
+Use the fictional Google Search campaign for a Dubai office fit-out inspection. The first visit is free for eligible commercial premises in Business Bay or JLT. Start with Business Bay and confirmed access. Lease negotiations require a separate check. Use 20 January 2027 as a preference, including the approved replacement of “Next week” in the DEMO-207 phone example. Keep the owner valuation example separate.
+
+- 01 compares the general homepage with the campaign destination. Start on the matching page.
+- 04 keeps demo values across eligibility changes. Use 05012 and the sole accepted example 0500000000. “Request a visit” simulates delivery locally with a 1.2-second delay. Lock pending and completed requests, preserve failures for retry and cancel pending work on reset. Count one start at most, failed validations, one successful receipt at most and zero agreed appointments. An estimator calls to arrange a time.
+- 06 separates qualification, English/Arabic WhatsApp handover and appointment expectations. CD-01R supersedes the original time with the separate DEMO-104 example at 11:30 AM UAE time on 20 January 2027.
+- 08 starts at AED 6,000 and 60 submitted, 36 eligible and 18 attended. Spend ranges from AED 0 to 30,000 in steps of 100. Integer submissions range from 0 to 300. Cap children at the parent, use submitted volume for all bar lengths and N/A for zero denominators. Show three unit costs and three rates. Treat investigation prompts as questions.
+- Keep the other editorial experiences static, use Growth Strategy native FAQ disclosures and retain the consultation-first close.
+
+Both “Book a free landing page review” links use https://calendly.com/connect-uaegrowthagency/30min?utm_source=uga&utm_medium=website&utm_campaign=landing-page-design. Intended Calendly topic “Landing page review”, 30 minutes. Intake and optional homepage guidance “Is this a new launch or a live campaign? Which channel, offer and date should we plan around?”. The campaign identifies the source only.
+
+“Send the ad and destination on WhatsApp” uses https://wa.me/917859951965?text=Hi%20UAE%20Growth%20Agency%2C%20I%E2%80%99d%20like%20to%20review%20a%20campaign%20landing%20page.%20The%20offer%20is%20 including the final encoded space. “Request a campaign Blueprint” uses /#final-form. Select Conversion design manually. Intended required fields are full name, company name, corporate email, service and project details. Retain “Get my UAE Growth Blueprint” and intended source /services/landing-page-design/. Use the five inactive data-related paths /services/website-development/, /services/crm-automation/, /services/performance-marketing/, /services/lead-generation/ and /services/conversion-rate-optimisation/.
+
 ### Service 09, UI/UX Design (Design)
 
-UIUX-02, 2026-12-28. The owner visually approved all ten implemented sections and the complete composition in the local browser. No refinement round was required. UI/UX Design is officially frozen locally. The manual Git checkpoint is pending. Production publication remains unauthorised.
+UIUX-02, 2026-12-28. The owner visually approved all ten implemented sections and the complete composition in the local browser. No refinement round was required. UI/UX Design is officially frozen locally and committed at 827aec9. Production publication remains unauthorised.
 
 The freeze covers every row below, the background sequence, all three studios and the standardised fictional appointment including alternatives. Preserve the UIUX-01 implementation and dedicated tests. Changes require separate owner approval.
 

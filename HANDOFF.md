@@ -2,9 +2,46 @@
 
 ## Service pages
 
+### Service 10, Conversion Design (CD-01R)
+
+**Owner-approved and frozen — CD-01R**. The owner completed desktop and mobile browser review and approved the entire implementation, including all five refinements. Production publication remains unauthorised. Baseline 827aec9 includes the UI/UX Design checkpoint. Service 11, Website Development, is next and awaits owner instructions. See project_spec.md for the complete design, source and contact contract and PLACEHOLDERS.md for release dependencies.
+
+#### CD-01R owner-requested refinement
+
+The owner accepted the refined 02 Delivery Blueprint, 03 Destination Decision, 05 Campaign Continuity, 06 Customer Action and Handover and 07 Launch Assurance alongside the preserved 01 Campaign Promise, 04 Inspection Lab, 08 Outcome Economics, 09 Growth Strategy FAQ and 10 Landing Page Consultation. All ten sections are frozen. Further changes require an explicit owner request.
+
+Finalisation reused the verified CD-01R evidence below without repeating browser or Lighthouse cycles. All 224 handover checks passed (16 combinations at each of 14 widths). No new page-specific axe violations were found. Shared region findings remain on .wa__text at all widths and .sticky below 768px. Preserve earlier intermittent investigations. Fresh checks confirmed source integrity, syntax, protected files, credentials, whitespace and preview isolation. The production route remains disabled. Use the same isolated URL and commands below. Only the page fragment, scoped stylesheet, handover script, dedicated page suite and four project documents changed in this round. Keep the CD-01 evidence below as history.
+
+The 14px sibling margin offset comparison cards. Intrinsic illustration sizes, nested padding, flow margins and top-aligned grids with independent track heights made short editorial columns look empty. The previous three side-by-side handover examples omitted the full-width lab. Compact rows now support 02 and 05. Grid and subgrid align the direct comparisons in 03, 06 and 07. A vector play symbol replaces the font character. No font sizes were reduced.
+
+At 1440px, rounded section heights in CSS pixels changed from 1077 to 881 (02), 1180 to 1085 (03), 1264 to 920 (05), 1690 to 1831 (06) and 1000 to 922 (07). Section 06 now exposes the readiness controls and both booking examples. Investment card top/bottom offsets fell from 14/43 to 0/0, inner mockup bottom difference from 58 to 0 and launch panel bottom difference from 87 to 0. Stacked mobile panels retain natural heights.
+
+See tests/.out/landing-page-design/cd01r/ for before/after geometry, screenshots, logs and four local Lighthouse reports. The page suite initially used a single-element selector for a collection. The corrected suite and Hero passed at all 14 widths, including alignment, keyboard, touch emulation, reduced motion, no-script behaviour and axe with only the shared landmark findings. The separate readiness sweep covered 16 configurations at each width. Hero, inspection demo, calculator, FAQ and consultation source sections remain unchanged. Protected SHA-256 remained 52ec9f1aa558bcf8d7bd5f2f798b92cec3f099158efd813cf1d85eb395893220.
+
+CD-01R final results were 24/24 passing. All 22 previous suites passed first time. Additional touch, keyboard and control clearance checks passed at 1920, 1440, 1024, 768, 390 and 320px. Local Lighthouse performance/accessibility/best practices/SEO scored 100/100/100/63 desktop and 97/100/100/63 mobile median. Mobile performance 97, 97, 94. FCP, LCP and Speed Index each measured 537ms desktop and 2126ms mobile median. TBT was zero desktop and mobile median, with one 72ms run. CLS was zero throughout. Intentional noindex failed crawlability.
+
+From the repository root run
+
+```text
+node build-pages.mjs --preview-landing-page-design
+python -m http.server 8009 --bind 127.0.0.1 --directory tests/.out/landing-page-design-preview
+```
+
+Open http://localhost:8009/services/landing-page-design/. The dedicated builder isolates pages/landing-page-design.html and public/css/landing-page-design.css plus public/js/landing-page-design.js under tests/.out/landing-page-design-preview/. Provider configuration is empty. The four studios do not send or store customer data.
+
+Run node tests/tools/landing_page_design_hero_test.mjs and node tests/tools/landing_page_design_page_test.mjs with that server. Retain local logs, segmented captures, individual sections, comparison states and Lighthouse reports under tests/.out/landing-page-design/.
+
+Verification covered the 18 Markdown headings including FAQ questions, 29 non-link prose, ad, quoted and answer blocks, 12 table cells including two headers, four FAQ pairs and nine link occurrences including five deferred references. Verified the closing sentence separately. Reviewed desktop and mobile screenshots for all ten sections, including segmented long captures, campaign states, RTL and calculator boundaries. The two dedicated suites passed at 1920, 1440, 1280, 1024, 961, 960, 959, 768, 767, 441, 440, 390, 375 and 320px. Keyboard, touch emulation, reduced motion, no-script content, reference FAQ geometry, local request interception and simulated state checks passed. Axe retained only shared .wa__text and .sticky region findings.
+
+Initial Hero keyboard checks exposed overlapping destination visibility. Disabled transitions on the switched views. Corrected new test selector usage and replaced the repeated illustration in the generic site with the general enquiry mockup after the hidden-art check. Screenshot review prompted native range tracks and select arrows. Both dedicated suites passed on final runs. All 22 earlier suites passed on first runs (eight Hero/page pairs from SEO through UI/UX, service, navigation, blueprint_forms, hardening, brand and contact). The local server logged a connection abort during contact, with no failed assertions. Cause unconfirmed. Preserve earlier investigations.
+
+Normal builder writes were intercepted. Only Growth Strategy is generated normally and all eight earlier preview flags passed. Protected SHA-256 before and after CD-01 matched 52ec9f1aa558bcf8d7bd5f2f798b92cec3f099158efd813cf1d85eb395893220. No production activation or live contact actions.
+
+Final local Lighthouse reports (final-*.json) supersede the preliminary lh-*.json captures. Desktop performance/accessibility/best practices/SEO 100/100/100/63, mobile median 95/100/100/63. FCP/LCP/Speed Index were 463/463/539 ms desktop and 2417/2417/2417 ms mobile. TBT 0 and 40 ms respectively. CLS zero throughout. Mobile performance 95, 97, 95 with TBT 42, 0, 40 ms. Intentional preview noindex failed crawlability. These are local measurements.
+
 ### Service 09, UI/UX Design (UIUX-01)
 
-UIUX-02, 2026-12-28. The owner visually approved all ten implemented sections and the complete composition in the local browser. No refinement round was required. UI/UX Design is officially frozen locally. The manual Git checkpoint is pending. Production publication remains unauthorised. Nine of 15 services are implemented and frozen (Grow 6/6, Design 3/4, Build 0/5). Eight services are committed. Service 10, Conversion Design, is next and has not started.
+UIUX-02, 2026-12-28. The owner visually approved all ten implemented sections and the complete composition in the local browser. No refinement round was required. UI/UX Design is officially frozen locally and committed at 827aec9. Production publication remains unauthorised. Nine of 15 services are implemented and frozen (Grow 6/6, Design 3/4, Build 0/5). All nine are committed.
 
 The owner confirmed "I LIKE THE DESIGN, APPROVE". The freeze covers the ten sections listed in project_spec.md, their background sequence, all three studios and the fictional DXB-417 record and alternatives. The historical financial services case remains separate.
 
