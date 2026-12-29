@@ -2,9 +2,104 @@
 
 ## Service pages
 
+### Service 14, Mobile App Development (Build)
+
+**MA-02 | Owner-approved, frozen and ready for the owner's manual Git commit.** MA-01 is complete. The owner confirmed visual and functional browser approval of all 14 units across 11 sections. Preserve the approved implementation on `service-pages-foundation`. Service 14 remains uncommitted and preview-only. Frozen progress is 14/15 (Grow 6, Design 4, Build 4). Confirmed committed progress remains 13/15 through Service 13 at `e386827f321e54d3e92e40caae761706b40cd22a`. No production integration or publication approval.
+
+The editorial source is `client-content/service-pages-revised/UGA-14-Mobile-App-Development-Final.md`. The owner authorised the replacement contracts MA-R1 through MA-R5 in `client-content/service-pages-revised/UGA-14-Reconstructed-Interaction-Specifications.md`. The consolidation audit archives the earlier design source. Keep the private references outside production. The continuation sets 05 to white, 06 to grey and the reservation to Saturday 23 January 2027, 15:00 UAE. The notification scenario updates arrival to 16:30. All examples are fictional.
+
+Run locally from the repository root.
+
+```powershell
+node build-pages.mjs --preview-mobile-app-development
+python -m http.server 8013 --bind 127.0.0.1 --directory tests/.out/mobile-app-development-preview
+```
+
+Open http://localhost:8013/services/mobile-app-development/ with noindex, nofollow and empty form configuration. Run `node tests/tools/mobile_app_development_hero_test.mjs` and `node tests/tools/mobile_app_development_page_test.mjs` from another terminal. Evidence lives in `tests/.out/mobile-app-development/` including responsive.json and full and section screenshots at 1440, 768 and 390.
+
+The owner corrected the iPhone concierge preset from ISOK to ISEK (iOS, platform-sensitive, equivalent journeys, named team). MA05-V14 passed with Native iOS under rule 2. ISOK remains invalid and the controller rejection test passed.
+
+| Units | MA-02 coverage |
+|---|---|
+| 01 recurring tasks | Eight states at each width, authoritative and cached outcomes, invalidation and Reset |
+| 02 interrupted payment | Three provider outcomes, expiry, fresh availability, blocked and prepared retries, one booking and no repeat charges |
+| 03 product decision | 72 combinations, three presets and four recommendations |
+| 04 field capture | FT01–06, capture-bound evidence, real job transitions, five separate mismatch injections, restart, failed save, lost reply, same-operation recovery and run history |
+| 05 platform selection | 54 tuples, six rules, five outcomes. BOEK Flutter, ISEK Native iOS, AODK Native Android, BODK separate native, AXEK and BSMU investigation. MA05-V14 and independent ISOK rejection passed |
+| 06 scope | 15 baseline and 18 optional items, 16 configurations, 64 directed transitions, 12 standard and fault checks, review retention, independent prototype and integration lanes |
+| 07A architecture | Six nodes, five connections, four ordered journeys with failure paths, two stock outcomes and repeat allocation protection |
+| 07B amendment | Three profiles, 24 environments, 48 permissions across four roles, 14 states and AC01–06. Checked denial, stale approval, atomic failure, single commit, receipt fields and explicit acceptance |
+| 08A bilingual | Four device/language pairs, Arabic direction, isolated reference, read-back combinations, mocked clipboard and manual fallback |
+| 08B lifecycle | Eight configurations, 16 acceptance cases, immutable notification, latest version, offline recovery and duplicate-charge block |
+| 09A store | Two records, 128 gate states, eight submission permissions, twelve scope cases, six external outcomes, repeated revisions and separate publication |
+| 09B health | Four source rows, six filters, aggregate rates, zero and invalid inputs, three independent tickets and 72 combinations through closure and reopening |
+| 10 FAQ | Growth Strategy style comparison in equivalent states, first open, single open, collapse, keyboard and native fallback |
+| 11 consultation | Exact Calendly campaign, WhatsApp prefill and manual /#final-form handoff, Mobile apps option and static preparation. No live contact |
+
+MA-A1 through MA-A9 passed the local checks. Recurring booking and field data, mobile tasks, payment identity, durable simulated saves, feasibility evidence, backend authority, bilingual release review, store ownership and independent local interactions are preserved. Marina Residence DXB-2048 remains Saturday 23 January 2027, 15:00 UAE, with the newer notification scenario record at 16:30. No external operational activity.
+
+Count 14 independently exercised simulation areas. The twelve main controllers cover 01–09 including both halves of 07, 08 and 09. The additional comparison in 06 and stock example in 07A have their own resets. The two comparison lanes share one reset. Analytics and ticket controls share the dashboard reset. FAQ and native contact links are separate. The supplementary run checked each area's visible state change, neighbouring outputs, reset and unchanged destinations. New runs retained earlier evidence or archived records where specified. Clipboard responses were mocked. No physical device or fluent-language verification is implied.
+
+#### MA-02 final verification
+
+Evidence root `tests/.out/mobile-app-development/ma-02/`. Hero, full-page, independent controller and production-isolation checks passed. The MA-02 runner copies change only relative imports and evidence paths to preserve MA-01. Initial Hero CLS 0. The normal build was intercepted, emitting only Growth Strategy. The mobile route, service link and sitemap entry remain inactive. The preview uses noindex, nofollow, empty form configuration and four deferred references. No build or deployment to production.
+
+All 30 existing suites passed on their first MA-02 runs. No unchanged reruns were needed for those suites. See results.txt and the individual logs. Retain historical Brand Strategy connection refusals, CRO colour checks, shared brand width, navigation geometry, SEO, Blueprint, Arabic release assertion and Custom Software Development layout shifts for hardening. Their underlying causes remain unconfirmed.
+
+The supplementary FAQ comparison initially looked for an already expanded Growth Strategy row. Opening the reference row before comparing equivalent states fixed the harness. Some browser shutdown logs reported already exited Windows processes. The corrected supplement passed again with a clean exit (supplement-rerun.log). The dedicated suites exited successfully. No implementation changes.
+
+The page register in phase2/register.json covers 20 + 30 + 40 + 16 + 24 reconstructed areas with zero outstanding failures. coverage.md maps them and the 60 Section 08, 68 Section 09, 14 FAQ and 26 closing areas to grouped evidence and source review. These are coverage areas, not counts of separately executed tests. See matrices.json, controllers.log, page.log, hero.log, workspaces.json, editorial.json, faq-contact.json and isolation.json.
+
+All 14 widths (1920, 1440, 1280, 1024, 961, 960, 959, 768, 767, 441, 440, 390, 375, 320) passed responsive geometry, proportions, stacking, expanded states, RTL, sticky clearance and automated accessibility checks against the existing baseline. Keyboard, touch emulation, status regions, reduced motion, no-script and console checks passed. Shared .wa__text and mobile .sticky region findings remain open. See responsive.json and phase2/{1440,768,390,320}-full.png. Used software rendering because earlier GPU captures repeated tall content. Reviewed through the footer without that artefact. Complete physical-device, Safari, Firefox, manual screen-reader and fluent Arabic review separately.
+
+MA-02 compared 1,181/1,181 unchanged files with zero unexpected changes. This includes previous MA evidence, client documents, editor settings, all current service sources and tests, the builder, shared files and prior previews. Aggregate SHA-256 `2575f9102180525f06005fe194d16c840bd67505dd4f8422110d83af10d4ad47`. See protected-before.json and comparison.json. The MA-01 correction had its own 1,027/1,027 comparison.
+
+Only the four project documents changed for MA-02 outside ignored evidence. The manual checkpoint also includes the existing builder, service HTML, CSS, JS and both service test files. Exclude .vscode, private sources, generated previews, evidence and credentials. Keep the publication dependencies in PLACEHOLDERS.md open.
+
+#### MA-02 Lighthouse
+
+Six sequential local measurements after the regression browsers exited. The reports desktop1.json through mobile3.json are in the MA-02 evidence root. LCP is rounded to milliseconds.
+
+| Run | Performance | Accessibility | Best practices | SEO | LCP ms | CLS | Bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Desktop 1 | 100 | 100 | 100 | 63 | 537 | 0 | 424294 |
+| Desktop 2 | 100 | 100 | 100 | 63 | 542 | 0 | 424294 |
+| Desktop 3 | 100 | 100 | 100 | 63 | 531 | 0 | 424294 |
+| Desktop median | 100 | 100 | 100 | 63 | 537 | 0 | 424294 |
+| Mobile 1 | 94 | 100 | 100 | 63 | 2414 | 0 | 424294 |
+| Mobile 2 | 95 | 100 | 100 | 63 | 2411 | 0 | 424294 |
+| Mobile 3 | 94 | 100 | 100 | 63 | 2411 | 0 | 424294 |
+| Mobile median | 94 | 100 | 100 | 63 | 2411 | 0 | 424294 |
+
+Compared with MA-01 Phase Two, median scores, CLS and bytes were unchanged. Rounded median LCP went from 557 to 537 ms desktop and 2430 to 2411 ms mobile. No material regression. Intentional preview noindex fails the crawlability audit. These local scores do not establish production performance.
+
+#### Historical MA-01 preset correction
+
+The correction rerun passed all six presets, 54 combinations, six rules and five architecture outcomes. The independent controller, Hero, production-isolation and full-page checks passed, including all 14 responsive widths and the other workspaces. No remaining failures in the 130-area grouped register. Shared landmark findings remain open. The correction baseline matched 1,027 protected files after excluding the authorised specification edit. That edit alone differed among the earlier 942 baseline files. See `tests/.out/mobile-app-development/ma05-v14/phase2/` for register.json and 05-2.png. The historical shared regression and Lighthouse results below were not rerun for this correction.
+
+#### Historical Phase Two evidence before MA05-V14 correction, 29 December 2026
+
+Preserved 01–03, 08A/B, 09A/B, 10 and 11. Section 04 now binds FT01 to one capture, distinguishes real job transitions and tests separate receipt field substitutions. Section 05 evaluated 54 configurations and five recommendation types, with five valid presets. Section 06 exercised 16 configurations, all 64 directed switch changes, 33 item mappings, 12 standard and fault probes, review retention and separate comparison lanes. Section 07A covered four journeys with success and failure and both stock outcomes. Section 07B exercised 24 environments, 48 permission cells, 14 states, invalidation, single commits, receipt recovery, AC01–06 and acceptance. MA-A1–A4 and A6–A9 exercised, MA-A5 was pending the preset correction.
+
+The Hero suite passed including intercepted normal build isolation, all 14 widths and initial CLS 0. At this earlier checkpoint the page and --controllers-only tests failed the preset assertion. The 130 verification areas use grouped checks. All 14 widths passed geometry, RTL, sticky clearance and scoped accessibility checks. Supplemental browser checks passed expanded-state proportions and overflow. Retain the shared landmark findings and the earlier intermittent issues below. Existing suites passed 27/30 initially and 30/30 after unchanged reruns. Brand Strategy had connection refusals, CRO observed a button colour difference and shared brand reported ok false at 1920 with zero shift. Causes remain unconfirmed.
+
+Evidence under `tests/.out/mobile-app-development/phase2/` includes before and software-rendered full captures at 1440, 768, 390 and 320, stage screenshots, logs and six Lighthouse reports. Prefer *-software.png over the initial GPU captures that repeated tall content. The iOS example is manually selected. Desktop performance 100/100/100 with LCP 543/557/585 ms. Mobile 97/94/94 with LCP 2117/2430/2438 ms. Every run measured zero CLS, accessibility and best practices 100, SEO 63 with noindex and 424,294 transferred bytes. Fresh phase2-baseline.json matched all 942 protected files including the builder and client sources. No live integration checks.
+
+#### Historical partial preview results before Phase Two
+
+Both dedicated Chrome suites passed after scoped contrast and native control corrections. The Hero passed eight input combinations at each of fourteen widths and recorded initial CLS 0. The page suite exercised payment success, decline, expired holds and unresolved lookup, 72 product combinations, FT01–06, four device/language pairs, mock clipboard success and failure, eight lifecycle configurations and sixteen acceptance decisions. Store coverage included 128 gate states, eight authority cases, twelve scope cases and six review outcomes. Dashboard coverage included six filters and 72 ticket combinations, rejection, reopening and reset. Counts overlap.
+
+Widths 1920, 1440, 1280, 1024, 961, 960, 959, 768, 767, 441, 440, 390, 375 and 320 passed geometry, RTL and sticky clearance checks. Keyboard, touch emulation, reduced motion, native FAQ and no-script editorial/contact checks passed. Axe retained shared region findings for .wa__text and mobile .sticky. No new violations or console errors observed. Screen reader speech remains unverified. Production builder writes were intercepted. Only Growth Strategy was emitted in normal mode. Preview-only guard tests passed. The 939 protected files matched the fresh pre-edit SHA-256 inventory in extended-before.json. The older interrupted before.json was unusable.
+
+All 30 existing suites passed after reruns. On first pass, 27 passed. CRO page observed an amber versus grey button difference. Website Development and Conversion Design (landing_page_design) Hero tests detected changing directory fingerprints during concurrent MA edits. All three passed unchanged on rerun. The protected inventory matched independently. Keep historical intermittent findings open. An additional Arabic release display/acceptance assertion failed once, then passed with diagnostic output enabled and on an unchanged rerun. Exact cause unconfirmed. Retest during recovery and sitewide hardening. Supplementary checks also exercised Escape in the shared directory, three consecutive metadata revisions and simulated publication of S4.
+
+Lighthouse ran sequentially after regression browsers closed. Desktop performance 100/100/100 with LCP 512/518/514 ms. Mobile 97/96/95 with LCP 2154/2277/2270 ms. All six reports (desktop1–3.json and mobile1–3.json) measured zero CLS, 380,600 transferred bytes, accessibility 100, best practices 100 and SEO 63 with intentional noindex. These are local measurements of the partial page.
+
+The partial preview was not frozen. The MA-02 decision above supersedes that earlier status.
+
 ### Service 13, Custom Software Development (Build)
 
-**CS-02 · 29 December 2026.** **Frozen — owner approved, final verification complete, awaiting manual Git checkpoint.** The owner completed all 25 visual and functional browser review items and explicitly approved all 15 design units across 11 editorial sections, 16 independent simulations and CS-A1 through CS-A8. Specification recovery is closed. The committed frozen-service count remains 12/15 until the owner confirms the manual checkpoint. No publication, deployment or production route activation is authorised.
+**CS-02 · 29 December 2026.** **Frozen — owner approved, final verification complete, awaiting manual Git checkpoint.** The owner completed all 25 visual and functional browser review items and explicitly approved all 15 design units across 11 editorial sections, 16 independent simulations and CS-A1 through CS-A8. Specification recovery is closed. The checkpoint brings the committed frozen-service count to 13/15. No publication, deployment or production route activation is authorised.
 
 Branch `service-pages-foundation` at `dec4bdd24d2c4d91826dd0b9f52a60b8f30e2985` (Ecommerce Development). Preserve CS-R01 compact numbered cards (previously CS-01R) and CS-R02 Reset spacing, confirmed in place. Use `client-content/service-pages-revised/UGA-13-Approved-Interaction-Specifications.md` with `client-content/service-pages-revised/UGA-13-Custom-Software-Development-Final.md`. Preserve the typographic punctuation of the editorial source.
 
@@ -43,7 +138,7 @@ Desktop run 3 attributed CLS to the Hero business rules card, matching the earli
 
 #### Manual checkpoint inventory
 
-Only the following ten files belong in the owner's checkpoint. CS-02 changed the four documentation files only. Keep .vscode/settings.json, client-content, credentials and tests/.out excluded. Confirm the resulting commit separately before updating the committed count.
+The owner completed the following ten-file checkpoint at e386827. CS-02 changed the four documentation files only. Keep .vscode/settings.json, client-content, credentials and tests/.out excluded.
 
 1. `HANDOFF.md`
 2. `PLACEHOLDERS.md`

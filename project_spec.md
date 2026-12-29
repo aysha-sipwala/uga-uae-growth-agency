@@ -20,9 +20,28 @@ The owner designated the actual Growth Strategy implementation in `pages/growth-
 
 Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
 
+### Service 14, Mobile App Development (Build)
+
+**MA-02 | Owner-approved, frozen and ready for the owner's manual Git commit.** MA-01 is complete. The owner confirmed visual and functional browser approval of all 14 units across 11 sections. Preserve the approved implementation on `service-pages-foundation`. Service 14 remains uncommitted and preview-only. Frozen progress is 14/15 (Grow 6, Design 4, Build 4). Confirmed committed progress remains 13/15 through Service 13 at `e386827f321e54d3e92e40caae761706b40cd22a`. No production integration or publication approval.
+
+The editorial source is `client-content/service-pages-revised/UGA-14-Mobile-App-Development-Final.md`. The owner authorised the replacement contracts MA-R1 through MA-R5 in `client-content/service-pages-revised/UGA-14-Reconstructed-Interaction-Specifications.md`. The consolidation audit archives the earlier design source. Keep the private references outside production. The continuation sets 05 to white, 06 to grey and the reservation to Saturday 23 January 2027, 15:00 UAE. The notification scenario updates arrival to 16:30. All examples are fictional.
+
+Keep each local simulation independent, including the comparison and retail fixtures. The native FAQ and consultation links remain independent of them.
+
+- MA-A1 and MA-A2. 01 retrieves the recurring guest booking or assigned job from a current backend fixture or an unverified saved copy. Changing inputs invalidates the display.
+- MA-A3. 02 reconciles the original interrupted payment. Retry preparation after decline requires held dates. No second payment is taken.
+- MA-A4. 04 separates temporary capture, local save and server attachment. The original job and operation survive retries. Evidence follows the capture identity, real job changes and matching receipt fields across test runs.
+- MA-A5. 03 evaluates web versus app requirements. 05 covers 54 tuples with five recommendations and six verified presets. 06 covers 33 items, 16 configurations, 12 fixture checks and independent comparison lanes.
+- MA-A6. 07A and 07B share one navy editorial section. 07A models six nodes, five links, four journeys and independent stock allocation. 07B covers 24 environments, 48 role permissions, 14 lifecycle states and six event criteria.
+- MA-A7. 08A tests bilingual read-back and reference integrity. 08B compares an immutable notification with the current record and gates acceptance by evidence, build, run and reviewer.
+- MA-A8. 09A separates submission, external decisions and publication per platform. 09B compares fictional task cohorts and manages independent support records.
+- MA-A9. Each available simulation resets locally. 10 inherits the Growth Strategy FAQ. 11 uses the consultation-first closing with static optional preparation, Calendly, WhatsApp and the homepage Blueprint. Preserve editorial and contact access without scripts.
+
+The owner corrected the iPhone concierge preset from ISOK to ISEK (iOS, platform-sensitive, equivalent journeys, named team). MA05-V14 passed with Native iOS under rule 2. ISOK remains invalid and the controller rejection test passed. MA-A1 through MA-A9 verified locally. The 14 simulation areas include separately resettable comparison and retail examples. See HANDOFF.md for grouped verification, the 130-area register, final performance and protected-file results. Evidence is in `tests/.out/mobile-app-development/ma-02/`.
+
 ### Service 13, Custom Software Development (Build)
 
-**CS-02 · 29 December 2026.** **Frozen — owner approved, final verification complete, awaiting manual Git checkpoint.** The owner completed all 25 visual and functional browser review items and explicitly approved all 15 design units across 11 editorial sections, 16 independent simulations and CS-A1 through CS-A8. Specification recovery is closed. The committed frozen-service count remains 12/15 until the owner confirms the manual checkpoint. No publication, deployment or production route activation is authorised.
+**CS-02 · 29 December 2026.** **Frozen — owner approved, final verification complete, awaiting manual Git checkpoint.** The owner completed all 25 visual and functional browser review items and explicitly approved all 15 design units across 11 editorial sections, 16 independent simulations and CS-A1 through CS-A8. Specification recovery is closed. The checkpoint brings the committed frozen-service count to 13/15. No publication, deployment or production route activation is authorised.
 
 The final editorial source is `client-content/service-pages-revised/UGA-13-Custom-Software-Development-Final.md`. Approved interaction source for 06A–09 is `client-content/service-pages-revised/UGA-13-Approved-Interaction-Specifications.md`. Preserve deferred links and the isolated builder. The approved freeze includes continuous 04 and 06, CS-R01 equal desktop cards with natural stacking and CS-R02 Reset clearance of 16px above and 24px below. Preserve all copy, layouts, typography, interactions and local state boundaries. See HANDOFF.md for final evidence, open findings and checkpoint scope.
 

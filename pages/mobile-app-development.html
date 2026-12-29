@@ -1,0 +1,231 @@
+<title>Mobile App Development Company in Dubai | UAE Growth Agency</title>
+<meta name="description" content="Compare Flutter, iOS and Android development. Book a free app feasibility call to discuss features, backend requirements, launch and support in the UAE.">
+<link rel="stylesheet" href="/css/mobile-app-development.css">
+<script defer src="/js/mobile-app-development.js"></script>
+<!-- CONTENT -->
+<div class="service-page ma">
+<section class="consult-hero section--navy" id="ma-hero"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#services">Services</a> / <span aria-current="page">Mobile app development</span></nav><div class="ma-grid ma-hero"><div><div class="comparison-label">Mobile app development</div><h1>Mobile app development in Dubai for iOS and Android</h1><p>The first decision in an app project is what someone will come back to do.</p>
+<p>A guest might need to retrieve a booking while a field engineer needs to open a job in a basement without a signal. The second task brings offline storage into the estimate.</p>
+<p>UAE Growth Agency helps you scope the first release, choose between native and Flutter development and plan the systems behind the app.</p><a target="_blank" rel="noopener noreferrer" class="btn btn--primary" href="https://calendly.com/connect-uaegrowthagency/30min?utm_source=uga&amp;utm_medium=website&amp;utm_campaign=mobile-app-development">Book a free app feasibility call</a></div><div><div class="ma-grid ma-device"><div class="ma-box ma-phone "><div class="ma-speaker" aria-hidden="true"></div><div id="ma-stay"><svg aria-hidden="true" viewBox="0 0 160 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 67H155M18 67V32L48 20V67M48 20V10H99V67M99 28H130L144 44V67M61 21H86M61 31H86M61 41H86M64 67V52H81V67M28 40H38M28 51H38M111 40H124M111 51H132M11 72H75M85 72H149"/></svg></div><div id="ma-field" hidden><svg aria-hidden="true" viewBox="0 0 160 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M18 12H142V65H18ZM75 38a22 22 0 1 1-44 0a22 22 0 1 1 44 0M53 38C34 18 65 18 53 38C76 29 67 57 53 38C47 62 26 42 53 38M91 24H128M91 33H128M91 42H128M91 51H128M28 65V71M130 65V71"/></svg></div><div id="ma-app" class="ma-record">MY STAY</div><div id="ma-retrieved" class="ma-result" role="status">Ready to retrieve</div><div class="ma-actions"><button type="button" id="ma-retrieve">Retrieve booking</button></div>
+</div>
+<div class="ma-box ma-raised"><strong class="ma-title">Engineering controls</strong><label>Task<select id="ma-scenario"><option>Guest booking</option><option>Field engineer</option></select></label>
+<label>Connection<select id="ma-network"><option>Connected</option><option>No signal</option></select></label>
+<label class="ma-check"><input id="ma-saved" type="checkbox" checked>Record saved on device</label><small>Simulate an existing copy. No download.</small><div class="ma-actions"><button type="button" id="ma-hero-reset">Reset</button></div>
+</div>
+</div>
+<div class="ma-path" id="ma-path"><b>Mobile app</b><b id="ma-cache">Local storage</b><b id="ma-api">Backend</b></div><small>Fictional task preview</small></div></div>
+</div></section>
+<section id="ma-payment" class="ma-section section--paper"><div class="wrap">
+<div class="comparison-label">Designing for interrupted experiences</div><h2>What would the guest see if payment failed?</h2><p>Consider a booking app for a holiday property. A guest chooses a weekend, enters payment details and loses the connection before a confirmation appears. The last thing they need is a second charge.</p>
+<p>Here is a sample screen sequence for that moment.</p><div class="ma-grid ma-three"><div class="ma-box "><p><strong>Payment status unknown.</strong> “We’re checking your payment. Keep this reference if you contact us.” The guest can return to the booking without paying again.</p></div>
+<div class="ma-box "><p><strong>Payment confirmed.</strong> Show the reservation number, property and arrival time. The reception team should find the same reference and status.</p></div>
+<div class="ma-box "><p><strong>Payment declined.</strong> Explain whether the dates are still being held before offering another payment attempt.</p></div>
+</div>
+<div id="ma-pay" class="ma-box ma-work ma-dark"><div class="ma-head"><strong class="ma-title">Interrupted Payment Recovery Studio</strong><small>Illustrative simulation</small></div>
+<div class="ma-grid ma-three"><div class="ma-box ma-phone "><div class="ma-speaker" aria-hidden="true"></div><svg aria-hidden="true" viewBox="0 0 160 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 67H155M18 67V32L48 20V67M48 20V10H99V67M99 28H130L144 44V67M61 21H86M61 31H86M61 41H86M64 67V52H81V67M28 40H38M28 51H38M111 40H124M111 51H132M11 72H75M85 72H149"/></svg><b>MY STAY · Marina Residence</b><br>23–25 Jan 2027 · AED 1,200<br>BR-2048<div id="ma-guest" class="ma-record">Ready for payment</div><div class="ma-actions"><button type="button" id="ma-submit">Pay &amp; simulate interruption</button><button type="button" id="ma-back">Return to booking</button></div>
+</div>
+<div class="ma-box "><strong class="ma-title">Reception</strong><div id="ma-desk" class="ma-record">No confirmed booking</div><label>Provider outcome<select id="ma-provider"><option>Succeeds</option><option>Declined</option><option>Unavailable</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-lookup">Reconnect and check</button></div>
+<label class="ma-check"><input id="ma-held" type="checkbox" checked>Dates still held</label><label>Fresh availability<select id="ma-availability"><option>Available</option><option>Unavailable</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-recheck">Recheck availability</button><button type="button" id="ma-retry">Prepare new attempt</button></div>
+</div>
+<div class="ma-box ma-raised"><strong class="ma-title">Transaction metrics</strong><div id="ma-counts" class="ma-record">0 attempts · 0 charges · 0 reservations</div><div id="ma-payment-result" class="ma-result" role="status"></div><div class="ma-actions"><button type="button" id="ma-pay-reset">Reset</button></div>
+</div>
+</div>
+<details class="ma-log"><summary>Transaction history</summary><div id="ma-payment-log" class="ma-record"></div></details></div>
+<p>The payment sequence above is a design example. In our hospitality technology work, UGA’s role included property discovery, the mobile experience and booking communication through WhatsApp.</p>
+</div></section>
+<section id="ma-product" class="ma-section section--white"><div class="wrap">
+<div class="comparison-label">Choosing the right product</div><h2>Do you need an app or a better mobile website?</h2><p>If customers visit once to compare services and request a quote, asking them to install an app adds another step. A <span data-related="/services/website-design/">mobile-friendly website</span> may handle the enquiry well.</p>
+<p>An app becomes more useful when people have a reason to return, need access to saved information or rely on device features as part of their work.</p>
+<p>We ask how often the task happens, what users do today and what they would gain by installing something. Those answers shape the decision before you commit to supporting two app stores.</p><div class="ma-grid "><div class="ma-box ma-pale"><strong class="ma-title">Mobile website</strong>Open website → Compare services → Request quote</div>
+<div class="ma-box ma-dark"><strong class="ma-title">Installed app</strong>Open installed app → Access saved information → Complete recurring task</div>
+</div>
+<div id="ma-choice" class="ma-box ma-work ma-light"><div class="ma-head"><strong class="ma-title">App vs Website Decision Studio</strong><small>Illustrative simulation</small></div>
+<div class="ma-tabs" role="group" aria-label="Scenario presets" id="ma-presets"><button type="button" aria-pressed="true">Enquiry</button><button type="button" aria-pressed="false">Guest booking</button><button type="button" aria-pressed="false">Field engineer</button></div><div class="ma-grid "><div class="ma-box ma-pale"><label>Frequency<select id="ma-freq"><option>Occasional</option><option>Regular</option><option>Daily</option></select></label>
+<label>Saved information<select id="ma-reuse"><option>No</option><option>Yes</option></select></label>
+<label>Offline access<select id="ma-offline"><option>No</option><option>Yes</option></select></label>
+<label>Phone features<select id="ma-feature"><option>None</option><option>Standard camera</option><option>Specialist hardware or background</option></select></label>
+<label>Audience<select id="ma-audience"><option>Public · own devices</option><option>Managed staff</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-recommend">Evaluate</button><button type="button" id="ma-choice-reset">Reset</button></div>
+</div>
+<div class="ma-box ma-dark"><strong class="ma-title">Direction to validate</strong><div id="ma-recommendation" class="ma-result" role="status">Choose requirements and evaluate.</div>Mobile web and progressive web apps can support saved information, camera use and offline tasks. Check target browsers and devices before choosing native development.</div>
+</div>
+</div>
+
+</div></section>
+<section id="ma-feasibility" class="ma-section section--navy"><div class="wrap">
+<div class="comparison-label">Validating technical feasibility</div><h2>What a mobile app feasibility review covers</h2><div class="ma-grid "><div class="ma-box "><p>Give us a single user task. During the free call, we’ll discuss the devices involved, the connection the task needs and the systems you already have. You’ll know which assumption we’d check before asking for a full estimate.</p></div>
+<div class="ma-box "><p>If you need a technical investigation, we scope that separately. For instance, a field service business may need a working demonstration that an engineer can capture a photograph offline and upload it once without losing the job reference.</p></div>
+</div>
+<div id="ma-upload" class="ma-box ma-work ma-raised"><div class="ma-head"><strong class="ma-title">Offline Capture &amp; Synchronisation Lab</strong><small>Illustrative simulation</small></div>
+<div class="ma-grid ma-three"><label>Network<select id="ma-signal"><option>Offline</option><option>Connected</option></select></label>
+<label>Next upload<select id="ma-delivery"><option>Server save · acknowledgement lost</option><option>Fail before server save</option><option>Success</option></select></label>
+<label>Current job<select id="ma-job"><option>JOB-1042 · Basement inspection</option><option>JOB-1043 · Roof inspection</option></select></label>
+</div>
+<div class="ma-grid ma-three"><div class="ma-box ma-phone "><div class="ma-speaker" aria-hidden="true"></div><svg aria-hidden="true" viewBox="0 0 160 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M18 12H142V65H18ZM75 38a22 22 0 1 1-44 0a22 22 0 1 1 44 0M53 38C34 18 65 18 53 38C76 29 67 57 53 38C47 62 26 42 53 38M91 24H128M91 33H128M91 42H128M91 51H128M28 65V71M130 65V71"/></svg><b>FIELD WORK · Sharjah Building B</b><div id="ma-camera" class="ma-record">JOB-1042 · Basement inspection</div><div class="ma-actions"><button type="button" id="ma-capture">Capture sample</button><button type="button" id="ma-save">Save locally</button><button type="button" id="ma-close">Close app</button><button type="button" id="ma-open">Reopen app</button></div>
+</div>
+<div class="ma-box "><strong class="ma-title">Local queue</strong><div id="ma-queue" class="ma-record">No saved photo</div><div class="ma-actions"><button type="button" id="ma-send">Upload or retry</button><button type="button" id="ma-mismatch">Test mismatched receipt</button></div>
+</div>
+<div class="ma-box ma-dark"><strong class="ma-title">Authoritative server</strong><div id="ma-server" class="ma-record">No attachment</div><div id="ma-upload-counts" class="ma-record"></div></div>
+</div>
+<div id="ma-upload-msg" class="ma-result" role="status"></div><div id="ma-proof" class="ma-record"></div><details class="ma-log"><summary>Test runs and event history</summary><div id="ma-events" class="ma-record"></div></details><div class="ma-actions"><button type="button" id="ma-new-upload">New test run</button><button type="button" id="ma-upload-reset">Reset</button></div>
+</div>
+
+</div></section>
+<section id="ma-platform" class="ma-section section--white"><div class="wrap">
+<div class="comparison-label">Platform selection</div><h2>Native or cross-platform app development?</h2><p>The choice depends on the phone features your product needs, how closely the two versions resemble each other and who will maintain them.</p><table><thead><tr><th scope="col">Approach</th><th scope="col">When we’d consider it</th></tr></thead><tbody>
+<tr><td>Native iOS development</td><td>Your initial audience uses Apple devices or the experience depends heavily on iOS features</td></tr>
+<tr><td>Native Android development</td><td>Your team uses a managed Android device range with specific hardware needs</td></tr>
+<tr><td>Flutter development</td><td>The core experience is similar on both platforms and sharing much of the code would simplify delivery</td></tr></tbody></table><p>For a feature such as background location or a specialist scanner, we may recommend a small technical test on the actual device before choosing an approach. Shared code still needs testing on both platforms.</p>
+<div id="ma-native" class="ma-box ma-work ma-studio ma-dark"><div class="ma-head"><strong class="ma-title">Native vs Flutter Platform Decision Studio</strong><small>Illustrative simulation</small></div>
+<svg aria-hidden="true" class="ma-trace" viewBox="0 0 180 32"><path pathLength="1" d="M5 16H57L72 3H109L124 16H173M57 16L72 29H109L124 16"/><circle cx="173" cy="16" r="5"/></svg><div class="ma-grid ma-split"><div class="ma-box "><label>Scenario<select id="ma-preset"><option>Custom</option><option>Enquiry booking</option><option>iPhone concierge</option><option>Android workforce</option><option>Distinct guest journeys</option><option>Specialist scanner</option><option>Shared camera service</option></select></label>
+<label>Device coverage<select id="ma-devices"><option>iOS only</option><option>Android only</option><option selected>Both platforms</option></select></label>
+<label>Capability<select id="ma-capability"><option>Ordinary booking and forms</option><option>Platform-sensitive camera or notification flow</option><option>Specialist hardware or background operation</option></select></label>
+<label>Experience similarity<select id="ma-similarity"><option>Equivalent journeys</option><option>Mostly shared with platform variations</option><option>Different core journeys</option></select></label>
+<label>Maintenance<select id="ma-maintainer"><option>Named maintenance team</option><option>Maintenance ownership unresolved</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-decide">Evaluate</button><button type="button" id="ma-native-reset">Reset</button></div>
+</div>
+<div class="ma-box ma-raised"><strong class="ma-title">Architecture preview</strong><div id="ma-diagram"></div><div id="ma-direction" class="ma-result" role="status">Choose requirements and evaluate.</div><div id="ma-maintenance-note" class="ma-record">Verify device features on actual target devices.</div></div>
+</div>
+</div>
+</div></section>
+<section id="ma-scope" class="ma-section section--paper"><div class="wrap">
+<div class="comparison-label">Release planning</div><h2>What goes into a first release estimate?</h2><p>For the booking example, ask for a breakdown that lets you see what a change to the brief would cost.</p><table><thead><tr><th scope="col">Part of the release</th><th scope="col">Work to include in the brief</th></tr></thead><tbody>
+<tr><td>Guest app</td><td>Select dates, confirm availability, pay and retrieve a reservation</td></tr>
+<tr><td>Booking system</td><td>Recheck availability, identify an existing payment and reconcile an interrupted request</td></tr>
+<tr><td>Staff access</td><td>Find a booking and handle an exception without making a second reservation</td></tr>
+<tr><td>Testing and release</td><td>Confirm target devices, language versions, submission steps and account owners</td></tr>
+<tr><td>Ongoing support</td><td>Define who monitors failed payments, investigates crashes and releases updates</td></tr></tbody></table><p>A <span data-related="/services/ui-ux-design/">clickable UX prototype</span> lets staff and guests try the proposed screens. A working integration test is needed to show whether the booking system can return the right status when a connection drops.</p>
+<div id="ma-estimate" class="ma-box ma-work ma-studio ma-dark"><div class="ma-head"><strong class="ma-title">First Release Scope &amp; Estimate Studio</strong><small>Illustrative simulation</small></div>
+<svg aria-hidden="true" class="ma-trace" viewBox="0 0 180 32"><path pathLength="1" d="M5 16H57L72 3H109L124 16H173M57 16L72 29H109L124 16"/><circle cx="173" cy="16" r="5"/></svg><div class="ma-grid ma-split"><div class="ma-box "><strong class="ma-title">Release requirements</strong><div class="ma-grid "><label class="ma-check"><input id="ma-req0" type="checkbox" >Arabic interface</label><label class="ma-check"><input id="ma-req1" type="checkbox" >Cached itinerary</label><label class="ma-check"><input id="ma-req2" type="checkbox" >Booking reminders</label><label class="ma-check"><input id="ma-req3" type="checkbox" >Arrival amendment</label></div>
+<div id="ma-total" class="ma-result" role="status"></div><div id="ma-categories" class="ma-record"></div><details class="ma-log"><summary>Review active work items</summary><div id="ma-items" class="ma-record"></div></details></div>
+<div class="ma-box ma-pale"><strong class="ma-title">Evidence review</strong><label>Check<select id="ma-probe"><option>Choose</option></select></label>
+<label>Fixture<select id="ma-fault"><option>Standard</option><option>Fault</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-check">Run check</button></div>
+<div id="ma-observed" class="ma-result" role="status"></div><div id="ma-progress" class="ma-record"></div><details class="ma-log"><summary>Review history</summary><div id="ma-reviews" class="ma-record"></div></details></div>
+</div>
+<div class="ma-actions"><button type="button" id="ma-estimate-reset">Full studio reset</button></div>
+<hr><div class="ma-grid "><div class="ma-box "><strong class="ma-title">Clickable UX prototype</strong><div id="ma-sample" class="ma-record"></div><div class="ma-actions"><button type="button" id="ma-sample-open">Open sample</button><button type="button" id="ma-sample-confirm">Confirm</button></div>
+</div>
+<div class="ma-box "><strong class="ma-title">Working integration simulation</strong><label>Payment reply<select id="ma-reply"><option>Lost</option><option>Delivered</option></select></label>
+<label>Lookup response<select id="ma-lookup-mode"><option>Match</option><option>Missing</option><option>Altered</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-compare-pay">Submit</button><button type="button" id="ma-compare-check">Check original</button></div>
+<div id="ma-comparison" class="ma-result" role="status"></div></div>
+</div>
+<div class="ma-actions"><button type="button" id="ma-comparison-reset">Comparison reset</button></div>
+</div>
+</div></section>
+<section id="ma-backend" class="ma-section section--navy"><div class="wrap">
+<div class="comparison-label">Connected systems</div><h2>What runs behind the app?</h2><p>The price of mobile app development often depends on systems the customer never sees. A booking app needs availability, customer records and a way for staff to manage exceptions.</p>
+<p>If your business already has a reservation system, we check which actions it supports through its API. A system may let an app display an appointment but require staff to approve changes elsewhere.</p>
+<p>Where those capabilities are missing, we can scope <span data-related="/services/custom-software-development/">backend development and administration tools</span> separately. For retailers, we also review how a mobile order will reach the <span data-related="/services/ecommerce-development/">existing ecommerce platform</span>.</p>
+<div id="ma-arch" class="ma-box ma-work ma-studio ma-raised"><div class="ma-head"><strong class="ma-title">Connected App Architecture</strong><small>Illustrative simulation</small></div>
+<svg aria-hidden="true" class="ma-trace" viewBox="0 0 180 32"><path pathLength="1" d="M5 16H57L72 3H109L124 16H173M57 16L72 29H109L124 16"/><circle cx="173" cy="16" r="5"/></svg><div class="ma-grid ma-split"><div class="ma-box "><strong class="ma-title">Inspect a system</strong><div class="ma-map"><button type="button" id="ma-node0" aria-pressed="true">N01 · Guest app</button><button type="button" id="ma-node1" aria-pressed="false">N02 · App backend</button><button type="button" id="ma-node2" aria-pressed="false">N03 · Reservation system</button><button type="button" id="ma-node3" aria-pressed="false">N04 · Payment provider</button><button type="button" id="ma-node4" aria-pressed="false">N05 · Staff desk</button><button type="button" id="ma-node5" aria-pressed="false">N06 · Retail inventory</button></div><div id="ma-inspection" class="ma-result" role="status"></div></div>
+<div class="ma-box ma-dark"><label>Request journey<select id="ma-journey"><option>Retrieve booking</option><option>Recover interrupted payment</option><option>Request arrival change</option><option>Refresh outdated notification</option></select></label>
+<label>Response<select id="ma-journey-mode"><option>Normal</option><option>Fault</option></select></label>
+<div id="ma-stage" class="ma-result" role="status"></div><div class="ma-actions"><button type="button" id="ma-advance">Next</button><button type="button" id="ma-journey-reset">Journey reset</button></div>
+<div id="ma-steps" class="ma-record"></div></div>
+</div>
+</div>
+<div id="ma-amend" class="ma-box ma-work ma-studio ma-raised"><div class="ma-head"><strong class="ma-title">API Capability &amp; Exception Studio</strong><small>Illustrative simulation</small></div>
+<svg aria-hidden="true" class="ma-trace" viewBox="0 0 180 32"><path pathLength="1" d="M5 16H57L72 3H109L124 16H173M57 16L72 29H109L124 16"/><circle cx="173" cy="16" r="5"/></svg><div class="ma-grid ma-split"><div class="ma-box "><strong class="ma-title">Environment</strong><label>Fictional API<select id="ma-profile"><option>AP01 Lookup only</option><option>AP02 Staff-mediated</option><option selected>AP03 Delegated API</option></select></label>
+<label class="ma-check"><input id="ma-own" type="checkbox" checked>Associated customer</label><label class="ma-check"><input id="ma-current" type="checkbox" checked>Version current</label><label class="ma-check"><input id="ma-available" type="checkbox" checked>Slot available</label><label>Acting role<select id="ma-person"><option>Guest</option><option>Coordinator</option><option>Authoriser</option><option>External fixture driver</option></select></label>
+<label>Receipt response<select id="ma-receipt"><option>Matching</option><option>Unavailable</option><option>Mismatched</option></select></label>
+</div>
+<div class="ma-box ma-pale"><strong class="ma-title">Booking amendment</strong><div id="ma-projection" class="ma-record"></div><div class="ma-actions"><button type="button" id="ma-op1">Read projection</button><button type="button" id="ma-op2">Open amendment</button><button type="button" id="ma-op3">Check version</button><button type="button" id="ma-op4">Check availability</button><button type="button" id="ma-op5">Validate</button><button type="button" id="ma-op6">Approve</button><button type="button" id="ma-op7">Commit</button><button type="button" id="ma-op8">Retrieve receipt</button><button type="button" id="ma-op9">Accept result</button><button type="button" id="ma-op10">Create successor</button><button type="button" id="ma-op11">Change version</button><button type="button" id="ma-op12">Change availability</button></div>
+</div>
+<div class="ma-box ma-dark"><strong class="ma-title">Decision and evidence</strong><div id="ma-verdict" class="ma-result" role="status"></div><div id="ma-acceptance" class="ma-record"></div><details class="ma-log"><summary>Permitted event history</summary><div id="ma-trail" class="ma-record"></div></details></div>
+</div>
+<div class="ma-actions"><button type="button" id="ma-api-new">New test run</button><button type="button" id="ma-api-reset">Full reset</button></div>
+</div>
+<div id="ma-retail" class="ma-box ma-work ma-studio ma-raised"><div class="ma-head"><strong class="ma-title">Oak &amp; Form · Retail integration</strong><small>Illustrative simulation</small></div>
+<svg aria-hidden="true" class="ma-trace" viewBox="0 0 180 32"><path pathLength="1" d="M5 16H57L72 3H109L124 16H173M57 16L72 29H109L124 16"/><circle cx="173" cy="16" r="5"/></svg><div class="ma-grid "><div class="ma-box "><strong class="ma-title">DT-208-160-OAK · Quantity 1</strong><label>Inventory<select id="ma-stock"><option>In stock</option><option>Out of stock</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-allocate">Submit or retry</button><button type="button" id="ma-retail-reset">Retail reset</button></div>
+</div>
+<div class="ma-box ma-dark"><div id="ma-allocation" class="ma-result" role="status"></div><div id="ma-hops" class="ma-record"></div></div>
+</div>
+<div class="ma-actions"><button type="button" id="ma-arch-reset">Full architecture reset</button></div>
+</div>
+</div></section>
+<section id="ma-testing" class="ma-section section--white"><div class="wrap">
+<div class="comparison-label">Testing the real experience</div><h2>Testing in English and Arabic</h2><p>Give a guest an Arabic interface on an Android phone and a receptionist an English booking record. Ask each to read back the same reservation reference, arrival date and time in the UAE. A code copied into WhatsApp should retain its original order.</p><div id="ma-bi" class="ma-box ma-work ma-pale"><div class="ma-head"><strong class="ma-title">Bilingual Reservation Lab</strong><small>Illustrative simulation</small></div>
+<div class="ma-grid ma-three "><div class="ma-box ma-dark"><label>Device<select id="ma-device"><option>Android</option><option>iPhone</option></select></label>
+<label>Language<select id="ma-language"><option>Arabic</option><option>English</option></select></label>
+<strong class="ma-title">Reception · Marina Residence</strong><bdi dir="ltr">DXB-2048</bdi> · Confirmed<br>Saturday 23 Jan 2027<br>15:00 UAE · 3 PM<br>Asia/Dubai · UTC+4 · 11:00Z</div>
+<div class="ma-box ma-phone "><div class="ma-speaker" aria-hidden="true"></div><svg aria-hidden="true" viewBox="0 0 160 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 67H155M18 67V32L48 20V67M48 20V10H99V67M99 28H130L144 44V67M61 21H86M61 31H86M61 41H86M64 67V52H81V67M28 40H38M28 51H38M111 40H124M111 51H132M11 72H75M85 72H149"/></svg><div id="ma-screen" class="ma-record"></div><div class="ma-actions"><button type="button" id="ma-copy">نسخ رقم الحجز</button></div>
+<div id="ma-copied" class="ma-result" role="status"></div></div>
+<div class="ma-box "><div class="ma-tabs" role="group" aria-label="Verification" id="ma-mode"><button type="button" aria-pressed="true">Read-back</button><button type="button" aria-pressed="false">Reference integrity</button></div><div id="ma-read"><label>Booking reference<input type="text" autocomplete="off" dir="ltr" id="ma-reference"></label><label>Arrival date<select id="ma-date"><option>Select date</option><option>21 Jan</option><option>22 Jan</option><option>23 Jan</option></select></label>
+<label>UAE time<select id="ma-time"><option>Select time</option><option>03:00</option><option>11:00</option><option>15:00</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-evaluate">Check answers</button></div>
+</div><div id="ma-integrity" hidden><div id="ma-sequence" class="ma-record">1·D 2·X 3·B 4·- 5·2 6·0 7·4 8·8</div><label>Local messaging draft<input type="text" autocomplete="off" dir="ltr" id="ma-draft"></label><div class="ma-actions"><button type="button" id="ma-insert">Simulate insertion</button><button type="button" id="ma-compare">Compare reference</button></div>
+</div></div>
+</div>
+<div id="ma-evidence" class="ma-result" role="status"></div><div class="ma-actions"><button type="button" id="ma-bi-reset">Reset</button></div>
+</div>
+<p>Repeat the interrupted payment on an iPhone. Close the app and return through a notification after the booking has changed. The latest confirmed status needs to appear even when the notification is out of date.</p><div id="ma-life" class="ma-box ma-work ma-pale"><div class="ma-head"><strong class="ma-title">Lifecycle &amp; Release Verification</strong><small>Illustrative simulation</small></div>
+<div class="ma-grid ma-three"><div class="ma-box ma-dark"><label>Candidate<select id="ma-build"><option>0.9.1 · Defective retry</option><option>0.9.2 · Corrected</option></select></label>
+<label>Language<select id="ma-locale"><option>English</option><option>Arabic</option></select></label>
+<label>Connection<select id="ma-online"><option>Online</option><option>Offline</option></select></label>
+<label>Reviewer<select id="ma-reviewer"><option>QA</option><option>Authorised owner</option></select></label>
+</div>
+<div class="ma-box ma-phone "><div class="ma-speaker" aria-hidden="true"></div><svg aria-hidden="true" viewBox="0 0 160 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 67H155M18 67V32L48 20V67M48 20V10H99V67M99 28H130L144 44V67M61 21H86M61 31H86M61 41H86M64 67V52H81V67M28 40H38M28 51H38M111 40H124M111 51H132M11 72H75M85 72H149"/></svg>iPhone<div id="ma-display" class="ma-record"></div><div class="ma-actions"><button type="button" id="ma-interrupt">Interrupt payment</button><button type="button" id="ma-shut">Close app</button><button type="button" id="ma-update">Update booking</button><button type="button" id="ma-notice">Open saved notification</button><button type="button" id="ma-fetch">Retrieve latest</button></div>
+</div>
+<div class="ma-box ma-dark"><strong class="ma-title">Transaction ledger</strong><div id="ma-ledger" class="ma-record"></div><div id="ma-checks" class="ma-result" role="status"></div><div class="ma-actions"><button type="button" id="ma-accept">Accept candidate</button></div>
+</div>
+</div>
+<div class="ma-grid "><div class="ma-box "><p>The release record lists the device, language, unresolved issues and person authorised to accept each version. An unexplained duplicate charge would stop the release.</p></div>
+<div class="ma-box "><strong class="ma-title">Release record</strong><div id="ma-release" class="ma-record"></div></div>
+</div>
+<div class="ma-actions"><button type="button" id="ma-new-life">New test run</button><button type="button" id="ma-life-reset">Reset</button></div>
+</div>
+
+</div></section>
+<section id="ma-maintenance" class="ma-section section--paper"><div class="wrap">
+<div class="comparison-label">From release to long-term value</div><h2>App store submission and ongoing maintenance</h2><p>Decide who controls the Apple and Google developer accounts before preparing a submission. The release plan identifies who supplies screenshots, approves the store description and answers a reviewer’s questions.</p>
+<p>If a store asks for changes, the submission lead reviews the request with the developer. A revised description and a new build involve different work. The quote should make clear which revisions are included.</p><div id="ma-stores" class="ma-box ma-work ma-light"><div class="ma-head"><strong class="ma-title">App Store Release Command Centre</strong><small>Illustrative simulation</small></div>
+<div class="ma-grid ma-three"><div class="ma-box ma-dark"><label>Platform<select id="ma-store"><option>Apple App Store</option><option>Google Play</option></select></label>
+<label>Acting role<select id="ma-actor"><option>Authorised submission lead</option><option>Developer</option><option>QA</option><option>Client release owner</option></select></label>
+<div id="ma-guide" class="ma-record"></div><div class="ma-actions"><button type="button" id="ma-prepare">Prepare build</button><button type="button" id="ma-verify">Record QA verification</button></div>
+<div class="ma-actions"><button type="button" id="ma-gate0">Business owns account</button><button type="button" id="ma-gate1">Authorised access</button><button type="button" id="ma-gate2">Candidate accepted</button><button type="button" id="ma-gate3">Design team screenshots approved</button><button type="button" id="ma-gate4">Description approved</button><button type="button" id="ma-gate5">Declarations reviewed</button></div>
+</div>
+<div class="ma-box ma-phone "><div class="ma-speaker" aria-hidden="true"></div><svg aria-hidden="true" viewBox="0 0 160 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 67H155M18 67V32L48 20V67M48 20V10H99V67M99 28H130L144 44V67M61 21H86M61 31H86M61 41H86M64 67V52H81V67M28 40H38M28 51H38M111 40H124M111 51H132M11 72H75M85 72H149"/></svg><strong class="ma-title">My Stay</strong><div id="ma-listing" class="ma-record"></div><div id="ma-ready" class="ma-result" role="status"></div><div class="ma-actions"><button type="button" id="ma-submit-store">Submit for review</button></div>
+</div>
+<div class="ma-box ma-pale"><strong class="ma-title">External store events</strong><label>Review fixture<select id="ma-outcome"><option>Description clarification</option><option>Booking recovery defect</option><option>Approval</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-review">Apply external decision</button><button type="button" id="ma-publish">Confirm external publication</button></div>
+<strong class="ma-title">Reviewer response</strong><label>Revision or work scope<select id="ma-scope-state"><option>Pending · investigation only</option><option>Included under agreement</option><option>Additional work</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-scope-state-apply">Confirm scope</button></div>
+<div class="ma-actions"><button type="button" id="ma-revise">Deliver revision</button></div>
+</div>
+</div>
+<div id="ma-store-status" class="ma-result" role="status"></div><details class="ma-log"><summary>Submission records and events</summary><div id="ma-submissions" class="ma-record"></div></details><div class="ma-actions"><button type="button" id="ma-clear-store">Reset selected platform</button><button type="button" id="ma-reset-stores">Full reset</button></div>
+</div>
+<p>After release, we can review crashes, completion of the main task and repeat use. The support agreement covers how to report issues and how we handle operating system updates.</p><div id="ma-health" class="ma-box ma-work ma-light"><div class="ma-head"><strong class="ma-title">Mobile Product Health Dashboard</strong><small>Illustrative simulation</small></div>
+<div class="ma-grid "><label>Platform<select id="ma-os"><option>All platforms</option><option>iOS</option><option>Android</option></select></label>
+<label>Compare with 1.0.0<select id="ma-version"><option>1.1.0</option><option>1.0.0</option></select></label>
+</div>
+<div class="ma-grid ma-four" id="ma-kpi"></div><div class="ma-grid "><div class="ma-box ma-dark"><strong class="ma-title">Retrieve confirmed reservation</strong>Complete, comparable 30-day windows. Repeat use counts the same task in deduplicated cohorts across platforms.<div id="ma-analysis" class="ma-record"></div><strong class="ma-title">Maintenance</strong><label>Issue<select id="ma-ticket"><option>MOB-101 · Booking retrieval crash · Android 1.1.0</option><option>MOB-102 · OS compatibility</option><option>MOB-103 · Saved-property alerts</option></select></label>
+<label>Responsibility<select id="ma-role"><option>Developer</option><option>QA</option><option>Client release owner</option></select></label>
+<label>Revision or work scope<select id="ma-coverage"><option>Pending · investigation only</option><option>Included under agreement</option><option>Additional work</option></select></label>
+<div class="ma-actions"><button type="button" id="ma-coverage-apply">Confirm scope</button></div>
+</div>
+<div class="ma-box ma-pale"><strong class="ma-title">Investigation evidence</strong><label class="ma-check"><input id="ma-item0" type="checkbox" >Evidence</label><label class="ma-check"><input id="ma-item1" type="checkbox" >Evidence</label><label class="ma-check"><input id="ma-item2" type="checkbox" >Evidence</label><div class="ma-actions"><button type="button" id="ma-investigate">Investigate</button><button type="button" id="ma-complete">Complete work</button><button type="button" id="ma-pass">Verify</button><button type="button" id="ma-fail">Fail verification</button><button type="button" id="ma-resolve">Close issue</button><button type="button" id="ma-reopen">Reopen</button></div>
+<div id="ma-support" class="ma-result" role="status"></div>Closure does not imply publication or improved metrics.</div>
+</div>
+<details class="ma-log"><summary>Issue history</summary><div id="ma-tickets" class="ma-record"></div></details><div class="ma-actions"><button type="button" id="ma-reset-health">Reset dashboard</button></div>
+</div>
+
+</div></section>
+<section id="faqs" class="service-faq section--paper" tabindex="-1"><div class="wrap"><div class="comparison-label">Frequently asked questions</div><h2>Mobile app development questions</h2><div class="faq-panel"><details name="service-faq" open><summary><h3><span class="faq-number" aria-hidden="true">01</span><span>How much does it cost to build a mobile app in Dubai?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>We estimate the mobile interfaces, backend, integrations and testing separately. A prototype with sample data costs less than an app handling live bookings, payments and refunds. We identify ongoing costs before you approve the scope.</p></details>
+<details name="service-faq"><summary><h3><span class="faq-number" aria-hidden="true">02</span><span>Can you launch on one platform first?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>Yes. A company issuing Android devices to its field team could begin there. If customers bring their own phones, use the devices your audience already uses to justify the launch order.</p></details>
+<details name="service-faq"><summary><h3><span class="faq-number" aria-hidden="true">03</span><span>Can you improve an app built by another company?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>We start by checking the available source files, build instructions, store access and known problems. That review helps us compare an update with a wider rebuild.</p></details>
+<details name="service-faq"><summary><h3><span class="faq-number" aria-hidden="true">04</span><span>Who receives the source code and signing access?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>We document the handover in the agreement. It should identify who holds the project files, who can submit updates and which third-party licences your team will need to maintain.</p></details>
+<details name="service-faq"><summary><h3><span class="faq-number" aria-hidden="true">05</span><span>How long does development take?</span><span class="faq-indicator" aria-hidden="true"></span></h3></summary><p>We map the release around the core tasks and dependencies. We distinguish the date a build is ready for your review from the date it becomes available in a store.</p></details></div></div></section><section id="ma-consult" class="ma-section section--navy"><div class="wrap">
+<div class="ma-grid "><div><div class="comparison-label">Your next step</div><h2>Would a mobile app be worth maintaining?</h2><p>Bring one task people would repeat, the devices they use and any existing booking or business system. A free 30-minute feasibility call will help you choose what to prototype or test before commissioning a build.</p><hr><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 16l8 8L28 7"/></svg><strong class="ma-title">What you’ll get</strong>A clearer direction on what to prototype or technically investigate before commissioning your first release.<hr><strong class="ma-title">Useful preparation, not a prerequisite for booking.</strong><p><b>The recurring task</b> — What would someone return to the app to do?</p><p><b>The devices</b> — Which phones or specialist devices will people use?</p><p><b>The existing systems</b> — Is there a booking system, business platform or API?</p></div><div class="ma-box "><h3>Start the conversation</h3><div class="ma-box ma-book"><strong class="ma-title">Mobile app feasibility call</strong>Free · 30 minutes<p>Discuss the recurring task, target devices and existing systems before deciding what to build.</p><a target="_blank" rel="noopener noreferrer" class="btn btn--primary" href="https://calendly.com/connect-uaegrowthagency/30min?utm_source=uga&amp;utm_medium=website&amp;utm_campaign=mobile-app-development">Book a free app feasibility call</a></div>
+<div class="ma-box ma-pale"><strong class="ma-title">Prefer to start with a message?</strong>Tell us what someone would return to the app to do.<a target="_blank" rel="noopener noreferrer" class="btn ma-wa" href="https://wa.me/917859951965?text=Hi%20UAE%20Growth%20Agency%2C%20I%E2%80%99m%20considering%20a%20mobile%20app.%20The%20recurring%20task%20is%20">Share the app idea on WhatsApp</a></div>
+<div class="ma-box ma-pale"><strong class="ma-title">Prefer to share a written brief?</strong>Use our full company enquiry form and select Mobile apps as your service.<a class="ma-link" href="/#final-form">request the Mobile apps Blueprint</a></div>
+</div>
+</div>
+
+</div></section>
+</div>

@@ -1,0 +1,131 @@
+.ma { --ink:#14213d; --gold:#fca311; --mist:#f5f6f8; --pad:clamp(16px,2vw,30px); overflow-wrap:anywhere }
+.ma .ma-section { padding-block:clamp(44px,5vw,76px); line-height:1.62 }
+.ma .section--navy { background:var(--ink); color:white }
+.ma .section--navy .comparison-label { color:var(--gold) }
+.ma .ma-box small { color:inherit }
+.ma .ma-phone:has([data-device="iPhone"]) { border-color:var(--ink); border-radius:34px }
+.ma .section--white { background:white }
+.ma .section--paper { background:var(--mist) }
+.ma .ma-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--pad); align-items:start }
+.ma .ma-three { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.ma .ma-four { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.ma .ma-hero { gap:clamp(24px,4vw,64px); margin-top:28px }
+.ma .ma-device { gap:14px; grid-template-columns:1fr 1fr }
+.ma .ma-grid>* { min-width:0 }
+.ma :is(.ma-section,.ma-hero) p { color:inherit; margin:0 0 16px; max-width:none; line-height:1.65 }
+.ma :is(.ma-section,.ma-hero) h2 { color:inherit; margin-bottom:20px }
+.ma .ma-hero h1 { color:white; font-size:clamp(34px,4vw,60px); line-height:1.06; margin-bottom:22px }
+.ma .ma-box { background:white; color:var(--ink); padding:var(--pad); border:1px solid #14213d20; border-radius:14px; font-size:1rem; line-height:1.55 }
+.ma .ma-box :last-child:not(button) { margin-bottom:0 }
+.ma .ma-pale { background:var(--mist) }
+.ma .ma-dark { background:var(--ink); color:white }
+.ma .ma-raised { background:#203352; color:white; border-color:#ffffff38 }
+.ma .ma-work,.ma .ma-section table { margin-block:26px }
+.ma .ma-head,.ma .ma-path { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px }
+.ma .ma-title { display:block; font:700 clamp(20px,1.6vw,24px)/1.2 Urbanist,sans-serif; margin-bottom:12px }
+.ma .ma-head .ma-title { margin:0; font-size:clamp(24px,2.2vw,32px) }
+.ma .ma-head small { border-inline-start:4px solid var(--gold); padding-inline-start:10px }
+.ma .ma-phone { border:4px solid #ced3dc; border-radius:26px; text-align:center }
+.ma .ma-device .ma-box { padding:16px }
+.ma .ma-speaker { width:25%; height:6px; border-radius:6px; background:var(--ink); margin:0 auto 12px }
+.ma .ma-phone svg { display:block; width:100%; max-width:165px; margin:10px auto; background:#fff3df; padding:10px; border-radius:10px }
+.ma .ma-path { gap:6px; font-size:.875rem; margin:20px 0 6px }
+.ma .ma-path b { display:flex; align-items:center; gap:6px }
+.ma .ma-path b+b { flex:1 }
+.ma .ma-path b+b:before { content:""; flex:1; min-width:12px; border-top:2px dashed #bbc5d6 }
+.ma .ma-path .active:before { border-top:3px solid var(--gold) }
+.ma .ma-work .ma-grid+.ma-grid,.ma .ma-actions,.ma .ma-log { margin-top:16px }
+.ma :is(.ma-actions,.ma-tabs) { display:flex; flex-wrap:wrap; gap:8px }
+.ma .ma-tabs { margin-bottom:16px }
+.ma :is(.ma-box button,.ma-box select,.ma-box input[type=text],.btn,.ma-link) { min-height:46px; max-width:100%; white-space:normal; overflow-wrap:anywhere; height:auto; line-height:1.35 }
+.ma .ma-box :is(button,select,input[type=text]) { display:block; width:100%; border:1px solid #697489; background:white; color:var(--ink); padding:10px; border-radius:8px; font:inherit; font-size:.9375rem; line-height:1.35 }
+.ma .ma-box button { cursor:pointer; font-weight:700; flex:1 1 145px }
+.ma .ma-box button:enabled:is(:first-child:not([aria-pressed]),[aria-pressed=true]) { background:var(--gold); border-color:var(--gold) }
+.ma .ma-box button[aria-pressed=true]:disabled { background:#fff4df; border-color:var(--gold); color:var(--ink) }
+.ma .ma-box button[aria-pressed=true]:disabled::before { content:"✓ " }
+.ma .ma-box button:hover { box-shadow:inset 0 0 0 2px var(--ink) }
+.ma .ma-box button:disabled { color:#495568; background:#e2e6ed; border-color:#a0abbb; cursor:not-allowed; box-shadow:none }
+.ma :is(button,select,input,a,summary):focus-visible { outline:3px solid var(--ink); outline-offset:2px; box-shadow:0 0 0 6px var(--gold) }
+.ma .ma-box label { display:block; margin:10px 0; font-size:.94rem; font-weight:600 }
+.ma .ma-box :is(select,input) { margin-top:5px }
+.ma .ma-box .ma-check { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer }
+.ma .ma-box select { appearance:auto; text-overflow:ellipsis }
+.ma .ma-box .ma-check input { appearance:auto; width:22px; height:22px; min-height:0; padding:0; flex:none; margin:0; accent-color:#995700 }
+.ma .ma-choice-value { display:block; margin-top:4px; font-weight:400 }
+.ma :is(.ma-result,.ma-record) { white-space:pre-line; margin-block:14px; font-size:.96rem }
+.ma .ma-result:not(:empty) { border-inline-start:4px solid var(--gold); padding:10px; background:#fff4df; color:var(--ink); text-align:start }
+.ma .ma-record[lang=ar],.ma [lang=ar] { font-family:Tahoma,Arial,sans-serif; line-height:1.9 }
+.ma .ma-log summary { cursor:pointer; min-height:46px; padding:10px 0; font-weight:700 }
+.ma .ma-log .ma-record { max-height:19rem; overflow:auto }
+.ma .ma-section table { width:100%; border-collapse:collapse; table-layout:fixed; background:white; font-size:clamp(.875rem,1.3vw,1rem) }
+.ma .ma-section :is(td,th) { padding:clamp(6px,1.25vw,20px); text-align:left; vertical-align:top; border:1px solid #d5dbe4 }
+.ma .ma-section th,.ma .ma-wa { color:white; background:var(--ink) }
+.ma #ma-kpi { margin-block:18px; gap:10px }
+.ma #ma-kpi .ma-box { padding:16px }
+.ma #ma-kpi i { display:block; background:var(--ink); height:8px; margin:8px 0 }
+.ma #ma-kpi i+i { background:var(--gold) }
+.ma .faq-panel summary h3 { display:contents; font:inherit; letter-spacing:inherit; color:inherit }
+.ma #ma-consult hr { margin:24px 0; border:0; border-top:1px solid #ffffff50 }
+.ma #ma-consult svg { width:28px; color:var(--gold); float:left; margin-right:10px }
+.ma #ma-consult h3 { color:var(--ink); font-size:28px }
+.ma #ma-consult h3:after { content:""; display:block; width:60px; margin-top:10px; border-bottom:4px solid var(--gold) }
+.ma #ma-consult :is(.ma-box .ma-box,.btn,.ma-link) { margin-top:16px }
+.ma .ma-book { background:#fff4df }
+.ma #ma-consult :is(.btn,.ma-link) { display:flex; width:100%; align-items:center; justify-content:center; text-align:center }
+.ma .ma-link { text-decoration:underline; color:var(--ink); font-weight:700 }
+.ma [hidden] { display:none!important }
+@media(max-width:1150px){
+ .ma .ma-hero { grid-template-columns:1fr }
+}
+@media(max-width:960px){
+ .ma :is(.ma-three,.ma-four) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .ma .ma-three>:last-child { grid-column:1/-1 }
+}
+@media(max-width:767px){
+ .ma .ma-grid { grid-template-columns:minmax(0,1fr) }
+ .ma .ma-box .ma-box { padding:13px }
+ .ma .ma-section table { line-height:1.4 }
+}
+@media(scripting:none){
+ .ma :is(.ma-work,.ma-device,.ma-hero>div+div) { display:none }
+}
+
+/* The trace is decorative. Interaction never waits for motion. */
+.ma .ma-studio { --duration:3.6s; --columns:3fr 2fr }
+.ma #ma-native { --duration:3.2s; --columns:2fr 3fr }
+.ma #ma-arch { --duration:3.8s; --columns:62fr 38fr }
+.ma #ma-amend { --columns:3fr 3fr 4fr }
+.ma .ma-trace { display:block; width:min(180px,100%); margin-bottom:18px; stroke:var(--gold); fill:none; stroke-width:2 }
+.ma .ma-trace circle { fill:var(--gold) }
+.ma .ma-studio hr { margin:24px 0; border:0; border-top:1px solid #ffffff50 }
+.ma .ma-studio .ma-log .ma-record { padding:8px; background:var(--mist); color:var(--ink) }
+.ma .ma-studio .ma-actions button { flex-basis:125px }
+.ma .ma-studio .ma-check { margin:0 }
+.ma .ma-studio .ma-grid:has(>.ma-check) { gap:8px }
+.ma .ma-map { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:18px 0 }
+.ma .ma-map button:nth-of-type(-n+2) { grid-column:1/-1; justify-self:center; max-width:260px }
+.ma .ma-map button { position:relative }
+.ma .ma-map { position:relative; padding-inline:14px }
+.ma .ma-map svg { position:absolute; inset:0; width:100%; height:100%; stroke:#995700; fill:none; stroke-width:2; pointer-events:none }
+.ma .ma-map button { background:white }
+.ma .ma-studio .ma-box { min-width:0 }
+.ma .ma-studio [role=status] { overflow-wrap:anywhere }
+.ma .ma-studio .ma-log .ma-record { overflow-wrap:anywhere }
+.ma .ma-map button.ma-current { box-shadow:0 0 0 3px var(--ink) }
+.ma #ma-diagram { display:grid; gap:12px; text-align:center }
+.ma #ma-diagram b { background:white; color:var(--ink); border-radius:10px; padding:12px }
+.ma #ma-diagram svg { display:block; width:100%; height:36px; fill:none; stroke:var(--gold); stroke-width:2 }
+.ma .ma-studio .ma-log summary:focus-visible { outline-offset:0 }
+@media(min-width:961px){
+ .ma .ma-studio .ma-split { grid-template-columns:var(--columns); gap:clamp(12px,1.6vw,24px) }
+ .ma .ma-studio .ma-split>.ma-box { padding:clamp(14px,1.5vw,24px) }
+}
+@media(max-width:960px){
+ .ma .ma-studio .ma-grid,.ma .ma-map { grid-template-columns:minmax(0,1fr) }
+}
+@media(prefers-reduced-motion:no-preference){
+ .ma .ma-enter .ma-trace path { stroke-dasharray:1; animation:ma-route var(--duration) ease-out }
+ .ma .ma-enter .ma-trace circle { animation:ma-arrive var(--duration) ease-out }
+}
+@keyframes ma-route { from { stroke-dashoffset:1 } 70%,to { stroke-dashoffset:0 } }
+@keyframes ma-arrive { from,70% { opacity:0 } to { opacity:1 } }
