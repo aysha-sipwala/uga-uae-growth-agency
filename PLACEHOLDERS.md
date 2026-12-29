@@ -36,6 +36,18 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## Custom Software Development, Service 13
+
+**CS-02 · 29 December 2026.** **Frozen — owner approved, final verification complete, awaiting manual Git checkpoint.** The owner completed all 25 visual and functional browser review items and explicitly approved all 15 design units across 11 editorial sections, 16 independent simulations and CS-A1 through CS-A8. Specification recovery is closed. The committed frozen-service count remains 12/15 until the owner confirms the manual checkpoint. No publication, deployment or production route activation is authorised.
+
+Specification recovery closed with `client-content/service-pages-revised/UGA-13-Approved-Interaction-Specifications.md`. All five recovered units are in the isolated preview. Preserve the approved implementation and keep publication disabled. Fictional milestone acceptance and discussion checklist completion grant no production or legal authority.
+
+- Verify actual Calendly availability, software requirements consultation topic, intake question, campaign attribution, confirmation and notifications. Check the WhatsApp destination and encoded prefill on device.
+- Verify homepage Custom web apps selection, actual service enquiry delivery and mobile confirmation. Automatic preselection, originating route attribution and service-specific guidance need separate authorisation. Keep the existing full name, company, corporate email, service and project details path with “Get my UAE Growth Blueprint”. Proposed optional question: “What process or product needs to change, and which systems will it have to work with?”
+- Confirm discovery availability, separate scope, editable file and sharing rights, third-party restrictions, source ownership and licences, hosting accounts, export, handover and integration access and feasibility.
+- Keep CRM, AI automation, UI/UX and mobile app destinations deferred. All four references are present as inactive spans. Canonical, social metadata, sitemap, structured data, navigation, directory, Portfolio, case permissions, Web3Forms ownership, provider spam controls, CAPTCHA and domain restrictions remain subject to release review.
+- Physical devices, Safari, Firefox, screen readers, applicable fluent Arabic review, sitewide hardening and publication authorisation remain open. Track mobile performance variation and intermittent desktop Hero CLS in the hardening audit. Earlier production delivery evidence does not verify this service journey.
+
 ## Ecommerce Development, Service 12
 
 **Owner-approved and frozen — EC-02**. The owner accepted the rendered implementation, refinements and illustrative assumptions. Merchant integrations remain unverified.

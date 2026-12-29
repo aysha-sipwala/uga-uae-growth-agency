@@ -1,8 +1,16 @@
 # PROJECT_CONTEXT: UAE Growth Agency site
 
-Updated 2026-12-28. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rules, [HANDOFF.md](HANDOFF.md) for history and evidence, [project_spec.md](project_spec.md) for approved requirements and [PLACEHOLDERS.md](PLACEHOLDERS.md) for client inputs.
+Updated 2026-12-29. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rules, [HANDOFF.md](HANDOFF.md) for history and evidence, [project_spec.md](project_spec.md) for approved requirements and [PLACEHOLDERS.md](PLACEHOLDERS.md) for client inputs.
 
 ## Service page build
+
+**Service 13, Custom Software Development (Build).** **CS-02 · 29 December 2026.** **Frozen — owner approved, final verification complete, awaiting manual Git checkpoint.** The owner completed all 25 visual and functional browser review items and explicitly approved all 15 design units across 11 editorial sections, 16 independent simulations and CS-A1 through CS-A8. Specification recovery is closed. The committed frozen-service count remains 12/15 until the owner confirms the manual checkpoint. No publication, deployment or production route activation is authorised. CS-01 uses `client-content/service-pages-revised/UGA-13-Custom-Software-Development-Final.md` for public copy and `client-content/service-pages-revised/UGA-13-Approved-Interaction-Specifications.md` for the recovered interactions. See project_spec.md for traceability and HANDOFF.md for evidence. Keep the approved page isolated and unchanged. Committed checkpoints cover Grow 6/6, Design 4/4 and Build 2/5. The exact ten-file checkpoint list and performance findings are in HANDOFF.md.
+
+15 design units in 11 editorial sections. 16 independently resettable simulations. The original seven are 01, 03, 04A–D and 05. The nine additional controllers are 06A operations, 06B versions, 07 prototype and candidate verification, 08 reconciliation, roles and handover, 09 scope and changes. The earlier denominator of twelve counted grouped units. Scenario selectors, evidence inspectors, registers and histories are subcomponents. Section 02 and the diagrams are static. The native FAQ and consultation links are separate from simulations.
+
+Preserve CS-R01 (also recorded as CS-01R) compact Section 02 cards and CS-R02 Section 05 Reset clearance of 16px above and 24px below. AT-01.4 tests the spending limit and AT-01.6 tests expired delegation.
+
+Run `node build-pages.mjs --preview-custom-software-development` then `python -m http.server 8012 --bind 127.0.0.1 --directory tests/.out/custom-software-development-preview`. Open http://localhost:8012/services/custom-software-development/. The preview has noindex, nofollow, empty form configuration and disabled production navigation. Normal generation still writes only Growth Strategy.
 
 **Service 12, Ecommerce Development (Build).** **Owner-approved and frozen — EC-02**. The owner accepted the entire rendered Commerce Operations Studio, EC-A1 through EC-A7, all twelve design units, spacing and illustrative assumptions. Protect the ten independent demonstrations, original Growth Strategy FAQ and consultation-first close. Twelve services are frozen (80%, Grow 6/6, Design 4/4, Build 2/5). Keep the port 8011 preview isolated. Production publication needs separate authorisation. See HANDOFF.md for evidence.
 

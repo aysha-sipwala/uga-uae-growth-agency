@@ -2,6 +2,77 @@
 
 ## Service pages
 
+### Service 13, Custom Software Development (Build)
+
+**CS-02 · 29 December 2026.** **Frozen — owner approved, final verification complete, awaiting manual Git checkpoint.** The owner completed all 25 visual and functional browser review items and explicitly approved all 15 design units across 11 editorial sections, 16 independent simulations and CS-A1 through CS-A8. Specification recovery is closed. The committed frozen-service count remains 12/15 until the owner confirms the manual checkpoint. No publication, deployment or production route activation is authorised.
+
+Branch `service-pages-foundation` at `dec4bdd24d2c4d91826dd0b9f52a60b8f30e2985` (Ecommerce Development). Preserve CS-R01 compact numbered cards (previously CS-01R) and CS-R02 Reset spacing, confirmed in place. Use `client-content/service-pages-revised/UGA-13-Approved-Interaction-Specifications.md` with `client-content/service-pages-revised/UGA-13-Custom-Software-Development-Final.md`. Preserve the typographic punctuation of the editorial source.
+
+15 design units in 11 editorial sections. 16 independently resettable simulations. The original seven are 01, 03, 04A–D and 05. The nine additional controllers are 06A operations, 06B versions, 07 prototype and candidate verification, 08 reconciliation, roles and handover, 09 scope and changes. The earlier denominator of twelve counted grouped units. Scenario selectors, evidence inspectors, registers and histories are subcomponents. Section 02 and the diagrams are static. The native FAQ and consultation links are separate from simulations.
+
+Run `node build-pages.mjs --preview-custom-software-development` then `python -m http.server 8012 --bind 127.0.0.1 --directory tests/.out/custom-software-development-preview`. Open http://localhost:8012/services/custom-software-development/. The preview has noindex, nofollow, empty form configuration and disabled production navigation. Normal generation still writes only Growth Strategy.
+
+#### CS-02 final evidence
+
+Final CS-02 evidence is in `tests/.out/custom-software-development/cs-02/`. The retained CS-01 images, logs, reports and manifests remain in the parent directory. The evidence-only capture helper redirects PNG and responsive JSON writes for both Service 13 suites. Neither suite nor the implementation was edited during CS-02.
+
+- All 25 owner checks are complete. The frozen scope retains continuous Sections 04 and 06, exact authoritative wording, all 15 units, CS-A1–A8, CS-R01 compact cards, CS-R02 Reset spacing of 16px above and 24px below, AT-01.4 contract limit and AT-01.6 expired deputy.
+- Both dedicated suites passed on first execution. Checked historical and current versions, applicable authority, expiry and incorrect scope, immutable decisions, candidate evidence and rerun invalidation, four reconciliation scenarios plus an older revision, 20 role-operation pairs, six handover assets, all 81 profiles and four independent change histories. `independence.json` records each Reset returning its indicator to the initial value with 15 other active indicators unchanged. Build 0.9.1 passed five and failed AT-01.2 as intended. Build 0.9.2 passed all six. No real transactions or submissions.
+- `responsive.json` and the fresh screenshots cover 1920, 1440, 1280, 1024, 961, 960, 959, 768, 767, 441, 440, 390, 375 and 320px in Chrome. All fourteen passed geometry and RTL checks. Keyboard and visible focus, touch emulation, reduced motion, mobile evidence placement, no-script content and native FAQ, exact contact destinations and simulation isolation passed. Axe flagged only the existing shared region findings for .wa__text and below 768px .sticky. See 1440-full.png and 390-full.png for the complete page.
+- Matched all 850 original files and all 853 extended files against retained manifests. Extended SHA-256 `d921166a7786f3f41c1a19716da471f7c86a05c7a847f3a4833f4405162dc2d3`. Production generation with writes intercepted produced only Growth Strategy. Navigation remains disabled, four contextual links deferred, noindex/nofollow and empty form config preserved. Served HTML, CSS, JS and config matched the preview. Whitespace and credential-pattern checks passed. Git still warns of future LF to CRLF conversion in build-pages.mjs.
+- The established 30-suite inventory comprised twelve service Hero/page pairs plus Growth Strategy, navigation, Blueprint forms, hardening, brand and contact. Initial 28/30. Navigation line 35 saw menu visibility false with zero overflow. CRO page line 317 saw amber instead of light grey in a reference-style comparison. Both passed unchanged on rerun, bringing the final result to 30/30. Causes remain unconfirmed. SEO passed first time. Local browser teardown sometimes reported already-exited processes and the local regression server logged aborted connections. Do not infer a cause for the assertions from these messages. See results.txt, rerun-results.txt and individual logs.
+
+#### CS-02 performance and open findings
+
+Three sequential runs per device after regression browsers finished. See `cs02-desktop1.json` through `cs02-desktop3.json`, matching mobile reports, `performance-diagnostics.json` and `hero-observations.json`. Every run scored 100 accessibility, 100 best practices and 63 SEO with intentional noindex.
+
+| Device and run | Performance | FCP and LCP (ms each) | TBT (ms) | CLS |
+|---|---:|---:|---:|---:|
+| Desktop 1 | 100 | 550.3 | 0 | 0 |
+| Desktop 2 | 100 | 510.7 | 0 | 0 |
+| Desktop 3 | 100 | 547.7 | 0 | 0.0444 |
+| Desktop median | 100 | 547.7 | 0 | 0 |
+| Mobile 1 | 97 | 2127.6 | 68 | 0 |
+| Mobile 2 | 97 | 2121.4 | 6 | 0 |
+| Mobile 3 | 97 | 2120.8 | 32.5 | 0 |
+| Mobile median | 97 | 2121.4 | 32.5 | 0 |
+
+Mobile cleared the 90 target. Partial, continuation and CS-02 performance medians were 97, 92 and 97. Partial to complete transferred bytes increased from 369,223 to 428,894 across 14 requests. The completed page had the same payload in both rounds. Mobile main-thread medians were 1211, 1605 and 1463ms respectively. The Hero paragraph was the mobile LCP element. Continuation render delays ranged from 239 to 612ms versus 199 to 231ms here. The higher CS-02 median TBT versus 8.5ms in the continuation did not coincide with worse performance. Timing and loading variation warrant monitoring. No isolated cause established for the earlier five-point decline.
+
+Desktop run 3 attributed CLS to the Hero business rules card, matching the earlier 0.0444 observation. One of four additional cache-disabled Chrome loads recorded a 0.0439 shift. As the interactive state appeared, the rules card grew from 119 to 274px and its top moved from 370 to 397px. These measurements suggest initialization timing contributes. They do not isolate every cause. Keep this open for sitewide hardening. No material freeze blocker identified. No performance changes made.
+
+#### Manual checkpoint inventory
+
+Only the following ten files belong in the owner's checkpoint. CS-02 changed the four documentation files only. Keep .vscode/settings.json, client-content, credentials and tests/.out excluded. Confirm the resulting commit separately before updating the committed count.
+
+1. `HANDOFF.md`
+2. `PLACEHOLDERS.md`
+3. `PROJECT_CONTEXT.md`
+4. `project_spec.md`
+5. `build-pages.mjs`
+6. `pages/custom-software-development.html`
+7. `public/css/custom-software-development.css`
+8. `public/js/custom-software-development.js`
+9. `tests/tools/custom_software_development_hero_test.mjs`
+10. `tests/tools/custom_software_development_page_test.mjs`
+
+#### Retained CS-01 continuation record
+
+The continuation extends pages/custom-software-development.html, public/css/custom-software-development.css, public/js/custom-software-development.js and tests/tools/custom_software_development_page_test.mjs. Existing builder and Hero tests remain unchanged. PROJECT_CONTEXT.md records status, project_spec.md records interaction coverage and PLACEHOLDERS.md retains release dependencies.
+
+The accepted scope includes wrong-site rejection, retry, revision, delegation, immutable history and M1 evidence invalidation after rerunning AT-01.2. AT-01.4 remains contract limit and AT-01.6 covers expired delegation. Preserve reconciliation, permission replacement, handover reversal and the scope coverage correction. The narrower hypothetical R1 in Change Impact Studio is fixed. No work is authorised.
+
+Historical CS-01 evidence under `tests/.out/custom-software-development/`
+
+- 30 distinct suites passed after reruns. Both Service 13 suites passed on the completed preview. Eleven earlier service Hero/page pairs and six shared suites (service, navigation, blueprint_forms, hardening, brand, contact) passed. First SEO page run reported three console errors at line 296. Unchanged retry passed, cause unknown. See current-results.txt and retry-results.txt. Local server also logged aborted browser connections. No attribution to SEO established.
+- Validated four identities for both decisions, expiry boundary and wrong delegation scope, current amount and version, 5/6 vs 6/6 actual candidate runs, historical record comparison, candidate-specific rerun invalidation, four updates plus stale revision, 4 × 5 permissions, six assets, all 81 scope configurations and four change histories. No persistent storage or simulation traffic. Fixed duplicate evidence ID and no-script reset visibility. Browser tests resolve lazy logos before measuring interaction requests. Existing normal builder executed with writes intercepted, emitting only Growth Strategy. Preview remains noindex/nofollow with empty form configuration.
+- Chrome checks passed at 1920, 1440, 1280, 1024, 961, 960, 959, 768, 767, 441, 440, 390, 375 and 320px. Includes RTL geometry, touch emulation, reduced motion, keyboard and focus, static copy, deferred links, FAQ and consultation. See responsive.json, 1440-full.png, 390-full.png and `<width>-<unit>.png` for 06A, 06B, 07, 08 and 09 at 1440, 1024, 768, 390 and 320. Interaction images include approval-success, revision-blocked, expired-rejected, defect, accepted, reconciled, change-deferred and reset.
+- The 850 original protected files still match. Continuation baseline adds the recovered source, unchanged builder and unchanged Hero suite. All 853 hashes matched, aggregate SHA-256 `d921166a7786f3f41c1a19716da471f7c86a05c7a847f3a4833f4405162dc2d3`. See continuation-before.json and continuation-after.json.
+- Earlier partial results were 10/15 units and seven simulations with a 30-suite pass after resumption. CS-R01 reduced Section 02 height from 1268 to 1077px at 1440 and 1365 to 1160px at 1024. CS-R02 remains 16px above and 24px below Reset. Both reconfirmed for layout in the completed suite.
+- Lighthouse final-desktop*.json and final-mobile*.json. Performance 100/100/100 desktop and 97/92/92 mobile. Mobile median declined from the partial 97 to 92. Median FCP and LCP 525ms desktop and 2602ms mobile. TBT medians 0ms and 8.5ms. Desktop CLS 0.0444 in the first run (Hero area), then 0 twice. Mobile CLS 0 throughout. Cause of variability unconfirmed. All runs accessibility 100, best practices 100 and SEO 63 with intentional noindex. Recheck stability on target devices.
+
+Keep the shared .wa__text and mobile .sticky landmark findings and historical homepage T10 overflow, SEO form clearance and console errors, navigation geometry, Blueprint context interruption, CRO 960px reduced motion and button-colour findings open for sitewide hardening. No live submissions. Also retain the aborted local connections and Service 13 performance variability for the sitewide audit.
+
 ### Service 12, Ecommerce Development (Build)
 
 **Owner-approved and frozen — EC-02**. The owner reviewed the complete Commerce Operations Studio in the isolated browser preview and accepted all twelve units across ten main editorial sections, all seven architecture decisions, the responsive compositions, background transitions, rendered spacing refinements and illustrative operating assumptions. No further design round is required. Keep the implementation protected. Production publication remains unauthorised.
