@@ -2,9 +2,79 @@
 
 ## Service pages
 
+### Service 15, AI & Automation (Build)
+
+**AA-02 | 30 December 2026 | Owner-approved and design-frozen.** The owner completed a second visual and functional browser review. AA-01 functionality and the complete AA-01R responsive rendering are the final baseline for all 11 editorial sections, 16 units and 14 independent workspaces. Grow 6/6, Design 4/4 and Build 5/5 are frozen. All 15/15 services are implemented, owner-approved and design-frozen. Creative or material functional changes require express owner approval. Website-wide integration, hardening and production activation each require separate authorisation. No release is approved.
+
+**Frozen units.** All 14 simulations passed local verification and are frozen individually. The final two units retain the Growth Strategy references.
+
+| Unit | Approved scope | Register areas |
+|---|---|---:|
+| 01 | Enquiry assessment, six Hero paths | 32 |
+| 02 | AI vs rules decisions | 36 |
+| 03A | Sales operations and clarification | 48 |
+| 03B | Bilingual reference checks | 44 |
+| 04 | Pilot acceptance | 52 |
+| 05 | Architecture, permissions and redaction | 54 |
+| 06A | Knowledge search and source conflicts | 48 |
+| 06B | Customer service escalation | 50 |
+| 07A | Incident containment and restart | 56 |
+| 07B | Value assessment | 60 |
+| 08A | Ownership and portability | 54 |
+| 08B | Invoice recovery and duplicate prevention | 58 |
+| 09A | Pilot and rollout scope | 56 |
+| 09B | Usage and running costs | 58 |
+| 10 | FAQ, approved and frozen | 32 |
+| 11 | Consultation, approved and frozen | 40 |
+
+**Local evidence.** See `tests/.out/ai-automation/aa-02/`. All 18 embedded hashes matched. `ledger.json` reconciles 778 grouped areas with methods, results and evidence. These combine source review, grouped controller and browser assertions and rendered comparison. They are not 778 standalone automated tests. AA08B-V11/V12 use the corrected invoices below. AA10-V05 normalises the numbering separator. See `architecture.json` for AA-A1 to AA-A10. All 53 editorial checks passed. Rule, interaction and responsive reports matched AA-01 and AA-01R byte for byte.
+
+All three dedicated and 32 previous suites passed on the first run. The Hero and page checks, interaction matrices, resets, negative paths, RTL, touch, keyboard focus, status regions, reduced motion and static editorial fallback passed locally. Browser teardown logged already-exited processes. No browser console errors were found. All 14 widths passed geometry, hit and clipping checks. Axe retained the shared WhatsApp and mobile sticky region findings. The CRO line 317 colour mismatch did not recur. Its cause and other historical intermittencies remain open.
+
+All 60 comparable page and workspace captures and 24 target views matched AA-01R exactly. See `{width}.png`, `{width}-{unit}.png` and `after/` at 1440, 768, 390 and 320. The four complete layouts were visually reviewed. The normal build in an isolated copy reproduced only the existing homepage and Growth Strategy output. No routes changed. HTTP 200 was confirmed locally. Of 247 fresh fingerprints, 243 matched after documentation, including all implementation files, the original register, client references and editor settings. Only the four project records changed during AA-02.
+
+**Sequential Lighthouse runs.** Compare with the AA-01R medians below. SEO reflects intentional noindex. Retain mobile LCP and desktop layout shift for hardening.
+
+| Profile | Performance | Accessibility | Best practices | SEO | Agentic browsing | LCP ms | CLS | FCP ms | Speed index ms | TBT ms | Bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| desktop 1 | 100 | 100 | 100 | 63 | 100 | 602 | 0.0191 | 602 | 602 | 0 | 436840 |
+| desktop 2 | 100 | 100 | 100 | 63 | 100 | 556 | 0 | 556 | 556 | 0 | 436840 |
+| desktop 3 | 100 | 100 | 100 | 63 | 100 | 560 | 0 | 560 | 560 | 0 | 436840 |
+| desktop median | 100 | 100 | 100 | 63 | 100 | 560 | 0 | 560 | 560 | 0 | 436840 |
+| mobile 1 | 89 | 100 | 100 | 63 | 100 | 2447 | 0 | 2447 | 2447 | 278 | 436840 |
+| mobile 2 | 94 | 100 | 100 | 63 | 100 | 2444 | 0.0061 | 2444 | 2444 | 78 | 436840 |
+| mobile 3 | 97 | 100 | 100 | 63 | 100 | 1972 | 0.0061 | 1972 | 1972 | 98 | 436840 |
+| mobile median | 94 | 100 | 100 | 63 | 100 | 2444 | 0.0061 | 2444 | 2444 | 98 | 436840 |
+
+#### Earlier AA-01 and AA-01R evidence (superseded status)
+
+**AA-01R | Presentation refinements for second owner review.** The second owner browser review is pending at http://localhost:8014/services/ai-automation/ after rebuilding with `node build-pages.mjs --preview-ai-automation`. Keep all 16 units and 14 independent simulations isolated. No freeze or route activation.
+
+The inherited heading width cap and inline metadata left headings cramped. Full-width workspace headings now have a 14px metadata gap. Compact Hero controls and status groups reduced the 1440px workspace from 1,141 to 727px and the space below the CTA from 541 to 128px. Separate description and status elements prevent concatenation. WhatsApp previously emitted message text alongside inline controls. All three selections now render below the selector. Paired introductions and naturally sized panels reduce unused space. The FAQ and consultation suite retain their original markup.
+
+See `tests/.out/ai-automation/aa-01r/comparisons.html` and the four full captures at 1440, 768, 390 and 320px. All three dedicated suites passed. Rule and interaction outputs match AA-01. Retain its 778-area register. Of 32 existing suites, 31 passed initially. CRO line 317 again showed amber instead of grey and passed unchanged on rerun. Cause unknown. Keep earlier intermittent findings for hardening.
+
+AA-01R verification covered 14 widths without overflow or clipped controls. All 240 protected fingerprints matched. Axe retained only shared region findings. Three Lighthouse runs per profile gave desktop/mobile median performance 100/93, LCP 675/2631 ms and CLS 0.019/0. Accessibility and best practices scored 100, SEO 63 with intentional noindex. Console checks passed. Monitor mobile LCP and the small desktop shift during hardening.
+
+**AA-01 | Isolated implementation for owner browser review.** The owner-approved design record is `client-content/service-pages-revised/UGA-15-Master-Approved-Specifications.md`. Its embedded client brief governs the wording. Eleven editorial sections contain 16 design units, including 14 independent local simulations and the reference FAQ and consultation suite. The original collection has 15 implementations and 14 frozen pages through the owner's Mobile App Development checkpoint `f8a31bb`. Service 15 needs owner visual and functional review before separate AA-02 verification and freeze. No production activation or deployment is authorised.
+
+Build with `node build-pages.mjs --preview-ai-automation`. Serve with `python -m http.server 8014 --bind 127.0.0.1 --directory tests/.out/ai-automation-preview`. Open <http://localhost:8014/services/ai-automation/>. Keep noindex, nofollow, empty preview form configuration and deferred CRM, custom software and lead generation references.
+
+AA-R01 keeps QT-2048 for follow-up and dispatch distinct from QTE-2048 for pricing. AA-R02 preserves the 06B dispute INV-2048 (AED 1,250). In 08B use INV-2049 for the layout change (AED 2,520), INV-2051 for the missing total (AED 1,800 plus AED 90 VAT cannot establish a payable amount) and INV-2050 linked to FIN-2050 (AED 840). Preserve the recovery IDs. These are fictional exercises.
+
+Evidence lives in `tests/.out/ai-automation/aa-01/`. See `ledger.json` for the 778 grouped acceptance areas and `architecture.json` for AA-A1 through AA-A10. The baseline covers 239 existing files. Excluding this task's builder and four documentation files, 234 SHA-256 fingerprints matched. See the handoff for test scope and PLACEHOLDERS.md for publication dependencies.
+
+**Validation on 29 December 2026.** The 18 embedded source hashes matched. The ten architecture principles were reviewed across the 16 units. All 53 client blocks were checked in order with card and contact markup accounted for. The local register maps 778 requirements to grouped source inspection, rendered review and test results. The grouped record reports 778 covered, zero failed or blocked. It does not establish 778 independent executable test results. See `group-verdicts.json`, `review-notes.json`, `rules.json`, `interactions.json`, `inspections.json`, `responsive.json`, `reference.json`, `faq-widths.json`, `protected.json` and the three `*-release.log` files. Keep the register with its matching implementation and logs. Reassess verdicts after changes.
+
+Run `node tests/tools/ai_automation_hero_test.mjs`, `node tests/tools/ai_automation_interactions_test.mjs` and `node tests/tools/ai_automation_page_test.mjs` against the served preview. They passed along with the local supplemental inspection. Rule checks include 81 pilot aggregates, 144 permission cases, 15 warranty boundaries, 72 restart and 72 economic combinations, 13,122 handover combinations, 48 resumption predicates, 270 scope configurations and 12 cost fixtures. Default costs were AED 1,175 monthly and AED 14,100 annualised. The balanced extraction and drafting examples returned AED 2,500 and AED 4,100 monthly net time value respectively. All scenarios are local and fictional.
+
+All fourteen widths from 320 to 1920 passed geometry and control checks. Axe at 1440, 768, 390 and 320 reported only the shared WhatsApp region and mobile sticky region. Keep these open. Sixty PNGs cover the page and studios at these four widths. Three Lighthouse runs per profile yielded median desktop/mobile performance 100/91, accessibility 100/100, best practices 100/100 and SEO 63/63 due to preview noindex. Median LCP was 586/2425 ms, CLS zero, transfer 430,696 bytes. See desktop1–3.json and mobile1–3.json.
+
+**Retain for website-wide hardening.** The 32 existing suites passed 29 initially and 32 after unchanged reruns. CRO at line 317 observed an amber versus grey reference control. Brand at line 79 returned ok false at 1920 with zero shift. Both resemble historical findings. Mobile App Development Hero at line 133 reported a refused resource connection. The Mobile App Development suites used copies redirecting evidence only. See regression/ and rerun/. Causes remain unconfirmed. During AA-01, a zero-animation assertion failed immediately after keyboard use. A separate probe found no active animation. The same assertion passed after scoped reduced-motion CSS. Retain that observation without assuming a cause. Earlier scoped heading order and contrast findings were corrected and retested. Preserve all historical findings.
+
 ### Service 14, Mobile App Development (Build)
 
-**MA-02 | Owner-approved, frozen and ready for the owner's manual Git commit.** MA-01 is complete. The owner confirmed visual and functional browser approval of all 14 units across 11 sections. Preserve the approved implementation on `service-pages-foundation`. Service 14 remains uncommitted and preview-only. Frozen progress is 14/15 (Grow 6, Design 4, Build 4). Confirmed committed progress remains 13/15 through Service 13 at `e386827f321e54d3e92e40caae761706b40cd22a`. No production integration or publication approval.
+**MA-02 | Owner-approved, frozen and committed at `f8a31bb`.** MA-01 is complete. The owner confirmed visual and functional browser approval of all 14 units across 11 sections. Preserve the approved implementation on `service-pages-foundation`. Service 14 remains preview-only. Frozen progress is 14/15 (Grow 6, Design 4, Build 4). No production integration or publication approval.
 
 The editorial source is `client-content/service-pages-revised/UGA-14-Mobile-App-Development-Final.md`. The owner authorised the replacement contracts MA-R1 through MA-R5 in `client-content/service-pages-revised/UGA-14-Reconstructed-Interaction-Specifications.md`. The consolidation audit archives the earlier design source. Keep the private references outside production. The continuation sets 05 to white, 06 to grey and the reservation to Saturday 23 January 2027, 15:00 UAE. The notification scenario updates arrival to 16:30. All examples are fictional.
 

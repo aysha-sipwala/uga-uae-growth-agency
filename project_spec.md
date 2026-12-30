@@ -20,9 +20,29 @@ The owner designated the actual Growth Strategy implementation in `pages/growth-
 
 Apply this standard prospectively. Keep approved Lead Generation and frozen pages unchanged unless the owner separately authorises standardisation.
 
+### Service 15, AI & Automation (Build)
+
+**AA-02 | 30 December 2026 | Owner-approved and design-frozen.** The owner completed a second visual and functional browser review. AA-01 functionality and the complete AA-01R responsive rendering are the final baseline for all 11 editorial sections, 16 units and 14 independent workspaces. Grow 6/6, Design 4/4 and Build 5/5 are frozen. All 15/15 services are implemented, owner-approved and design-frozen. Creative or material functional changes require express owner approval. Website-wide integration, hardening and production activation each require separate authorisation. No release is approved.
+
+Freeze the 14px heading gap, compact Hero and independent stage statuses, separate attachment inspections, responsive editorial columns and natural panel heights. Preserve all fixtures, decision gates, local-only actions and consultation-first destinations. HANDOFF.md lists each frozen unit and verification result.
+
+#### Earlier AA-01 and AA-01R evidence (superseded status)
+
+**AA-01R | Presentation refinements for second owner review.** Use the available width for navy workspace headings with 14px before metadata. Display stage titles, descriptions and live statuses separately. Keep inspected content below the attachment controls. Use paired desktop introductions where appropriate, stacked reading order on smaller screens and natural panel heights. Preserve all approved content, matrices, 14 simulation states and the closing reference layouts.
+
+**AA-01 | Isolated implementation for owner browser review.** The owner-approved design record is `client-content/service-pages-revised/UGA-15-Master-Approved-Specifications.md`. Its embedded client brief governs the wording. Eleven editorial sections contain 16 design units, including 14 independent local simulations and the reference FAQ and consultation suite. The original collection has 15 implementations and 14 frozen pages through the owner's Mobile App Development checkpoint `f8a31bb`. Service 15 needs owner visual and functional review before separate AA-02 verification and freeze. No production activation or deployment is authorised.
+
+Build with `node build-pages.mjs --preview-ai-automation`. Serve with `python -m http.server 8014 --bind 127.0.0.1 --directory tests/.out/ai-automation-preview`. Open <http://localhost:8014/services/ai-automation/>. Keep noindex, nofollow, empty preview form configuration and deferred CRM, custom software and lead generation references.
+
+AA-R01 keeps QT-2048 for follow-up and dispatch distinct from QTE-2048 for pricing. AA-R02 preserves the 06B dispute INV-2048 (AED 1,250). In 08B use INV-2049 for the layout change (AED 2,520), INV-2051 for the missing total (AED 1,800 plus AED 90 VAT cannot establish a payable amount) and INV-2050 linked to FIN-2050 (AED 840). Preserve the recovery IDs. These are fictional exercises.
+
+Evidence lives in `tests/.out/ai-automation/aa-01/`. See `ledger.json` for the 778 grouped acceptance areas and `architecture.json` for AA-A1 through AA-A10. The baseline covers 239 existing files. Excluding this task's builder and four documentation files, 234 SHA-256 fingerprints matched. See the handoff for test scope and PLACEHOLDERS.md for publication dependencies.
+
+Use the existing shared FAQ and footer. The closing consultation uses native contact links and no local form. Keep paired studios under 03, 06, 07, 08 and 09 in a continuous parent. The 14 workspaces must retain separate Reset, state, authority gates and local outputs. Never allow successful economics or a documented hold to approve live operations. Keep source evidence distinct from derived fields, access separate from authority and simulation separate from production. The master record and the owner's subsequent INV-2051 correction govern. Preserve the source documents outside public/.
+
 ### Service 14, Mobile App Development (Build)
 
-**MA-02 | Owner-approved, frozen and ready for the owner's manual Git commit.** MA-01 is complete. The owner confirmed visual and functional browser approval of all 14 units across 11 sections. Preserve the approved implementation on `service-pages-foundation`. Service 14 remains uncommitted and preview-only. Frozen progress is 14/15 (Grow 6, Design 4, Build 4). Confirmed committed progress remains 13/15 through Service 13 at `e386827f321e54d3e92e40caae761706b40cd22a`. No production integration or publication approval.
+**MA-02 | Owner-approved, frozen and committed at `f8a31bb`.** MA-01 is complete. The owner confirmed visual and functional browser approval of all 14 units across 11 sections. Preserve the approved implementation on `service-pages-foundation`. Service 14 remains preview-only. Frozen progress is 14/15 (Grow 6, Design 4, Build 4). No production integration or publication approval.
 
 The editorial source is `client-content/service-pages-revised/UGA-14-Mobile-App-Development-Final.md`. The owner authorised the replacement contracts MA-R1 through MA-R5 in `client-content/service-pages-revised/UGA-14-Reconstructed-Interaction-Specifications.md`. The consolidation audit archives the earlier design source. Keep the private references outside production. The continuation sets 05 to white, 06 to grey and the reservation to Saturday 23 January 2027, 15:00 UAE. The notification scenario updates arrival to 16:30. All examples are fictional.
 

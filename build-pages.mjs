@@ -20,7 +20,7 @@ const entries = [...directory.matchAll(/<a\b[^>]*\bhref="(\/services\/([a-z0-9-]
 if (!entries.length) throw new Error('No active service pages found in the directory');
 // A local review build never writes to the deployment directory or enables a menu item.
 const modes = process.argv.slice(2).filter(arg => arg.startsWith('--preview'));
-if (modes.length > 1 || modes.some(arg => !['--preview-seo', '--preview-performance-marketing', '--preview-lead-generation', '--preview-conversion-rate-optimisation', '--preview-crm-automation', '--preview-brand-strategy', '--preview-website-design', '--preview-ui-ux-design', '--preview-landing-page-design', '--preview-website-development', '--preview-ecommerce-development', '--preview-custom-software-development', '--preview-mobile-app-development'].includes(arg))) {
+if (modes.length > 1 || modes.some(arg => !['--preview-seo', '--preview-performance-marketing', '--preview-lead-generation', '--preview-conversion-rate-optimisation', '--preview-crm-automation', '--preview-brand-strategy', '--preview-website-design', '--preview-ui-ux-design', '--preview-landing-page-design', '--preview-website-development', '--preview-ecommerce-development', '--preview-custom-software-development', '--preview-mobile-app-development', '--preview-ai-automation'].includes(arg))) {
   throw new Error('Choose exactly one supported preview mode');
 }
 const preview = modes[0]?.slice('--preview-'.length);
@@ -73,6 +73,10 @@ if (entries.some(([, , slug]) => slug === 'mobile-app-development') ||
     existsSync(new URL('public/services/mobile-app-development/', import.meta.url))) {
   throw new Error('Mobile App Development is preview-only. Check directory links and stale production output.');
 }
+if (entries.some(([, , slug]) => slug === 'ai-automation') ||
+    existsSync(new URL('public/services/ai-automation/', import.meta.url))) {
+  throw new Error('AI & Automation is preview-only. Check directory links and stale production output.');
+}
 if (preview) {
   const assets = ['index.html', 'css/styles.css', 'css/service.css', 'assets', 'fonts', 'images', 'img', 'js/main.js'];
   if (preview === 'seo') assets.push('css/seo.css', 'js/seo.js');
@@ -83,6 +87,7 @@ if (preview) {
   else if (preview === 'website-design') assets.push('css/website-design.css', 'js/website-design.js');
   else if (preview === 'landing-page-design') assets.push('css/landing-page-design.css', 'js/landing-page-design.js');
   else if (preview === 'mobile-app-development') assets.push('css/mobile-app-development.css', 'js/mobile-app-development.js');
+  else if (preview === 'ai-automation') assets.push('css/ai-automation.css', 'js/ai-automation.js');
   else if (preview === 'custom-software-development') assets.push('css/custom-software-development.css', 'js/custom-software-development.js');
   else if (preview === 'ecommerce-development') assets.push('css/ecommerce-development.css', 'js/ecommerce-development.js');
   else if (preview === 'website-development') assets.push('css/website-development.css', 'js/website-development.js');
@@ -115,7 +120,7 @@ for (const entry of entries) {
   const html = (start + metadata + assets +
     '<link rel="stylesheet" href="/css/styles.css">\n<link rel="stylesheet" href="/css/service.css">\n</head>\n' +
     header + content + '</main>\n' + footer.replace('href="#top"', 'href="/"'))
-    .replaceAll('href="#blueprint"', 'href="' + (['crm-automation', 'brand-strategy', 'website-design', 'ui-ux-design', 'landing-page-design', 'website-development', 'ecommerce-development', 'custom-software-development', 'mobile-app-development'].includes(slug) ? '/#final-form' : review) + '"')
+    .replaceAll('href="#blueprint"', 'href="' + (['crm-automation', 'brand-strategy', 'website-design', 'ui-ux-design', 'landing-page-design', 'website-development', 'ecommerce-development', 'custom-software-development', 'mobile-app-development', 'ai-automation'].includes(slug) ? '/#final-form' : review) + '"')
     .replace(/(src|href)="(assets|fonts|js)\//g, '$1="/$2/');
   const dir = new URL(path.slice(1), output);
   mkdirSync(dir, {recursive:true});

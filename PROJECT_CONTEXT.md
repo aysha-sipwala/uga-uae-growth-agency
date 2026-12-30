@@ -1,12 +1,32 @@
 # PROJECT_CONTEXT: UAE Growth Agency site
 
-Updated 2026-12-29. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rules, [HANDOFF.md](HANDOFF.md) for history and evidence, [project_spec.md](project_spec.md) for approved requirements and [PLACEHOLDERS.md](PLACEHOLDERS.md) for client inputs.
+Updated 2026-12-30. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rules, [HANDOFF.md](HANDOFF.md) for history and evidence, [project_spec.md](project_spec.md) for approved requirements and [PLACEHOLDERS.md](PLACEHOLDERS.md) for client inputs.
 
 ## Service page build
 
+### Service 15, AI & Automation (Build)
+
+**AA-02 | 30 December 2026 | Owner-approved and design-frozen.** The owner completed a second visual and functional browser review. AA-01 functionality and the complete AA-01R responsive rendering are the final baseline for all 11 editorial sections, 16 units and 14 independent workspaces. Grow 6/6, Design 4/4 and Build 5/5 are frozen. All 15/15 services are implemented, owner-approved and design-frozen. Creative or material functional changes require express owner approval. Website-wide integration, hardening and production activation each require separate authorisation. No release is approved.
+
+All 778 local areas reconciled, 10 architecture principles and 53 editorial checks verified. All 35 regression suites and all 14 widths passed. See HANDOFF.md for the AA-02 screenshots, Lighthouse results, shared accessibility findings and outstanding external checks. Next proposed milestone is website-wide integration planning only.
+
+#### Earlier AA-01 and AA-01R evidence (superseded status)
+
+**AA-01R | Presentation refinements for second owner review.** Service 15 remains isolated with all 16 units implemented and 14 services frozen. The presentation pass separates dynamic stage labels and WhatsApp inspections, compacts the Hero and standardises workspace spacing. All 14 responsive widths passed overflow and clipping checks. The three dedicated suites passed and all 32 existing suites passed including an unchanged CRO rerun. See HANDOFF.md for evidence and earlier findings.
+
+**AA-01 | Isolated implementation for owner browser review.** The owner-approved design record is `client-content/service-pages-revised/UGA-15-Master-Approved-Specifications.md`. Its embedded client brief governs the wording. Eleven editorial sections contain 16 design units, including 14 independent local simulations and the reference FAQ and consultation suite. The original collection has 15 implementations and 14 frozen pages through the owner's Mobile App Development checkpoint `f8a31bb`. Service 15 needs owner visual and functional review before separate AA-02 verification and freeze. No production activation or deployment is authorised.
+
+Build with `node build-pages.mjs --preview-ai-automation`. Serve with `python -m http.server 8014 --bind 127.0.0.1 --directory tests/.out/ai-automation-preview`. Open <http://localhost:8014/services/ai-automation/>. Keep noindex, nofollow, empty preview form configuration and deferred CRM, custom software and lead generation references.
+
+AA-R01 keeps QT-2048 for follow-up and dispatch distinct from QTE-2048 for pricing. AA-R02 preserves the 06B dispute INV-2048 (AED 1,250). In 08B use INV-2049 for the layout change (AED 2,520), INV-2051 for the missing total (AED 1,800 plus AED 90 VAT cannot establish a payable amount) and INV-2050 linked to FIN-2050 (AED 840). Preserve the recovery IDs. These are fictional exercises.
+
+Evidence lives in `tests/.out/ai-automation/aa-01/`. See `ledger.json` for the 778 grouped acceptance areas and `architecture.json` for AA-A1 through AA-A10. The baseline covers 239 existing files. Excluding this task's builder and four documentation files, 234 SHA-256 fingerprints matched. See the handoff for test scope and PLACEHOLDERS.md for publication dependencies.
+
+All three dedicated suites passed. See HANDOFF.md for the 14-width verification, grouped review, 29/32 initial and 32/32 final existing regression results, historical intermittencies and Lighthouse evidence.
+
 ### Service 14, Mobile App Development (Build)
 
-**MA-02 | Owner-approved, frozen and ready for the owner's manual Git commit.** MA-01 is complete. The owner confirmed visual and functional browser approval of all 14 units across 11 sections. Preserve the approved implementation on `service-pages-foundation`. Service 14 remains uncommitted and preview-only. Frozen progress is 14/15 (Grow 6, Design 4, Build 4). Confirmed committed progress remains 13/15 through Service 13 at `e386827f321e54d3e92e40caae761706b40cd22a`. No production integration or publication approval.
+**MA-02 | Owner-approved, frozen and committed at `f8a31bb`.** MA-01 is complete. The owner confirmed visual and functional browser approval of all 14 units across 11 sections. Preserve the approved implementation on `service-pages-foundation`. Service 14 remains preview-only. Frozen progress is 14/15 (Grow 6, Design 4, Build 4). No production integration or publication approval.
 
 The editorial source is `client-content/service-pages-revised/UGA-14-Mobile-App-Development-Final.md`. The owner authorised the replacement contracts MA-R1 through MA-R5 in `client-content/service-pages-revised/UGA-14-Reconstructed-Interaction-Specifications.md`. The consolidation audit archives the earlier design source. Keep the private references outside production. The continuation sets 05 to white, 06 to grey and the reservation to Saturday 23 January 2027, 15:00 UAE. The notification scenario updates arrival to 16:30. All examples are fictional.
 
