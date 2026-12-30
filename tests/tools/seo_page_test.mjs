@@ -16,7 +16,7 @@ const fixture=path.join(out,'build-fixture');
 const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
 const put=(file,content)=>fs.writeFileSync(path.join(fixture,file),content);
 for(const dir of ['public','pages'])fs.mkdirSync(path.join(fixture,dir),{recursive:true});
-for(const file of ['build-pages.mjs','pages/growth-strategy.html','pages/seo.html'])put(file,read(file));
+for(const file of ['build-pages.mjs','service-routes.mjs','pages/growth-strategy.html','pages/seo.html'])put(file,read(file));
 put('pages/seo-insight.html','RESTRICTED_TEST_SENTINEL');
 const home=read('public/index.html');
 assert(!fs.existsSync(path.join(ROOT,'public/services/seo/index.html')));
@@ -24,9 +24,8 @@ assert(!home.includes('href="/services/seo/"'));
 assert(!read('public/js/seo.js').includes('69 active users'));
 assert.equal(read('tests/.out/seo-preview/js/web3forms-config.js'),'');
 put('public/index.html',home.replace('<div class="directory__foot">','<a href="/services/seo/">SEO</a><div class="directory__foot">'));
-execFileSync(process.execPath,['build-pages.mjs'],{cwd:fixture});
-const built=fs.readFileSync(path.join(fixture,'public/services/seo/index.html'),'utf8');
-assert(built.includes('AI Visibility Intelligence') && !/RESTRICTED_TEST_SENTINEL|seo-project|69 active users|1 minute 37 seconds/.test(built));
+assert.throws(()=>execFileSync(process.execPath,['build-pages.mjs'],{cwd:fixture,stdio:'pipe'}),/seo is preview-only/);
+assert(!fs.existsSync(path.join(fixture,'public/services/seo/index.html')));
 for(const file of ['index.html','services/growth-strategy/index.html']){
   assert.equal(read('tests/.out/seo-preview/'+file),read('public/'+file));
 }

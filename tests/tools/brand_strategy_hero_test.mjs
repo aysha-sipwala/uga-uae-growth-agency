@@ -24,7 +24,7 @@ const fixture=fs.mkdtempSync(out+'/guard-');
 try {
 const build=(...args)=>execFileSync(process.execPath,['build-pages.mjs',...args],{cwd:fixture,stdio:'pipe'});
 const previous=['seo','performance-marketing','lead-generation','conversion-rate-optimisation','crm-automation'];
-for(const f of ['build-pages.mjs','public/index.html','public/js/main.js','public/css/styles.css','public/css/service.css','pages/growth-strategy.html',
+for(const f of ['build-pages.mjs','service-routes.mjs','public/index.html','public/js/main.js','public/css/styles.css','public/css/service.css','pages/growth-strategy.html',
   ...[...previous,slug].flatMap(s=>['pages/'+s+'.html','public/css/'+s+'.css','public/js/'+s+'.js'])]){
   fs.cpSync(ROOT+'/'+f,fixture+'/'+f,{recursive:true});
 }

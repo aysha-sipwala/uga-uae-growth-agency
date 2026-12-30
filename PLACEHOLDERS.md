@@ -36,6 +36,66 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## AU-02 About Us implementation freeze
+
+**Owner-approved and frozen locally. Manual Git checkpoint pending.** AU-00 planning and AU-01 implementation are complete. The owner explicitly approved AU-R01 and all eleven sections. The records below this checkpoint describe earlier stages. WI-02 remains paused for owner review and WI-03 remains unauthorised. No integration, deployment or publication approval.
+
+The approved baseline is the original master with the AU-R01 overrides. Keep the eyebrow, H1, both paragraphs and native CTA together opposite aligned portraits. Sections 01 and 09 identify Pallav as Co-Founder | Growth Consultant and Ritik as Co-Founder | Digital Consultant. Retain all four original biographies. The 2023 collaboration date does not establish agency age.
+
+Evidence under `tests/.out/about-us/au-02/` includes acceptance.csv, responsive.json, photos.json, clearance.json, journeys.json, axe.json, performance.json, integrity.json and frozen.sha256. The 430 requirements comprise 399 passed, 25 individually owner-approved visual requirements, two inapplicable placeholder checks and four deferred publication requirements. All ten architecture principles were verified within local scope. The dedicated suite passed 22 widths, 12 keyboard journeys and 91 ordered comparisons in each scripting mode (89 original plus two approved titles). Hero gap 20px and portrait offset 0px throughout. Four full-page screenshots matched AU-R01 pixel for pixel. Axe retained only the shared region finding. All seven shared suites passed serially after correcting the evidence runner's import path. Preserve the historical AU-01 concurrent failures and serial passes without inferring permanent resolution.
+
+Three Lighthouse runs per profile gave median desktop/mobile performance 100/97, LCP 495/2116ms, CLS zero and 383900 bytes. Accessibility and best practices scored 100 and intentional noindex yielded SEO 63. Local fixtures reproduced 99 integrated and 65 About Us preview files byte-for-byte. Production remains homepage and Growth Strategy only. Keep the loopback preview on 8016 with noindex, nofollow and an empty provider file.
+
+The fresh baseline covered 14425 files including all eight unchanged photographic assets. The evidence directory and an inaccessible historical temporary folder were outside the comparison. The SHA-256 digest of the 17-file frozen.sha256 manifest is `b99ecca6ef56d4b6a8640635c9f2c498f138994bbdc3df7b0abe18b777c4b8fb`. Reproduce by sorting its repository-relative paths, hashing raw bytes and writing lowercase hashes followed by two spaces, path and LF in UTF-8. Review shared builder, registry and documentation dependencies with paused WI-02 before any checkpoint.
+
+Keep AU-C01 through AU-C05 below open. Both originals remain below the preferred 1600 by 2000 resolution. Assets under public can be accessible independently of the route. Confirm permissions before publication. Physical devices, Safari, Firefox, manual screen readers, live contact journeys, production SEO, schema, analytics and wider publication safeguards remain outstanding.
+
+## AU-R01 About Us hero and founder designations
+
+Owner-authorised refinement after AU-01. Ready for owner review, no AU-02 freeze. The owner accepted the other section designs. This supersedes the spanning H1 and staggered hero portraits in the original master. The eyebrow, H1, both paragraphs and existing CTA now form the left column. The portraits align in the right column. Both hero captions and Section 09 identity strips now give Pallav the role of Co-Founder | Growth Consultant and Ritik the role of Co-Founder | Digital Consultant. The original client source, biographies and professional background references remain unchanged.
+
+At 1440px the heading-to-copy gap fell from 163px to 20px and the hero from 896px to 670px. The revised labels add one line to Section 09 at 320px. No profile styling changed. Local checks passed at 22 widths, with 91 ordered comparisons in each scripting mode (89 original and two approved role overrides), 12 keyboard journeys and four shared regression suites. Only the existing shared landmark finding remains. Evidence lives under `tests/.out/about-us/r01/`. Review at http://localhost:8016/about-us/. WI-02 and WI-03 remain paused. AU-C01 through AU-C05 and all publication permissions remain open.
+
+## AU-01 About Us isolated preview
+
+**Implemented for owner browser review. No freeze or publication approval.** The reference is `client-content/service-pages-revised/UGA-About-Us-Master-Approved-Specifications.md`. The latest owner instruction requires the two individual portraits in both the hero and founder profiles. The original Pallav PNG and Ritik JPEG remain unchanged. The preview uses 320, 640 and 960px WebP derivatives. Neither original meets the preferred 1600 by 2000 source size. Images under public require permission review independently of route activation.
+
+Run `node build-pages.mjs --preview-about-us`, then `python -m http.server 8016 --bind 127.0.0.1 --directory tests/.out/about-us-preview`. Visit http://localhost:8016/about-us/. The isolated homepage and Growth Strategy copies support native journeys with empty provider configuration and noindex, nofollow. No new form, production route, navigation entry or analytics. WI-02 at 8015 remains paused for review. WI-03 and AU-02 require separate authorisation.
+
+The eleven sections cover the founder hero, combined expertise, journey timeline, mission and vision, values, capabilities, founder involvement, five-stage process, founder profiles, Portfolio gateway and closing consultation. The hero links to #lets-talk-growth. Both service actions use /#services. The closing primary uses /#final-form. Explore Our Work remains disabled.
+
+Local evidence in `tests/.out/about-us/` includes acceptance.json (399 passed, 25 for owner visual review, four deferred, two conditional), 91 ordered copy checks with and without scripting, 22 widths including all 14 standard widths, 12 keyboard journeys, four full-page screenshots and seven passing shared suites. Initial concurrent navigation, forms, brand, service and contact failures passed serially with a larger server queue. Preserve existing intermittents. Axe retained the shared region finding only. Desktop/mobile Lighthouse performance 100/97, accessibility and best practices 100, SEO 63 with intentional indexing restrictions, CLS zero. No external delivery tested.
+
+Open client findings
+
+- AU-C01 requires confirmation of independent digital agency positioning alongside Grow, Design and Build.
+- AU-C02 keeps Social Media Marketing and Content Marketing informational without dedicated routes.
+- AU-C03 records collaboration beginning in 2023. No agency founding date is confirmed.
+- AU-C04 requires the approved shared Portfolio URL and permissions. Only then use a native external link, target="_blank", rel="noopener noreferrer" and an accessible new-tab indication.
+- AU-C05 requires verified names, profiles and photograph releases. Ritik's experience is individual. Keep Person data deferred.
+
+Reserve https://uaegrowthagency.com/about-us/ for future canonical review. AboutPage, Organization reference, verified Person markup, indexing and sitemap work remain deferred. Owner review must include mobile crops, layout transitions, diagrams and CTA clearance. All previous publication dependencies remain open.
+
+## WI-02 integrated website preview
+
+**WI-02 | Local integration implemented. Owner browser review pending.** The owner approved WI-A1 through WI-A12. All 15 service designs remain frozen. This checkpoint does not authorise publication, a commit or WI-03.
+
+Run `node build-pages.mjs --preview-integrated` from the repository root, then `python -m http.server 8015 --bind 127.0.0.1 --directory tests/.out/website-integration-preview`. Open http://localhost:8015/. Serve only that directory. The private evidence and reference gallery in `tests/.out/website-integration/wi-02/` must stay outside the server root.
+
+The dependency-free `service-routes.mjs` registry maps service identity, category, slug, route, source, assets, card ID, form option, conversion pattern, content policy and eligibility per mode. The builder connects six Grow, four Design and five Build services only in the integrated output. It preserves the normal homepage and Growth Strategy output, individual modes and original templates. It rejects premature activation including SEO, conflicting modes and unexpected integrated files.
+
+`/`, `/services/growth-strategy/`, `/services/seo/`, `/services/performance-marketing/`, `/services/lead-generation/`, `/services/conversion-rate-optimisation/`, `/services/crm-automation/`, `/services/brand-strategy/`, `/services/website-design/`, `/services/ui-ux-design/`, `/services/landing-page-design/`, `/services/website-development/`, `/services/ecommerce-development/`, `/services/custom-software-development/`, `/services/mobile-app-development/`, `/services/ai-automation/`
+
+All 16 routes returned HTTP 200. Each has one noindex, nofollow directive and 15 active service destinations. The homepage has 15 linked service headings. All 66 deferred references were activated and both existing references preserved. The crawl resolved all 577 internal occurrences. Portfolio and the hospitality summary remain disabled. The integrated build omits the restricted SEO and Website Development insights, which remain confined to their original individual previews. The Growth Strategy hospitality example remains permission-dependent.
+
+WI-02 verified 35/35 established suites after unchanged Website Design initial-state and brand scroll retries. Twelve other tests passed. The obsolete background and single-form diagnostics failed. Four integrated suites covered routes, journeys, rendering and per-line link targeting. Results include 224/224 responsive combinations, seven menu sizes, 64 full-page comparison pairs, seven mocked forms and all 15 service booking and WhatsApp destination sets. Services 01?05 retain local forms and 06?15 retain consultation-first routing. No preselection or attribution changes. The integrated provider stub is empty. External delivery was not tested.
+
+Generated styles preserve heading link treatment and readable Performance Marketing links on white. The 64 axe checks retained the existing floating/sticky region issue only. The 52 sequential Lighthouse runs scored 100 desktop and 91?98 mobile performance, 100 accessibility and best practices and 63 SEO under preview restrictions. AI & Automation mobile median was 92 versus 94 previously, with higher blocking time. Retain for WI-06. No confirmed new private data exposure in 83 supporting files. Public assets can remain reachable independently of HTML. See local `review.md`, `gallery.html`, `inventory.json` and `performance.json` under the evidence path above.
+
+DEP-02 through DEP-05 are implemented and verified locally only. DEP-24 covers loopback review only. External staging and production activation remain unverified. The owner reports Render auto-deploy from master to public. Confirm the dashboard command against `node build-config.mjs` before publication. No live inspection or deployment.
+
+Keep open the production domain, Portfolio, hospitality and historical permissions or continued exclusion, Mobile App attribution and screenshots, UI/UX claims, figures, client examples, vendor and measurement qualifications, Calendly setup and delivery, service-specific WhatsApp checks, form-specific inbox verification, preselection and attribution decisions, spam controls, production SEO, fluent Arabic review, physical devices, other browsers, screen readers, shared accessibility, historical intermittents including CRO line 317 and 960px motion, performance, privacy, legal, hosting security, Render rollback and final client approval. Preserve prior owner-verified integration results. Next proposed step after owner review is WI-03, pending separate authorisation.
+
 ## Service 15, AI & Automation (Build)
 
 **AA-02 | 30 December 2026 | Owner-approved and design-frozen.** The owner completed a second visual and functional browser review. AA-01 functionality and the complete AA-01R responsive rendering are the final baseline for all 11 editorial sections, 16 units and 14 independent workspaces. Grow 6/6, Design 4/4 and Build 5/5 are frozen. All 15/15 services are implemented, owner-approved and design-frozen. Creative or material functional changes require express owner approval. Website-wide integration, hardening and production activation each require separate authorisation. No release is approved.
