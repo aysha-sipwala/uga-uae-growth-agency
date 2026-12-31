@@ -1,5 +1,12 @@
 # Placeholders
 
+## BL-04 article design
+
+- [x] All nine visual directions owner-approved and frozen. See the [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md).
+- [x] BL-04-FINAL report, consolidated specification and all 15/15 defaults including revised BL04-D09 approved. Zero editorial approvals outstanding.
+- [ ] Verify implementation of versioned profile publication, historical attribution, cache consistency, CTA snapshots, block placement, recommendation eligibility, responsive measures and technical parameters in sections 18 and 24. Public blog and CMS implementation have not started.
+- [ ] Obtain separate authority before BL-05. Section 21 is an inventory only. BL-06/07 implementation, BL-08 testing and BL-09 release review remain pending.
+
 ## SEO-02 release and blog decisions
 
 - [x] Owner approved SEO-02. Implementation frozen. The owner confirmed receipt of the complete client Blog Management System specification.
@@ -9,7 +16,7 @@
 - [x] BL-03-D01 resolved. Use #F4F5F7 locally and retain shared --paper #F5F5F5.
 - [x] BL-03-D02 resolved. Native GET search uses /blog/?q={query}.
 - [x] BL-03-D03 resolved. Explore our services links to /#services.
-- [ ] Track [implementation requirements](DEVELOPMENT_CHECKLIST.md) separately. Resolve remaining parameters in design section 17 and verify both approved CTA links during integration. Confirm host routing, MFA provider, mail, storage, restore, licensing, retention, schedule accuracy and sitemap ownership. Only owner-led BL-04 design exploration is authorised. No implementation or deployment.
+- [ ] Track [implementation requirements](DEVELOPMENT_CHECKLIST.md) separately. Resolve remaining parameters in design section 17 and verify both approved CTA links during integration. Confirm host routing, MFA provider, mail, storage, restore, licensing, retention, schedule accuracy and sitemap ownership. BL-04 design review is complete. No implementation or deployment.
 - [ ] Run the full historical browser and Lighthouse regression matrices before release. Production canonical activation remains pending. Render is temporary review hosting with indexing disabled. Hostinger is the intended production environment.
 - [ ] Confirm the Hostinger plan, runtime, persistence, media storage, backups, scheduled work, security controls and staging isolation. No backend framework or database is approved.
 - [ ] Confirm the production origin, WWW policy, TLS, redirects, public assets, route allowlist, social images and verified entity details. Keep Render and all preview pages noindex. No public route activation.

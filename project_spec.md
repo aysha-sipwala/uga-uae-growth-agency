@@ -2,7 +2,7 @@
 
 ## SEO-02 metadata and blog roadmap
 
-This amendment supersedes earlier sequencing and hosting assumptions. Render is for temporary review only. Hostinger is intended for production subject to plan and capability verification. No framework, database, runtime or final origin has been selected. The owner approved SEO-02 and the implementation is frozen. Production canonical activation remains pending and review output remains non-indexable. Full historical browser and Lighthouse regression matrices are outstanding. The owner confirmed receipt of the complete client Blog Management System specification. BL-01 is complete and owner-approved. The modular hybrid direction is approved. [BL-02 architecture](BLOG_ARCHITECTURE.md) and [development checklist](DEVELOPMENT_CHECKLIST.md) are planning records. Fastify, Node.js, MariaDB, Tiptap and storage remain provisional pending hosting, dependency and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. BL-04 design exploration only is authorised. BL-05 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.
+This amendment supersedes earlier sequencing and hosting assumptions. Render is for temporary review only. Hostinger is intended for production subject to plan and capability verification. No framework, database, runtime or final origin has been selected. The owner approved SEO-02 and the implementation is frozen. Production canonical activation remains pending and review output remains non-indexable. Full historical browser and Lighthouse regression matrices are outstanding. The owner confirmed receipt of the complete client Blog Management System specification. BL-01 is complete and owner-approved. The modular hybrid direction is approved. [BL-02 architecture](BLOG_ARCHITECTURE.md) and [development checklist](DEVELOPMENT_CHECKLIST.md) are planning records. Fastify, Node.js, MariaDB, Tiptap and storage remain provisional pending hosting, dependency and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. The [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) is final. The owner approved the BL-04-FINAL report, consolidated specification, all 9/9 visual directions, all 15/15 editorial defaults and revised hybrid BL04-D09. Documentation finalised and design frozen. Zero editorial approvals outstanding. Public blog and CMS implementation have not started. BL-05 awaits explicit design exploration authorisation. BL-05 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.
 
 ### Metadata contract
 
@@ -31,7 +31,7 @@ SEO-03 will consume the same publication decisions for a main /sitemap.xml index
 1. BL-01. Requirements and feasibility approved.
 2. BL-02. Architecture planning approved. Stack conditional. Local verification first.
 3. BL-03. Seven listing and archive design units approved. Consolidated documentation approved and frozen.
-4. BL-04. Owner-led article and content block exploration only. No implementation.
+4. BL-04. Public Article Template Design owner approved, documentation finalised and design frozen. Material visual and editorial changes require explicit owner approval.
 5. BL-05. Administration and publishing workspace design alternatives. Require explicit owner selection for every major unit in all three design phases.
 6. BL-06. Backend, persistence and administration in gates A through L.
 7. BL-07. Public rendering, publishing and isolated SEO integration in gates A through J.
@@ -40,7 +40,7 @@ SEO-03 will consume the same publication decisions for a main /sitemap.xml index
 
 ### Proposed BL-04 design exploration sequence
 
-Present interactive alternatives for each unit and wait for explicit owner selection. The sequence is proposed. No BL-04 design has been selected or authorised for implementation.
+Historical planning labels follow for continuity. Section 3 of the [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) supersedes these labels and records the nine selections. No implementation is authorised.
 
 - BL-04-S01: Article hero, breadcrumbs and reading metadata.
 - BL-04-S02: Featured image and editorial introduction.

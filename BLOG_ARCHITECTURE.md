@@ -96,7 +96,7 @@ Proposed dictionary and relationship diagram in adjacency form. Each arrow is a 
     sitemap_state(family S PK, generation I, applied I, succeeded D?, error T?)
     audit(actor I? -> users, article I? -> articles, kind S, outcome S, request_id S, detail J, created D, K(kind,created), K(actor,created))
 
-Use fixed role policies with one explicit editor publishing grant. No free-form permissions tables needed. Enforce one primary category at release via unique nullable generated primary key per revision plus count validation. Reject category cycles. Require matching article across working/live/job references using composite keys and transactional checks. One pending job per article via unique active key. Require exactly one media usage owner. Separate login accounts from attribution. Embed ordered FAQs, sources, CTA snapshots and contents preferences in revision JSON. Use links.kind for references, manual related items and exclusions. Freeze resolved byline, media ids, templates, defaults and SEO in each release. Version any published shared data changes deliberately. Derive counts from live records. Index published dates, lookup FKs and approved full-text search fields after target-engine query tests.
+Use fixed role policies with one explicit editor publishing grant. No free-form permissions tables needed. Enforce one primary category at release via unique nullable generated primary key per revision plus count validation. Reject category cycles. Require matching article across working/live/job references using composite keys and transactional checks. One pending job per article via unique active key. Require exactly one media usage owner. Separate login accounts from attribution. Embed ordered FAQs, sources, CTA snapshots and contents preferences in revision JSON. Use links.kind for references, manual related items and exclusions. Freeze historical byline and author relationship, media ids, resolved CTA configuration, defaults and SEO in each release. See BL04-D09 for the current public identity. The logical author record does not prescribe profile version storage. Version any published shared data changes deliberately. Derive counts from live records. Index published dates, lookup FKs and approved full-text search fields after target-engine query tests.
 
 Prefer [MariaDB Connector/Node.js](https://mariadb.com/docs/connectors/mariadb-connector-nodejs/connector-nodejs-promise-api) with pooled bound queries for direct SQL. [mysql2](https://github.com/sidorares/node-mysql2) offers prepared statements and may avoid a second driver if required by the auth adapter. Kysely is optional for typed query construction, Prisma adds schema and client generation. Prefer a single proven pool strategy after clean-install, JSON, collation, timezone, transaction and provider migration tests on actual MariaDB. MySQL support alone is insufficient evidence.
 
@@ -125,7 +125,8 @@ A = administrator, E = editor, E+ = editor with explicit publish grant, W = auth
 | SEO fields, FAQ, CTA placement, related links | yes | yes | yes | no restricted blocks |
 | Select existing author, category and media | yes | yes | yes | approved choices in own draft |
 | Upload, crop, replace, remove unused media | yes | yes | yes | no |
-| Manage categories and public profiles | yes | no | no | no |
+| Manage categories | yes | no | no | no |
+| Publish public profiles | explicit grant required | explicit grant required | explicit grant required | no |
 | Approve, publish, update, schedule, cancel, unpublish | yes | no | yes | no |
 | Trash and restore | yes | drafts | drafts, withdraw live first | no |
 | Bulk operations | same per item | same per item | same per item | no |
@@ -134,6 +135,8 @@ A = administrator, E = editor, E+ = editor with explicit publish grant, W = auth
 | Non-blog site, server files, tracking, production authority | no | no | no | no |
 
 Authors may format ordinary draft text and links. Validate changes to restricted nodes server-side, including import and duplication. Service jobs may execute only a pinned authorised operation with current permission.
+
+A publishing grant for articles never grants profile publication automatically. Deny by default. Exact eligible editorial roles and profile workflow await BL-05/06.
 
 ## J. Editor and licence register
 
@@ -169,6 +172,18 @@ Store schemaVersion plus Tiptap doc/content JSON, stable node IDs, typed attrs a
 Only explicit transitions allowed. Autosave compares expected version, appends revision and moves working pointer only. Return 409 with compare, reload and preserve-copy options on conflict. A scheduled revision stays pinned. Require cancel and reapproval to substitute changes. Store UTC and show Asia/Dubai. Target within 60 seconds subject to measured scheduler latency. A minute tick alone cannot guarantee this.
 
 Before release verify every section 24 check, separate hard failures from optional guidance, pre-render and prepare private variants. In one transaction lock article, job and routes in stable order, recheck grants and revision, validate collisions, create immutable release, update live pointer, aliases, media visibility, inventory, audit and generation counters, enqueue outbox and commit. Rollback leaves previous release intact. No external calls inside locks. Use operation uniqueness, short leases and conditional claims. Repeated delivery returns prior outcome. Retry transient failures with jitter after 1, 5, 15, 30 and 60 minutes, alert on first missed deadline and quarantine exhausted or invalid jobs. Reclaim expired leases and reconcile due jobs and live inventory periodically and after restarts. Cache by committed generation, bypass stale data, purge dependencies including old and new categories, authors, related sections, searches, pagination, images and XML. No shared caching of admin, private or preview responses.
+
+### BL04-D09 | Approved hybrid author identity
+
+Keep the original author relationship, attribution snapshot, historical revisions, timestamps and publication audit evidence immutable. Historical revision views use that release's snapshot. A profile correction cannot reassign authorship or automatically change article dates. Apply the meaningful article modification policy separately.
+
+Maintain independently versioned public profiles with distinct working and explicitly published versions, history and audit evidence. Separate these from private CMS accounts. Only authorised editorial roles may publish a profile. Never expose working edits, private emails, account or authentication identifiers, telephone numbers or recovery details.
+
+For the same author, an explicitly published correction may propagate to associated public articles. Where applicable resolve the latest authorised public version consistently for hero byline, biography, author archive, relevant article cards and author structured data. Invalidate dependent public caches on publication and prevent mixed versions or stale identity across HTML and metadata. Recheck warmed caches and ensure historical views remain stable.
+
+BL-05 and BL-06 must define permissions, review workflow and exact version and storage mechanics. Transactional publication, dependency tracking, invalidation and recovery must be designed and verified with BL-07. No schema or code is established here.
+
+Keep public visibility, indexing, sitemap eligibility and related visibility separate. A public noindex release can qualify for recommendations if independently permitted. No private content qualifies. Preserve the future SEO-02 compatibility gate.
 
 ## L. SEO-02 compatibility proposal
 
@@ -212,7 +227,7 @@ Retain client tests 1 new post, 2 update, 3 URL change, 4 noindex, 5 unpublish, 
 
 ## Q. Implementation gates
 
-See [checklist](DEVELOPMENT_CHECKLIST.md) sections 3, 7 and 41. BL-03 listing and archives are frozen. BL-03-D01 keeps #F4F5F7 local and shared --paper at #F5F5F5. BL-03-D03 fixes Explore our services at /#services. BL-04 article and BL-05 admin units require interactive alternatives and explicit owner selections before any separately authorised implementation. Preserve navy #14213D, amber #FCA311, white #FFFFFF, grey #F4F5F7, Urbanist and Open Sans. BL-06 backend precedes BL-07 public integration. BL-08 verification and BL-09 owner freeze are separate.
+See [checklist](DEVELOPMENT_CHECKLIST.md) sections 3, 7 and 41. BL-03 listing and archives are frozen. BL-03-D01 keeps #F4F5F7 local and shared --paper at #F5F5F5. BL-03-D03 fixes Explore our services at /#services. BL-04 visual selections are frozen. Apply approved hybrid BL04-D09 in article section 18 and the fifteen approved defaults in section 24. Store recommendation configuration with revisions and resolve eligibility against current releases. BL-05 still requires separate authorisation and owner selection per workspace. Preserve navy #14213D, amber #FCA311, white #FFFFFF, grey #F4F5F7, Urbanist and Open Sans. BL-06 backend precedes BL-07 public integration. BL-08 verification and BL-09 owner freeze are separate.
 
 ## R. Planning estimates
 
@@ -220,4 +235,4 @@ BL-01 estimate 8-16 hours, BL-02 16-32, BL-03 20-36, BL-04 24-44, BL-05 36-64, B
 
 ## S. Decisions
 
-No direct incompatibility identified in provisional defaults. Multiple categories require one primary for the singular category field. Keep author login separate, restrict writers to own drafts, editor publication explicit and source admin only. Enable public search with noindex, category and author indexing only after approval. Use manually selected featured articles and approved contrasting CTA pairs. Confirm restricted colours satisfy requested flexibility, whether external canonical exceptions are required, deletion retention, slug language, required-field severity, scheduler tolerance, audit retention, public author consent and media limits. Never substitute automatic purge for admin confirmation. Pending host evidence, mail, restore, native runtime, actual main sitemap and robots ownership, stack licences, origin and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. BL-04 design exploration only is authorised. BL-05 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.
+No direct incompatibility identified in provisional defaults. Multiple categories require one primary for the singular category field. Keep author login separate, restrict writers to own drafts, editor publication explicit and source admin only. Enable public search with noindex, category and author indexing only after approval. Use manually selected featured articles and approved contrasting CTA pairs. Confirm restricted colours satisfy requested flexibility, whether external canonical exceptions are required, deletion retention, slug language, required-field severity, scheduler tolerance, audit retention, public author consent and media limits. Never substitute automatic purge for admin confirmation. Pending host evidence, mail, restore, native runtime, actual main sitemap and robots ownership, stack licences, origin and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. The [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) is final. The owner approved the BL-04-FINAL report, consolidated specification, all 9/9 visual directions, all 15/15 editorial defaults and revised hybrid BL04-D09. Documentation finalised and design frozen. Zero editorial approvals outstanding. Public blog and CMS implementation have not started. BL-05 awaits explicit design exploration authorisation. BL-05 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.

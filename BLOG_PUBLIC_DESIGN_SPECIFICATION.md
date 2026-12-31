@@ -2,7 +2,7 @@
 
 ## 1. Purpose and scope
 
-Authoritative record for the listing, discovery, pagination, public archives, search and supporting states. The owner approved the completion report and this consolidated specification. All seven designs are formally frozen. BL-01 and BL-02 planning are approved. Stack and production hosting remain conditional. Neither public nor backend implementation has started. Article detail belongs to BL-04, administration to BL-05. BL-04 design exploration alone is authorised. Implementation, deployment and indexing remain unauthorised.
+Authoritative record for the listing, discovery, pagination, public archives, search and supporting states. The owner approved the completion report and this consolidated specification. All seven designs are formally frozen. BL-01 and BL-02 planning are approved. Stack and production hosting remain conditional. Neither public nor backend implementation has started. Article detail belongs to BL-04, administration to BL-05. See the [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) for approved detail directions. Implementation, deployment and indexing remain unauthorised.
 
 Read with [architecture](BLOG_ARCHITECTURE.md), [requirements](DEVELOPMENT_CHECKLIST.md), [site contract](project_spec.md) and [release dependencies](PLACEHOLDERS.md). The local client specification remains untracked. Conceptual copy below preserves the approved direction. Final editorial values, mock data, dimensions, breakpoint assignments and algorithms identified as proposals need separate verification. No design illustration or screenshot is required as production data.
 
@@ -139,7 +139,7 @@ Conceptual components only. A through F below refer to the public projections in
 Consume [BL-02 release snapshots](BLOG_ARCHITECTURE.md) through these conceptual projections. No new tables.
 
 - A. Stable article and live revision keys internally, canonical public slug and href, display title, excerpt, primary and other published categories, public author, featured asset, published timestamp, reading time and resolved flags for public, feature, listing, search, indexing and sitemap eligibility.
-- B. Approved public byline, profile slug, photo or derived initials, designation, biography and approved links. No account fallback.
+- B. Approved public byline, profile slug, photo or derived initials, designation, biography and approved links. No account fallback. Apply BL04-D09 to archives and cards. Resolve the latest applicable explicitly published profile for the same author while retaining immutable historical snapshots. Never expose working profile edits.
 - C. Public collection slug, name, description, URL, active state and distinct eligible article count.
 - D. Released asset URL, width, height, aspect ratio, authorised responsive sources, alternative text and optional focal position.
 - E. Approved copy, CMS defaults, selected Spotlight identity, CTA targets, page size and permitted sort values.
@@ -224,7 +224,7 @@ IDs refer to individual rows in the [43-section register](DEVELOPMENT_CHECKLIST.
 | R19.1071-1072 | S01, S03, S07 category links and search | BL-07B | T4, T5, D1, D3 |
 | R19.1073-1079 | S04 lead and standard cards, S02 shared article fields | BL-07B | T2, T3, D2, D5 |
 | R19.1080 | S05, S07 numbered pager | BL-07B | T4, D1, D3 |
-| R19.1083-1105 | Article destination and shared shell only | BL-04, 07C/D | T9, detail approval separate |
+| R19.1083-1105 | Article destination and shared shell only | BL-04, 07C/D | T9, detail approvals in BL-04 section 3 |
 | R19.1106-1116, R21 | All, prohibited features and public privacy | BL-06C/D/H, 07A, 08 | T8, T9, D8 |
 | R20 | All, rendering, responsive behaviour, caching, SEO | BL-07A-I, 08 | T2, T6-T9, D4 |
 | R23, R24 | S01-S05, S07 settings and release validation | BL-05, 06E/I/K, 07B | T3-T5, T7, D1-D3 |
@@ -269,4 +269,4 @@ The shorter D1-D8 references below identify implementation checks in section 15.
 
 ## 18. Change control
 
-The register freezes the owner's visual decisions only. Record proposed deviations by unit, rationale, affected states and evidence. Obtain explicit owner approval before changing a selection or shared behaviour. Record subsequent implementation, tests, owner acceptance and release authority independently. BL-04 is authorised for owner-led design exploration only. No design selection or implementation is implied. BL-05 through BL-09 remain pending. SEO-03 through SEO-07 and WI-03 remain paused.
+The register freezes the owner's visual decisions only. Record proposed deviations by unit, rationale, affected states and evidence. Obtain explicit owner approval before changing a selection or shared behaviour. Record subsequent implementation, tests, owner acceptance and release authority independently. BL-04 visual and editorial approvals are recorded separately in the [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md). No implementation is authorised. BL-05 through BL-09 remain pending. SEO-03 through SEO-07 and WI-03 remain paused.
