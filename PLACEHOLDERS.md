@@ -36,6 +36,24 @@ The client cancelled internal Insurtech, Fintech and Hospitality Technology page
 3. Update disabled-state and marker assertions in navigation_test, hardening_test, t5test and t6test to check the actual URL, secure new tab, keyboard access and absence of the marker. Rebuild fixtures and check both menu layouts, including focus, menu closure and the actual destination in a new tab.
 4. Mark resolved only after verification. Update the handoff, spec and line references.
 
+## PF-07 Portfolio freeze and local checkpoint
+
+The owner gave final visual approval to PF-06R4 and the complete revised Portfolio. The implementation is frozen locally. Approval covers all 11 design units, the PF-06R2 Hero, PF-06R3 gallery and viewer improvements, PF-06R4 quality curation, the five temporary image holds and the Study 08 panel correction. The private collection shows 20 projects, including all eight detailed studies, across the existing 11 design units. Five archive projects await better authorised source imagery. Their titles are in the ignored holds-r4.md alongside manifest-r4.json. Preserve all 25 private records and prior assets. Restore only after image quality, permission and anonymisation review. WI-03 and publication remain on hold.
+
+PF-06R was declined. PF-06R2 uses full-resolution anonymised Hero imagery and a shorter tall caption fade. PF-06R3 adds separate thumbnails, lossless native-size evidence and 16:10 archive frames. Small and shallow approved crops still need better authorised originals for larger presentation. The approved private review is available at http://localhost:8024/portfolio/. The private Hero uses full-bleed crops with gradient captions and amber selection emphasis. Study 08 now uses its existing limitations text in panel three. Preserve the revised private input pair alongside PF-06. See tests/portfolio-verification.md for recovery and results.
+
+Historical PF-06 freeze following PF-05B owner approval. All 24 preservation and verification gates passed, including 216 private responsive cases, 36 accessibility samples and 52 existing suites. PF-07 supersedes this earlier checkpoint. WI-03 requires separate owner authorisation. Publication remains unauthorised.
+
+PF-05B received final owner visual and editorial approval for the 11 design units, 25 white-label projects, eight studies and anonymised images. PF-06 separates reusable code from ignored private inputs. See the [verification and recovery guide](tests/portfolio-verification.md). PF-05 and earlier entries below are historical. WI-03 remains paused. Production publication is unauthorised.
+
+Keep the production navigation placeholder and earlier activation procedure inactive. Open items include anonymisation adequacy, re-identification risk, historical attribution, contributors and contracting entity, copyright and reproduction permission, commercial claims and periods, medical and advertising compliance, external destinations, final metadata, routes and navigation, device and assistive technology testing, sitewide readiness and explicit publication authority.
+
+## PF-05 isolated portfolio
+
+The production Portfolio destination stays inactive. All 76 provisional groups from 110 records remain held, including eight priority candidates. Resolve attribution, claims, consent, asset rights, anonymity, redactions, live URLs, route identities, publication dates and activation separately. No agency ownership is inferred.
+
+All eleven approved designs implemented for local review only. Browser approval, freeze and production activation remain pending. All 216 responsive samples passed and 52 existing suites passed including three unchanged mock-configuration reruns. Shared accessibility and earlier sitewide findings remain open. See the [verification register](tests/portfolio-verification.md) for sources, safeguards, evidence, limitations and restart commands.
+
 ## AU-02 About Us implementation freeze
 
 **Owner-approved and frozen locally. Manual Git checkpoint pending.** AU-00 planning and AU-01 implementation are complete. The owner explicitly approved AU-R01 and all eleven sections. The records below this checkpoint describe earlier stages. WI-02 remains paused for owner review and WI-03 remains unauthorised. No integration, deployment or publication approval.

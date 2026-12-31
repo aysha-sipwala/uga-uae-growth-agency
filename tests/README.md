@@ -139,3 +139,19 @@ Known baseline results reconfirmed against 5c639f4. Use tabapp at 768px or wider
 ## Section 14 final enquiry
 
 Run `node tests/tools/enquiry_test.mjs` against the local preview. Checks 12 widths, 27rem card threshold, labels, textarea bounds, keyboard order, hit targets, WhatsApp, CLS, errors and external requests. Tall captures under ignored tests/.out/enquiry show complete forms. Use contact_test for shorter windows, focused field clearance and Calendly. Run blueprint_layout_test for 16 widths with normal and blocked fonts, delayed mock responses and motion. Run blueprint_forms_test for both forms with mocked fetch, including all catalogue options, an injected option, blank values, email validation, botcheck omitted versus checked, privacy, lossless failure, timeouts, duplicates and no JS. The final flow now requires company_name, email, service and project_details in place of the old business, combined contact and optional priority. kb2 and DOM fixtures exercise the updated controls. Run jsapp in a mobile viewport (360 or 390), t6app at 375 and 1440. Mocks cannot establish provider spam handling or delivery.
+
+## PF-07 Portfolio freeze and local checkpoint
+
+The owner gave final visual approval to PF-06R4 and the complete revised Portfolio. The implementation is frozen locally. Approval covers all 11 design units, the PF-06R2 Hero, PF-06R3 gallery and viewer improvements, PF-06R4 quality curation, the five temporary image holds and the Study 08 panel correction. The private collection shows 20 projects, including all eight detailed studies, across the existing 11 design units. Five archive projects await better authorised source imagery. Their titles are in the ignored holds-r4.md alongside manifest-r4.json. Preserve all 25 private records and prior assets. Restore only after image quality, permission and anonymisation review. WI-03 and publication remain on hold.
+
+PF-06R was declined. PF-06R2 uses full-resolution anonymised Hero imagery and a shorter tall caption fade. PF-06R3 adds separate thumbnails, lossless native-size evidence and 16:10 archive frames. Small and shallow approved crops still need better authorised originals for larger presentation. The approved private review is available at http://localhost:8024/portfolio/. The private Hero uses full-bleed crops with gradient captions and amber selection emphasis. Study 08 now uses its existing limitations text in panel three. Preserve the revised private input pair alongside PF-06. See tests/portfolio-verification.md for recovery and results.
+
+Historical PF-06 freeze following PF-05B owner approval. All 24 preservation and verification gates passed, including 216 private responsive cases, 36 accessibility samples and 52 existing suites. PF-07 supersedes this earlier checkpoint. WI-03 requires separate owner authorisation. Publication remains unauthorised.
+
+Private and illustrative regression workflows are separate.
+
+Use the [current verification and recovery guide](portfolio-verification.md). The two builds are intentionally distinct. Run `node tests/tools/portfolio_private_test.mjs` then `node tests/tools/portfolio_contacts_test.mjs` against the audited local server. Keep current evidence in ignored tests/.out/pf06r4/. Use port 8024 for the private review and 8017 for the separate illustrative harness.
+
+## PF-05 isolated portfolio
+
+Follow the [portfolio verification register](portfolio-verification.md) to build and serve only the preview on loopback port 8017. Run `node tests/tools/portfolio_test.mjs` from the repository root. Browser evidence goes to tests/.out/portfolio/review/. Keep private inventory, mock test copies and audit reports outside the served directory.

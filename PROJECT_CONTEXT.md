@@ -4,6 +4,24 @@ Updated 2026-12-30. See [PROJECT_PERSONA.md](PROJECT_PERSONA.md) for working rul
 
 ## Service page build
 
+### PF-07 Portfolio freeze and local checkpoint
+
+The owner gave final visual approval to PF-06R4 and the complete revised Portfolio. The implementation is frozen locally. Approval covers all 11 design units, the PF-06R2 Hero, PF-06R3 gallery and viewer improvements, PF-06R4 quality curation, the five temporary image holds and the Study 08 panel correction. The private collection shows 20 projects, including all eight detailed studies, across the existing 11 design units. Five archive projects await better authorised source imagery. Their titles are in the ignored holds-r4.md alongside manifest-r4.json. Preserve all 25 private records and prior assets. Restore only after image quality, permission and anonymisation review. WI-03 and publication remain on hold.
+
+PF-06R was declined. PF-06R2 uses full-resolution anonymised Hero imagery and a shorter tall caption fade. PF-06R3 adds separate thumbnails, lossless native-size evidence and 16:10 archive frames. Small and shallow approved crops still need better authorised originals for larger presentation. The approved private review is available at http://localhost:8024/portfolio/. The private Hero uses full-bleed crops with gradient captions and amber selection emphasis. Study 08 now uses its existing limitations text in panel three. Preserve the revised private input pair alongside PF-06. See tests/portfolio-verification.md for recovery and results.
+
+Historical PF-06 freeze following PF-05B owner approval. All 24 preservation and verification gates passed, including 216 private responsive cases, 36 accessibility samples and 52 existing suites. PF-07 supersedes this earlier checkpoint. WI-03 requires separate owner authorisation. Publication remains unauthorised.
+
+PF-05B received final owner visual and editorial approval for the 11 design units, 25 white-label projects, eight studies and anonymised images. PF-06 separates reusable code from ignored private inputs. See the [verification and recovery guide](tests/portfolio-verification.md). PF-05 and earlier entries below are historical. WI-03 remains paused. Production publication is unauthorised.
+
+PF-05 provided the illustrative engineering path. PF-05A integrated actual source excerpts. PF-05B applied white labelling. The private renderer verifies 182 files including 64 WebP derivatives and serves an in-memory snapshot on loopback only. Normal generation remains independent.
+
+### PF-05 isolated portfolio
+
+The standalone generator connects copies of WI-02 and About Us to one landing page and eight reusable study instances. All 12 records are illustrative. The private PF-01 evidence register remains outside both site roots and outside Git.
+
+All eleven approved designs implemented for local review only. Browser approval, freeze and production activation remain pending. All 216 responsive samples passed and 52 existing suites passed including three unchanged mock-configuration reruns. Shared accessibility and earlier sitewide findings remain open. See the [verification register](tests/portfolio-verification.md) for sources, safeguards, evidence, limitations and restart commands.
+
 ### AU-02 About Us implementation freeze
 
 **Owner-approved and frozen locally. Manual Git checkpoint pending.** AU-00 planning and AU-01 implementation are complete. The owner explicitly approved AU-R01 and all eleven sections. The records below this checkpoint describe earlier stages. WI-02 remains paused for owner review and WI-03 remains unauthorised. No integration, deployment or publication approval.

@@ -1,0 +1,104 @@
+.pf .pf-story img,.pf .pf-support img,.pf .pf-cards img { object-fit:contain }
+.pf .pf-support img { height:80px }
+.pf .pf-story img { min-width:0;max-height:380px }
+.pf .pf-cards .pf-prep,.pf .pf-support .pf-prep { color:var(--n);font-size:14px;padding:12px }
+.pf .pf-support .pf-prep { display:none }
+.pf .pf-lab td { overflow-wrap:anywhere }
+
+/* Keep captions in flow so even the longest title sets a safe minimum. */
+.pf .pf-mosaic {
+  container-type:inline-size;
+  grid-template-columns:1fr 1fr 1.24fr;
+  grid-template-rows:1.35fr 1fr;
+}
+.pf .pf-mosaic button {
+  display:grid;
+  align-items:end;
+  min-width:0;
+  background:var(--n);
+}
+.pf .pf-mosaic button img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-height:none;
+  object-fit:cover;
+  object-position:50% 35%;
+}
+.pf .pf-mosaic button:first-child img { object-position:55% 48% }
+.pf .pf-mosaic button:nth-child(4) img { object-position:60% 40% }
+.pf .pf-mosaic button:nth-child(2) img { object-position:31% 35% }
+.pf .pf-mosaic button:nth-child(3) img { object-position:86% 35% }
+.pf .pf-mosaic button span {
+  position:relative;
+  padding:clamp(64px,12cqi,94px) 12px 12px;
+  background:linear-gradient(transparent clamp(0px, calc(12cqi - 64px), 30px),#101a32eb clamp(64px,12cqi,94px),#101a32);
+}
+.pf .pf-mosaic button strong { text-wrap:balance }
+.pf .pf-mosaic button[data-slot="0"] span { padding-top:clamp(80px,20cqi,160px);
+  background:linear-gradient(transparent clamp(8px, calc(20cqi - 72px), 88px),#101a32eb clamp(80px,20cqi,160px),#101a32);
+}
+@container (max-width:600px) {
+  .pf .pf-mosaic button span { padding:clamp(64px,12cqi,94px) 8px 10px; font-size:13px }
+  .pf .pf-mosaic button strong { font-size:16px }
+  .pf .pf-mosaic button[aria-pressed=true] strong { font-size:21px }
+}
+@media(max-width:639px) {
+  .pf .pf-mosaic { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto 1fr 1fr }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pf .pf-mosaic button[aria-pressed=true] img { transform:scale(1.035) }
+  .pf .pf-mosaic button strong { transition:color .3s }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pf .pf-mosaic button:hover img { transform:none }
+}
+
+/* Limit the fade to the caption, leaving the upper photograph clear. */
+.pf .pf-mosaic button[data-slot="1"] span {
+  padding-top:32px;
+  background:linear-gradient(transparent,rgba(10,21,42,.78) 32px,rgba(10,21,42,.81));
+}
+
+/* Gallery previews share a frame. Never enlarge a small private crop. */
+.pf .pf-frame {
+  display:grid;
+  place-items:center;
+  width:100%;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  border-radius:12px;
+  background:#edf1f6;
+  transition:transform .25s;
+}
+.pf .pf-cards .pf-frame img {
+  width:min(100%,var(--iw));
+  height:min(100%,var(--ih));
+  aspect-ratio:auto;
+  object-fit:cover;
+  border-radius:0;
+  transform:none;
+  box-shadow:none;
+}
+.pf-frame img[data-full$="/74.webp"] { object-position:82% center }
+.pf-frame img[data-full$="/48.webp"] { object-position:30% center }
+.pf-frame img[data-full$="/92.webp"],.pf-frame img[data-full$="/94.webp"] { object-position:left center }
+.pf .pf-cards article:is(:hover,:focus-within) .pf-frame {
+  transform:translateY(-3px);
+  box-shadow:0 3px var(--a);
+}
+.pf dialog {
+  width:fit-content;
+  max-width:96vw;
+  overscroll-behavior:contain;
+}
+.pf dialog button { position:sticky; top:0; z-index:1 }
+.pf dialog img {
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:none;
+  margin-inline:auto;
+  border-radius:0;
+}
