@@ -1,5 +1,7 @@
 # BL-02 | Approved architecture plan and conditional technology proposals
 
+**BL-04-PREVIEW** | The [accepted prototype](tests/blog-preview/README.md) is a frozen visual and interaction reference. Its local server, fixture modules and simulated behaviours are excluded from production dependencies. Review reuse of visual techniques against the approved architecture. Retain versioned public profiles and immutable historical attribution under BL04-D09.
+
 BL-01 is complete and owner-approved. The approved direction is a modular hybrid with the existing static site preserved. All technology choices, resource limits and policies below are proposals. No blog infrastructure exists in the repository. Local verification comes first. No release authority follows from design approval.
 
 ## A. Decision and baseline

@@ -1,5 +1,7 @@
 # UGA Blog Management System development checklist
 
+**BL-04-PREVIEW** | [Visual reference frozen](tests/blog-preview/README.md). The owner approved 11/11 original checks and 2/2 corrections. Retain [R01 and R02](PLACEHOLDERS.md) through article implementation and BL-08. The corrected preview covers all 14 widths across 16 public units and 15 editorial decisions. Prototype evidence closes none of the 918 functional references or nine R25 acceptance scenarios. Production implementation and verification remain pending.
+
 Planning register only. [Architecture and verification gates](BLOG_ARCHITECTURE.md). All product rows remain open. R00 covers the preamble. Each row is a source reference, including examples and constraints, rather than an estimate of independent features. Line numbers refer to the local owner source.
 
 ## 01. Project authority and approved baseline

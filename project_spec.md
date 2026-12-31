@@ -1,5 +1,14 @@
 # PROJECT SPEC: UAE Growth Agency website redesign
 
+## BL-04-PREVIEW | Reference hierarchy and change control
+
+1. The original client specification controls functional scope.
+2. [BL-02 and approved amendments](BLOG_ARCHITECTURE.md) define the planned architecture.
+3. Frozen [BL-03](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) and [BL-04](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) define public visual and editorial requirements.
+4. The [owner-approved integrated preview](tests/blog-preview/README.md) is the frozen reference for composition, typography, spacing, responsive hierarchy, brand, editorial components, navigation, reading, demonstrated interactions, conversion placement and empty or exceptional states.
+
+Preserve the prototype through BL-05, BL-06 and BL-07. Do not overwrite or replace it without authorisation. Document conflicts for explicit owner resolution. Material changes to appearance, layout, interactions or editorial presentation require explicit owner approval. Technical improvements may be proposed. Production functionality, security, accessibility and performance obligations remain in force.
+
 ## SEO-02 metadata and blog roadmap
 
 This amendment supersedes earlier sequencing and hosting assumptions. Render is for temporary review only. Hostinger is intended for production subject to plan and capability verification. No framework, database, runtime or final origin has been selected. The owner approved SEO-02 and the implementation is frozen. Production canonical activation remains pending and review output remains non-indexable. Full historical browser and Lighthouse regression matrices are outstanding. The owner confirmed receipt of the complete client Blog Management System specification. BL-01 is complete and owner-approved. The modular hybrid direction is approved. [BL-02 architecture](BLOG_ARCHITECTURE.md) and [development checklist](DEVELOPMENT_CHECKLIST.md) are planning records. Fastify, Node.js, MariaDB, Tiptap and storage remain provisional pending hosting, dependency and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. The [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) is final. The owner approved the BL-04-FINAL report, consolidated specification, all 9/9 visual directions, all 15/15 editorial defaults and revised hybrid BL04-D09. Documentation finalised and design frozen. Zero editorial approvals outstanding. Public blog and CMS implementation have not started. BL-05 awaits explicit design exploration authorisation. BL-05 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.

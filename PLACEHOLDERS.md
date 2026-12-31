@@ -1,5 +1,16 @@
 # Placeholders
 
+## BL-04-PREVIEW | Production follow-up
+
+- [x] [Integrated preview](tests/blog-preview/README.md) visually accepted and frozen, 11/11 original checks and 2/2 corrections approved. No preview visual decisions remain.
+- [ ] R01. Reproduce and investigate intermittent article reading-progress completion failure.
+- [ ] R02. Reproduce and investigate intermittent Escape dismissal failure for enlarged images.
+  Both assertions passed the final unchanged rerun. Both causes remain unconfirmed. Keep both checks intact during public article implementation and BL-08 verification before production acceptance.
+- [ ] Optimise and remeasure article LCP in future implementation. Local mobile 2.63 s exceeds the 2.5 s target by about 0.13 s.
+- [ ] Confirm Hostinger plan, runtime, framework and database compatibility, editor extensions and licensing, persistent private and public media, image processing and real video.
+- [ ] Verify authentication, MFA, recovery, permissions, durable revisions, versioned profile publication, scheduling, cache invalidation, dynamic sitemap ownership, public noindex compatibility, redirects and backup restoration.
+- [ ] Complete accessibility and screen-reader evaluation, Firefox, Safari, physical iOS and Android tests, existing website regressions and deployment readiness. No publication authorised.
+
 ## BL-04 article design
 
 - [x] All nine visual directions owner-approved and frozen. See the [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md).

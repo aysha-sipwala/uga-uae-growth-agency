@@ -1,5 +1,30 @@
 # Handoff: UAE Growth Agency website
 
+## BL-04-PREVIEW | Integrated Public Blog Preview
+
+The corrected preview is frozen after 11/11 original and 2/2 alignment approvals. The saved final run passed 258/258 including 112/112 alignment checks. Keep [R01 and R02](PLACEHOLDERS.md) open for article implementation and BL-08. The [freeze record](tests/blog-preview/README.md) preserves the eleven checks, fingerprints and prior evidence. The manual Git checkpoint is ready. Production blog and CMS implementation have not started. Deployment remains unauthorised.
+
+### Proposed BL-05 exploration sequence
+
+Ready for owner-led exploration only after explicit authorisation. No admin design is approved. Each workspace must support the frozen public structures, editorial controls and behaviours in BL-03, BL-04 and the preview. Obtain separate owner selections before implementation.
+
+- BL-05-S01 | Admin login, MFA and password recovery.
+- BL-05-S02 | Administrative shell, sidebar and navigation.
+- BL-05-S03 | Dashboard.
+- BL-05-S04 | Blog post management.
+- BL-05-S05 | Article editor workspace.
+- BL-05-S06 | Rich-text toolbar and advanced content blocks.
+- BL-05-S07 | Media library and image configuration.
+- BL-05-S08 | TOC, FAQ and sources management.
+- BL-05-S09 | CTA templates and related article configuration.
+- BL-05-S10 | SEO editor and search preview.
+- BL-05-S11 | Social metadata and structured data.
+- BL-05-S12 | Publishing, scheduling and validation.
+- BL-05-S13 | Revision history and responsive preview.
+- BL-05-S14 | Author and category management.
+- BL-05-S15 | Redirects and sitemap administration.
+- BL-05-S16 | Blog settings, security and account management.
+
 ## SEO-02 owner approval and implementation freeze
 
 The owner approved SEO-02 based on the completion report. The implementation is frozen. All previous design freezes, publication restrictions and preview safeguards remain in force. Production canonical activation is pending. Review output retains noindex, nofollow. The full historical browser and Lighthouse regression matrices remain outstanding. Render is temporary review hosting. Hostinger is the intended production environment. Its plan, runtime support, hostname, TLS, redirect behaviour and deployment method remain unconfirmed. Previous hosting or sequencing instructions are historical where they conflict. No production infrastructure changed.

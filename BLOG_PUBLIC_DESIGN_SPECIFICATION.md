@@ -1,5 +1,7 @@
 # Public blog design specification | BL-03
 
+**BL-04-PREVIEW** | The owner approved both empty-state and sorting alignment corrections and accepted the integrated presentation of all seven units, including S04 Option B. The [frozen visual reference](tests/blog-preview/README.md) preserves the selections below. Fixture search and pagination confer no production approval.
+
 ## 1. Purpose and scope
 
 Authoritative record for the listing, discovery, pagination, public archives, search and supporting states. The owner approved the completion report and this consolidated specification. All seven designs are formally frozen. BL-01 and BL-02 planning are approved. Stack and production hosting remain conditional. Neither public nor backend implementation has started. Article detail belongs to BL-04, administration to BL-05. See the [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) for approved detail directions. Implementation, deployment and indexing remain unauthorised.

@@ -1,5 +1,9 @@
 # PROJECT_CONTEXT: UAE Growth Agency site
 
+## BL-04-PREVIEW | Owner acceptance
+
+The [integrated public blog preview](tests/blog-preview/README.md) is complete, owner-reviewed and frozen. The owner approved 11/11 original checks and 2/2 alignment corrections, 16/16 public designs and 15/15 editorial decisions are represented, and zero visual approvals remain. Keep the reference through BL-05 to BL-07. Production blog and CMS work remain unstarted. BL-05 awaits explicit authorisation. Deployment is unauthorised.
+
 ## SEO-02 owner approval and implementation freeze
 
 The owner approved SEO-02 based on the completion report. The implementation is frozen. All previous design freezes, publication restrictions and preview safeguards remain in force. Production canonical activation is pending. Review output retains noindex, nofollow. The full historical browser and Lighthouse regression matrices remain outstanding. Render is temporary review hosting. Hostinger is the intended production environment. Its plan, runtime support, hostname, TLS, redirect behaviour and deployment method remain unconfirmed. Previous hosting or sequencing instructions are historical where they conflict. No production infrastructure changed.

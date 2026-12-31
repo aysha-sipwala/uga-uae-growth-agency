@@ -1,5 +1,7 @@
 # BL-04 | Public article design specification
 
+**BL-04-PREVIEW** | The owner accepted the integrated presentation of all nine units and all fifteen editorial decisions are represented in the [frozen preview](tests/blog-preview/README.md). BL04-D09 retains immutable historical attribution alongside separately published, versioned profiles for the same author. Persistent enforcement remains pending.
+
 ## 1. Document purpose and status
 
 This is the authoritative record of the nine approved visual directions. The owner supplied the design review selections in BL-04-FINAL. The owner approved the BL-04-FINAL report, consolidated specification, all 9/9 visual directions, all 15/15 editorial defaults and revised hybrid BL04-D09. Documentation finalised and design frozen. Zero editorial approvals outstanding. Public blog and CMS implementation have not started. BL-05 awaits explicit design exploration authorisation. Measurements and technical mechanisms remain subject to verification. No approval date or unseen mockup detail is inferred.
