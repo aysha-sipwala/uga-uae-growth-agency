@@ -1,5 +1,15 @@
 # Placeholders
 
+## SEO-02 release and blog decisions
+
+- [x] Owner approved SEO-02. Implementation frozen. The owner confirmed receipt of the complete client Blog Management System specification.
+- [ ] Await owner confirmation to begin BL-01, the next authorised planning phase.
+- [ ] Run the full historical browser and Lighthouse regression matrices before release. Production canonical activation remains pending. Render is temporary review hosting with indexing disabled. Hostinger is the intended production environment.
+- [ ] Confirm the Hostinger plan, runtime, persistence, media storage, backups, scheduled work, security controls and staging isolation. No backend framework or database is approved.
+- [ ] Confirm the production origin, WWW policy, TLS, redirects, public assets, route allowlist, social images and verified entity details. Keep Render and all preview pages noindex. No public route activation.
+- [ ] Keep admin, drafts, scheduled or unpublished articles, preview tokens and unauthorised archives outside public responses, metadata, crawlers, sharing and tracking. Resolve archive indexing, bylines, permissions and pagination in the blog specification.
+- [ ] Obtain BL-09 verification and owner approval before resuming SEO-03 through SEO-07. Keep WI-03 paused separately. All existing publication and confidentiality requirements still apply.
+
 The open table separates missing content from integration checks and resolved history. Missing domain metadata is comment-only until supplied. Each visible placeholder is marked four ways: an HTML or JS comment `PLACEHOLDER:` next to it, a
 `data-placeholder` attribute (HTML only), this file, and a dev-only flag.
 

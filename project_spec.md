@@ -1,5 +1,45 @@
 # PROJECT SPEC: UAE Growth Agency website redesign
 
+## SEO-02 metadata and blog roadmap
+
+This amendment supersedes earlier sequencing and hosting assumptions. Render is for temporary review only. Hostinger is intended for production subject to plan and capability verification. No framework, database, runtime or final origin has been selected. The owner approved SEO-02 and the implementation is frozen. Production canonical activation remains pending and review output remains non-indexable. Full historical browser and Lighthouse regression matrices are outstanding. The owner confirmed receipt of the complete client Blog Management System specification. BL-01 is the next authorised planning phase. Await owner confirmation before starting it.
+
+### Metadata contract
+
+The dependency-free seo.mjs module has no filesystem, HTTP or database dependency. Existing service paths remain in service-routes.mjs. The homepage and service/About fragments supply approved titles and descriptions to staticHead. The isolated Portfolio renderer supplies plain text to metadata without importing its private records into the service registry. All current entry points remain review-only. Review output preserves the original social fields where present, emits one noindex, nofollow directive, and omits public canonicals, JSON-LD, tracking and public image URLs. Never treat noindex as access control.
+
+A future trusted adapter may use metadata(record, policy) in the initial HTML response or at generation time. Supply plain title, description, kind, path, a visible breadcrumb label on nested pages and optionally a separately approved /assets/social/ image. publication(record, policy) returns null for review, rejects unauthorised records and returns canonical and family only for explicit published, indexable records on an approvedPaths Set in production with a verified HTTPS origin. Resolve permissions before loading public content. Never derive approval, origin or visible fields directly from request headers or arbitrary query parameters. No production allowlist is active. The Portfolio has an additional unconditional publication block. A future separately approved Portfolio release must use cleared public records and evaluate CollectionPage, ItemList and study breadcrumbs without exposing the review dataset.
+
+The production projection emits one self-canonical, robots, Open Graph, Twitter fields and escaped JSON-LD. Use one Organization at /#organization and WebSite at /#website. Per-canonical #webpage, #breadcrumb, #service and #article references keep entity links stable. AboutPage references the same Organization. Article metadata uses BlogPosting, a visible headline and the shared publisher. Never infer authors, dates, locations, ratings, clients or performance claims. Optional founder and FAQ schema require separate content review. Release metadata must be validated against visible content and final hosting before activation.
+
+### Future route and sitemap contract
+
+| Path pattern | Kind and proposed policy |
+|---|---|
+| /blog/ | archive, CollectionPage for the approved listing |
+| /blog/{article-slug}/ | article, BlogPosting and WebPage for approved published posts |
+| /blog/category/{slug}/ | archive, opt in only for substantive approved collections |
+| /blog/author/{slug}/ | archive, require a public byline and author consent |
+| /blog/page/{n}/ and category or author equivalents | archive, unique title and self-canonical for eligible pages starting at 2. The base path represents page one. |
+
+These are reserved patterns and example inputs only. No routes or blog data are generated. Resolve slug collisions and page bounds in the future application. Return real missing-page statuses for unknown pages. Require server-side access control for any editorial previews. Never publish admin, draft, preview, scheduled, withdrawn or unapproved records. Keep them out of public caches, navigation, feeds, metadata, image discovery, analytics and crawler outputs. The future admin must have blog-only scope.
+
+SEO-03 will consume the same publication decisions for a main /sitemap.xml index. Articles use the post family for /post-sitemap.xml. Eligible pages and approved listings use the page family for a separate page sitemap. Accept only verified public canonical HTTP 200 URLs. Deduplicate entries and derive lastmod only from trustworthy significant changes. Invalidate on publication, withdrawal or canonical changes. Do not generate these files during SEO-02 or BL planning.
+
+### Proposed milestones to reconcile with the received specification in BL-01
+
+1. BL-01. Confirm requirements, editorial roles, Hostinger capabilities, constraints and acceptance tests.
+2. BL-02. Compare architecture, backend and database options. Obtain owner approval before selection.
+3. BL-03. Define and implement approved content models, persistence, migrations and recovery controls.
+4. BL-04. Implement blog-only admin access, authorisation, session safeguards and audit controls.
+5. BL-05. Implement approved authoring, validation, media permissions and editorial workflows.
+6. BL-06. Implement approved public listings, article layouts, taxonomy, author archives and pagination.
+7. BL-07. Integrate publication lifecycle, preview isolation, metadata records, cache invalidation and sitemap eligibility events.
+8. BL-08. Verify permissions, privacy, accessibility, responsiveness, backups, recovery, performance and frozen-site regressions.
+9. BL-09. Complete owner review, resolve findings, document and freeze the approved blog.
+
+Only after blog implementation, verification and approval may SEO-03 crawler files, SEO-04 HTTP infrastructure, SEO-05 custom 404, SEO-06 Google integrations and SEO-07 verification and freeze resume. WI-03 requires independent authorisation. All earlier publication restrictions survive this amendment.
+
 Read this whole file before writing any code. Follow it exactly. If something here conflicts with what you would normally do, this file wins.
 
 ---

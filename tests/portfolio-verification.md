@@ -1,5 +1,9 @@
 ## PF-07 final owner approval and local freeze
 
+### SEO-02 owner-approved freeze compatibility
+
+The private and illustrative builders now require seo.mjs at repository root. The PF-07 fingerprint below describes the historical commit. Only build-portfolio.mjs changed among its 13 implementation files. The same LF-normalised calculation including seo.mjs now yields d18ce9d69cbe00d32ec44bae031c8c82f3bbf7edf024be8e1d67a72dac9f7d29. The existing private manifest remains authoritative and all 188 output hashes match. No private manifest, approved image, project selection, permission or publication status changed.
+
 The owner approved all 11 design units and the curated PF-06R4 collection of 20 projects including eight detailed studies. The approval covers the PF-06R2 Hero, PF-06R3 lossless viewer and gallery improvements, PF-06R4 curation, five temporary image holds and the Study 08 third panel correction. This checkpoint freezes the private implementation only. WI-03 requires separate authorisation. Publication and all outstanding permission, privacy, accessibility and production checks remain on hold or open as applicable.
 
 PF-07 verified the approved 13-file implementation fingerprint below. The standard private build, audit and recovery each matched the 188 pinned files, including 70 WebPs. A separate local production build with a synthetic form identifier produced 94 public files without Portfolio routes, review assets or private input directories. The browser results below are the unchanged PF-06R4 evidence. The local Git checkpoint includes 13 implementation and regression files and six documentation files. Keep source archives, manifests, mappings, image cache, holds, screenshots, local credentials and editor settings outside Git. Recovery requires separate secure backups of both private directories.

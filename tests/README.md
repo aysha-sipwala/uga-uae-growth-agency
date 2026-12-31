@@ -1,5 +1,15 @@
 # Browser tests for the UAE Growth Agency site
 
+## SEO-02 owner-approved freeze verification
+
+The final targeted rerun passed 115 review HTML documents, 17 static head projections, seven dynamic fixtures and nine private release denials. The integration suite passed 16 routes, 83 assets and 682 links. Two isolated 94-file builds matched. The historical browser and Lighthouse matrices remain outstanding.
+
+The frozen implementation fingerprint is d736ee609fa47e02cf7324e2b88c5afc741075bdba7653d71fca9c395dec7479. Calculate SHA-256 over compact, sorted JSON mapping each of the 12 non-documentation checkpoint paths to its lowercase SHA-256 after CRLF to LF normalisation. The paths are build-pages.mjs, build-portfolio.mjs, public/index.html, seo.mjs and the eight SEO-02 regression files in tests/tools/ (brand strategy, CRO, CRM, lead generation and performance marketing Hero fixtures, SEO page, website integration routes and SEO metadata).
+
+From the repository root run node build-pages.mjs for the two review pages, then node build-pages.mjs --preview-integrated, --preview-about-us and each --preview-{slug} from service-routes.mjs with individual set. Run node build-portfolio.mjs --preview-portfolio. Where verified private inputs are available, also run python -B tests/tools/portfolio_review.py build. Keep these roots separate. Run node tests/tools/seo_metadata_test.mjs. The test inspects 89 generated review documents plus 26 when the private build is present. It checks publication denials, hostile metadata escaping, entity references and synthetic release output without saving or serving those projections. The existing website_integration_routes_test.mjs requires the integrated preview on loopback port 8015.
+
+Include seo.mjs alongside build-pages.mjs and service-routes.mjs in isolated fixtures and alongside build-portfolio.mjs for both Portfolio workflows. Render is temporary review hosting. No public launch or blog runtime is configured.
+
 These are the harnesses used to verify every ticket from Ticket 16 onward (some are older).
 They are **not part of the deployed site** (Render serves only `public/`). They live here so
 they are versioned with the site and survive a fresh clone.

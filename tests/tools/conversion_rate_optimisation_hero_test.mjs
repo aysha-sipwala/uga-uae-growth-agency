@@ -28,7 +28,7 @@ assert(html.includes('aria-disabled="true" data-path="/services/conversion-rate-
 
 // Exercise production and stale output guards away from the approved pages.
 const fixture = fs.mkdtempSync(out + '/build-');
-for(const file of ['build-pages.mjs','service-routes.mjs','pages/growth-strategy.html','public/index.html']){
+for(const file of ['build-pages.mjs','service-routes.mjs','seo.mjs','pages/growth-strategy.html','public/index.html']){
   fs.cpSync(ROOT + '/' + file, fixture + '/' + file);
 }
 const build = (...args) => execFileSync(process.execPath,['build-pages.mjs',...args],{cwd:fixture,stdio:'pipe'});

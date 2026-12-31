@@ -35,7 +35,7 @@ assert.deepEqual(manifest(root),inventory);
 assert.deepEqual(manifest('public'),before);
 const fixture=fs.mkdtempSync(evidence+'/normal-');
 const put=(f,body)=>{fs.mkdirSync(path.dirname(fixture+'/'+f),{recursive:true});fs.writeFileSync(fixture+'/'+f,body)};
-for(const file of ['build-pages.mjs','service-routes.mjs','public/index.html','pages/growth-strategy.html'])put(file,fs.readFileSync(file));
+for(const file of ['build-pages.mjs','service-routes.mjs','seo.mjs','public/index.html','pages/growth-strategy.html'])put(file,fs.readFileSync(file));
 build(fixture);
 assert.deepEqual(manifest(fixture+'/public'),Object.fromEntries(Object.entries(before).filter(([p])=>p.endsWith('.html'))));
 for(const flags of [['--preview-integrated','--preview-seo'],['--preview-integrated','--preview-integrated'],['--unknown'],['--preview-release']]){
@@ -49,7 +49,7 @@ put('public/index.html',home);
 put('public/services/seo/index.html','stale');
 assert.throws(()=>build(fixture),/stale production/);
 const broken=fs.mkdtempSync(evidence+'/negative-');
-for(const f of ['build-pages.mjs','service-routes.mjs'])fs.copyFileSync(f,broken+'/'+f);
+for(const f of ['build-pages.mjs','service-routes.mjs','seo.mjs'])fs.copyFileSync(f,broken+'/'+f);
 fs.cpSync('pages',broken+'/pages',{recursive:true,filter:f=>!f.endsWith('-insight.html')});
 fs.cpSync('public',broken+'/public',{recursive:true,filter:f=>!f.endsWith('web3forms-config.js')&&!f.endsWith('services')});
 const fail=pattern=>assert.throws(()=>build(broken,'--preview-integrated'),pattern);

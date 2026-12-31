@@ -1,3 +1,4 @@
+import { reviewRobots, staticHead } from './seo.mjs';
 import { services, validate } from './service-routes.mjs';
 // The homepage owns the shared shell, sprite and directory. Generate nested
 // pages from reviewed fragments so links and content work before JS starts.
@@ -5,6 +6,10 @@ import { readdirSync, lstatSync, cpSync, existsSync, readFileSync, mkdirSync, wr
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const home = read('public/index.html');
+const headSource = home.match(/<head>([\s\S]*?)<\/head>/)?.[1];
+if (!headSource || staticHead(headSource, {path:'/',kind:'home'}) !== headSource) {
+  throw Error('Homepage review metadata drift');
+}
 function at(marker) {
   const i = home.indexOf(marker);
   if (i < 0) throw new Error('Missing shared layout marker: ' + marker);
@@ -46,7 +51,6 @@ if (entries.length!==allowed.length || entries.some(([,path],i)=>path!==allowed[
   throw Error('Unexpected production service directory');
 }
 
-const robots = '<meta name="robots" content="noindex, nofollow">\n';
 const sharedAssets = ['index.html','css/styles.css','css/service.css','assets','fonts','images','img','js/main.js'];
 const pages = new Map();
 let shared = shell;
@@ -57,7 +61,7 @@ function once(input, token, replacement) {
 }
 
 if (integrated) {
-  let index = once(home,'</head>',robots+'</head>');
+  let index = home;
   for (const s of services.slice(1)) {
     const marker = '<span role="link" aria-disabled="true" data-path="'+s.path+'">';
     const label = directory.split(marker)[1]?.split('</span>')[0];
@@ -78,7 +82,7 @@ if (integrated) {
     });
   }
   writeFileSync(new URL('js/web3forms-config.js',output),'');
-  if (about) writeFileSync(new URL('index.html',output),once(home,'</head>',robots+'</head>'));
+  if (about) writeFileSync(new URL('index.html',output),home);
 }
 
 let related = 0;
@@ -97,7 +101,7 @@ for (const service of integrated ? services : selected ? [...allowed,selected] :
   const source = read(service.source);
   const [head, fragment] = source.split('<!-- CONTENT -->');
   if (!fragment) throw new Error('Missing page content for ' + slug);
-  const metadata = integrated || about || preview===slug ? head+robots : head;
+  const metadata = staticHead(head, {path,kind:slug==='about-us'?'about':'service'});
   // No publication permission. Keep the private example outside the deployed tree.
   const content = fragment.replace('<!-- SEO_PROJECT_PREVIEW -->', () =>
     preview === 'seo' && slug === 'seo' ? read('pages/seo-insight.html') : ''
@@ -124,7 +128,7 @@ for (const service of integrated ? services : selected ? [...allowed,selected] :
 if (integrated) {
   if (related!==66 || pages.size!==16) throw Error('Unexpected integrated link or page count');
   for (const [path,html] of pages) {
-    if (html.split(robots).length!==2 || (html.match(/<meta name="robots"/g)||[]).length!==1 ||
+    if (html.split(reviewRobots).length!==2 || (html.match(/<meta name="robots"/g)||[]).length!==1 ||
         !html.includes('id="site-menu"') || !html.includes('<footer')) throw Error('Incomplete page '+path);
   }
   // Collect the entire allowed tree before writing. Reject stale files and links, never clean by deletion.

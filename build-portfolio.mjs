@@ -1,4 +1,5 @@
 // Separate entry point so neither the normal nor the frozen preview builder can publish this collection.
+import { metadata as seoMetadata } from './seo.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {services} from './service-routes.mjs';
@@ -139,7 +140,7 @@ function study(p){
 function render(p){
   const name=p?p.title:'Portfolio';
   const metadata={title:name+' | UAE Growth Agency',description:p?p.question:(review?'Private source review. Attribution pending.':'Explore the illustrated portfolio preview across design, development and digital growth.'),path:p?link(p):'/portfolio/',breadcrumbs:p?['Home','Portfolio',name]:['Home',name],approvedImage:null};
-  const head=about.slice(0,about.indexOf('<title>'))+'<title>'+metadata.title+'</title><meta name="description" content="'+metadata.description+'"><meta name="robots" content="noindex, nofollow">'+about.slice(about.indexOf('<link rel="icon"'),about.indexOf('</head>'))+'<link rel="stylesheet" href="/css/portfolio.css"><script defer src="/js/portfolio.js"></script></head>';
+  const head=about.slice(0,about.indexOf('<title>'))+seoMetadata({...metadata,kind:p?'study':'collection',visibility:'review'})+about.slice(about.indexOf('<link rel="icon"'),about.indexOf('</head>'))+'<link rel="stylesheet" href="/css/portfolio.css"><script defer src="/js/portfolio.js"></script></head>';
   if(!metadata.description||metadata.approvedImage!==null||!metadata.path.startsWith('/portfolio/'))throw Error('Invalid preview metadata');
   const dialog='<dialog aria-labelledby="art-caption"><button type="button">Close</button><figure><img width="800" height="600" alt=""><figcaption id="art-caption"></figcaption></figure></dialog>';
   put(metadata.path.slice(1)+'index.html',connect(head+shell+'<div class="pf">'+(p?study(p):landing())+dialog+'</div>'+footer,true));

@@ -16,7 +16,7 @@ const fixture=path.join(out,'build-fixture');
 const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
 const put=(file,content)=>fs.writeFileSync(path.join(fixture,file),content);
 for(const dir of ['public','pages'])fs.mkdirSync(path.join(fixture,dir),{recursive:true});
-for(const file of ['build-pages.mjs','service-routes.mjs','pages/growth-strategy.html','pages/seo.html'])put(file,read(file));
+for(const file of ['build-pages.mjs','service-routes.mjs','seo.mjs','pages/growth-strategy.html','pages/seo.html'])put(file,read(file));
 put('pages/seo-insight.html','RESTRICTED_TEST_SENTINEL');
 const home=read('public/index.html');
 assert(!fs.existsSync(path.join(ROOT,'public/services/seo/index.html')));
