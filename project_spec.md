@@ -2,7 +2,7 @@
 
 ## SEO-02 metadata and blog roadmap
 
-This amendment supersedes earlier sequencing and hosting assumptions. Render is for temporary review only. Hostinger is intended for production subject to plan and capability verification. No framework, database, runtime or final origin has been selected. The owner approved SEO-02 and the implementation is frozen. Production canonical activation remains pending and review output remains non-indexable. Full historical browser and Lighthouse regression matrices are outstanding. The owner confirmed receipt of the complete client Blog Management System specification. BL-01 is the next authorised planning phase. Await owner confirmation before starting it.
+This amendment supersedes earlier sequencing and hosting assumptions. Render is for temporary review only. Hostinger is intended for production subject to plan and capability verification. No framework, database, runtime or final origin has been selected. The owner approved SEO-02 and the implementation is frozen. Production canonical activation remains pending and review output remains non-indexable. Full historical browser and Lighthouse regression matrices are outstanding. The owner confirmed receipt of the complete client Blog Management System specification. BL-01 is complete and owner-approved. The modular hybrid direction is approved. [BL-02 architecture](BLOG_ARCHITECTURE.md) and [development checklist](DEVELOPMENT_CHECKLIST.md) are planning records. Fastify, Node.js, MariaDB, Tiptap and storage remain provisional pending hosting, dependency and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. BL-04 design exploration only is authorised. BL-05 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.
 
 ### Metadata contract
 
@@ -26,17 +26,31 @@ These are reserved patterns and example inputs only. No routes or blog data are 
 
 SEO-03 will consume the same publication decisions for a main /sitemap.xml index. Articles use the post family for /post-sitemap.xml. Eligible pages and approved listings use the page family for a separate page sitemap. Accept only verified public canonical HTTP 200 URLs. Deduplicate entries and derive lastmod only from trustworthy significant changes. Invalidate on publication, withdrawal or canonical changes. Do not generate these files during SEO-02 or BL planning.
 
-### Proposed milestones to reconcile with the received specification in BL-01
+### Owner-directed blog phases
 
-1. BL-01. Confirm requirements, editorial roles, Hostinger capabilities, constraints and acceptance tests.
-2. BL-02. Compare architecture, backend and database options. Obtain owner approval before selection.
-3. BL-03. Define and implement approved content models, persistence, migrations and recovery controls.
-4. BL-04. Implement blog-only admin access, authorisation, session safeguards and audit controls.
-5. BL-05. Implement approved authoring, validation, media permissions and editorial workflows.
-6. BL-06. Implement approved public listings, article layouts, taxonomy, author archives and pagination.
-7. BL-07. Integrate publication lifecycle, preview isolation, metadata records, cache invalidation and sitemap eligibility events.
+1. BL-01. Requirements and feasibility approved.
+2. BL-02. Architecture planning approved. Stack conditional. Local verification first.
+3. BL-03. Seven listing and archive design units approved. Consolidated documentation approved and frozen.
+4. BL-04. Owner-led article and content block exploration only. No implementation.
+5. BL-05. Administration and publishing workspace design alternatives. Require explicit owner selection for every major unit in all three design phases.
+6. BL-06. Backend, persistence and administration in gates A through L.
+7. BL-07. Public rendering, publishing and isolated SEO integration in gates A through J.
 8. BL-08. Verify permissions, privacy, accessibility, responsiveness, backups, recovery, performance and frozen-site regressions.
 9. BL-09. Complete owner review, resolve findings, document and freeze the approved blog.
+
+### Proposed BL-04 design exploration sequence
+
+Present interactive alternatives for each unit and wait for explicit owner selection. The sequence is proposed. No BL-04 design has been selected or authorised for implementation.
+
+- BL-04-S01: Article hero, breadcrumbs and reading metadata.
+- BL-04-S02: Featured image and editorial introduction.
+- BL-04-S03: Reading layout, sticky TOC and reading progress.
+- BL-04-S04: Rich text typography and standard content blocks.
+- BL-04-S05: Advanced content blocks, tables, callouts and media.
+- BL-04-S06: Inline conversion CTAs.
+- BL-04-S07: FAQ and sources.
+- BL-04-S08: Author biography and article closing.
+- BL-04-S09: Related articles and next-reading experience.
 
 Only after blog implementation, verification and approval may SEO-03 crawler files, SEO-04 HTTP infrastructure, SEO-05 custom 404, SEO-06 Google integrations and SEO-07 verification and freeze resume. WI-03 requires independent authorisation. All earlier publication restrictions survive this amendment.
 

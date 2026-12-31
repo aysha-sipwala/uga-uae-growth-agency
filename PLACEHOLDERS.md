@@ -3,7 +3,13 @@
 ## SEO-02 release and blog decisions
 
 - [x] Owner approved SEO-02. Implementation frozen. The owner confirmed receipt of the complete client Blog Management System specification.
-- [ ] Await owner confirmation to begin BL-01, the next authorised planning phase.
+- [x] BL-01 complete and owner-approved. Modular hybrid direction approved.
+- [x] [BL-02](BLOG_ARCHITECTURE.md) planning and all seven BL-03 design selections approved.
+- [x] Owner approved the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) and report. All seven units are frozen, including S04 Option B.
+- [x] BL-03-D01 resolved. Use #F4F5F7 locally and retain shared --paper #F5F5F5.
+- [x] BL-03-D02 resolved. Native GET search uses /blog/?q={query}.
+- [x] BL-03-D03 resolved. Explore our services links to /#services.
+- [ ] Track [implementation requirements](DEVELOPMENT_CHECKLIST.md) separately. Resolve remaining parameters in design section 17 and verify both approved CTA links during integration. Confirm host routing, MFA provider, mail, storage, restore, licensing, retention, schedule accuracy and sitemap ownership. Only owner-led BL-04 design exploration is authorised. No implementation or deployment.
 - [ ] Run the full historical browser and Lighthouse regression matrices before release. Production canonical activation remains pending. Render is temporary review hosting with indexing disabled. Hostinger is the intended production environment.
 - [ ] Confirm the Hostinger plan, runtime, persistence, media storage, backups, scheduled work, security controls and staging isolation. No backend framework or database is approved.
 - [ ] Confirm the production origin, WWW policy, TLS, redirects, public assets, route allowlist, social images and verified entity details. Keep Render and all preview pages noindex. No public route activation.
