@@ -1,5 +1,25 @@
 # PROJECT SPEC: UAE Growth Agency website redesign
 
+## BL-05-FINAL | Administrative scope
+
+[Approved design directions](BLOG_ADMIN_DESIGN_SPECIFICATION.md) cover 16 units. Apply [48 operational defaults](BLOG_ADMIN_OPERATIONAL_DEFAULTS.md) through [shared contracts](BLOG_ADMIN_INTEGRATION_SPECIFICATION.md). The [owner approval record](BLOG_ADMIN_DESIGN_CONSOLIDATION_REPORT.md) closes BL-05. Five of nine blog milestones are complete (5/9). BL-01 through BL-05 cover requirements, architecture and design. BL-06 through BL-09 remain pending, starting with separately authorised BL-06A. All [20 feasibility gates](BLOG_TECHNICAL_FEASIBILITY_REGISTER.md) remain open. The following sequence is planned only. BL-06A must establish feasibility before technology commitment.
+
+- BL-06A | Technical foundation and hosting feasibility.
+- BL-06B | Database schema and migration foundations.
+- BL-06C | Authentication, MFA and session foundations.
+- BL-06D | Roles, permissions and audit foundations.
+- BL-06E | Authors, categories and configuration foundations.
+- BL-06F | Article lifecycle and revision foundations.
+- BL-06G | Editorial toolkit and structured content.
+- BL-06H | Media management and private asset infrastructure.
+- BL-06I | SEO, social metadata and shared validation.
+- BL-06J | Article registry, dashboard and bulk operations.
+- BL-06K | Scheduling, publication and infrastructure recovery.
+- BL-06L | Complete administrative application integration.
+- BL-07 | Public journal integration using frozen BL-03 and BL-04 designs.
+- BL-08 | Comprehensive security, accessibility, performance, SEO and regression verification.
+- BL-09 | Final freeze and authorised release readiness.
+
 ## BL-04-PREVIEW | Reference hierarchy and change control
 
 1. The original client specification controls functional scope.
@@ -11,7 +31,7 @@ Preserve the prototype through BL-05, BL-06 and BL-07. Do not overwrite or repla
 
 ## SEO-02 metadata and blog roadmap
 
-This amendment supersedes earlier sequencing and hosting assumptions. Render is for temporary review only. Hostinger is intended for production subject to plan and capability verification. No framework, database, runtime or final origin has been selected. The owner approved SEO-02 and the implementation is frozen. Production canonical activation remains pending and review output remains non-indexable. Full historical browser and Lighthouse regression matrices are outstanding. The owner confirmed receipt of the complete client Blog Management System specification. BL-01 is complete and owner-approved. The modular hybrid direction is approved. [BL-02 architecture](BLOG_ARCHITECTURE.md) and [development checklist](DEVELOPMENT_CHECKLIST.md) are planning records. Fastify, Node.js, MariaDB, Tiptap and storage remain provisional pending hosting, dependency and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. The [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) is final. The owner approved the BL-04-FINAL report, consolidated specification, all 9/9 visual directions, all 15/15 editorial defaults and revised hybrid BL04-D09. Documentation finalised and design frozen. Zero editorial approvals outstanding. Public blog and CMS implementation have not started. BL-05 awaits explicit design exploration authorisation. BL-05 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.
+This amendment supersedes earlier sequencing and hosting assumptions. Render is for temporary review only. Hostinger is intended for production subject to plan and capability verification. No framework, database, runtime or final origin has been selected. The owner approved SEO-02 and the implementation is frozen. Production canonical activation remains pending and review output remains non-indexable. Full historical browser and Lighthouse regression matrices are outstanding. The owner confirmed receipt of the complete client Blog Management System specification. BL-01 is complete and owner-approved. The modular hybrid direction is approved. [BL-02 architecture](BLOG_ARCHITECTURE.md) and [development checklist](DEVELOPMENT_CHECKLIST.md) are planning records. Fastify, Node.js, MariaDB, Tiptap and storage remain provisional pending hosting, dependency and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. The [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) is final. The owner approved the BL-04-FINAL report, consolidated specification, all 9/9 visual directions, all 15/15 editorial defaults and revised hybrid BL04-D09. Documentation finalised and design frozen. Zero editorial approvals outstanding. Public blog and CMS implementation have not started. BL-05 is owner-approved, complete and frozen. BL-06 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.
 
 ### Metadata contract
 
@@ -41,7 +61,7 @@ SEO-03 will consume the same publication decisions for a main /sitemap.xml index
 2. BL-02. Architecture planning approved. Stack conditional. Local verification first.
 3. BL-03. Seven listing and archive design units approved. Consolidated documentation approved and frozen.
 4. BL-04. Public Article Template Design owner approved, documentation finalised and design frozen. Material visual and editorial changes require explicit owner approval.
-5. BL-05. Administration and publishing workspace design alternatives. Require explicit owner selection for every major unit in all three design phases.
+5. BL-05. Administrative design owner-approved, complete and frozen.
 6. BL-06. Backend, persistence and administration in gates A through L.
 7. BL-07. Public rendering, publishing and isolated SEO integration in gates A through J.
 8. BL-08. Verify permissions, privacy, accessibility, responsiveness, backups, recovery, performance and frozen-site regressions.

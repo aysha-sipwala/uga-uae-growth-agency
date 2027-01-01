@@ -1,5 +1,9 @@
 # BL-02 | Approved architecture plan and conditional technology proposals
 
+## BL-05-FINAL | Approved policy amendments
+
+The [integration specification](BLOG_ADMIN_INTEGRATION_SPECIFICATION.md) and [defaults](BLOG_ADMIN_OPERATIONAL_DEFAULTS.md) govern administrative behaviour. Earlier candidate thresholds and storage strategies remain provisional through T01–T20. H05 and H06 set targets only. The owner formally froze BL-05. Implementation remains unauthorised.
+
 **BL-04-PREVIEW** | The [accepted prototype](tests/blog-preview/README.md) is a frozen visual and interaction reference. Its local server, fixture modules and simulated behaviours are excluded from production dependencies. Review reuse of visual techniques against the approved architecture. Retain versioned public profiles and immutable historical attribution under BL04-D09.
 
 BL-01 is complete and owner-approved. The approved direction is a modular hybrid with the existing static site preserved. All technology choices, resource limits and policies below are proposals. No blog infrastructure exists in the repository. Local verification comes first. No release authority follows from design approval.
@@ -126,8 +130,8 @@ A = administrator, E = editor, E+ = editor with explicit publish grant, W = auth
 | Review, return for changes, edit working revision of live post | yes | yes | yes | no |
 | SEO fields, FAQ, CTA placement, related links | yes | yes | yes | no restricted blocks |
 | Select existing author, category and media | yes | yes | yes | approved choices in own draft |
-| Upload, crop, replace, remove unused media | yes | yes | yes | no |
-| Manage categories | yes | no | no | no |
+| Upload, crop, replace, remove unused media | yes | scoped | scoped | authorised own-draft upload only |
+| Manage categories and public profile drafts | yes | scoped | scoped | no |
 | Publish public profiles | explicit grant required | explicit grant required | explicit grant required | no |
 | Approve, publish, update, schedule, cancel, unpublish | yes | no | yes | no |
 | Trash and restore | yes | drafts | drafts, withdraw live first | no |
@@ -138,7 +142,7 @@ A = administrator, E = editor, E+ = editor with explicit publish grant, W = auth
 
 Authors may format ordinary draft text and links. Validate changes to restricted nodes server-side, including import and duplication. Service jobs may execute only a pinned authorised operation with current permission.
 
-A publishing grant for articles never grants profile publication automatically. Deny by default. Exact eligible editorial roles and profile workflow await BL-05/06.
+A publishing grant for articles never grants profile publication automatically. Deny by default. Require separate explicit profile publication authority for eligible administrators or editors.
 
 ## J. Editor and licence register
 
@@ -160,18 +164,18 @@ Store schemaVersion plus Tiptap doc/content JSON, stable node IDs, typed attrs a
 | From | Action and authority | Result |
 |---|---|---|
 | New, restored, returned | Author on own draft or editorial team saves | Draft with new immutable revision |
-| Draft | Submit | Pending approval, editing locked until returned |
-| Pending | Reviewer returns or publisher approves | Draft, scheduled or published |
-| Draft or unpublished | Publisher explicitly validates and approves | Scheduled or published |
+| Draft | Submit | In review, submitted version locked |
+| In review | Reviewer returns or publisher approves | Changes requested or Approved, no public change |
+| Approved or validated publisher-owned revision | Publisher confirms release | Scheduled or published |
 | Published | Editorial save | Published with unpublished edits, unchanged live pointer |
 | Published with edits | Publisher updates or schedules | Published or published with scheduled update |
 | Scheduled initial or replacement | Publisher cancels, or due command succeeds | Draft or prior live plus edits on cancel, published on success |
-| Live in any state | Publisher withdraws | Unpublished, cancel job and invalidate public dependencies |
-| Non-live | Permitted trash action | Trashed, cancel jobs |
+| Live in any state | Publisher withdraws | Withdrawn after explicit queue resolution, invalidate public dependencies |
+| Non-live | Permitted trash action | Trashed after resolving pending releases |
 | Trashed | Authorised restore | Restored then private draft, republish explicitly |
 | Trashed | Admin confirms purge after checks | Permanently deleted, tombstone or approved replacement |
 
-Only explicit transitions allowed. Autosave compares expected version, appends revision and moves working pointer only. Return 409 with compare, reload and preserve-copy options on conflict. A scheduled revision stays pinned. Require cancel and reapproval to substitute changes. Store UTC and show Asia/Dubai. Target within 60 seconds subject to measured scheduler latency. A minute tick alone cannot guarantee this.
+Only explicit transitions allowed. Autosave compares expected version, appends revision and moves working pointer only. Return 409 with compare, reload and preserve-copy options on conflict. A scheduled revision stays pinned. Require confirmed, revalidated replacement to substitute changes. Store UTC and show Asia/Dubai. Target within 60 seconds subject to measured scheduler latency. A minute tick alone cannot guarantee this.
 
 Before release verify every section 24 check, separate hard failures from optional guidance, pre-render and prepare private variants. In one transaction lock article, job and routes in stable order, recheck grants and revision, validate collisions, create immutable release, update live pointer, aliases, media visibility, inventory, audit and generation counters, enqueue outbox and commit. Rollback leaves previous release intact. No external calls inside locks. Use operation uniqueness, short leases and conditional claims. Repeated delivery returns prior outcome. Retry transient failures with jitter after 1, 5, 15, 30 and 60 minutes, alert on first missed deadline and quarantine exhausted or invalid jobs. Reclaim expired leases and reconcile due jobs and live inventory periodically and after restarts. Cache by committed generation, bypass stale data, purge dependencies including old and new categories, authors, related sections, searches, pagination, images and XML. No shared caching of admin, private or preview responses.
 
@@ -183,7 +187,7 @@ Maintain independently versioned public profiles with distinct working and expli
 
 For the same author, an explicitly published correction may propagate to associated public articles. Where applicable resolve the latest authorised public version consistently for hero byline, biography, author archive, relevant article cards and author structured data. Invalidate dependent public caches on publication and prevent mixed versions or stale identity across HTML and metadata. Recheck warmed caches and ensure historical views remain stable.
 
-BL-05 and BL-06 must define permissions, review workflow and exact version and storage mechanics. Transactional publication, dependency tracking, invalidation and recovery must be designed and verified with BL-07. No schema or code is established here.
+BL-05 defines permissions and review. Exact version and storage mechanics await BL-06. Transactional publication, dependency tracking, invalidation and recovery must be designed and verified with BL-07. No schema or code is established here.
 
 Keep public visibility, indexing, sitemap eligibility and related visibility separate. A public noindex release can qualify for recommendations if independently permitted. No private content qualifies. Preserve the future SEO-02 compatibility gate.
 
@@ -229,7 +233,7 @@ Retain client tests 1 new post, 2 update, 3 URL change, 4 noindex, 5 unpublish, 
 
 ## Q. Implementation gates
 
-See [checklist](DEVELOPMENT_CHECKLIST.md) sections 3, 7 and 41. BL-03 listing and archives are frozen. BL-03-D01 keeps #F4F5F7 local and shared --paper at #F5F5F5. BL-03-D03 fixes Explore our services at /#services. BL-04 visual selections are frozen. Apply approved hybrid BL04-D09 in article section 18 and the fifteen approved defaults in section 24. Store recommendation configuration with revisions and resolve eligibility against current releases. BL-05 still requires separate authorisation and owner selection per workspace. Preserve navy #14213D, amber #FCA311, white #FFFFFF, grey #F4F5F7, Urbanist and Open Sans. BL-06 backend precedes BL-07 public integration. BL-08 verification and BL-09 owner freeze are separate.
+See [checklist](DEVELOPMENT_CHECKLIST.md) sections 3, 7 and 41. BL-03 listing and archives are frozen. BL-03-D01 keeps #F4F5F7 local and shared --paper at #F5F5F5. BL-03-D03 fixes Explore our services at /#services. BL-04 visual selections are frozen. Apply approved hybrid BL04-D09 in article section 18 and the fifteen approved defaults in section 24. Store recommendation configuration with revisions and resolve eligibility against current releases. BL-05 workspace selections are approved. Preserve navy #14213D, amber #FCA311, white #FFFFFF, grey #F4F5F7, Urbanist and Open Sans. BL-06 backend precedes BL-07 public integration. BL-08 verification and BL-09 owner freeze are separate.
 
 ## R. Planning estimates
 
@@ -237,4 +241,4 @@ BL-01 estimate 8-16 hours, BL-02 16-32, BL-03 20-36, BL-04 24-44, BL-05 36-64, B
 
 ## S. Decisions
 
-No direct incompatibility identified in provisional defaults. Multiple categories require one primary for the singular category field. Keep author login separate, restrict writers to own drafts, editor publication explicit and source admin only. Enable public search with noindex, category and author indexing only after approval. Use manually selected featured articles and approved contrasting CTA pairs. Confirm restricted colours satisfy requested flexibility, whether external canonical exceptions are required, deletion retention, slug language, required-field severity, scheduler tolerance, audit retention, public author consent and media limits. Never substitute automatic purge for admin confirmation. Pending host evidence, mail, restore, native runtime, actual main sitemap and robots ownership, stack licences, origin and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. The [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) is final. The owner approved the BL-04-FINAL report, consolidated specification, all 9/9 visual directions, all 15/15 editorial defaults and revised hybrid BL04-D09. Documentation finalised and design frozen. Zero editorial approvals outstanding. Public blog and CMS implementation have not started. BL-05 awaits explicit design exploration authorisation. BL-05 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.
+No direct incompatibility identified in provisional defaults. Multiple categories require one primary for the singular category field. Keep author login separate, restrict writers to own drafts, editor publication explicit and source admin only. Enable public search with noindex, eligible category and author archives indexable by default under F02 with explicit noindex available. Use manually selected featured articles and approved contrasting CTA pairs. Apply C03-C05 retention and H05 audit targets. Verify privacy, capacity, scheduler tolerance and media limits. Keep external canonical exceptions, slug language, final contrasting CTA pairs and author consent subject to explicit review. Never substitute automatic purge for admin confirmation. Pending host evidence, mail, restore, native runtime, actual main sitemap and robots ownership, stack licences, origin and owner approval. BL-02 architecture planning is approved. All seven selections in the [BL-03 public design specification](BLOG_PUBLIC_DESIGN_SPECIFICATION.md) are owner-approved and frozen, including S04 Option B. The owner approved the BL-03 report and consolidated documentation. BL-03-D01 through BL-03-D03 are resolved. The [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md) is final. The owner approved the BL-04-FINAL report, consolidated specification, all 9/9 visual directions, all 15/15 editorial defaults and revised hybrid BL04-D09. Documentation finalised and design frozen. Zero editorial approvals outstanding. Public blog and CMS implementation have not started. BL-05 is owner-approved, complete and frozen. BL-06 through BL-09 are pending. Blog frontend and backend implementation have not started. Implementation and deployment remain unauthorised.

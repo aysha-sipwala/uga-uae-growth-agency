@@ -1,5 +1,12 @@
 # Placeholders
 
+## BL-05-FINAL | Remaining gates
+
+- [x] Owner approved all 16 administrative directions, specialist workflows and 48 defaults. Documentation and consistency review completed.
+- [x] Owner reviewed the consolidation report and explicitly authorised the BL-05 design freeze. No implementation authority.
+- [ ] Verify [T01–T20](BLOG_TECHNICAL_FEASIBILITY_REGISTER.md) before relying on any candidate. Confirm host plan, actual sitemap ownership, origin, licences, privacy and recovery capacity. H05 and H06 remain targets.
+- [ ] Execute [AT01–AT20 and supplementary checks](BLOG_ADMIN_ACCEPTANCE_TEST_PLAN.md) after implementation. Keep preview R01 and R02 open.
+
 ## BL-04-PREVIEW | Production follow-up
 
 - [x] [Integrated preview](tests/blog-preview/README.md) visually accepted and frozen, 11/11 original checks and 2/2 corrections approved. No preview visual decisions remain.
@@ -16,7 +23,7 @@
 - [x] All nine visual directions owner-approved and frozen. See the [BL-04 article specification](BLOG_ARTICLE_DESIGN_SPECIFICATION.md).
 - [x] BL-04-FINAL report, consolidated specification and all 15/15 defaults including revised BL04-D09 approved. Zero editorial approvals outstanding.
 - [ ] Verify implementation of versioned profile publication, historical attribution, cache consistency, CTA snapshots, block placement, recommendation eligibility, responsive measures and technical parameters in sections 18 and 24. Public blog and CMS implementation have not started.
-- [ ] Obtain separate authority before BL-05. Section 21 is an inventory only. BL-06/07 implementation, BL-08 testing and BL-09 release review remain pending.
+- [ ] Obtain owner approval before the administrative freeze. BL-06/07 implementation, BL-08 testing and BL-09 release review remain pending.
 
 ## SEO-02 release and blog decisions
 
